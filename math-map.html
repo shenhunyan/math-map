@@ -101,7 +101,15 @@
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
-  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10{display:none}
+  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11{display:none}
+  .t11g{display:grid;grid-template-columns:88px repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+  .t11g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:2px solid #e4e0d6}
+  .t11g .rl{font-size:11px;color:#6a6155;padding:9px 6px;text-align:right;border-right:1px solid #e4e0d6;
+            display:flex;align-items:center;justify-content:flex-end;writing-mode:horizontal-tb}
+  .t11g .c{font-size:11.5px;line-height:1.65;color:#4a453a;padding:9px 8px;background:#fff;
+           border:1px solid #e4e0d6;border-radius:5px}
+  .t11g .c.hit{border-color:#b3541e;background:#fdf8f4}
+  .t11g .c b{color:#b3541e}
   .t10g{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
   .t10g .h{font-size:11px;color:#6a6155;padding:6px 4px;border-bottom:1px solid #e4e0d6}
   .t10g .rl{font-size:12px;color:#1c1b19;font-weight:600;padding:10px 4px;text-align:center;writing-mode:horizontal-tb;white-space:nowrap;
@@ -404,7 +412,7 @@
 <!-- ==DIAG:START== -->
 <!-- ==OVERVIEW:START== -->
 <div class="ovw">
-  <div class="ovw-h"><span class="zh">九张表 · 前六张问「有什么」，后三张问「在第几层」「怎么降」「算得出来吗」</span><span class="en">Nine tables — six ask what exists; three ask at which order, what is forgotten, and whether it can be computed</span></div>
+  <div class="ovw-h"><span class="zh">十张表 · 前六张问「有什么」，后四张问「在第几层」「怎么降」「算得出来吗」「哪里过不去」</span><span class="en">Ten tables — six ask what exists; four ask at which order, what is forgotten, whether it can be computed, and where the wall is</span></div>
   <div class="ovw-row">
     <span class="ovw-lab"><span class="zh">内容</span><span class="en">Content</span></span>
     <a class="ovw-b" data-view="t2"><span class="zh">表 1 · 次数 × 变元</span><span class="en">Table 1 · degree × vars</span></a>
@@ -419,6 +427,7 @@
     <a class="ovw-b sk" data-view="t7"><span class="zh">表 7 · 结构阶数</span><span class="en">Table 7 · order of structure</span></a>
     <a class="ovw-b sk" data-view="t8"><span class="zh">表 8 · 遗忘方向</span><span class="en">Table 8 · what is forgotten</span></a>
     <a class="ovw-b sk" data-view="t10"><span class="zh">表 10 · 资源与迭代</span><span class="en">Table 10 · resources</span></a>
+    <a class="ovw-b sk" data-view="t11"><span class="zh">表 11 · 四条边界</span><span class="en">Table 11 · four boundaries</span></a>
   </div>
 </div>
 <!-- ==OVERVIEW:END== -->
@@ -438,6 +447,7 @@
     <button class="tab" data-view="num"><span class="zh">数系 · 扩张与代价</span><span class="en">Number systems · extensions and their price</span></button>
     <button class="tab" data-view="t5"><span class="zh">表 5 · 代数结构（可点开）</span><span class="en">Table 5 · algebraic structures (clickable)</span></button>
     <button class="tab" data-view="t2"><span class="zh">表 2 · 运算层级 × 嵌套（可点开）</span><span class="en">Table 2 · operator level × nesting (clickable)</span></button>
+    <button class="tab" data-view="t11"><span class="zh">表 11 · 四条边界（哪里过不去）</span><span class="en">Table 11 · four boundaries</span></button>
     <button class="tab" data-view="t10"><span class="zh">表 10 · 资源与迭代（能不能算、要多少步）</span><span class="en">Table 10 · resources and iteration</span></button>
     <button class="tab" data-view="t9"><span class="zh">表 9 · 新补的二十四格（已判位置）</span><span class="en">Table 9 · twenty-four drafted cells, placed</span></button>
     <button class="tab" data-view="t8"><span class="zh">表 8 · 遗忘的方向（结构之间怎么降）</span><span class="en">Table 8 · what each map forgets</span></button>
@@ -460,6 +470,7 @@
   <div id="t8"></div>
   <div id="t9x" style="display:none"></div>
   <div id="t10"></div>
+  <div id="t11"></div>
   <div id="t9"><div class="nsec" style="padding:0 0 50px">
 <div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">表 9 · 新补的二十四格　已判位置</div>
 <div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">每条都标了<b>判定去向</b>和<b>为什么去那里</b>。判据只有一条：这一格被什么问题逼出来，就放到回答那个问题的地方——不为了填满格子的空位而硬塞。<br>结果：<b>表 2 收 4 格、表 3 收 6 格、表 1 收 3 格、表 8 加 3 条边、另开表 10 收 8 格</b>。表 10 是这张地图目前唯一还缺的轴：资源与迭代。</div>
@@ -3608,6 +3619,7 @@ const t7El = document.getElementById('t7');
 const t8El = document.getElementById('t8');
 const t9El = document.getElementById('t9');
 const t10El = document.getElementById('t10');
+const t11El = document.getElementById('t11');
 const stcEl = document.getElementById('stc');
 const varEl = document.getElementById('var');
 const geoEl = document.getElementById('geo');
@@ -3990,7 +4002,7 @@ function setView(v) {
     ['cur', curEl, 'grid'], ['stc', stcEl, 'grid'], ['var', varEl, 'block'],
     ['geo', geoEl, 'block'], ['grp', grpEl, 'block'], ['phy', phyEl, 'block'],
     ['mx', mxEl, 'block'], ['num', numEl, 'block'], ['t2', t2El, 'block'],
-    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block']
+    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block']
   ];
   map.forEach(function (m) {
     if (!m[1]) return;
@@ -7303,6 +7315,69 @@ function buildT10() {
   });
 }
 buildT10();
+
+/* ================= 表 11 · 四条边界 =================
+   语言 / 逻辑 / 判定 / 结构，各自问「哪里过不去」。
+   第四列与前三条性质不同：它给的是可判定的判据，不是「没有边界」。 */
+function buildT11() {
+  var COLS = [['语言','Language'], ['逻辑','Logic'], ['判定','Decidability'], ['结构（构造层）','Structure (construction)']];
+  var ROWS = [
+    ['问什么','Asks', [
+      '一个文法能生成哪些串|which strings a grammar generates',
+      '一个理论能证明哪些句|which sentences a theory proves',
+      '一个集合能否被算法判定|whether a set can be decided by an algorithm',
+      '一个结构能否被造出|whether a structure can be built']],
+    ['分界在哪','Where the line is', [
+      '正则 ⊂ 无关 ⊂ 有关 ⊂ 递归 ⊂ r.e.|regular ⊂ context-free ⊂ context-sensitive ⊂ recursive ⊂ r.e.',
+      '可证 ⊂ 真：可递归公理化、相容、能表示 Q 的理论，存在既不可证也不可否证的句子|provable ⊂ true — a consistent, recursively axiomatised theory representing Q has a sentence neither provable nor refutable',
+      '递归 ⊂ r.e.|recursive ⊂ r.e.',
+      '存在不能由这套固定规则生成的网络；给定有限目标网络可线性判定|some networks cannot be generated by these rules; deciding a given one takes linear time']],
+    ['越界要什么','What it takes', [
+      '存储升级：有限状态 → 栈 → 带|a storage upgrade: finite states → stack → tape',
+      '全域枚举 + 把系统自身编码进去，对角线才有对象可转|enumerate everything and encode the system into itself, so the diagonal has an object to act on',
+      '推导可以比结果长（删除、合并、否定）；长度界一失，判定退化为无界搜索——不推出不可判定|derivations can outrun their conclusions (deletion, merging, negation); lose the length bound and deciding becomes unbounded search — which is not undecidability',
+      '只增 + 配对 + 良基 ⇒ 步数被终点界定 ⇒ 有界搜索|monotone growth, pairing, well-foundedness ⇒ steps bounded by the endpoint ⇒ bounded search']],
+    ['代表结果','Canonical results', [
+      'Chomsky 层级；泵引理|Chomsky hierarchy; pumping lemma',
+      'Gödel 第一、第二；Tarski 真不可定义|Gödel I and II; Tarski undefinability of truth',
+      '停机问题；Entscheidungsproblem；Post 对应|halting problem; Entscheidungsproblem; Post correspondence',
+      'DLR 命题 4：可造出者可线性判定|DLR prop. 4: what these rules build is linearly decidable']],
+    ['性质','Status', [
+      '定理|theorem', '定理|theorem', '定理|theorem',
+      '定理（正面结论：判据可判定）|theorem — a positive result: the criterion is decidable']],
+    ['出处','Source', [
+      'Chomsky 1956；Sipser Ch.2|Chomsky 1956; Sipser Ch.2',
+      'Enderton Ch.3|Enderton Ch.3',
+      'Turing 1936；Sipser Ch.4|Turing 1936; Sipser Ch.4',
+      'dlr-formal，doi:10.5281/zenodo.24964382|dlr-formal, doi:10.5281/zenodo.24964382']]
+  ];
+  var h = '<div class="nsec" style="padding:0 0 40px">';
+  h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">'
+     + L2('表 11 · 四条边界　学生遇到的是哪一类「过不去」',
+          'Table 11 · four boundaries — which kind of wall you have hit') + '</div>';
+  h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">'
+     + L2('前九张表说「有什么、在第几层、算得出来吗」。这一张说「哪里过不去」，以及<b>过不去的性质并不相同</b>：'
+          + '语言靠存储升级翻过去，逻辑靠编码与对角线，判定靠长度界，而结构那一条——过不去的地方可以被判定出来。<br>'
+          + '这一列读法要小心：它给的是<b>一个可判定的判据</b>，不是「不存在边界」。',
+          'The other tables say what exists, at which order, and whether it can be computed. This one says where the wall is — and that the walls differ in kind: language is climbed with storage, logic with encoding and the diagonal, decidability with a length bound, and for structures the wall itself can be decided.<br>Read the fourth column carefully: it gives <b>a decidable criterion</b>, not the absence of a boundary.')
+     + '</div>';
+  h += '<div class="t11g"><div class="h">' + L2('问 ＼ 层','question ＼ layer') + '</div>';
+  COLS.forEach(function (c) { h += '<div class="h">' + L2(c[0], c[1]) + '</div>'; });
+  ROWS.forEach(function (row) {
+    h += '<div class="rl">' + L2(row[0], row[1]) + '</div>';
+    row[2].forEach(function (cell, i) {
+      var parts = cell.split('|');
+      h += '<div class="c' + (i === 3 ? ' hit' : '') + '">' + L2(parts[0], parts[1] || parts[0]) + '</div>';
+    });
+  });
+  h += '</div>';
+  h += '<div class="t7note">'
+     + L2('<b>两条要写进图注的话</b><br>① <b>语言与判定不是两条边界在顶端重合，而是同一类问题</b>——在有效编码下，判定「串是否属于某语言」本身就是一个判定问题；能枚举成员，不保证能判定成员资格。逻辑那一列独立，落在「在哪个模型中真」与「由哪个理论可证」之间。<br>② <b>第四列与前三条性质不同</b>：前三条说「这里过不去」，第四条给的是一个可判定的判据。说成「这里没有边界」是过头的——<b>存在不能生成的网络</b>，成果恰恰是能辨认这条线。<br>③ 这张地图自己的「能不能画」（数论无矩阵、Galois 群无图）是<b>编辑判据，不是定理</b>，所以不列入本表；否则会让人以为「画不出」与「不可判定」同源。',
+          '<b>Two things for the caption</b><br>① <b>Language and decidability are one question, not two walls that meet at the top</b> — under an effective encoding, deciding membership in a language is itself a decision problem; enumerating the members does not decide them. The logic column stands apart, between what is true in a model and what a theory proves.<br>② <b>The fourth column is of a different kind</b>: the first three say the wall is there, the fourth gives a decidable criterion. Calling that "no boundary" overstates it — <b>some networks cannot be generated</b>, and the result is precisely that this line can be recognised.<br>③ This map\u2019s own "can it be drawn" (no matrix for number theory, no picture for a Galois group) is an <b>editorial criterion, not a theorem</b>, and stays out of the table.')
+     + '</div></div>';
+  t11El.innerHTML = h;
+}
+buildT11();
 
 /* 表 9 的候选卡片：点开看完整定义（定义已在 DEF 里，按格名查） */
 document.querySelectorAll('#t9 .c9').forEach(function (card) {
