@@ -14,15 +14,16 @@ API = "https://zenodo.org/api"
 
 
 def token():
-    """取第一行像 token 的东西：跳过注释与空行，长度要够。
+    """取真正的 token 行：Zenodo 的 token 是 40 位以上的纯字母数字。
 
-    之前写死"第 1 行"，而实际 token 在第 6 行，于是发版时静默 403。
+    之前按「长度 ≥30 且不是 # 开头」挑，结果挑中了中间的 "note: create ..."
+    说明行，请求静默 403。现在按格式认，不按位置认。
     """
     for ln in io.open(TOKEN_FILE, encoding="utf-8").read().splitlines():
         ln = ln.strip()
-        if ln and not ln.startswith("#") and len(ln) >= 30:
+        if len(ln) >= 40 and re.fullmatch(r"[A-Za-z0-9]+", ln):
             return ln
-    raise SystemExit("找不到 token：检查 " + str(TOKEN_FILE))
+    raise SystemExit("找不到 token：检查 " + str(TOKEN_FILE) + "（要一行 40 位以上的纯字母数字）")
 
 
 def req(method, url, data=None, ctype="application/json", tok=None):
