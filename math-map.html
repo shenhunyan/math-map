@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>数学地图 · v1.12</title>
+<title>数学地图 · v1.13</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
 <script src="hist_en.js"></script>
@@ -426,13 +426,15 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    v1.10　·　<b>十二个视图 · 146 个格 · 六张表 166 格全部覆盖 · 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
-    课程序 / 结构序（次数×变元，含<b>微分行</b>）／算子序 / 几何序（C×M 完整 20 格）／群论序（9 种几何 + 11 个有限群）／物理序／全表对照（166 格，<b>已画的格子可点开</b>）／数系（ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ⊂ℍ⊂𝕆⊂𝕊）／<b>表 5 代数结构</b>／<b>表 2 运算层级</b>／<b>表 6 历史</b><br>
+    v1.13　·　<b>十九个视图 · 十四张表 · 191 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
+    课程序 / 结构序（次数×变元）／算子序 / 几何序 / 群论序 / 物理序／全表对照（<b>已画的格子可点开</b>）／数系（ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ⊂ℍ⊂𝕆⊂𝕊）／表 5 代数结构／表 2 运算层级／表 6 历史<br>
+    元结构八张：<b>表 7 阶数</b> · 表 8 遗忘 · 表 9 判位 · 表 10 资源 · <b>表 11 四条边界</b> · 表 12 问题定位 · 表 13 方法 · 表 14 猜的表<br>
     <b>点开任意一格即可动它</b>：拖滑块改参数（不拖就自动演示）· 拖动平移 · 滚轮缩放 · 三维格拖动旋转（Shift 拖动平移）· 双击复位<br>
     每格另附一张「等价变形账本」——同一对象换写法，不算换知识点<br>
     <span style="color:#a89c84;font-size:12.5px">学段对照：小学 ≈ Grades 1–6　初中 ≈ Grades 7–9　高中 ≈ Grades 10–12　本科 ≈ Undergraduate　·　窄屏下表格可左右滑动</span>
-  </span><span class="en">v1.10　·　<b>twelve views · 146 cells drawn · all 166 covered across six tables · every cell carries a definition and a citation</b>　·　search in the top right<br>
-    course order / structure (degree × variables) / operators / geometry (C×M) / groups / physics / all tables / number systems / table 5 / table 2 / table 6<br>
+  </span><span class="en">v1.13　·　<b>nineteen views · fourteen tables · 191 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
+    course order / structure (degree × variables) / operators / geometry / groups / physics / all tables / number systems / table 5 / table 2 / table 6<br>
+    eight meta-tables: <b>7 order of structure</b> · 8 forgetting · 9 placement · 10 resources · <b>11 four boundaries</b> · 12 problem location · 13 methods · 14 guesses<br>
     <b>click any cell to open it</b>: drag the sliders, pan, zoom, rotate a 3D cell by dragging (hold Shift to pan), double-click to reset<br>
     stage guide: primary ≈ Grades 1–6, middle ≈ Grades 7–9, high ≈ Grades 10–12, undergraduate
   </span></p>
@@ -644,7 +646,7 @@
     <span class="zh"><b>表 5 · 代数结构</b>　左边是「展开」（二项式、三项式、多项式定理给系数），右边是「型」（一次型、三次型、d 次型给张量）。系数是组合数，张量是系数的几何。</span><span class="en"><b>Table 5 · algebraic structure</b>  The left side is expansion (the binomial, trinomial and multinomial theorems give coefficients); the right side is forms (linear, cubic, degree-d give tensors). Coefficients are binomial numbers; a tensor is the geometry of those coefficients.</span><br>
     <span class="zh"><b>表 6 · 历史</b>　每一个节点都在说「这一格是被什么问题逼出来的」。用法是反过来读：先看想讲的那一格，再问它是谁、为了解决什么。</span><span class="en"><b>Table 6 · history</b>  Every node says which problem forced that cell into existence. Read it backwards: pick the cell you want to teach, then ask who made it and what they were trying to solve.</span><br>
     <span class="zh"><b>数系</b>　八级台阶从 ℕ 走到 𝕊（十六元数），每一级都用一条性质换一条能力：ℤ 换到减法、ℚ 换到除法、ℝ 换到极限、ℂ 换到代数闭，然后依次失去交换律、结合律、可除性。第十三级不存在——Hurwitz 定理说 ℝ 上的可除代数到 8 维为止。旁边那张性质矩阵把七种「维度」（交换、结合、可除、有序、完备、代数闭、可数）并排，每一列从上往下读，第一个「不」就是那条性质的分界线。</span><span class="en"><b>Number systems</b>  Eight steps run from ℕ to 𝕊 (the sedenions), each trading one property for one ability: ℤ buys subtraction, ℚ division, ℝ limits, ℂ algebraic closure — after which commutativity, associativity and divisibility go, in that order. There is no thirteenth step: Hurwitz's theorem says division algebras over ℝ stop at dimension 8. The property matrix alongside lines up seven axes (commutative, associative, divisible, ordered, complete, algebraically closed, countable); read each column downwards and the first 'no' is where that property ends.</span><br>
-    <span class="zh"><b>全表对照</b>　最后一页把《数学地图》六张表逐格摊开，共 166 格。已画的 71 格是白底实线；斜纹格是「数学上存在、本页还没做」；另有两类要分清——「存在但几乎没有例子」（如表 3 的 C2×M4）与「这一格不适用」（如参数曲线对 n=1）。<b>「逻辑上不可能」的格子其实极少</b>：数学里的空白绝大多数是「还没人去看」，不是「不可能存在」，所以这一栏只在有定理依据时才标。</span><span class="en"><b>Full grid</b>  The last page lays out the six tables cell by cell, 166 in all. The 71 drawn cells are solid on white; hatched cells exist in mathematics but are not built here. Two further cases must be kept apart: 'exists but has almost no examples' (such as C2×M4 in Table 3) and 'does not apply' (such as parametric curves at n=1). <b>Cells that are logically impossible are in fact very rare</b>: most blanks in mathematics are places nobody has looked, not places that cannot exist, so that mark is used only where a theorem backs it.</span><br>
+    <span class="zh"><b>全表对照</b>　最后一页把《数学地图》六张表逐格摊开，共 171 格。已画的 166 格是白底实线；斜纹格是「数学上存在、本页还没做」；另有两类要分清——「存在但几乎没有例子」（如表 3 的 C2×M4）与「这一格不适用」（如参数曲线对 n=1）。<b>「逻辑上不可能」的格子其实极少</b>：数学里的空白绝大多数是「还没人去看」，不是「不可能存在」，所以这一栏只在有定理依据时才标。</span><span class="en"><b>Full grid</b>  The last page lays out the six tables cell by cell, 171 in all. The 166 drawn cells are solid on white; hatched cells exist in mathematics but are not built here. Two further cases must be kept apart: 'exists but has almost no examples' (such as C2×M4 in Table 3) and 'does not apply' (such as parametric curves at n=1). <b>Cells that are logically impossible are in fact very rare</b>: most blanks in mathematics are places nobody has looked, not places that cannot exist, so that mark is used only where a theorem backs it.</span><br>
     <span class="zh"><b>有限群</b>　群论页下半部分把 11 个有限群摊开：滑块每走一格，图形就被一个群元素刚体地搬一次。C₃/C₄/C₆ 是循环群，D₃/D₄/D₆ 加上翻面，V₄ 是矩形，A₄ 是正四面体，S₄ 是立方体的 24 个旋转，另附 D₃ 的 Cayley 表与六次单位根。</span><span class="en"><b>Finite groups</b>  The lower half of the group page spreads out eleven finite groups: each step of the slider moves the figure rigidly by one group element. C₃/C₄/C₆ are cyclic, D₃/D₄/D₆ add reflections, V₄ is the rectangle, A₄ the tetrahedron, S₄ the 24 rotations of the cube; a Cayley table for D₃ and the sixth roots of unity sit alongside.</span><br>
     <span class="zh"><b>排印</b>　公式按 TeX 惯例排：变量与希腊小写字母斜体，sin、log、det、tr 等函数名正体，上标下标真实堆叠而不是并排字符。字体优先用本机数学字体（Cambria Math / STIX / Latin Modern），没有则退到 Times。</span><span class="en"><b>Typesetting</b>  Formulas follow TeX conventions: variables and lower-case Greek in italic, function names (sin, log, det, tr) upright, superscripts and subscripts genuinely stacked rather than set side by side. Local maths fonts come first (Cambria Math / STIX / Latin Modern), falling back to Times.</span><br>
     <span class="zh"><b>定义</b>　点开任意一格，方程下方给出该对象的严格定义、一条关键结论，以及可查的教材出处。定义取数学系通用表述，教材以经典本为准，页码随版本不同，故只标书与章节主题。</span><span class="en"><b>Definitions</b>  Open any cell and the definition of that object sits under the equation, with one key result and a checkable textbook source. Definitions use the standard graduate phrasing; sources are canonical editions, and since page numbers move between printings, only the book and chapter topic are given.</span><br>
