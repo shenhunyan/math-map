@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>数学地图 · v1.11</title>
+<title>数学地图 · v1.12</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
 <script src="hist_en.js"></script>
@@ -275,6 +275,9 @@
   .nstep .l{font-size:10px;color:#a44a3a;margin-top:3px;line-height:1.5}
   .nstep .l::before{content:'失去　';color:#c08a7e}
   .nstep .g::before{content:'得到　';color:#7ba189}
+  /* 伪元素的中文 content 不经过 DOM 文本遍历与 MM_STR 字典，只能用语言 class 覆盖 */
+  html.lang-en .nstep .l::before{content:'Loss — '}
+  html.lang-en .nstep .g::before{content:'Gain — '}
   table.nt{border-collapse:separate;border-spacing:0;width:100%;margin-top:12px;font-size:11px}
   table.nt th{font-size:10px;color:#8a7f68;font-weight:500;padding:6px 4px;text-align:center;
               border-bottom:1px solid #e6dfcd;white-space:nowrap}

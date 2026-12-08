@@ -12,7 +12,7 @@ type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.11"
+version: "1.12"
 date-released: "2026-12-08"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"

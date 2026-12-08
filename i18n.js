@@ -310,9 +310,11 @@
     /* 第一遍：整块元素完全匹配 → 换成纯文本。
        带 <b> 等内联标签的段落只能这样处理，否则会把一句话拆成
        前半英文后半中文。 */
-    /* 只处理块级容器。行内元素（b/i/em）单独替换会把一句话拦腰截断，
-       变成「前半中文后半英文」这种最难看的形态。 */
-    var SEL = 'div,p,li,td,th,h1,h2,h3,h4,figcaption,footer,section,aside,blockquote,dt,dd,summary,label';
+    /* 块级容器 + i/b。i 与 b 必须包含进来：说明段整段写在 <i> 里、
+       强调词写在 <b> 里，若排除它们，字典里即使有整段译文也命中不了
+       （症状：英文模式下长段落仍是中文，重跑 localize 也不变）。
+       仍是"整块 textContent 完全匹配才替换"，不会把一句话拦腰截断。 */
+    var SEL = 'div,p,li,td,th,h1,h2,h3,h4,figcaption,footer,section,aside,blockquote,dt,dd,summary,label,i,b';
     var els = root.querySelectorAll(SEL);
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
