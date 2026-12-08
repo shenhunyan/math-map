@@ -101,7 +101,7 @@
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
-  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12,#t13{display:none}
+  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12,#t13,#t14{display:none}
   .t12g{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:0;margin-top:14px;border-top:1px solid #e4e0d6}
   .t12g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:1px solid #e4e0d6;text-align:center;background:#faf9f6}
   .t12g .q{font-size:11.5px;color:#4a453a;padding:9px 8px;border-bottom:1px solid #f0ece2;display:flex;align-items:center}
@@ -122,6 +122,11 @@
   .t13chips span{font-size:11px;padding:3px 8px;border-radius:10px;background:#faf9f6;border:1px solid #e4e0d6;color:#4a453a}
   .t13kill{font-size:11px;color:#6a6155;border-top:1px dashed #e4e0d6;padding-top:7px}
   .t13kill b{color:#b3541e}
+  .t14g{display:grid;grid-template-columns:110px 1fr 1fr 1fr;gap:6px;margin-top:14px}
+  .t14g .h{font-size:11px;color:#6a6155;padding:6px 4px;border-bottom:1px solid #e4e0d6}
+  .t14g .k{font-size:11.5px;font-weight:600;color:#1c1b19;padding:9px 6px;background:#faf9f6;border-radius:5px;display:flex;align-items:center}
+  .t14g .c{font-size:11.5px;line-height:1.6;color:#4a453a;padding:9px 8px;background:#fff;border:1px solid #e4e0d6;border-radius:5px}
+  .t14g .c.kill{background:#fdf8f4;border-color:#e8d3c2;color:#8a5a34}
   .t11g{display:grid;grid-template-columns:88px repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
   .t11g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:2px solid #e4e0d6}
   .t11g .rl{font-size:11px;color:#6a6155;padding:9px 6px;text-align:right;border-right:1px solid #e4e0d6;
@@ -447,6 +452,7 @@
     <a class="ovw-b sk" data-view="t7"><span class="zh">表 7 · 结构阶数</span><span class="en">Table 7 · order of structure</span></a>
     <a class="ovw-b sk" data-view="t8"><span class="zh">表 8 · 遗忘方向</span><span class="en">Table 8 · what is forgotten</span></a>
     <a class="ovw-b sk" data-view="t10"><span class="zh">表 10 · 资源与迭代</span><span class="en">Table 10 · resources</span></a>
+    <a class="ovw-b sk" data-view="t14"><span class="zh">表 14 · 猜的表</span><span class="en">Table 14 · guesses</span></a>
     <a class="ovw-b sk" data-view="t13"><span class="zh">表 13 · 方法表</span><span class="en">Table 13 · methods</span></a>
     <a class="ovw-b sk" data-view="t12"><span class="zh">表 12 · 问题定位</span><span class="en">Table 12 · problem map</span></a>
     <a class="ovw-b sk" data-view="t11"><span class="zh">表 11 · 四条边界</span><span class="en">Table 11 · four boundaries</span></a>
@@ -469,6 +475,7 @@
     <button class="tab" data-view="num"><span class="zh">数系 · 扩张与代价</span><span class="en">Number systems · extensions and their price</span></button>
     <button class="tab" data-view="t5"><span class="zh">表 5 · 代数结构（可点开）</span><span class="en">Table 5 · algebraic structures (clickable)</span></button>
     <button class="tab" data-view="t2"><span class="zh">表 2 · 运算层级 × 嵌套（可点开）</span><span class="en">Table 2 · operator level × nesting (clickable)</span></button>
+    <button class="tab" data-view="t14"><span class="zh">表 14 · 猜的表（怎么想到，怎么被杀死）</span><span class="en">Table 14 · guesses and how they die</span></button>
     <button class="tab" data-view="t13"><span class="zh">表 13 · 方法表（怎么推，能推出什么）</span><span class="en">Table 13 · methods, by fidelity</span></button>
     <button class="tab" data-view="t12"><span class="zh">表 12 · 问题定位（哪个问题落在哪条边界）</span><span class="en">Table 12 · where each problem sits</span></button>
     <button class="tab" data-view="t11"><span class="zh">表 11 · 四条边界（哪里过不去）</span><span class="en">Table 11 · four boundaries</span></button>
@@ -497,134 +504,134 @@
   <div id="t11"></div>
   <div id="t12"></div>
   <div id="t13"></div>
+  <div id="t14"></div>
   <div id="t9"><div class="nsec" style="padding:0 0 50px">
-<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">表 9 · 新补的二十四格　已判位置</div>
-<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">每条都标了<b>判定去向</b>和<b>为什么去那里</b>。判据只有一条：这一格被什么问题逼出来，就放到回答那个问题的地方——不为了填满格子的空位而硬塞。<br>结果：<b>表 2 收 4 格、表 3 收 6 格、表 1 收 3 格、表 8 加 3 条边、另开表 10 收 8 格</b>。表 10 是这张地图目前唯一还缺的轴：资源与迭代。</div>
+<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px"><span class="zh">表 9 · 新补的二十四格　已判位置</span><span class="en">Table 9 · twenty-four drafted cells, placed</span></div>
+<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px"><span class="zh">每条都标了<b>判定去向</b>和<b>为什么去那里</b>。判据只有一条：这一格被什么问题逼出来，就放到回答那个问题的地方——不为了填满格子的空位而硬塞。<br>结果：<b>表 2 收 4 格、表 3 收 6 格、表 1 收 3 格、表 8 加 3 条边、另开表 10 收 7 格</b>。</span><span class="en">Each card carries its <b>destination</b> and the <b>reason for it</b>. One criterion: a cell goes where the question that forced it is answered, not where a gap happens to be.<br>Outcome: <b>four into table 2, six into table 3, three onto the edge of table 1, three as new edges in table 8, and the rest needing an axis the map lacked</b> — resources and iteration.</span></div>
 <div style="margin:20px 0 8px;font-size:12.5px;color:#b3541e;font-weight:600;letter-spacing:.04em">逻辑与证明论</div>
-<div class="c9"><div class="c9h">命题逻辑<span class="c9t" style="color:#b3541e">表 2 · L 轴的底端</span></div>
-<div class="c9d">以命题变元为原子，用 ¬、∧、∨、→、↔ 逐层构造公式；真值指派 v 给每个变元取值 0 或 1，公式真值按真值表递归算出。在所有指派下都取 1 的公式称为重言式。</div>
-<div class="c9k"><b>结论</b>　命题逻辑的可靠性定理与完备性定理同时成立：Γ ⊢ φ 当且仅当 Γ ⊨ φ，且重言式集可由真值表在有限步内判定。</div>
-<div class="c9w"><b>为什么放这儿</b>　表 2 的判据是「能不能写出来」，而命题逻辑定的是「什么叫写对」——它是 L 轴下面的地基</div>
-<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.1（Sentential Logic：真值指派与重言式）</div></div>
-<div class="c9"><div class="c9h">一阶逻辑与量词<span class="c9t" style="color:#b3541e">表 2 · L 轴的底端</span></div>
-<div class="c9d">一阶语言含变元、函数与关系符号、联结词及量词 ∀ ∃；项由变元与函数符号生成，公式由原子公式 r(t₁,…,tₙ) 经联结词与量词生成。语义取结构 𝔄 与指派 s，∀x φ 为真当且仅当对每个 a ∈ A，φ 在 s(x↦a) 下为真。</div>
-<div class="c9k"><b>结论</b>　可靠性定理：若 Γ ⊢ φ 则 Γ ⊨ φ——形式证明不会从真前提推出假结论。</div>
-<div class="c9w"><b>为什么放这儿</b>　量词是「写出来」这件事的第一次跃迁：有了 ∀∃ 才谈得上「对所有的 n」</div>
-<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.2（First-Order Logic：结构与满足关系）</div></div>
-<div class="c9"><div class="c9h">完备性与紧致性定理<span class="c9t" style="color:#b3541e">表 2 · L 轴的底端</span></div>
-<div class="c9d">完备性定理：对任意一阶理论 Γ 与公式 φ，Γ ⊢ φ 当且仅当 Γ ⊨ φ；等价说法是每个相容理论都有模型。紧致性定理是它的推论：若 Γ 的每个有限子集都有模型，则 Γ 有模型。</div>
-<div class="c9k"><b>结论</b>　紧致性定理：一阶理论有模型当且仅当其每个有限子集有模型，故「有限域」不能由一组一阶语句公理化。</div>
-<div class="c9w"><b>为什么放这儿</b>　紧致性说明有限能写出的东西管不住无限——正是嵌套深度 D 有上限的语言学版本</div>
-<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.2（完备性定理与紧致性定理）</div></div>
-<div class="c9"><div class="c9h">哥德尔不完备定理<span class="c9t" style="color:#b3541e">表 8 · 新增一条反向边</span></div>
-<div class="c9d">设 T 是可递归公理化、相容且能表示 Robinson 算术 Q 的一阶理论，则存在语句 G 使 T ⊬ G 且 T ⊬ ¬G；进一步，T 不能证明刻画自身相容性的语句 Con(T)。</div>
-<div class="c9k"><b>结论</b>　第一不完备定理：任何可递归公理化、相容且能解释 Q 的理论都存在既不可证也不可反驳的语句；第二：Con(T) 在 T 中不可证。</div>
-<div class="c9w"><b>为什么放这儿</b>　它说的是「加表达力 → 丢完备性」，方向与遗忘相反，是橙色边</div>
-<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.3（Undecidability：可表示性与不完备定理）</div></div>
-<div class="c9"><div class="c9h">可判定性与判定问题<span class="c9t" style="color:#b3541e">表 2 · D 轴的极值</span></div>
-<div class="c9d">理论 T 可判定，指存在图灵机对每个句子 φ 在有限步内判定 φ ∈ T；若只在 φ ∈ T 时停机接受、否则不停机，则称 T 可半判定（递归可枚举）。判定问题即求一个理论的可判定性。</div>
-<div class="c9k"><b>结论</b>　丘奇–图灵定理：一阶逻辑的有效式集是递归可枚举但不可判定的，故 Hilbert 的判定问题（Entscheidungsproblem）无解。</div>
-<div class="c9w"><b>为什么放这儿</b>　不可判定 = 再加一层嵌套也写不出来，是 D 轴的天花板</div>
-<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.3（Church–Turing 论题与一阶逻辑的不可判定性）</div></div>
-<div class="c9"><div class="c9h">Curry–Howard 对应<span class="c9t" style="color:#b3541e">表 8 · 新增一条同构边</span></div>
-<div class="c9d">在直觉主义自然演绎中，命题对应类型、证明对应项：A → B 的证明是从 A 的证明得到 B 的证明的函数（λ 抽象），A ∧ B 对应积类型，A ∨ B 对应和类型；证明的化简即项的 β 归约。</div>
-<div class="c9k"><b>结论</b>　Curry–Howard 同构：自然演绎的证明与简单类型 λ 演算的项一一对应，且 β 归约对应证明化简，故类型检查即证明检验。</div>
-<div class="c9w"><b>为什么放这儿</b>　证明与程序是同一件事的两侧——不是降格，是等价</div>
+<div class="c9"><div class="c9h"><span class="zh">Curry–Howard 对应</span><span class="en">Curry–Howard correspondence</span><span class="c9t" style="color:#b3541e"><span class="zh">表 8 · 新增一条同构边</span><span class="en">Table 8 · a new edge of isomorphism</span></span></div>
+<div class="c9d"><span class="zh">在直觉主义自然演绎中，命题对应类型、证明对应项：A → B 的证明是从 A 的证明得到 B 的证明的函数（λ 抽象），A ∧ B 对应积类型，A ∨ B 对应和类型；证明的化简即项的 β 归约。</span><span class="en">In intuitionistic natural deduction, propositions correspond to types and proofs to terms: a proof of A → B is a function from a proof of A to a proof of B (λ abstraction), A ∧ B corresponds to a product type, A ∨ B to a sum type; simplification of a proof is β reduction of the term.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">Curry–Howard 同构：自然演绎的证明与简单类型 λ 演算的项一一对应，且 β 归约对应证明化简，故类型检查即证明检验。</span><span class="en">Curry–Howard isomorphism: proofs of natural deduction correspond one-to-one with terms of the simply typed λ calculus, and β reduction corresponds to proof simplification, so type checking is proof checking.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">证明与程序是同一件事的两侧——不是降格，是等价</span><span class="en">Proof and program are two sides of one thing — not a demotion, an equivalence.</span></div>
 <div class="c9s">Sørensen &amp; Urzyczyn, Lectures on the Curry–Howard Isomorphism, Ch.1（简单类型 λ 演算与自然演绎）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">一阶逻辑与量词</span><span class="en">First-order logic</span><span class="c9t" style="color:#b3541e"><span class="zh">表 2 · L 轴的底端</span><span class="en">Table 2 · the floor of the L axis</span></span></div>
+<div class="c9d"><span class="zh">一阶语言含变元、函数与关系符号、联结词及量词 ∀ ∃；项由变元与函数符号生成，公式由原子公式 r(t₁,…,tₙ) 经联结词与量词生成。语义取结构 𝔄 与指派 s，∀x φ 为真当且仅当对每个 a ∈ A，φ 在 s(x↦a) 下为真。</span><span class="en">A first-order language contains variables, function and relation symbols, connectives and the quantifiers ∀ ∃; terms are generated from variables and function symbols, and formulas from atomic formulas r(t₁,…,tₙ) via connectives and quantifiers. Semantics is given by a structure 𝔄 together with an assignment s: ∀x φ is true if and only if for every a ∈ A, φ is true under s(x↦a).</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">可靠性定理：若 Γ ⊢ φ 则 Γ ⊨ φ——形式证明不会从真前提推出假结论。</span><span class="en">Soundness theorem: if Γ ⊢ φ then Γ ⊨ φ — a formal proof never derives a false conclusion from true premises.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">量词是「写出来」这件事的第一次跃迁：有了 ∀∃ 才谈得上「对所有的 n」</span><span class="en">Quantifiers are the first leap in writing things down: only with ∀∃ can one even speak of &#x27;for all n&#x27;.</span></div>
+<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.2（First-Order Logic：结构与满足关系）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">可判定性与判定问题</span><span class="en">可判定性与判定问题</span><span class="c9t" style="color:#b3541e"><span class="zh">表 2 · D 轴的极值</span><span class="en">Table 2 · the extreme of the D axis</span></span></div>
+<div class="c9d"><span class="zh">理论 T 可判定，指存在图灵机对每个句子 φ 在有限步内判定 φ ∈ T；若只在 φ ∈ T 时停机接受、否则不停机，则称 T 可半判定（递归可枚举）。判定问题即求一个理论的可判定性。</span><span class="en">A theory T is decidable if there is a Turing machine that decides φ ∈ T in finitely many steps for every sentence φ; if it halts and accepts when φ ∈ T and otherwise never halts, T is called semi-decidable (recursively enumerable). The decision problem is the question of the decidability of a theory.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">丘奇–图灵定理：一阶逻辑的有效式集是递归可枚举但不可判定的，故 Hilbert 的判定问题（Entscheidungsproblem）无解。</span><span class="en">Church–Turing theorem: the set of valid formulas of first-order logic is recursively enumerable but undecidable, so Hilbert&#x27;s Entscheidungsproblem has no solution.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">不可判定 = 再加一层嵌套也写不出来，是 D 轴的天花板</span><span class="en">Undecidable means no further layer of nesting can write it out — the ceiling of the D axis.</span></div>
+<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.3（Church–Turing 论题与一阶逻辑的不可判定性）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">命题逻辑</span><span class="en">Propositional logic</span><span class="c9t" style="color:#b3541e"><span class="zh">表 2 · L 轴的底端</span><span class="en">Table 2 · the floor of the L axis</span></span></div>
+<div class="c9d"><span class="zh">以命题变元为原子，用 ¬、∧、∨、→、↔ 逐层构造公式；真值指派 v 给每个变元取值 0 或 1，公式真值按真值表递归算出。在所有指派下都取 1 的公式称为重言式。</span><span class="en">Taking propositional variables as atoms, formulas are built up layer by layer with ¬, ∧, ∨, →, ↔; a truth assignment v gives each variable the value 0 or 1, and the truth value of a formula is computed recursively by truth tables. A formula that takes the value 1 under every assignment is called a tautology.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">命题逻辑的可靠性定理与完备性定理同时成立：Γ ⊢ φ 当且仅当 Γ ⊨ φ，且重言式集可由真值表在有限步内判定。</span><span class="en">Both the soundness theorem and the completeness theorem hold for propositional logic: Γ ⊢ φ if and only if Γ ⊨ φ, and the set of tautologies can be decided by truth tables in finitely many steps.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">表 2 的判据是「能不能写出来」，而命题逻辑定的是「什么叫写对」——它是 L 轴下面的地基</span><span class="en">The criterion for Table 2 is whether something can be written down, and propositional logic fixes what counts as writing it correctly — it is the foundation beneath the L axis.</span></div>
+<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.1（Sentential Logic：真值指派与重言式）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">哥德尔不完备定理</span><span class="en">Gödel’s incompleteness theorems</span><span class="c9t" style="color:#b3541e"><span class="zh">表 8 · 新增一条反向边</span><span class="en">Table 8 · a new edge running backwards</span></span></div>
+<div class="c9d"><span class="zh">设 T 是可递归公理化、相容且能表示 Robinson 算术 Q 的一阶理论，则存在语句 G 使 T ⊬ G 且 T ⊬ ¬G；进一步，T 不能证明刻画自身相容性的语句 Con(T)。</span><span class="en">Let T be a first-order theory that is recursively axiomatizable, consistent, and able to represent Robinson arithmetic Q; then there is a sentence G with T ⊬ G and T ⊬ ¬G. Furthermore, T cannot prove the sentence Con(T) that expresses its own consistency.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">第一不完备定理：任何可递归公理化、相容且能解释 Q 的理论都存在既不可证也不可反驳的语句；第二：Con(T) 在 T 中不可证。</span><span class="en">First incompleteness theorem: any recursively axiomatizable, consistent theory that interprets Q contains a sentence that is neither provable nor refutable; second: Con(T) is unprovable in T.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">它说的是「加表达力 → 丢完备性」，方向与遗忘相反，是橙色边</span><span class="en">It says more expressive power means lost completeness, the opposite direction from forgetting, which is why the edge is orange.</span></div>
+<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.3（Undecidability：可表示性与不完备定理）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">完备性与紧致性定理</span><span class="en">完备性与紧致性定理</span><span class="c9t" style="color:#b3541e"><span class="zh">表 2 · L 轴的底端</span><span class="en">Table 2 · the floor of the L axis</span></span></div>
+<div class="c9d"><span class="zh">完备性定理：对任意一阶理论 Γ 与公式 φ，Γ ⊢ φ 当且仅当 Γ ⊨ φ；等价说法是每个相容理论都有模型。紧致性定理是它的推论：若 Γ 的每个有限子集都有模型，则 Γ 有模型。</span><span class="en">Completeness theorem: for any first-order theory Γ and formula φ, Γ ⊢ φ if and only if Γ ⊨ φ; equivalently, every consistent theory has a model. The compactness theorem is a corollary: if every finite subset of Γ has a model, then Γ has a model.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">紧致性定理：一阶理论有模型当且仅当其每个有限子集有模型，故「有限域」不能由一组一阶语句公理化。</span><span class="en">Compactness theorem: a first-order theory has a model if and only if each of its finite subsets has a model, so &#x27;finite domain&#x27; cannot be axiomatized by a set of first-order sentences.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">紧致性说明有限能写出的东西管不住无限——正是嵌套深度 D 有上限的语言学版本</span><span class="en">Compactness says that what can be written down finitely cannot pin down the infinite — the linguistic version of the same ceiling on nesting depth D.</span></div>
+<div class="c9s">Enderton, A Mathematical Introduction to Logic, Ch.2（完备性定理与紧致性定理）</div></div>
 <div style="margin:20px 0 8px;font-size:12.5px;color:#b3541e;font-weight:600;letter-spacing:.04em">可计算性</div>
-<div class="c9"><div class="c9h">图灵机<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">图灵机由有限状态集 Q、带字母表 Γ（含空白符）、转移函数 δ: Q×Γ ⇀ Q×Γ×{L,R} 与初始状态 q₀ 组成；纸带两端无限，读写头每步改写一格并左右移动。对每个输入都停机时，它计算的部分函数 f: Σ* ⇀ Σ* 称可计算函数。</div>
-<div class="c9k"><b>结论</b>　存在通用图灵机：一台机器可模拟任何图灵机，这是「程序即数据」的定理形式。</div>
-<div class="c9w"><b>为什么放这儿</b>　八表里没有「算法」这根轴：同一个问题，能不能算、要多少步，是另一维度</div>
-<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines（3.1–3.3，含 Church–Turing 论题）</div></div>
-<div class="c9"><div class="c9h">停机问题<span class="c9t" style="color:#b3541e">表 2 · D 轴的极值</span></div>
-<div class="c9d">停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。集合 K = {⟨M,w⟩ : M 在 w 上停机} 是递归可枚举而非递归的；对角线论证说明不存在一台图灵机能对所有输入正确判定停机。</div>
-<div class="c9k"><b>结论</b>　停机问题不可判定：K 是 r.e. 而非递归的（Turing 1936）。</div>
-<div class="c9w"><b>为什么放这儿</b>　程序编码 + 自我应用：把程序当数据喂给它自己，假定的通用判定器才自相矛盾</div>
-<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.4 Decidability（4.2 The Halting Problem）</div></div>
-<div class="c9"><div class="c9h">多一归约<span class="c9t" style="color:#b3541e">表 8 · 已有边的第二个读法</span></div>
-<div class="c9d">设 A, B ⊆ Σ*。若有可计算 f 使 w∈A ⇔ f(w)∈B 对一切 w 成立，称 A 多一归约到 B，记 A ≤m B。B 可判定蕴含 A 可判定，故不可判定性反向传递；B 为 C-完全指 B∈C 且每个 A∈C 都 ≤m B。</div>
-<div class="c9k"><b>结论</b>　若 A ≤m B 且 B 可判定，则 A 可判定；完全性把整类难度压到一个实例上。</div>
-<div class="c9w"><b>为什么放这儿</b>　A ≤ₘ B 即「解 B 就能解 A」，与域降到环是同一个动作</div>
-<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.5 Reducibility（5.1 与 5.3 Mapping Reducibility）</div></div>
-<div class="c9"><div class="c9h">P 与 NP<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。NP 是有多项式验证者的类：L∈NP 当且仅当存在多项式 p 与多项式时间关系 V，使 x∈L ⇔ ∃y(|y|≤p(|x|) ∧ V(x,y)=1)。P ⊆ NP。</div>
-<div class="c9k"><b>结论</b>　P 是否等于 NP 仍未解决；任一 NP 完全问题落入 P 就蕴含 P = NP。</div>
-<div class="c9w"><b>为什么放这儿</b>　P≠NP 问的是「验证比构造便宜多少」，纯粹是资源轴上的问题</div>
-<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.7 Time Complexity（7.1–7.3）</div></div>
-<div class="c9"><div class="c9h">NP 完全性<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。</div>
-<div class="c9k"><b>结论</b>　SAT 是 NP 完全的：每个 NP 问题都多项式归约到 SAT（Cook 1971、Levin 1973）。</div>
-<div class="c9w"><b>为什么放这儿</b>　SAT 是这层的顶点：所有 NP 问题都降到它——表 8 的「遗忘」在难度上的版本</div>
+<div class="c9"><div class="c9h"><span class="zh">NP 完全性</span><span class="en">NP-completeness</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。</span><span class="en">B is NP-complete if B∈NP and every A∈NP reduces to B in polynomial many-one time (A ≤p B). Cook–Levin theorem: the Boolean formula satisfiability problem SAT is NP-complete — the accepting path of a nondeterministic Turing machine can be encoded as a Boolean formula whose satisfiability is equivalent to its existence.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">SAT 是 NP 完全的：每个 NP 问题都多项式归约到 SAT（Cook 1971、Levin 1973）。</span><span class="en">SAT is NP-complete: every NP problem reduces to SAT in polynomial time (Cook 1971, Levin 1973).</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">SAT 是这层的顶点：所有 NP 问题都降到它——表 8 的「遗忘」在难度上的版本</span><span class="en">SAT is the peak of this layer: every NP problem reduces to it — the difficulty version of Table 8&#x27;s forgetting.</span></div>
 <div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.7.4 The Cook–Levin Theorem</div></div>
-<div class="c9"><div class="c9h">复杂度层级与空间<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">DSPACE(s)、NSPACE(s) 是空间界 O(s(n)) 的语言类；PSPACE = ∪ₖ DSPACE(nᵏ)，EXP = ∪ₖ DTIME(2^{nᵏ})。P ⊆ NP ⊆ PSPACE ⊆ EXP，空间可复用而时间不可。</div>
-<div class="c9k"><b>结论</b>　P ⊆ NP ⊆ PSPACE ⊆ EXP，且 NPSPACE = PSPACE（Savitch 定理）。</div>
-<div class="c9w"><b>为什么放这儿</b>　P ⊆ NP ⊆ PSPACE ⊆ EXP 是一条新的层级链，与 L×D 正交</div>
+<div class="c9"><div class="c9h"><span class="zh">P 与 NP</span><span class="en">P versus NP</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。NP 是有多项式验证者的类：L∈NP 当且仅当存在多项式 p 与多项式时间关系 V，使 x∈L ⇔ ∃y(|y|≤p(|x|) ∧ V(x,y)=1)。P ⊆ NP。</span><span class="en">P is the class decidable in polynomial time by a deterministic Turing machine, P = ∪ₖ DTIME(nᵏ). NP is the class with polynomial verifiers: L∈NP if and only if there are a polynomial p and a polynomial-time relation V with x∈L ⇔ ∃y(|y|≤p(|x|) ∧ V(x,y)=1). P ⊆ NP.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">P 是否等于 NP 仍未解决；任一 NP 完全问题落入 P 就蕴含 P = NP。</span><span class="en">Whether P equals NP remains open; any NP-complete problem falling into P implies P = NP.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">P≠NP 问的是「验证比构造便宜多少」，纯粹是资源轴上的问题</span><span class="en">P ≠ NP asks how much cheaper verification is than construction, purely a question on the resource axis.</span></div>
+<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.7 Time Complexity（7.1–7.3）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">停机问题</span><span class="en">Halting problem</span><span class="c9t" style="color:#b3541e"><span class="zh">表 2 · D 轴的极值</span><span class="en">Table 2 · the extreme of the D axis</span></span></div>
+<div class="c9d"><span class="zh">停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。集合 K = {⟨M,w⟩ : M 在 w 上停机} 是递归可枚举而非递归的；对角线论证说明不存在一台图灵机能对所有输入正确判定停机。</span><span class="en">The halting problem asks: given the encoding ⟨M⟩ of a Turing machine M and an input w, does M halt on w? The set K = {⟨M,w⟩ : M halts on w} is recursively enumerable but not recursive; the diagonal argument shows that no Turing machine decides halting correctly for all inputs.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">停机问题不可判定：K 是 r.e. 而非递归的（Turing 1936）。</span><span class="en">The halting problem is undecidable: K is r.e. but not recursive (Turing 1936).</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">程序编码 + 自我应用：把程序当数据喂给它自己，假定的通用判定器才自相矛盾</span><span class="en">Encode the program and apply it to itself: only by feeding a program to itself as data does the assumed universal decider contradict itself.</span></div>
+<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.4 Decidability（4.2 The Halting Problem）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">图灵机</span><span class="en">Turing machine</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">图灵机由有限状态集 Q、带字母表 Γ（含空白符）、转移函数 δ: Q×Γ ⇀ Q×Γ×{L,R} 与初始状态 q₀ 组成；纸带两端无限，读写头每步改写一格并左右移动。对每个输入都停机时，它计算的部分函数 f: Σ* ⇀ Σ* 称可计算函数。</span><span class="en">A Turing machine consists of a finite state set Q, a tape alphabet Γ (containing a blank symbol), a transition function δ: Q×Γ ⇀ Q×Γ×{L,R} and an initial state q₀; the tape is infinite at both ends, and at each step the head rewrites one cell and moves left or right. If it halts on every input, the partial function f: Σ* ⇀ Σ* it computes is called a computable function.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">存在通用图灵机：一台机器可模拟任何图灵机，这是「程序即数据」的定理形式。</span><span class="en">Universal Turing machines exist: one machine can simulate any Turing machine — the theorem form of &#x27;programs are data&#x27;.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">八表里没有「算法」这根轴：同一个问题，能不能算、要多少步，是另一维度</span><span class="en">None of the eight tables has an axis for algorithms: whether a problem can be computed, and in how many steps, is a further dimension.</span></div>
+<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines（3.1–3.3，含 Church–Turing 论题）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">复杂度层级与空间</span><span class="en">Complexity classes and space</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">DSPACE(s)、NSPACE(s) 是空间界 O(s(n)) 的语言类；PSPACE = ∪ₖ DSPACE(nᵏ)，EXP = ∪ₖ DTIME(2^{nᵏ})。P ⊆ NP ⊆ PSPACE ⊆ EXP，空间可复用而时间不可。</span><span class="en">DSPACE(s) and NSPACE(s) are the language classes with space bound O(s(n)); PSPACE = ∪ₖ DSPACE(nᵏ), EXP = ∪ₖ DTIME(2^{nᵏ}). P ⊆ NP ⊆ PSPACE ⊆ EXP; space can be reused, time cannot.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">P ⊆ NP ⊆ PSPACE ⊆ EXP，且 NPSPACE = PSPACE（Savitch 定理）。</span><span class="en">P ⊆ NP ⊆ PSPACE ⊆ EXP, and NPSPACE = PSPACE (Savitch&#x27;s theorem).</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">P ⊆ NP ⊆ PSPACE ⊆ EXP 是一条新的层级链，与 L×D 正交</span><span class="en">P ⊆ NP ⊆ PSPACE ⊆ EXP is a new hierarchy chain, orthogonal to L×D.</span></div>
 <div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.8 Space Complexity（8.1–8.3）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">多一归约</span><span class="en">Many-one reduction</span><span class="c9t" style="color:#b3541e"><span class="zh">表 8 · 已有边的第二个读法</span><span class="en">Table 8 · a second reading of an existing edge</span></span></div>
+<div class="c9d"><span class="zh">设 A, B ⊆ Σ*。若有可计算 f 使 w∈A ⇔ f(w)∈B 对一切 w 成立，称 A 多一归约到 B，记 A ≤m B。B 可判定蕴含 A 可判定，故不可判定性反向传递；B 为 C-完全指 B∈C 且每个 A∈C 都 ≤m B。</span><span class="en">Let A, B ⊆ Σ*. If there is a computable f with w∈A ⇔ f(w)∈B for all w, then A is many-one reducible to B, written A ≤m B. B decidable implies A decidable, so undecidability passes backwards; B is C-complete if B∈C and every A∈C satisfies A ≤m B.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">若 A ≤m B 且 B 可判定，则 A 可判定；完全性把整类难度压到一个实例上。</span><span class="en">If A ≤m B and B is decidable, then A is decidable; completeness compresses the difficulty of a whole class onto a single instance.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">A ≤ₘ B 即「解 B 就能解 A」，与域降到环是同一个动作</span><span class="en">A ≤ₘ B means that solving B solves A, the same move as descending from a field to a ring.</span></div>
+<div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.5 Reducibility（5.1 与 5.3 Mapping Reducibility）</div></div>
 <div style="margin:20px 0 8px;font-size:12.5px;color:#b3541e;font-weight:600;letter-spacing:.04em">分形与混沌</div>
-<div class="c9"><div class="c9h">自相似与迭代函数系统（IFS）<span class="c9t" style="color:#b3541e">表 1 · 次数→∞ 的边界</span></div>
-<div class="c9d">紧度量空间 X 上有限个压缩映射 f₁,…,f_m（压缩比 c_i∈(0,1)）称迭代函数系统。Hutchinson 算子 F(E)=⋃f_i(E) 在非空紧集全体上是压缩的，故有唯一紧集 K 满足 K=⋃f_i(K)，称吸引子。若各 f_i 为相似映射，K 自相似：由与自身相似的有限个副本拼成。</div>
-<div class="c9k"><b>结论</b>　若开集条件成立，则吸引子的维数 s 由 Σc_i^s=1 唯一确定，此时 dim_H K=dim_B K=s。</div>
-<div class="c9w"><b>为什么放这儿</b>　无限次迭代就是「次数不封顶」，表 1 的 d 轴走到尽头</div>
-<div class="c9s">Falconer, Fractal Geometry, Ch.9（Iterated Function Systems：开集条件与相似维数）</div></div>
-<div class="c9"><div class="c9h">Hausdorff 维数与盒计数维数<span class="c9t" style="color:#b3541e">表 1 · 变元数取非整数</span></div>
-<div class="c9d">Hausdorff 测度用直径不超过 δ 的可数覆盖定义：对 Σ|U_i|^s 取下确界，再令 δ→0。使 s 小时为无穷、s 大时为零的唯一临界值即维数，dim_H E=inf{s：H^s(E)=0}。盒维数改用边长 δ 的正方网格覆盖，只数非空网格个数 N(δ)：dim_B E=lim log N(δ)/log(1/δ)。</div>
-<div class="c9k"><b>结论</b>　恒有 dim_H E ≤ dim_B E，反向一般不成立；dim_H 可数稳定，dim_H(⋃E_i)=sup dim_H E_i，而盒维数不满足此性质。</div>
-<div class="c9w"><b>为什么放这儿</b>　表 1 的列是变元数 n，分形维数是「非整数维」——同一个轴上的越界值</div>
+<div class="c9"><div class="c9h"><span class="zh">Hausdorff 维数与盒计数维数</span><span class="en">Hausdorff and box-counting dimension</span><span class="c9t" style="color:#b3541e"><span class="zh">表 1 · 变元数取非整数</span><span class="en">Table 1 · variable count not an integer</span></span></div>
+<div class="c9d"><span class="zh">Hausdorff 测度用直径不超过 δ 的可数覆盖定义：对 Σ|U_i|^s 取下确界，再令 δ→0。使 s 小时为无穷、s 大时为零的唯一临界值即维数，dim_H E=inf{s：H^s(E)=0}。盒维数改用边长 δ 的正方网格覆盖，只数非空网格个数 N(δ)：dim_B E=lim log N(δ)/log(1/δ)。</span><span class="en">Hausdorff measure is defined by countable covers of diameter at most δ: take the infimum of Σ|U_i|^s, then let δ→0. The unique critical value at which this is infinite for smaller s and zero for larger s is the dimension, dim_H E=inf{s: H^s(E)=0}. Box dimension instead counts the nonempty boxes N(δ) of a grid of side δ: dim_B E=lim log N(δ)/log(1/δ).</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">恒有 dim_H E ≤ dim_B E，反向一般不成立；dim_H 可数稳定，dim_H(⋃E_i)=sup dim_H E_i，而盒维数不满足此性质。</span><span class="en">Always dim_H E ≤ dim_B E, while the reverse generally fails; dim_H is countably stable, dim_H(⋃E_i)=sup dim_H E_i, whereas box dimension lacks this property.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">表 1 的列是变元数 n，分形维数是「非整数维」——同一个轴上的越界值</span><span class="en">The columns of Table 1 are the number of unknowns n, and fractal dimension is a non-integer dimension — an out-of-range value on the same axis.</span></div>
 <div class="c9s">Falconer, Fractal Geometry, Ch.2（Hausdorff Measure and Dimension）、Ch.3（Box-counting Dimension）</div></div>
-<div class="c9"><div class="c9h">Koch 曲线与 Cantor 集<span class="c9t" style="color:#b3541e">表 1 · 变元数取非整数</span></div>
-<div class="c9d">Cantor 集由 [0,1] 反复删去各段中间三分之一得到，恰是三进制展开只用 0、2 的数。Koch 曲线由线段反复以四段长 1/3 的折线替换而成，每步总长乘 4/3，极限曲线长度无穷却围出有限面积。两者严格自相似，Hausdorff 维数均非整数，与拓扑维数 0 和 1 不同。</div>
-<div class="c9k"><b>结论</b>　dim_H(Cantor 集)=log2/log3≈0.6309，dim_H(Koch 曲线)=log4/log3≈1.2619，都是非整数。</div>
-<div class="c9w"><b>为什么放这儿</b>　边长比与拷贝数的比值给出非整数维，是表 1 边界的两个具体例子</div>
+<div class="c9"><div class="c9h"><span class="zh">Koch 曲线与 Cantor 集</span><span class="en">Koch curve and Cantor set</span><span class="c9t" style="color:#b3541e"><span class="zh">表 1 · 变元数取非整数</span><span class="en">Table 1 · variable count not an integer</span></span></div>
+<div class="c9d"><span class="zh">Cantor 集由 [0,1] 反复删去各段中间三分之一得到，恰是三进制展开只用 0、2 的数。Koch 曲线由线段反复以四段长 1/3 的折线替换而成，每步总长乘 4/3，极限曲线长度无穷却围出有限面积。两者严格自相似，Hausdorff 维数均非整数，与拓扑维数 0 和 1 不同。</span><span class="en">The Cantor set is obtained by repeatedly deleting the middle third of each interval of [0,1]; it is exactly the set of numbers whose ternary expansion uses only 0 and 2. The Koch curve is obtained by repeatedly replacing a segment with a four-segment polyline of length 1/3 each; the total length is multiplied by 4/3 at every step, and the limiting curve has infinite length yet encloses finite area. Both are strictly self-similar, with non-integer Hausdorff dimension, unlike their topological dimensions 0 and 1.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">dim_H(Cantor 集)=log2/log3≈0.6309，dim_H(Koch 曲线)=log4/log3≈1.2619，都是非整数。</span><span class="en">dim_H(Cantor set)=log2/log3≈0.6309 and dim_H(Koch curve)=log4/log3≈1.2619, both non-integer.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">边长比与拷贝数的比值给出非整数维，是表 1 边界的两个具体例子</span><span class="en">The ratio of length scale to copy number gives a non-integer dimension — two concrete examples of the boundary in Table 1.</span></div>
 <div class="c9s">Falconer, Fractal Geometry, Ch.9（自相似集的相似维数，Cantor 集与 Koch 曲线为例）</div></div>
-<div class="c9"><div class="c9h">Logistic 映射与倍周期分岔<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">Logistic 映射 x_{n+1}=r x_n(1−x_n) 把 [0,1] 映入自身。不动点 0 的稳定性由 f′(0)=r 判断，r 越过 1 即失稳；非零不动点 1−1/r 又在 r=3 失稳，生出周期 2 轨道；r 继续增大依次出现周期 4、8、16…，分岔点 r_n 累积于 r_∞≈3.5699456，此后进入混沌区并夹杂周期窗口。</div>
-<div class="c9k"><b>结论</b>　分岔点间隔之比 (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609…（Feigenbaum 常数），与映射的具体形式无关。</div>
-<div class="c9w"><b>为什么放这儿</b>　一个二次映射反复迭代就产生分岔——迭代次数是新的自变量</div>
+<div class="c9"><div class="c9h"><span class="zh">Logistic 映射与倍周期分岔</span><span class="en">Logistic map and period doubling</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">Logistic 映射 x_{n+1}=r x_n(1−x_n) 把 [0,1] 映入自身。不动点 0 的稳定性由 f′(0)=r 判断，r 越过 1 即失稳；非零不动点 1−1/r 又在 r=3 失稳，生出周期 2 轨道；r 继续增大依次出现周期 4、8、16…，分岔点 r_n 累积于 r_∞≈3.5699456，此后进入混沌区并夹杂周期窗口。</span><span class="en">The logistic map x_{n+1}=r x_n(1−x_n) maps [0,1] into itself. The stability of the fixed point 0 is decided by f′(0)=r, which loses stability as r passes 1; the nonzero fixed point 1−1/r loses stability at r=3, giving birth to a period-2 orbit; as r grows further, periods 4, 8, 16… appear in turn, the bifurcation points r_n accumulate at r_∞≈3.5699456, beyond which lies the chaotic region interleaved with periodic windows.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">分岔点间隔之比 (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609…（Feigenbaum 常数），与映射的具体形式无关。</span><span class="en">The ratio of successive bifurcation intervals (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609… (Feigenbaum constant), independent of the specific map.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">一个二次映射反复迭代就产生分岔——迭代次数是新的自变量</span><span class="en">A single quadratic map iterated repeatedly produces bifurcations — the iteration count is the new independent variable.</span></div>
 <div class="c9s">Strogatz, Nonlinear Dynamics and Chaos, Ch.10（One-Dimensional Maps：倍周期分岔与普适性）</div></div>
-<div class="c9"><div class="c9h">混沌的定义（对初值敏感依赖）<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">Devaney 意义下度量空间上的映射 f 称混沌，若：(1) 敏感依赖——存在 δ&gt;0，使任意 x 与任意 ε&gt;0 都有 y 满足 |x−y|&lt;ε 且某个 n&gt;0 使 |fⁿ(x)−fⁿ(y)|&gt;δ；(2) 拓扑传递；(3) 周期点稠密。敏感依赖指邻近轨道终将分离，既不是一切轨道发散，也不是随机性。</div>
-<div class="c9k"><b>结论</b>　Banks 等（1992）证明拓扑传递加周期点稠密已蕴含敏感依赖，故条件 (1) 在 Devaney 定义中是冗余的。</div>
-<div class="c9w"><b>为什么放这儿</b>　对初值敏感依赖：预测所需的精度随步数指数增长，仍是资源问题</div>
-<div class="c9s">Devaney, An Introduction to Chaotic Dynamical Systems, Ch.1（Chaos 的定义）；Strogatz, Ch.9（Lorenz 方程中的敏感依赖）</div></div>
-<div class="c9"><div class="c9h">奇怪吸引子与 Lyapunov 指数<span class="c9t" style="color:#b3541e">新表 10 · 资源与迭代</span></div>
-<div class="c9d">吸引子指不变紧集 A，其邻域内所有轨道都趋于 A；若 A 具有分形（非整数 Hausdorff 维）结构且其上轨道混沌，称奇怪吸引子。Lyapunov 指数度量邻近轨道的平均指数分离率，一维映射为 λ=lim_{n→∞}(1/n)Σ_{i=0}^{n−1}ln|f′(x_i)|，λ&gt;0 即指数分离。</div>
-<div class="c9k"><b>结论</b>　Lorenz 系统在 σ=10、ρ=28、β=8/3 时 λ₁≈0.906&gt;0，Kaplan–Yorke 维数 D_KY=2+λ₁/|λ₃|≈2.06。</div>
-<div class="c9w"><b>为什么放这儿</b>　Lyapunov 指数为正 = 误差每步放大——把「敏感」量化成一个数</div>
+<div class="c9"><div class="c9h"><span class="zh">奇怪吸引子与 Lyapunov 指数</span><span class="en">Strange attractors and Lyapunov exponents</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">吸引子指不变紧集 A，其邻域内所有轨道都趋于 A；若 A 具有分形（非整数 Hausdorff 维）结构且其上轨道混沌，称奇怪吸引子。Lyapunov 指数度量邻近轨道的平均指数分离率，一维映射为 λ=lim_{n→∞}(1/n)Σ_{i=0}^{n−1}ln|f′(x_i)|，λ&gt;0 即指数分离。</span><span class="en">An attractor is an invariant compact set A to which all orbits in a neighbourhood converge; if A has fractal (non-integer Hausdorff dimension) structure and the orbits on it are chaotic, it is called a strange attractor. The Lyapunov exponent measures the average exponential separation rate of nearby orbits; for a one-dimensional map λ=lim_{n→∞}(1/n)Σ_{i=0}^{n−1}ln|f′(x_i)|, and λ&gt;0 means exponential separation.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">Lorenz 系统在 σ=10、ρ=28、β=8/3 时 λ₁≈0.906&gt;0，Kaplan–Yorke 维数 D_KY=2+λ₁/|λ₃|≈2.06。</span><span class="en">The Lorenz system at σ=10, ρ=28, β=8/3 has λ₁≈0.906&gt;0 and Kaplan–Yorke dimension D_KY=2+λ₁/|λ₃|≈2.06.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">Lyapunov 指数为正 = 误差每步放大——把「敏感」量化成一个数</span><span class="en">A positive Lyapunov exponent means the error is amplified at every step — quantifying sensitivity as a single number.</span></div>
 <div class="c9s">Strogatz, Nonlinear Dynamics and Chaos, Ch.9（Lorenz Equations：奇怪吸引子）、Ch.10（Liapunov Exponent）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">混沌的定义（对初值敏感依赖）</span><span class="en">Defining chaos: sensitive dependence</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · 资源与迭代</span></span></div>
+<div class="c9d"><span class="zh">Devaney 意义下度量空间上的映射 f 称混沌，若：(1) 敏感依赖——存在 δ&gt;0，使任意 x 与任意 ε&gt;0 都有 y 满足 |x−y|&lt;ε 且某个 n&gt;0 使 |fⁿ(x)−fⁿ(y)|&gt;δ；(2) 拓扑传递；(3) 周期点稠密。敏感依赖指邻近轨道终将分离，既不是一切轨道发散，也不是随机性。</span><span class="en">In Devaney&#x27;s sense a map f on a metric space is chaotic if: (1) sensitive dependence — there is δ&gt;0 such that for any x and any ε&gt;0 there is y with |x−y|&lt;ε and some n&gt;0 with |fⁿ(x)−fⁿ(y)|&gt;δ; (2) topological transitivity; (3) dense periodic points. Sensitive dependence says nearby orbits eventually separate; it means neither that all orbits diverge nor that anything is random.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">Banks 等（1992）证明拓扑传递加周期点稠密已蕴含敏感依赖，故条件 (1) 在 Devaney 定义中是冗余的。</span><span class="en">Banks et al. (1992) proved that topological transitivity together with dense periodic points already implies sensitive dependence, so condition (1) is redundant in Devaney&#x27;s definition.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">对初值敏感依赖：预测所需的精度随步数指数增长，仍是资源问题</span><span class="en">Sensitive dependence on initial conditions: the precision needed for prediction grows exponentially with the number of steps, still a resource question.</span></div>
+<div class="c9s">Devaney, An Introduction to Chaotic Dynamical Systems, Ch.1（Chaos 的定义）；Strogatz, Ch.9（Lorenz 方程中的敏感依赖）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">自相似与迭代函数系统（IFS）</span><span class="en">Self-similarity and iterated function systems</span><span class="c9t" style="color:#b3541e"><span class="zh">表 1 · 次数→∞ 的边界</span><span class="en">Table 1 · the edge as the degree runs to infinity</span></span></div>
+<div class="c9d"><span class="zh">紧度量空间 X 上有限个压缩映射 f₁,…,f_m（压缩比 c_i∈(0,1)）称迭代函数系统。Hutchinson 算子 F(E)=⋃f_i(E) 在非空紧集全体上是压缩的，故有唯一紧集 K 满足 K=⋃f_i(K)，称吸引子。若各 f_i 为相似映射，K 自相似：由与自身相似的有限个副本拼成。</span><span class="en">A finite set of contractions f₁,…,f_m on a compact metric space X (contraction ratios c_i∈(0,1)) is an iterated function system. The Hutchinson operator F(E)=⋃f_i(E) is a contraction on the family of nonempty compact sets, so there is a unique compact set K with K=⋃f_i(K), called the attractor. If the f_i are similarity maps, K is self-similar: built from finitely many copies similar to itself.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">若开集条件成立，则吸引子的维数 s 由 Σc_i^s=1 唯一确定，此时 dim_H K=dim_B K=s。</span><span class="en">If the open set condition holds, the dimension s of the attractor is uniquely determined by Σc_i^s=1, and then dim_H K=dim_B K=s.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">无限次迭代就是「次数不封顶」，表 1 的 d 轴走到尽头</span><span class="en">Infinite iteration is exactly degree without a cap — the d axis of Table 1 run to its end.</span></div>
+<div class="c9s">Falconer, Fractal Geometry, Ch.9（Iterated Function Systems：开集条件与相似维数）</div></div>
 <div style="margin:20px 0 8px;font-size:12.5px;color:#b3541e;font-weight:600;letter-spacing:.04em">同调与层论</div>
-<div class="c9"><div class="c9h">复形与链群<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">链复形是一列 Abel 群 Cₙ 与同态 ∂ₙ: Cₙ → Cₙ₋₁，满足 ∂² = 0；Cₙ 称链群，∂ 称边缘算子。由此 Im ∂ₙ₊₁ ⊆ Ker ∂ₙ，得同调群 Hₙ = Ker ∂ₙ / Im ∂ₙ₊₁，度量闭链中哪些不是边缘。</div>
-<div class="c9k"><b>结论</b>　短正合列 0 → A → B → C → 0 诱导长正合列 … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → …（之字形引理）。</div>
-<div class="c9w"><b>为什么放这儿</b>　表 3 讲「局部拼不出整体」，链群正是把「怎么拼」写成代数</div>
-<div class="c9s">Hatcher, Algebraic Topology, §2.1；Weibel, An Introduction to Homological Algebra, Ch.1</div></div>
-<div class="c9"><div class="c9h">单纯同调与奇异同调<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">单纯同调取单纯复形的 n 维整系数链群，由定向单形生成，∂ 取带交替符号的面之和；奇异同调取 X 中全体奇异 n 单形（Δⁿ → X）生成的自由 Abel 群。对单纯复形二者一致：Hₙ^Δ(K) ≅ Hₙ^{sing}(|K|)。</div>
-<div class="c9k"><b>结论</b>　同调是同伦不变量：若 f ≃ g: X → Y，则 f∗ = g∗: Hₙ(X) → Hₙ(Y)，故同伦等价的空间同调同构。</div>
-<div class="c9w"><b>为什么放这儿</b>　同调是同伦不变量——表 3 的全局拓扑 C 轴，从几何换成了代数语言</div>
-<div class="c9s">Hatcher, Algebraic Topology, §2.1（Theorem 2.27：单纯同调与奇异同调自然同构）</div></div>
-<div class="c9"><div class="c9h">上同调与 cup product<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">上链群 Cⁿ(X; G) = Hom(Cₙ(X), G)，上边缘 δ 是 ∂ 的对偶，Hⁿ = Ker δ / Im δ。上同调多了乘法：杯积 ⌣: Hᵖ ⊗ H^q → H^{p+q}，使 H*(X; R) 成为分次环而非仅分次群。</div>
-<div class="c9k"><b>结论</b>　杯积分次交换：α ⌣ β = (−1)^{pq} β ⌣ α（系数取交换环），故 H*(X; R) 是分次交换环。</div>
-<div class="c9w"><b>为什么放这儿</b>　上同调是把同调对偶过来，多了乘法结构：局部信息可以相乘</div>
-<div class="c9s">Hatcher, Algebraic Topology, §3.1（Cohomology Rings and Cup Product）</div></div>
-<div class="c9"><div class="c9h">层与茎<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">层 F 给每个开集 U 一个截面群 F(U) 并配限制映射，满足局部性（在覆盖上相等则整体相等）与粘合性（相容的局部截面唯一粘成整体）。茎 F_x 是各邻域截面群沿限制映射的直极限，记录任意小邻域的信息。</div>
-<div class="c9k"><b>结论</b>　层态射是同构当且仅当它在每个茎上诱导同构——层的信息可逐点检验。</div>
-<div class="c9w"><b>为什么放这儿</b>　层就是「每一点挂一个局部模型」的正式化，正是表 3 的行定义</div>
-<div class="c9s">Iversen, Cohomology of Sheaves, Ch.II（Sheaves）；Hartshorne, Algebraic Geometry, §II.1</div></div>
-<div class="c9"><div class="c9h">Čech 上同调与层上同调<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">对开覆盖 𝒰 = {Uᵢ}，Čech p-上链 Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ})，差分取交替和，再对覆盖取正向极限得 Ȟᵖ(X, F)。层上同调 Hᵖ(X, F) 由内射消解定义为 F 的右导出函子。</div>
-<div class="c9k"><b>结论</b>　Leray 定理：若覆盖 𝒰 的每个有限交都是 F-无圈的，则 Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F)。</div>
-<div class="c9w"><b>为什么放这儿</b>　用局部覆盖之间的重叠来算整体，是「局部—整体」最直接的做法</div>
+<div class="c9"><div class="c9h"><span class="zh">Čech 上同调与层上同调</span><span class="en">Čech and sheaf cohomology</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">对开覆盖 𝒰 = {Uᵢ}，Čech p-上链 Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ})，差分取交替和，再对覆盖取正向极限得 Ȟᵖ(X, F)。层上同调 Hᵖ(X, F) 由内射消解定义为 F 的右导出函子。</span><span class="en">For an open cover 𝒰 = {Uᵢ}, the Čech p-cochains are Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ}), the differential is the alternating sum, and taking the direct limit over covers gives Ȟᵖ(X, F). Sheaf cohomology Hᵖ(X, F) is defined via injective resolutions as the right derived functors of F.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">Leray 定理：若覆盖 𝒰 的每个有限交都是 F-无圈的，则 Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F)。</span><span class="en">Leray&#x27;s theorem: if every finite intersection of sets in the cover 𝒰 is F-acyclic, then Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F).</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">用局部覆盖之间的重叠来算整体，是「局部—整体」最直接的做法</span><span class="en">It computes the global from overlaps between local pieces — the most direct form of local to global.</span></div>
 <div class="c9s">Bott–Tu, Differential Forms in Algebraic Topology, Ch.II（Čech 上同调与 Leray 定理）</div></div>
-<div class="c9"><div class="c9h">同调与「局部—整体」原则<span class="c9t" style="color:#b3541e">表 3 · 同调列</span></div>
-<div class="c9d">把空间切成可计算的小块，块上的局部数据由链群记录，块与块的重叠由交集上的链群记录，边缘算子把它们串成复形；整体不变量就是该复形的同调。同调因此不是「数洞」，而是精确度量局部数据粘成整体时遇到的障碍。</div>
-<div class="c9k"><b>结论</b>　de Rham 定理：H^p_dR(M) ≅ Hᵖ(M; ℝ)——局部坐标里的闭形式算出的正是整体拓扑。</div>
-<div class="c9w"><b>为什么放这儿</b>　这句原则本来就是表 3 的主题，同调给了它一个可计算的答案</div>
+<div class="c9"><div class="c9h"><span class="zh">上同调与 cup product</span><span class="en">Cohomology and the cup product</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">上链群 Cⁿ(X; G) = Hom(Cₙ(X), G)，上边缘 δ 是 ∂ 的对偶，Hⁿ = Ker δ / Im δ。上同调多了乘法：杯积 ⌣: Hᵖ ⊗ H^q → H^{p+q}，使 H*(X; R) 成为分次环而非仅分次群。</span><span class="en">Cochain groups Cⁿ(X; G) = Hom(Cₙ(X), G), the coboundary δ is the dual of ∂, and Hⁿ = Ker δ / Im δ. Cohomology carries an extra multiplication: the cup product ⌣: Hᵖ ⊗ H^q → H^{p+q}, which makes H*(X; R) a graded ring rather than only a graded group.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">杯积分次交换：α ⌣ β = (−1)^{pq} β ⌣ α（系数取交换环），故 H*(X; R) 是分次交换环。</span><span class="en">The cup product is graded commutative: α ⌣ β = (−1)^{pq} β ⌣ α (coefficients in a commutative ring), so H*(X; R) is a graded commutative ring.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">上同调是把同调对偶过来，多了乘法结构：局部信息可以相乘</span><span class="en">Cohomology dualizes homology and adds a multiplicative structure: local information can be multiplied.</span></div>
+<div class="c9s">Hatcher, Algebraic Topology, §3.1（Cohomology Rings and Cup Product）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">单纯同调与奇异同调</span><span class="en">Simplicial and singular homology</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">单纯同调取单纯复形的 n 维整系数链群，由定向单形生成，∂ 取带交替符号的面之和；奇异同调取 X 中全体奇异 n 单形（Δⁿ → X）生成的自由 Abel 群。对单纯复形二者一致：Hₙ^Δ(K) ≅ Hₙ^{sing}(|K|)。</span><span class="en">Simplicial homology takes the n-dimensional integral chain groups of a simplicial complex, generated by oriented simplices, with ∂ the alternating sum of faces; singular homology takes the free Abelian group generated by all singular n-simplices (Δⁿ → X) in X. For a simplicial complex the two agree: Hₙ^Δ(K) ≅ Hₙ^{sing}(|K|).</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">同调是同伦不变量：若 f ≃ g: X → Y，则 f∗ = g∗: Hₙ(X) → Hₙ(Y)，故同伦等价的空间同调同构。</span><span class="en">Homology is a homotopy invariant: if f ≃ g: X → Y then f∗ = g∗: Hₙ(X) → Hₙ(Y), so homotopy equivalent spaces have isomorphic homology.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">同调是同伦不变量——表 3 的全局拓扑 C 轴，从几何换成了代数语言</span><span class="en">Homology is a homotopy invariant — the global topological C axis of Table 3, restated in algebraic language.</span></div>
+<div class="c9s">Hatcher, Algebraic Topology, §2.1（Theorem 2.27：单纯同调与奇异同调自然同构）</div></div>
+<div class="c9"><div class="c9h"><span class="zh">同调与「局部—整体」原则</span><span class="en">Homology and the local-to-global principle</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">把空间切成可计算的小块，块上的局部数据由链群记录，块与块的重叠由交集上的链群记录，边缘算子把它们串成复形；整体不变量就是该复形的同调。同调因此不是「数洞」，而是精确度量局部数据粘成整体时遇到的障碍。</span><span class="en">Cut the space into computable small pieces; local data on the pieces is recorded by chain groups, the overlaps between pieces by chain groups on intersections, and the boundary operator strings them into a complex; the global invariant is the homology of that complex. Homology therefore does not count holes but measures precisely the obstruction met when local data are glued into a global one.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">de Rham 定理：H^p_dR(M) ≅ Hᵖ(M; ℝ)——局部坐标里的闭形式算出的正是整体拓扑。</span><span class="en">de Rham theorem: H^p_dR(M) ≅ Hᵖ(M; ℝ) — the closed forms computed in local coordinates give exactly the global topology.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">这句原则本来就是表 3 的主题，同调给了它一个可计算的答案</span><span class="en">This principle is already the theme of Table 3, and homology gives it a computable answer.</span></div>
 <div class="c9s">Bott–Tu, Ch.II–III（Mayer–Vietoris 序列、de Rham 定理）；Hatcher, §2.2</div></div>
-</div></div>
+<div class="c9"><div class="c9h"><span class="zh">复形与链群</span><span class="en">Complexes and chain groups</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">链复形是一列 Abel 群 Cₙ 与同态 ∂ₙ: Cₙ → Cₙ₋₁，满足 ∂² = 0；Cₙ 称链群，∂ 称边缘算子。由此 Im ∂ₙ₊₁ ⊆ Ker ∂ₙ，得同调群 Hₙ = Ker ∂ₙ / Im ∂ₙ₊₁，度量闭链中哪些不是边缘。</span><span class="en">A chain complex is a sequence of Abelian groups Cₙ with homomorphisms ∂ₙ: Cₙ → Cₙ₋₁ satisfying ∂² = 0; the Cₙ are chain groups and ∂ is the boundary operator. Hence Im ∂ₙ₊₁ ⊆ Ker ∂ₙ, giving homology groups Hₙ = Ker ∂ₙ / Im ∂ₙ₊₁, which measure which cycles are not boundaries.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">短正合列 0 → A → B → C → 0 诱导长正合列 … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → …（之字形引理）。</span><span class="en">A short exact sequence 0 → A → B → C → 0 induces a long exact sequence … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → … (the zig-zag lemma).</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">表 3 讲「局部拼不出整体」，链群正是把「怎么拼」写成代数</span><span class="en">Table 3 is about the local failing to assemble into the global, and chain groups are exactly how assembling is written in algebra.</span></div>
+<div class="c9s">Hatcher, Algebraic Topology, §2.1；Weibel, An Introduction to Homological Algebra, Ch.1</div></div>
+<div class="c9"><div class="c9h"><span class="zh">层与茎</span><span class="en">Sheaves and stalks</span><span class="c9t" style="color:#b3541e"><span class="zh">表 3 · 同调列</span><span class="en">Table 3 · the homology column</span></span></div>
+<div class="c9d"><span class="zh">层 F 给每个开集 U 一个截面群 F(U) 并配限制映射，满足局部性（在覆盖上相等则整体相等）与粘合性（相容的局部截面唯一粘成整体）。茎 F_x 是各邻域截面群沿限制映射的直极限，记录任意小邻域的信息。</span><span class="en">A sheaf F assigns to each open set U a group of sections F(U) together with restriction maps, satisfying locality (equal on a cover implies equal globally) and gluing (compatible local sections glue uniquely into a global one). The stalk F_x is the direct limit of the section groups of the neighbourhoods of x along the restriction maps, recording the information of arbitrarily small neighbourhoods.</span></div>
+<div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">层态射是同构当且仅当它在每个茎上诱导同构——层的信息可逐点检验。</span><span class="en">A morphism of sheaves is an isomorphism if and only if it induces an isomorphism on every stalk — sheaf information can be checked point by point.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">层就是「每一点挂一个局部模型」的正式化，正是表 3 的行定义</span><span class="en">A sheaf is the formalization of attaching a local model to each point, which is precisely the row definition of Table 3.</span></div>
+<div class="c9s">Iversen, Cohomology of Sheaves, Ch.II（Sheaves）；Hartshorne, Algebraic Geometry, §II.1</div></div>
 </div>
 
   <footer>
@@ -3648,6 +3655,7 @@ const t10El = document.getElementById('t10');
 const t11El = document.getElementById('t11');
 const t12El = document.getElementById('t12');
 const t13El = document.getElementById('t13');
+const t14El = document.getElementById('t14');
 const stcEl = document.getElementById('stc');
 const varEl = document.getElementById('var');
 const geoEl = document.getElementById('geo');
@@ -4030,7 +4038,7 @@ function setView(v) {
     ['cur', curEl, 'grid'], ['stc', stcEl, 'grid'], ['var', varEl, 'block'],
     ['geo', geoEl, 'block'], ['grp', grpEl, 'block'], ['phy', phyEl, 'block'],
     ['mx', mxEl, 'block'], ['num', numEl, 'block'], ['t2', t2El, 'block'],
-    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block'], ['t13', t13El, 'block']
+    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block'], ['t13', t13El, 'block'], ['t14', t14El, 'block']
   ];
   map.forEach(function (m) {
     if (!m[1]) return;
@@ -7501,6 +7509,35 @@ function buildT13() {
   t13El.innerHTML = h;
 }
 buildT13();
+
+/* ================= 表 14 · 猜的表 =================
+   表 13 说「怎么推」；这一张说「怎么想到」。分开，是因为两件事的失败方式不同：
+   推理失败于前提或用错，猜想失败于被反例、反模型或更好的解释杀死。 */
+function buildT14() {
+  var COLS = [['怎么来的','How it arises'], ['触发：什么时候会这么猜','Trigger'], ['典型例子','Examples'], ['最容易被什么杀死','What kills it']];
+  var ROWS = [
+    ['枚举归纳','Enumerative induction','几个个例都成立，于是猜「都成立」','a few cases hold, so all are guessed to hold','Goldbach；孪生素数；n²+n+41 的前 40 项','一个反例','a single counterexample'],
+    ['消去归纳','Eliminative induction','排除掉竞争解释，只剩一个','rival explanations are ruled out','排除法诊断；密立根油滴实验','出现没被考虑到的第三种解释','an alternative nobody considered'],
+    ['统计归纳','Statistical induction','样本足够且抽样无偏','the sample is large and unbiased','民调；临床试验','抽样有偏，或区间重叠','sampling bias, or intervals that overlap'],
+    ['类比','Analogy','两个结构共享一部分关系，猜其余也共享','two structures share some relations, so the rest are guessed to match','由平面几何推立体几何；由 ℝ 推 ℝⁿ','共享的那部分关系不是本质','the shared relations turn out not to be the essential ones'],
+    ['溯因（IBE）','Abduction (IBE)','需要一个「解释得最多」的假设','a hypothesis is needed that explains the most','天体摄动 → 海王星；DNA 双螺旋','出现解释力更强的假设','a hypothesis that explains more'],
+    ['一般化','Generalisation','一个情形成立，试推到更广','one case holds, so a wider one is tried','从群到范畴；从度量到拓扑','边界条件被悄悄丢掉','a boundary condition quietly dropped']];
+  var h = '<div class="nsec" style="padding:0 0 40px">';
+  h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">' + L2('表 14 · 猜的表　猜不该和方法混在一张表里', 'Table 14 · guesses — kept apart from methods on purpose') + '</div>';
+  h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">' + L2('方法说「<b>怎么推</b>」，猜说「<b>怎么想到</b>」。混在一起，两件事都做不好：推理失败于前提或用错，猜想失败于被杀死。<b>这张表真正的信息不在「怎么来的」，在「怎么死的」</b>——每种生成方式都有它特有的死法，而知道死法，才知道该拿什么去检验它。', 'Methods say <b>how to derive</b>; guesses say <b>how something is thought of</b>. Mixed together, both suffer. The information here is not in how a guess arises but in <b>how it dies</b> — each way of guessing has its own way of failing, and knowing that tells you what to test it against.') + '</div>';
+  h += '<div class="t14g">';
+  COLS.forEach(function (c) { h += '<div class="h">' + L2(c[0], c[1]) + '</div>'; });
+  ROWS.forEach(function (r) {
+    h += '<div class="k">' + L2(r[0], r[1]) + '</div>';
+    h += '<div class="c">' + L2(r[2], r[3]) + '</div>';
+    h += '<div class="c">' + r[4] + '</div>';
+    h += '<div class="c kill">' + L2(r[5], r[6]) + '</div>';
+  });
+  h += '</div>';
+  h += '<div class="t7note">' + L2('<b>为什么最后一列要上色</b>：前面三列是「猜得对不对」的原料，最后一列是<b>裁判</b>。数学里最省时间的做法不是多猜，而是先问「这个猜法最怕什么」。<br><b>与表 13 的接口</b>：猜出来之后交给保真类方法收尾——枚举归纳给的猜想，靠反例杀；反例杀不掉的，才轮到数学归纳或反证去证。<b>猜与证是接力，不是对立。</b>', '<b>Why the last column is marked</b>: the first three describe how a guess is made; the last is the judge. The cheapest thing in mathematics is not to guess more but to ask first what would kill this kind of guess.<br><b>The handoff to table 13</b>: sound methods finish what amplification starts. A conjecture from enumeration dies by counterexample; what survives is then proved by induction or contradiction.') + '</div></div>';
+  t14El.innerHTML = h;
+}
+buildT14();
 
 /* 表 9 的候选卡片：点开看完整定义（定义已在 DEF 里，按格名查） */
 document.querySelectorAll('#t9 .c9').forEach(function (card) {
