@@ -7516,12 +7516,12 @@ buildT13();
 function buildT14() {
   var COLS = [['怎么来的','How it arises'], ['触发：什么时候会这么猜','Trigger'], ['典型例子','Examples'], ['最容易被什么杀死','What kills it']];
   var ROWS = [
-    ['枚举归纳','Enumerative induction','几个个例都成立，于是猜「都成立」','a few cases hold, so all are guessed to hold','Goldbach；孪生素数；n²+n+41 的前 40 项','一个反例','a single counterexample'],
-    ['消去归纳','Eliminative induction','排除掉竞争解释，只剩一个','rival explanations are ruled out','排除法诊断；密立根油滴实验','出现没被考虑到的第三种解释','an alternative nobody considered'],
-    ['统计归纳','Statistical induction','样本足够且抽样无偏','the sample is large and unbiased','民调；临床试验','抽样有偏，或区间重叠','sampling bias, or intervals that overlap'],
-    ['类比','Analogy','两个结构共享一部分关系，猜其余也共享','two structures share some relations, so the rest are guessed to match','由平面几何推立体几何；由 ℝ 推 ℝⁿ','共享的那部分关系不是本质','the shared relations turn out not to be the essential ones'],
-    ['溯因（IBE）','Abduction (IBE)','需要一个「解释得最多」的假设','a hypothesis is needed that explains the most','天体摄动 → 海王星；DNA 双螺旋','出现解释力更强的假设','a hypothesis that explains more'],
-    ['一般化','Generalisation','一个情形成立，试推到更广','one case holds, so a wider one is tried','从群到范畴；从度量到拓扑','边界条件被悄悄丢掉','a boundary condition quietly dropped']];
+    ['枚举归纳','Enumerative induction','几个个例都成立，于是猜「都成立」','a few cases hold, so all are guessed to hold','Goldbach；孪生素数；n²+n+41 的前 40 项','一个反例','a single counterexample','Goldbach; twin primes; n²+n+41 for the first 40 values'],
+    ['消去归纳','Eliminative induction','排除掉竞争解释，只剩一个','rival explanations are ruled out','排除法诊断；密立根油滴实验','出现没被考虑到的第三种解释','an alternative nobody considered','diagnosis by elimination; Millikan\u2019s oil-drop experiment'],
+    ['统计归纳','Statistical induction','样本足够且抽样无偏','the sample is large and unbiased','民调；临床试验','抽样有偏，或区间重叠','sampling bias, or intervals that overlap','opinion polls; clinical trials'],
+    ['类比','Analogy','两个结构共享一部分关系，猜其余也共享','two structures share some relations, so the rest are guessed to match','由平面几何推立体几何；由 ℝ 推 ℝⁿ','共享的那部分关系不是本质','the shared relations turn out not to be the essential ones','plane geometry suggesting solid geometry; ℝ suggesting ℝⁿ'],
+    ['溯因（IBE）','Abduction (IBE)','需要一个「解释得最多」的假设','a hypothesis is needed that explains the most','天体摄动 → 海王星；DNA 双螺旋','出现解释力更强的假设','a hypothesis that explains more','perturbation of Uranus → Neptune; the DNA double helix'],
+    ['一般化','Generalisation','一个情形成立，试推到更广','one case holds, so a wider one is tried','从群到范畴；从度量到拓扑','边界条件被悄悄丢掉','a boundary condition quietly dropped','from groups to categories; from metric to topological spaces']];
   var h = '<div class="nsec" style="padding:0 0 40px">';
   h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">' + L2('表 14 · 猜的表　猜不该和方法混在一张表里', 'Table 14 · guesses — kept apart from methods on purpose') + '</div>';
   h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">' + L2('方法说「<b>怎么推</b>」，猜说「<b>怎么想到</b>」。混在一起，两件事都做不好：推理失败于前提或用错，猜想失败于被杀死。<b>这张表真正的信息不在「怎么来的」，在「怎么死的」</b>——每种生成方式都有它特有的死法，而知道死法，才知道该拿什么去检验它。', 'Methods say <b>how to derive</b>; guesses say <b>how something is thought of</b>. Mixed together, both suffer. The information here is not in how a guess arises but in <b>how it dies</b> — each way of guessing has its own way of failing, and knowing that tells you what to test it against.') + '</div>';
@@ -7530,7 +7530,7 @@ function buildT14() {
   ROWS.forEach(function (r) {
     h += '<div class="k">' + L2(r[0], r[1]) + '</div>';
     h += '<div class="c">' + L2(r[2], r[3]) + '</div>';
-    h += '<div class="c">' + r[4] + '</div>';
+    h += '<div class="c">' + L2(r[4], r[7] || r[4]) + '</div>';
     h += '<div class="c kill">' + L2(r[5], r[6]) + '</div>';
   });
   h += '</div>';
