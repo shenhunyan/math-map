@@ -6,7 +6,7 @@
 再用环境变量指定上一版的 deposition id：ZENODO_LAST=24410732
 （第一次用时把上一版 id 写进去，之后脚本会自己读回来。）
 """
-import io, json, os, re, subprocess, sys, urllib.request, zipfile, pathlib
+import io, json, os, re, subprocess, sys, urllib.error, urllib.request, zipfile, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 TOKEN_FILE = ROOT.parent / ".workbuddy" / "secrets" / "zenodo_token.txt"
@@ -76,7 +76,13 @@ def main():
     if not last:
         print("缺少上一版 id：设 ZENODO_LAST=<id> 再跑一次，或先写 .zenodo_last 文件。")
         return
-    nv = req("POST", f"{API}/deposit/depositions/{last}/actions/newversion")
+    try:
+        nv = req("POST", f"{API}/deposit/depositions/{last}/actions/newversion")
+    except urllib.error.HTTPError as e:
+        if e.code == 400:
+            raise SystemExit("上一版已经有一个未发布的草稿（多半是上次发布中断）。\n"
+                             "到 Zenodo 删掉那个草稿再重跑；或直接续传草稿，不要新建版本。")
+        raise
     did = nv["id"]
     rec = req("GET", f"{API}/deposit/depositions/{did}")
     for f in rec.get("files", []):
@@ -89,7 +95,9 @@ def main():
     # 单文件版也放上去：下载者不用装 Python 就能直接打开
     single = ROOT.parent / f"数学地图_v{ver}.html"
     if single.exists():
-        req("PUT", f"{bucket}/math-map_v{ver}.html", data=single.read_bytes(), ctype="text/html")
+        # Zenodo 的 bucket 只收 application/octet-stream，传 text/html 会 415
+        req("PUT", f"{bucket}/math-map_v{ver}.html", data=single.read_bytes(),
+            ctype="application/octet-stream")
         print("上传单文件版", round(single.stat().st_size / 1048576, 2), "MB")
     else:
         print("! 没有找到", single.name, "——只上传了源码包")
