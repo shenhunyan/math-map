@@ -1,7 +1,2 @@
-node_modules/
-.DS_Store
-Thumbs.db
-*.log
-__pycache__/
-.venv/
-_t11.js
+_*.js
+_*.json
