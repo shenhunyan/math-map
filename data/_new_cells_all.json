@@ -77,7 +77,7 @@
 "src": "Sipser, Introduction to the Theory of Computation, Ch.4 Decidability（4.2 The Halting Problem）",
 "table": "表 7（阶 4 · 可判定性的边界）",
 "place": "表 2 · D 轴的极值",
-"why": "自指一次就到顶：程序问自己停不停，答案在语言内部写不出来"
+"why": "程序编码 + 自我应用：把程序当数据喂给它自己，假定的通用判定器才自相矛盾"
 },
 {
 "branch": "可计算性",

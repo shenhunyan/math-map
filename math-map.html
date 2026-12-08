@@ -503,7 +503,7 @@
 <div class="c9"><div class="c9h">停机问题<span class="c9t" style="color:#b3541e">表 2 · D 轴的极值</span></div>
 <div class="c9d">停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。集合 K = {⟨M,w⟩ : M 在 w 上停机} 是递归可枚举而非递归的；对角线论证说明不存在一台图灵机能对所有输入正确判定停机。</div>
 <div class="c9k"><b>结论</b>　停机问题不可判定：K 是 r.e. 而非递归的（Turing 1936）。</div>
-<div class="c9w"><b>为什么放这儿</b>　自指一次就到顶：程序问自己停不停，答案在语言内部写不出来</div>
+<div class="c9w"><b>为什么放这儿</b>　程序编码 + 自我应用：把程序当数据喂给它自己，假定的通用判定器才自相矛盾</div>
 <div class="c9s">Sipser, Introduction to the Theory of Computation, Ch.4 Decidability（4.2 The Halting Problem）</div></div>
 <div class="c9"><div class="c9h">多一归约<span class="c9t" style="color:#b3541e">表 8 · 已有边的第二个读法</span></div>
 <div class="c9d">设 A, B ⊆ Σ*。若有可计算 f 使 w∈A ⇔ f(w)∈B 对一切 w 成立，称 A 多一归约到 B，记 A ≤m B。B 可判定蕴含 A 可判定，故不可判定性反向传递；B 为 C-完全指 B∈C 且每个 A∈C 都 ≤m B。</div>
@@ -5078,7 +5078,7 @@ function buildT2() {
     + '<div class="it" data-k="命题逻辑"><b>命题逻辑</b><span>真值表可判定；只问真假，不问「对谁」</span></div>'
     + '<div class="it" data-k="一阶逻辑与量词"><b>一阶逻辑与量词</b><span>加上 ∀ ∃ 才写得出「对所有的 n」；完备且紧致</span></div>'
     + '<div class="it" data-k="完备性与紧致性"><b>完备性与紧致性</b><span>有限能写出的东西管不住无限——D 有上限的语言学版本</span></div>'
-    + '<div class="it" data-k="可判定性"><b>可判定性 / 停机问题</b><span>自指一次就到顶：再加几层也写不出来</span></div>';
+    + '<div class="it" data-k="可判定性"><b>可判定性 / 停机问题</b><span>它不属于嵌套深度这一轴：再加几层也不改变它</span></div>';
   ext.querySelectorAll('.it').forEach(function (it) {
     it.style.cursor = 'pointer';
     it.title = '点开看定义';
@@ -7254,7 +7254,7 @@ function buildT10() {
       ['图灵机','Turing machine','把「能算」定义成：有限步内停机并给出答案','defines "computable": halts in finitely many steps with an answer'],
       ['排序、最短路','Sorting, shortest path','有 O(n log n) 级算法，判定与构造都便宜','algorithms near O(n log n); deciding and constructing are both cheap'],
       ['一般博弈求解','General game solving','可判定，但已知算法只在指数时间','decidable, but the known algorithms run in exponential time'],
-      ['停机问题','Halting problem','自指一次就到顶：没有算法能对所有程序回答','one act of self-reference reaches the ceiling: no algorithm answers for all programs']]],
+      ['停机问题','Halting problem','程序编码 + 自我应用：没有算法能对每个程序都给出答案','encode the program as data, feed it to itself: no algorithm answers for every program']]],
     ['复杂度','Complexity', [
       ['—','—','这一格逻辑上成立，但没有独立内容','true in the abstract, but with no content of its own', 1],
       ['P 与 NP','P versus NP','验证便宜、构造未必——差别是不是真的存在，未决','checking is cheap, finding may not be — whether the gap exists is open'],
