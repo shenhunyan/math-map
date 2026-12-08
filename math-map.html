@@ -101,7 +101,7 @@
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
-  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12{display:none}
+  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12,#t13{display:none}
   .t12g{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:0;margin-top:14px;border-top:1px solid #e4e0d6}
   .t12g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:1px solid #e4e0d6;text-align:center;background:#faf9f6}
   .t12g .q{font-size:11.5px;color:#4a453a;padding:9px 8px;border-bottom:1px solid #f0ece2;display:flex;align-items:center}
@@ -111,6 +111,17 @@
   .t12g .m.none{color:#d9d2c4}
   .t12leg{display:flex;gap:16px;font-size:11px;color:#6a6155;margin-top:10px;flex-wrap:wrap}
   .t12leg i{font-style:normal;font-size:14px;margin-right:3px}
+  .t13wrap{margin-top:14px}
+  .t13grp{border:1px solid #e4e0d6;border-radius:7px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .t13grp.fid{border-left:4px solid #2b4f81}
+  .t13grp.amp{border-left:4px solid #b3541e}
+  .t13grp.nop{border-left:4px solid #a89c84}
+  .t13h{font-size:12.5px;font-weight:600;color:#1c1b19;margin-bottom:4px}
+  .t13d{font-size:11.5px;color:#6a6155;line-height:1.7;margin-bottom:8px}
+  .t13chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .t13chips span{font-size:11px;padding:3px 8px;border-radius:10px;background:#faf9f6;border:1px solid #e4e0d6;color:#4a453a}
+  .t13kill{font-size:11px;color:#6a6155;border-top:1px dashed #e4e0d6;padding-top:7px}
+  .t13kill b{color:#b3541e}
   .t11g{display:grid;grid-template-columns:88px repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
   .t11g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:2px solid #e4e0d6}
   .t11g .rl{font-size:11px;color:#6a6155;padding:9px 6px;text-align:right;border-right:1px solid #e4e0d6;
@@ -436,6 +447,7 @@
     <a class="ovw-b sk" data-view="t7"><span class="zh">表 7 · 结构阶数</span><span class="en">Table 7 · order of structure</span></a>
     <a class="ovw-b sk" data-view="t8"><span class="zh">表 8 · 遗忘方向</span><span class="en">Table 8 · what is forgotten</span></a>
     <a class="ovw-b sk" data-view="t10"><span class="zh">表 10 · 资源与迭代</span><span class="en">Table 10 · resources</span></a>
+    <a class="ovw-b sk" data-view="t13"><span class="zh">表 13 · 方法表</span><span class="en">Table 13 · methods</span></a>
     <a class="ovw-b sk" data-view="t12"><span class="zh">表 12 · 问题定位</span><span class="en">Table 12 · problem map</span></a>
     <a class="ovw-b sk" data-view="t11"><span class="zh">表 11 · 四条边界</span><span class="en">Table 11 · four boundaries</span></a>
   </div>
@@ -457,6 +469,7 @@
     <button class="tab" data-view="num"><span class="zh">数系 · 扩张与代价</span><span class="en">Number systems · extensions and their price</span></button>
     <button class="tab" data-view="t5"><span class="zh">表 5 · 代数结构（可点开）</span><span class="en">Table 5 · algebraic structures (clickable)</span></button>
     <button class="tab" data-view="t2"><span class="zh">表 2 · 运算层级 × 嵌套（可点开）</span><span class="en">Table 2 · operator level × nesting (clickable)</span></button>
+    <button class="tab" data-view="t13"><span class="zh">表 13 · 方法表（怎么推，能推出什么）</span><span class="en">Table 13 · methods, by fidelity</span></button>
     <button class="tab" data-view="t12"><span class="zh">表 12 · 问题定位（哪个问题落在哪条边界）</span><span class="en">Table 12 · where each problem sits</span></button>
     <button class="tab" data-view="t11"><span class="zh">表 11 · 四条边界（哪里过不去）</span><span class="en">Table 11 · four boundaries</span></button>
     <button class="tab" data-view="t10"><span class="zh">表 10 · 资源与迭代（能不能算、要多少步）</span><span class="en">Table 10 · resources and iteration</span></button>
@@ -483,6 +496,7 @@
   <div id="t10"></div>
   <div id="t11"></div>
   <div id="t12"></div>
+  <div id="t13"></div>
   <div id="t9"><div class="nsec" style="padding:0 0 50px">
 <div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">表 9 · 新补的二十四格　已判位置</div>
 <div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">每条都标了<b>判定去向</b>和<b>为什么去那里</b>。判据只有一条：这一格被什么问题逼出来，就放到回答那个问题的地方——不为了填满格子的空位而硬塞。<br>结果：<b>表 2 收 4 格、表 3 收 6 格、表 1 收 3 格、表 8 加 3 条边、另开表 10 收 8 格</b>。表 10 是这张地图目前唯一还缺的轴：资源与迭代。</div>
@@ -3633,6 +3647,7 @@ const t9El = document.getElementById('t9');
 const t10El = document.getElementById('t10');
 const t11El = document.getElementById('t11');
 const t12El = document.getElementById('t12');
+const t13El = document.getElementById('t13');
 const stcEl = document.getElementById('stc');
 const varEl = document.getElementById('var');
 const geoEl = document.getElementById('geo');
@@ -4015,7 +4030,7 @@ function setView(v) {
     ['cur', curEl, 'grid'], ['stc', stcEl, 'grid'], ['var', varEl, 'block'],
     ['geo', geoEl, 'block'], ['grp', grpEl, 'block'], ['phy', phyEl, 'block'],
     ['mx', mxEl, 'block'], ['num', numEl, 'block'], ['t2', t2El, 'block'],
-    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block']
+    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block'], ['t13', t13El, 'block']
   ];
   map.forEach(function (m) {
     if (!m[1]) return;
@@ -7426,6 +7441,12 @@ function buildT12() {
     });
   });
   h += '</div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'
+     + '<span style="font-size:11px;padding:4px 10px;border-radius:12px;background:#fdf8f4;border:1px solid #e8d3c2;color:#8a5a34">'
+     + L2('判定簇：停机 · Chomsky · PCP —— 同一个对角线机制', 'decidability cluster: halting · Chomsky · PCP — one diagonal mechanism') + '</span>'
+     + '<span style="font-size:11px;padding:4px 10px;border-radius:12px;background:#f2f5fa;border:1px solid #cdd8e8;color:#2b4f81">'
+     + L2('逻辑簇：Gödel · Con(T) · Tarski —— 都是「真 vs 可证」', 'logic cluster: Gödel · Con(T) · Tarski — all true versus provable') + '</span>'
+     + '</div>';
   h += '<div class="t12leg">'
      + '<span><i class="full" style="color:#b3541e">●</i>' + L2('命中并越界','hits and crosses') + '</span>'
      + '<span><i class="half" style="color:#2b4f81">○</i>' + L2('命中，但机制不同源','touches, different mechanism') + '</span>'
@@ -7437,6 +7458,49 @@ function buildT12() {
   t12El.innerHTML = h;
 }
 buildT12();
+
+/* ================= 表 13 · 方法表 =================
+   166 格全是对象，没有一格是动作。这一张补动作，按「保真度」分三档：
+   保真（前提真则结论必真）／放大（结论超出前提）／不产命题（产出对象或视角）。 */
+function buildT13() {
+  var G = [
+    ['fid','保真','Sound','前提真，结论必真。失效只有一种：前提本身不成立，或误用。',
+     'If the premises hold the conclusion does. It does not fail; it is misapplied.',
+     ['演绎（直接推理、三段论、量化推理）','反证','数学归纳','穷举分情形','特殊化','归约（单向）','构造性证明'],
+     ['Deduction','Reductio','Induction','Case exhaustion','Specialisation','Reduction','Constructive proof'],
+     '不会被反例杀死——<b>只会用错</b>：前提不成立，或把不满足条件的对象套进来。',
+     'Never killed by a counterexample — only <b>misapplied</b>.'],
+    ['amp','放大','Amplifying','结论超出前提。可能真、可能假，靠证据强度说话。',
+     'The conclusion outruns the premises: possibly true, possibly false.',
+     ['枚举归纳','消去归纳','统计归纳','类比','溯因（IBE）','一般化'],
+     ['Enumerative induction','Eliminative induction','Statistical induction','Analogy','Abduction (IBE)','Generalisation'],
+     '被<b>一个反例</b>杀死；统计那一类还要看样本与区间——它们不「证」，只给支持度。',
+     'Killed by <b>one counterexample</b>; the statistical ones give support, not proof.'],
+    ['nop','不产命题','Not propositional','产出对象或视角，不产出真假。它改变你看哪里，不告诉你什么为真。',
+     'Produces an object or a viewpoint, not a truth value.',
+     ['不变量','单调量','对称','对偶','极端化','坐标化','对角线'],
+     ['Invariant','Monotone quantity','Symmetry','Duality','Extremal case','Coordinates','Diagonal'],
+     '不会失效，只可能<b>不奏效</b>：换一个不变量、换一组坐标，可能什么都没得到。',
+     'Does not fail — it may simply <b>not pay off</b>.']
+  ];
+  var h = '<div class="nsec" style="padding:0 0 40px">';
+  h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">' + L2('表 13 · 方法表　地图有 166 格对象，没有一格是动作', 'Table 13 · methods — 166 cells of objects, not one of action') + '</div>';
+  h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">' + L2('前十二张表讲「有什么」「在第几层」「怎么降」「算不算得出」「哪里过不去」。没有一张讲<b>怎么推</b>。这一张按<b>保真度</b>分三档——分档不是分类癖，因为三档的失效方式完全不同，混在一起教，学生就会把「我试了 n=1,2,3 都对」和「数学归纳法证完了」当成同一件事。', 'The other tables say what exists, at which order, what is forgotten, whether it can be computed, where the wall is. None says <b>how to reason</b>. This one sorts methods by fidelity, because the three sorts fail in completely different ways.') + '</div>';
+  h += '<div class="t13wrap">';
+  G.forEach(function (g) {
+    h += '<div class="t13grp ' + g[0] + '">';
+    h += '<div class="t13h">' + L2(g[1], g[2]) + '　<span style="font-weight:400;color:#6a6155;font-size:11.5px">' + L2(g[3], g[4]) + '</span></div>';
+    h += '<div class="t13chips">';
+    g[5].forEach(function (m, i) { h += '<span>' + L2(m, g[6][i] || m) + '</span>'; });
+    h += '</div>';
+    h += '<div class="t13kill"><b>' + L2('失效方式', 'How it fails') + '</b>　' + L2(g[7], g[8]) + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+  h += '<div class="t7note">' + L2('<b>必须写进表注的一条纠正</b>：<b>数学归纳不是归纳</b>。它是演绎，依据是 Peano 第五公理或良序原理；<b>完全归纳（分情形穷举）也是演绎</b>。这两个词在中文里都带「归纳」，但它们是保真的，与枚举归纳不在同一档。<br><b>还有一条</b>：这三种方法不是「高级替换低级」的关系。不变量不产命题，却常常是唯一能走通的路（Erlangen 纲领就是「找不变量」）；而放大类方法给出方向，再由保真类方法收尾——<b>猜与证是接力，不是对立</b>。', '<b>One correction for the caption</b>: <b>mathematical induction is not induction</b>. It is deductive, grounded in the fifth Peano axiom or well-ordering; so is proof by cases. Both are sound and belong nowhere near enumerative induction. <br><b>And one more</b>: the three are not a hierarchy. Methods that produce no proposition are often the only way through — Erlangen is exactly "find the invariant" — and amplifying methods supply the direction that sound methods then close. <b>Guessing and proving hand off; they do not compete.</b>') + '</div></div>';
+  t13El.innerHTML = h;
+}
+buildT13();
 
 /* 表 9 的候选卡片：点开看完整定义（定义已在 DEF 里，按格名查） */
 document.querySelectorAll('#t9 .c9').forEach(function (card) {
