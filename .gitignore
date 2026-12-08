@@ -1,2 +1,4 @@
 _*.js
 _*.json
+# 表 9 的英文源稿没有别的副本，必须入库
+!data/_new_cells_en.json

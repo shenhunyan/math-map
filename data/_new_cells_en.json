@@ -1,0 +1,122 @@
+{
+  "命题逻辑": {
+    "def": "Taking propositional variables as atoms, formulas are built up layer by layer with ¬, ∧, ∨, →, ↔; a truth assignment v gives each variable the value 0 or 1, and the truth value of a formula is computed recursively by truth tables. A formula that takes the value 1 under every assignment is called a tautology.",
+    "key": "Both the soundness theorem and the completeness theorem hold for propositional logic: Γ ⊢ φ if and only if Γ ⊨ φ, and the set of tautologies can be decided by truth tables in finitely many steps.",
+    "why": "The criterion for Table 2 is whether something can be written down, and propositional logic fixes what counts as writing it correctly — it is the foundation beneath the L axis."
+  },
+  "一阶逻辑与量词": {
+    "def": "A first-order language contains variables, function and relation symbols, connectives and the quantifiers ∀ ∃; terms are generated from variables and function symbols, and formulas from atomic formulas r(t₁,…,tₙ) via connectives and quantifiers. Semantics is given by a structure 𝔄 together with an assignment s: ∀x φ is true if and only if for every a ∈ A, φ is true under s(x↦a).",
+    "key": "Soundness theorem: if Γ ⊢ φ then Γ ⊨ φ — a formal proof never derives a false conclusion from true premises.",
+    "why": "Quantifiers are the first leap in writing things down: only with ∀∃ can one even speak of 'for all n'."
+  },
+  "完备性与紧致性定理": {
+    "def": "Completeness theorem: for any first-order theory Γ and formula φ, Γ ⊢ φ if and only if Γ ⊨ φ; equivalently, every consistent theory has a model. The compactness theorem is a corollary: if every finite subset of Γ has a model, then Γ has a model.",
+    "key": "Compactness theorem: a first-order theory has a model if and only if each of its finite subsets has a model, so 'finite domain' cannot be axiomatized by a set of first-order sentences.",
+    "why": "Compactness says that what can be written down finitely cannot pin down the infinite — the linguistic version of the same ceiling on nesting depth D."
+  },
+  "哥德尔不完备定理": {
+    "def": "Let T be a first-order theory that is recursively axiomatizable, consistent, and able to represent Robinson arithmetic Q; then there is a sentence G with T ⊬ G and T ⊬ ¬G. Furthermore, T cannot prove the sentence Con(T) that expresses its own consistency.",
+    "key": "First incompleteness theorem: any recursively axiomatizable, consistent theory that interprets Q contains a sentence that is neither provable nor refutable; second: Con(T) is unprovable in T.",
+    "why": "It says more expressive power means lost completeness, the opposite direction from forgetting, which is why the edge is orange."
+  },
+  "可判定性与判定问题": {
+    "def": "A theory T is decidable if there is a Turing machine that decides φ ∈ T in finitely many steps for every sentence φ; if it halts and accepts when φ ∈ T and otherwise never halts, T is called semi-decidable (recursively enumerable). The decision problem is the question of the decidability of a theory.",
+    "key": "Church–Turing theorem: the set of valid formulas of first-order logic is recursively enumerable but undecidable, so Hilbert's Entscheidungsproblem has no solution.",
+    "why": "Undecidable means no further layer of nesting can write it out — the ceiling of the D axis."
+  },
+  "Curry–Howard 对应": {
+    "def": "In intuitionistic natural deduction, propositions correspond to types and proofs to terms: a proof of A → B is a function from a proof of A to a proof of B (λ abstraction), A ∧ B corresponds to a product type, A ∨ B to a sum type; simplification of a proof is β reduction of the term.",
+    "key": "Curry–Howard isomorphism: proofs of natural deduction correspond one-to-one with terms of the simply typed λ calculus, and β reduction corresponds to proof simplification, so type checking is proof checking.",
+    "why": "Proof and program are two sides of one thing — not a demotion, an equivalence."
+  },
+  "图灵机": {
+    "def": "A Turing machine consists of a finite state set Q, a tape alphabet Γ (containing a blank symbol), a transition function δ: Q×Γ ⇀ Q×Γ×{L,R} and an initial state q₀; the tape is infinite at both ends, and at each step the head rewrites one cell and moves left or right. If it halts on every input, the partial function f: Σ* ⇀ Σ* it computes is called a computable function.",
+    "key": "Universal Turing machines exist: one machine can simulate any Turing machine — the theorem form of 'programs are data'.",
+    "why": "None of the eight tables has an axis for algorithms: whether a problem can be computed, and in how many steps, is a further dimension."
+  },
+  "停机问题": {
+    "def": "The halting problem asks: given the encoding ⟨M⟩ of a Turing machine M and an input w, does M halt on w? The set K = {⟨M,w⟩ : M halts on w} is recursively enumerable but not recursive; the diagonal argument shows that no Turing machine decides halting correctly for all inputs.",
+    "key": "The halting problem is undecidable: K is r.e. but not recursive (Turing 1936).",
+    "why": "Encode the program and apply it to itself: only by feeding a program to itself as data does the assumed universal decider contradict itself."
+  },
+  "多一归约": {
+    "def": "Let A, B ⊆ Σ*. If there is a computable f with w∈A ⇔ f(w)∈B for all w, then A is many-one reducible to B, written A ≤m B. B decidable implies A decidable, so undecidability passes backwards; B is C-complete if B∈C and every A∈C satisfies A ≤m B.",
+    "key": "If A ≤m B and B is decidable, then A is decidable; completeness compresses the difficulty of a whole class onto a single instance.",
+    "why": "A ≤ₘ B means that solving B solves A, the same move as descending from a field to a ring."
+  },
+  "P 与 NP": {
+    "def": "P is the class decidable in polynomial time by a deterministic Turing machine, P = ∪ₖ DTIME(nᵏ). NP is the class with polynomial verifiers: L∈NP if and only if there are a polynomial p and a polynomial-time relation V with x∈L ⇔ ∃y(|y|≤p(|x|) ∧ V(x,y)=1). P ⊆ NP.",
+    "key": "Whether P equals NP remains open; any NP-complete problem falling into P implies P = NP.",
+    "why": "P ≠ NP asks how much cheaper verification is than construction, purely a question on the resource axis."
+  },
+  "NP 完全性": {
+    "def": "B is NP-complete if B∈NP and every A∈NP reduces to B in polynomial many-one time (A ≤p B). Cook–Levin theorem: the Boolean formula satisfiability problem SAT is NP-complete — the accepting path of a nondeterministic Turing machine can be encoded as a Boolean formula whose satisfiability is equivalent to its existence.",
+    "key": "SAT is NP-complete: every NP problem reduces to SAT in polynomial time (Cook 1971, Levin 1973).",
+    "why": "SAT is the peak of this layer: every NP problem reduces to it — the difficulty version of Table 8's forgetting."
+  },
+  "复杂度层级与空间": {
+    "def": "DSPACE(s) and NSPACE(s) are the language classes with space bound O(s(n)); PSPACE = ∪ₖ DSPACE(nᵏ), EXP = ∪ₖ DTIME(2^{nᵏ}). P ⊆ NP ⊆ PSPACE ⊆ EXP; space can be reused, time cannot.",
+    "key": "P ⊆ NP ⊆ PSPACE ⊆ EXP, and NPSPACE = PSPACE (Savitch's theorem).",
+    "why": "P ⊆ NP ⊆ PSPACE ⊆ EXP is a new hierarchy chain, orthogonal to L×D."
+  },
+  "自相似与迭代函数系统（IFS）": {
+    "def": "A finite set of contractions f₁,…,f_m on a compact metric space X (contraction ratios c_i∈(0,1)) is an iterated function system. The Hutchinson operator F(E)=⋃f_i(E) is a contraction on the family of nonempty compact sets, so there is a unique compact set K with K=⋃f_i(K), called the attractor. If the f_i are similarity maps, K is self-similar: built from finitely many copies similar to itself.",
+    "key": "If the open set condition holds, the dimension s of the attractor is uniquely determined by Σc_i^s=1, and then dim_H K=dim_B K=s.",
+    "why": "Infinite iteration is exactly degree without a cap — the d axis of Table 1 run to its end."
+  },
+  "Hausdorff 维数与盒计数维数": {
+    "def": "Hausdorff measure is defined by countable covers of diameter at most δ: take the infimum of Σ|U_i|^s, then let δ→0. The unique critical value at which this is infinite for smaller s and zero for larger s is the dimension, dim_H E=inf{s: H^s(E)=0}. Box dimension instead counts the nonempty boxes N(δ) of a grid of side δ: dim_B E=lim log N(δ)/log(1/δ).",
+    "key": "Always dim_H E ≤ dim_B E, while the reverse generally fails; dim_H is countably stable, dim_H(⋃E_i)=sup dim_H E_i, whereas box dimension lacks this property.",
+    "why": "The columns of Table 1 are the number of unknowns n, and fractal dimension is a non-integer dimension — an out-of-range value on the same axis."
+  },
+  "Koch 曲线与 Cantor 集": {
+    "def": "The Cantor set is obtained by repeatedly deleting the middle third of each interval of [0,1]; it is exactly the set of numbers whose ternary expansion uses only 0 and 2. The Koch curve is obtained by repeatedly replacing a segment with a four-segment polyline of length 1/3 each; the total length is multiplied by 4/3 at every step, and the limiting curve has infinite length yet encloses finite area. Both are strictly self-similar, with non-integer Hausdorff dimension, unlike their topological dimensions 0 and 1.",
+    "key": "dim_H(Cantor set)=log2/log3≈0.6309 and dim_H(Koch curve)=log4/log3≈1.2619, both non-integer.",
+    "why": "The ratio of length scale to copy number gives a non-integer dimension — two concrete examples of the boundary in Table 1."
+  },
+  "Logistic 映射与倍周期分岔": {
+    "def": "The logistic map x_{n+1}=r x_n(1−x_n) maps [0,1] into itself. The stability of the fixed point 0 is decided by f′(0)=r, which loses stability as r passes 1; the nonzero fixed point 1−1/r loses stability at r=3, giving birth to a period-2 orbit; as r grows further, periods 4, 8, 16… appear in turn, the bifurcation points r_n accumulate at r_∞≈3.5699456, beyond which lies the chaotic region interleaved with periodic windows.",
+    "key": "The ratio of successive bifurcation intervals (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609… (Feigenbaum constant), independent of the specific map.",
+    "why": "A single quadratic map iterated repeatedly produces bifurcations — the iteration count is the new independent variable."
+  },
+  "混沌的定义（对初值敏感依赖）": {
+    "def": "In Devaney's sense a map f on a metric space is chaotic if: (1) sensitive dependence — there is δ>0 such that for any x and any ε>0 there is y with |x−y|<ε and some n>0 with |fⁿ(x)−fⁿ(y)|>δ; (2) topological transitivity; (3) dense periodic points. Sensitive dependence says nearby orbits eventually separate; it means neither that all orbits diverge nor that anything is random.",
+    "key": "Banks et al. (1992) proved that topological transitivity together with dense periodic points already implies sensitive dependence, so condition (1) is redundant in Devaney's definition.",
+    "why": "Sensitive dependence on initial conditions: the precision needed for prediction grows exponentially with the number of steps, still a resource question."
+  },
+  "奇怪吸引子与 Lyapunov 指数": {
+    "def": "An attractor is an invariant compact set A to which all orbits in a neighbourhood converge; if A has fractal (non-integer Hausdorff dimension) structure and the orbits on it are chaotic, it is called a strange attractor. The Lyapunov exponent measures the average exponential separation rate of nearby orbits; for a one-dimensional map λ=lim_{n→∞}(1/n)Σ_{i=0}^{n−1}ln|f′(x_i)|, and λ>0 means exponential separation.",
+    "key": "The Lorenz system at σ=10, ρ=28, β=8/3 has λ₁≈0.906>0 and Kaplan–Yorke dimension D_KY=2+λ₁/|λ₃|≈2.06.",
+    "why": "A positive Lyapunov exponent means the error is amplified at every step — quantifying sensitivity as a single number."
+  },
+  "复形与链群": {
+    "def": "A chain complex is a sequence of Abelian groups Cₙ with homomorphisms ∂ₙ: Cₙ → Cₙ₋₁ satisfying ∂² = 0; the Cₙ are chain groups and ∂ is the boundary operator. Hence Im ∂ₙ₊₁ ⊆ Ker ∂ₙ, giving homology groups Hₙ = Ker ∂ₙ / Im ∂ₙ₊₁, which measure which cycles are not boundaries.",
+    "key": "A short exact sequence 0 → A → B → C → 0 induces a long exact sequence … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → … (the zig-zag lemma).",
+    "why": "Table 3 is about the local failing to assemble into the global, and chain groups are exactly how assembling is written in algebra."
+  },
+  "单纯同调与奇异同调": {
+    "def": "Simplicial homology takes the n-dimensional integral chain groups of a simplicial complex, generated by oriented simplices, with ∂ the alternating sum of faces; singular homology takes the free Abelian group generated by all singular n-simplices (Δⁿ → X) in X. For a simplicial complex the two agree: Hₙ^Δ(K) ≅ Hₙ^{sing}(|K|).",
+    "key": "Homology is a homotopy invariant: if f ≃ g: X → Y then f∗ = g∗: Hₙ(X) → Hₙ(Y), so homotopy equivalent spaces have isomorphic homology.",
+    "why": "Homology is a homotopy invariant — the global topological C axis of Table 3, restated in algebraic language."
+  },
+  "上同调与 cup product": {
+    "def": "Cochain groups Cⁿ(X; G) = Hom(Cₙ(X), G), the coboundary δ is the dual of ∂, and Hⁿ = Ker δ / Im δ. Cohomology carries an extra multiplication: the cup product ⌣: Hᵖ ⊗ H^q → H^{p+q}, which makes H*(X; R) a graded ring rather than only a graded group.",
+    "key": "The cup product is graded commutative: α ⌣ β = (−1)^{pq} β ⌣ α (coefficients in a commutative ring), so H*(X; R) is a graded commutative ring.",
+    "why": "Cohomology dualizes homology and adds a multiplicative structure: local information can be multiplied."
+  },
+  "层与茎": {
+    "def": "A sheaf F assigns to each open set U a group of sections F(U) together with restriction maps, satisfying locality (equal on a cover implies equal globally) and gluing (compatible local sections glue uniquely into a global one). The stalk F_x is the direct limit of the section groups of the neighbourhoods of x along the restriction maps, recording the information of arbitrarily small neighbourhoods.",
+    "key": "A morphism of sheaves is an isomorphism if and only if it induces an isomorphism on every stalk — sheaf information can be checked point by point.",
+    "why": "A sheaf is the formalization of attaching a local model to each point, which is precisely the row definition of Table 3."
+  },
+  "Čech 上同调与层上同调": {
+    "def": "For an open cover 𝒰 = {Uᵢ}, the Čech p-cochains are Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ}), the differential is the alternating sum, and taking the direct limit over covers gives Ȟᵖ(X, F). Sheaf cohomology Hᵖ(X, F) is defined via injective resolutions as the right derived functors of F.",
+    "key": "Leray's theorem: if every finite intersection of sets in the cover 𝒰 is F-acyclic, then Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F).",
+    "why": "It computes the global from overlaps between local pieces — the most direct form of local to global."
+  },
+  "同调与「局部—整体」原则": {
+    "def": "Cut the space into computable small pieces; local data on the pieces is recorded by chain groups, the overlaps between pieces by chain groups on intersections, and the boundary operator strings them into a complex; the global invariant is the homology of that complex. Homology therefore does not count holes but measures precisely the obstruction met when local data are glued into a global one.",
+    "key": "de Rham theorem: H^p_dR(M) ≅ Hᵖ(M; ℝ) — the closed forms computed in local coordinates give exactly the global topology.",
+    "why": "This principle is already the theme of Table 3, and homology gives it a computable answer."
+  }
+}

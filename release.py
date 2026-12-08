@@ -55,7 +55,18 @@ def main():
     zpath = ROOT.parent / f"math-map_v{ver}.zip"
     subprocess.run(["git", "-C", str(ROOT), "add", "-A"], check=True)
     subprocess.run(["git", "-C", str(ROOT), "commit", "-m", f"v{ver} {note}".strip()], check=False)
+    # 提交可能被 pre-commit 拦下（定义没同步时就会）。以前不看返回码，
+    # 结果把旧代码按新版本号传上了 Zenodo。这里必须确认工作区已清空。
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        raise SystemExit("提交没有成功，工作区还有改动：\n" + dirty +
+                         "\n先修好（多半是 sync_defs.py 报的定义分叉）再重跑，没有上传任何东西。")
     subprocess.run(["git", "-C", str(ROOT), "archive", "--format=zip", "-o", str(zpath), "HEAD"], check=True)
+    with zipfile.ZipFile(zpath) as z:
+        page = z.read("math-map.html").decode("utf-8", "ignore")
+    if f"v{ver}" not in page:
+        raise SystemExit(f"归档里的页面还是旧版本号，停止发布：{zpath.name}")
     print("打包", zpath.name, round(zpath.stat().st_size / 1048576, 2), "MB")
 
     # 4) Zenodo：建新版本
@@ -73,6 +84,14 @@ def main():
     req("PUT", f"{bucket}/math-map_v{ver}.zip", data=zpath.read_bytes(),
         ctype="application/octet-stream")
     print("上传完成", did)
+
+    # 单文件版也放上去：下载者不用装 Python 就能直接打开
+    single = ROOT.parent / f"数学地图_v{ver}.html"
+    if single.exists():
+        req("PUT", f"{bucket}/math-map_v{ver}.html", data=single.read_bytes(), ctype="text/html")
+        print("上传单文件版", round(single.stat().st_size / 1048576, 2), "MB")
+    else:
+        print("! 没有找到", single.name, "——只上传了源码包")
 
     # 5) 元数据 + 发布
     meta = rec["metadata"]

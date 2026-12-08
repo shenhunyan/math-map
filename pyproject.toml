@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.10"
-description = "A prerequisite map of mathematics: 24 course cells, 167 definitions, 8 tables."
+version = "1.11"
+description = "A prerequisite map of mathematics: 24 course cells, 191 definitions, 14 tables."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "AGPL-3.0-or-later" }
