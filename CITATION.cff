@@ -3,7 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "Math Map: a knowledge map from counting to the octonions"
 abstract: >-
   A single-file, dependency-free map of mathematics from primary school to
-  undergraduate level: 166 cells and 191 definitions, arranged by subject and
+  undergraduate level: 171 catalogue cells (166 drawn) and 191 definitions, arranged by subject and
   cut again by fourteen cross-tables - degree x variables, structure and its
   order, forgetting, resources, the four boundaries, where each open problem
   sits, methods by fidelity, and guesses by how they die. A companion fitting
@@ -12,7 +12,7 @@ type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.13"
+version: "1.14"
 date-released: "2026-12-08"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"

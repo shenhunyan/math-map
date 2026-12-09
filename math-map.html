@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>数学地图 · v1.13</title>
+<title>数学地图 · v1.14</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
 <script src="hist_en.js"></script>
@@ -426,13 +426,13 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    v1.13　·　<b>十九个视图 · 十四张表 · 191 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
+    v1.14　·　<b>十九个视图 · 十四张表 · 191 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
     课程序 / 结构序（次数×变元）／算子序 / 几何序 / 群论序 / 物理序／全表对照（<b>已画的格子可点开</b>）／数系（ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ⊂ℍ⊂𝕆⊂𝕊）／表 5 代数结构／表 2 运算层级／表 6 历史<br>
     元结构八张：<b>表 7 阶数</b> · 表 8 遗忘 · 表 9 判位 · 表 10 资源 · <b>表 11 四条边界</b> · 表 12 问题定位 · 表 13 方法 · 表 14 猜的表<br>
     <b>点开任意一格即可动它</b>：拖滑块改参数（不拖就自动演示）· 拖动平移 · 滚轮缩放 · 三维格拖动旋转（Shift 拖动平移）· 双击复位<br>
     每格另附一张「等价变形账本」——同一对象换写法，不算换知识点<br>
     <span style="color:#a89c84;font-size:12.5px">学段对照：小学 ≈ Grades 1–6　初中 ≈ Grades 7–9　高中 ≈ Grades 10–12　本科 ≈ Undergraduate　·　窄屏下表格可左右滑动</span>
-  </span><span class="en">v1.13　·　<b>nineteen views · fourteen tables · 191 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
+  </span><span class="en">v1.14　·　<b>nineteen views · fourteen tables · 191 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
     course order / structure (degree × variables) / operators / geometry / groups / physics / all tables / number systems / table 5 / table 2 / table 6<br>
     eight meta-tables: <b>7 order of structure</b> · 8 forgetting · 9 placement · 10 resources · <b>11 four boundaries</b> · 12 problem location · 13 methods · 14 guesses<br>
     <b>click any cell to open it</b>: drag the sliders, pan, zoom, rotate a 3D cell by dragging (hold Shift to pan), double-click to reset<br>
@@ -563,7 +563,7 @@
 <div class="c9"><div class="c9h"><span class="zh">图灵机</span><span class="en">Turing machine</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · resources and iteration</span></span></div>
 <div class="c9d"><span class="zh">图灵机由有限状态集 Q、带字母表 Γ（含空白符）、转移函数 δ: Q×Γ ⇀ Q×Γ×{L,R} 与初始状态 q₀ 组成；纸带两端无限，读写头每步改写一格并左右移动。对每个输入都停机时，它计算的部分函数 f: Σ* ⇀ Σ* 称可计算函数。</span><span class="en">A Turing machine consists of a finite state set Q, a tape alphabet Γ (containing a blank symbol), a transition function δ: Q×Γ ⇀ Q×Γ×{L,R} and an initial state q₀; the tape is infinite at both ends, and at each step the head rewrites one cell and moves left or right. If it halts on every input, the partial function f: Σ* ⇀ Σ* it computes is called a computable function.</span></div>
 <div class="c9k"><b><span class="zh">结论</span><span class="en">Result</span></b>　<span class="zh">存在通用图灵机：一台机器可模拟任何图灵机，这是「程序即数据」的定理形式。</span><span class="en">Universal Turing machines exist: one machine can simulate any Turing machine — the theorem form of &#x27;programs are data&#x27;.</span></div>
-<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">八表里没有「算法」这根轴：同一个问题，能不能算、要多少步，是另一维度</span><span class="en">None of the eight tables has an axis for algorithms: whether a problem can be computed, and in how many steps, is a further dimension.</span></div>
+<div class="c9w"><b><span class="zh">为什么放这儿</span><span class="en">Why here</span></b>　<span class="zh">此前的表里没有「算法」这根轴：同一个问题，能不能算、要多少步，是另一维度</span><span class="en">None of the earlier tables has an axis for algorithms: whether a problem can be computed, and in how many steps, is a further dimension.</span></div>
 <div class="c9s"><span class="zh">Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines（3.1–3.3，含 Church–Turing 论题）</span><span class="en">Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines (3.1–3.3, including the Church–Turing thesis)</span></div></div>
 <div class="c9"><div class="c9h"><span class="zh">复杂度层级与空间</span><span class="en">Complexity classes and space</span><span class="c9t" style="color:#b3541e"><span class="zh">新表 10 · 资源与迭代</span><span class="en">Table 10 · resources and iteration</span></span></div>
 <div class="c9d"><span class="zh">DSPACE(s)、NSPACE(s) 是空间界 O(s(n)) 的语言类；PSPACE = ∪ₖ DSPACE(nᵏ)，EXP = ∪ₖ DTIME(2^{nᵏ})。P ⊆ NP ⊆ PSPACE ⊆ EXP，空间可复用而时间不可。</span><span class="en">DSPACE(s) and NSPACE(s) are the language classes with space bound O(s(n)); PSPACE = ∪ₖ DSPACE(nᵏ), EXP = ∪ₖ DTIME(2^{nᵏ}). P ⊆ NP ⊆ PSPACE ⊆ EXP; space can be reused, time cannot.</span></div>
@@ -7295,7 +7295,7 @@ var _wrapSwitchT8 = window.MM_SWITCH;
 window.MM_SWITCH = function (l) { _wrapSwitchT8(l); try { buildT8(); buildT10(); } catch (e) {} };
 
 /* ================= 表 10 · 资源与迭代 =================
-   前九张表问"有什么""在第几层""怎么降"，都不问"算得出来吗、要多少步"。
+   此前的表问"有什么""在第几层""怎么降"，都不问"算得出来吗、要多少步"。
    这一张把同一个问题的三种资源代价排在一起：
      行：判定 / 复杂度 / 稳定性
      列：有限步 / 多项式 / 指数 / 无界 */
@@ -7324,7 +7324,7 @@ function buildT10() {
      + L('表 10 · 资源与迭代　同一个问题，算得出来吗、要多少步',
          'Table 10 · resources and iteration — can it be computed, and at what cost') + '</div>';
   h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:790px">'
-     + L('前九张表都在问「有什么」「在第几层」「怎么降」，没有一张问「算不算得出来」。这一张换第三根元轴：<b>资源</b>。行是三种代价，列是资源界。',
+     + L('此前的表都在问「有什么」「在第几层」「怎么降」，没有一张问「算不算得出来」。这一张换第三根元轴：<b>资源</b>。行是三种代价，列是资源界。',
          'The other tables ask what exists, at which order, and what gets forgotten. None asks whether it can be computed. This one takes the third axis: <b>resources</b> — three kinds of cost against four bounds.') + '<br>'
      + L('三行其实是同一个问题的三种问法：<b>能不能判定</b>（有无算法）、<b>要多快</b>（时间上界）、<b>迭代多久会失控</b>（误差增长率）。点击任意格可看定义。',
          'The three rows are one question asked three ways: is there an algorithm, how fast is it, and after how many iterations does the error run away. Click any cell for its definition.') + '</div>';
@@ -7397,7 +7397,7 @@ function buildT11() {
      + L2('表 11 · 四条边界　学生遇到的是哪一类「过不去」',
           'Table 11 · four boundaries — which kind of wall you have hit') + '</div>';
   h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px">'
-     + L2('前九张表说「有什么、在第几层、算得出来吗」。这一张说「哪里过不去」，以及<b>过不去的性质并不相同</b>：'
+     + L2('此前的表说「有什么、在第几层、算得出来吗」。这一张说「哪里过不去」，以及<b>过不去的性质并不相同</b>：'
           + '语言靠存储升级翻过去，逻辑靠编码与对角线，判定靠长度界，而结构那一条——过不去的地方可以被判定出来。<br>'
           + '这一列读法要小心：它给的是<b>一个可判定的判据</b>，不是「不存在边界」。',
           'The other tables say what exists, at which order, and whether it can be computed. This one says where the wall is — and that the walls differ in kind: language is climbed with storage, logic with encoding and the diagonal, decidability with a length bound, and for structures the wall itself can be decided.<br>Read the fourth column carefully: it gives <b>a decidable criterion</b>, not the absence of a boundary.')

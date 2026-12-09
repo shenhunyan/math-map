@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.13"
+version = "1.14"
 description = "A prerequisite map of mathematics: 24 course cells, 191 definitions, 14 tables."
 readme = "README.md"
 requires-python = ">=3.9"

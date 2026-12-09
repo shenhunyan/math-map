@@ -4,8 +4,8 @@
 
 by shenhunyan（神魂魇）
 
-**A prerequisite graph of mathematics — 24 course cells, 124 knowledge points, 166 catalogue entries.**
-Each cell carries a textbook-level definition and a citation to the exact chapter; 146 of the 166 open into a visual you can drag.
+**A prerequisite graph of mathematics — 24 course cells, 124 knowledge points, 171 catalogue cells.**
+Each cell carries a textbook-level definition and a citation to the exact chapter; 166 of the 171 open into a visual you can drag.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24246636.svg)](https://doi.org/10.5281/zenodo.24246636)
 
@@ -13,7 +13,7 @@ Each cell carries a textbook-level definition and a citation to the exact chapte
 
 [**Open it →**](https://shenhunyan.github.io/math-map/) · [中文说明](#中文)
 
-[![The map — 166 cells, four stages, six strands](assets/map.png)](https://shenhunyan.github.io/math-map/math-map.html)
+[![The map — 171 cells, four stages, six strands](assets/map.png)](https://shenhunyan.github.io/math-map/math-map.html)
 
 </div>
 
@@ -33,20 +33,20 @@ When a student fails at conic sections, the problem is almost never conic sectio
 | Structure | Grade × subject | Alphabetical | One topic at a time | **Prerequisite DAG** |
 | Answers "what next?" | By grade | No | No | **By dependency** |
 | Depth | Video | Article | Intuition | **Definition + citation + interactive** |
-| Can you see the whole? | No | No | No | **Yes — 166 cells in one view** |
+| Can you see the whole? | No | No | No | **Yes — 171 cells in one view** |
 
 ## What's inside
 
 | Module | What it does | Count |
 |---|---|---|
-| **[Math Map](math-map.html)** | The whole territory. Nineteen tabs — course order, structure (degree × variables), operators, geometry (C×M), groups, physics, matrices, number systems, the variation catalogue, and eleven tables running from degree × variables to guesses and how they die. Every cell opens into a draggable visual. | 24 cells · 124 points · 166 entries |
+| **[Math Map](math-map.html)** | The whole territory. Nineteen views — eight map views (course order, structure, operators, geometry, groups, physics, all tables, number systems) and eleven table views covering fourteen tables, from degree × variables to guesses and how they die. Every drawn cell opens into a draggable visual. | 24 cells · 124 points · 171 grid cells |
 | **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 192 seed forms → 1814 concrete variants, plus 66 operator chains and 51 named error patterns. | 1814 variants |
 | **[Fitting Lab](fitting-lab.html)** | Draw a curve by hand; get back every mathematical language that can describe it — conic, polar, Bézier, NURBS, Fourier, Chebyshev, spline, RBF, symbolic regression — ranked by parsimony, not just fit. | 35 families |
 | **[Diagnose](diagnose.html)** | 12 questions to locate which cell you're actually stuck in. Uses knowledge-space theory: if you can do B and B requires A, then you can do A. Two inference rules collapse 2²⁴ possibilities into a handful of questions. | 124 items · 12 questions |
 
 Everything is a **single HTML file, zero dependencies, works offline**. No build step, no CDN, no tracking, no server.
 
-**Language.** The site is bilingual: Chinese and English, switched from any page, with the choice remembered. Definitions, table text, panel labels, the legend and canvas annotations all follow the switch. The fourteen tables are fully English; in the older matrix views (structure, geometry, groups, matrices, number systems, variations) a minority of cell labels and explanatory paragraphs are still Chinese-only — 155 strings at the last count, listed and being worked through. The English edition is translated against Stewart, Strang, Axler, Rudin and Durrett, not against a translated glossary, because half the terms in a Chinese maths curriculum do not survive a literal translation.
+**Language.** The site is bilingual: Chinese and English, switched from any page, with the choice remembered. Definitions, table text, panel labels, the legend and canvas annotations all follow the switch. All nineteen views are fully English — a headless scan of every view finds no Chinese left in English mode. The English edition is translated against Stewart, Strang, Axler, Rudin and Durrett, not against a translated glossary, because half the terms in a Chinese maths curriculum do not survive a literal translation.
 
 ![Fitting Lab — one curve in, every family of equations that can describe it out, ranked by error × parsimony](assets/fitting.png)
 
@@ -60,20 +60,21 @@ Number theory is deliberately absent as a matrix. Class groups, Galois groups, �
 
 ## Roadmap
 
+- **v1.13** — every number on the page measured rather than remembered: nineteen views, fourteen tables, 191 definitions, 171 cells of which 166 are drawn
+- **v1.12** — the last 155 Chinese strings cleared out of English mode; all nineteen views switch cleanly. Two mechanism bugs: the localiser skipped inline `<i>/<b>` blocks, and CSS `::before` labels never pass through the DOM at all
+- **v1.11** — four more tables: the four boundaries, where each open problem sits against them, methods sorted by fidelity, and guesses sorted by how they die. Table 9 went fully bilingual, down to its source lines
+- **v1.10** — a seventh table: the order of structure. Every cell so far is a first-order object, and this table makes that visible — 165 of 167 cells sit in column one, two are named after maps, none reach the third order
+- **v1.9** — English edition completed across all four tools: 4,500 strings on the variations page, 96 in the fitting lab, and the diagnostic page turned out to need two. Three layout defects fixed: sentences that came out half translated, English grid columns spilling on a phone, and a paragraph duplicated by a bad earlier wrap
+- **v1.8** — fitting engine: a cubic family, a conic that no longer collapses on arcs whose centroid lies on the curve, and five families that name their own axis (parabola, cubic, curvature), all ranked together; plus upper-division and graduate cells: differential geometry, algebraic topology, commutative algebra, representation theory, measure theory
+- **v1.7** — English edition: 24 cells, 124 knowledge points, 166 definitions, a 127-entry timeline, and a switch on every tool page
 - **v1.6** — a language switch on the landing page, Chinese by default; screenshots; a corrected DOI inside the archive
-- **v1.7** — English edition: 24 cells, 125 knowledge points, 166 definitions, a 127-entry timeline, and a switch on every tool page
-- **v1.11** — four more tables: the four boundaries, where each open problem sits against them, methods sorted by fidelity, and guesses sorted by how they die. Table 9 went fully bilingual, down to its source lines.
-- **v1.10** — a seventh table: the order of structure. Every cell so far is a first-order object, and this table makes that visible — 165 of 167 cells sit in column one, two are named after maps, none reach the third order.
-- **v1.9** — English edition completed across all four tools: 4,500 strings on the variations page, 96 in the fitting lab, and the diagnostic page turned out to need two. Three layout defects fixed: sentences that came out half translated, English grid columns spilling on a phone, and a paragraph duplicated by a bad earlier wrap.
-- **v1.8** — fitting engine: a cubic family, a conic that no longer collapses on arcs whose centroid lies on the curve, and five families that name their own axis (parabola, cubic, curvature), all ranked together
-- **v1.8** — upper-division and graduate cells: differential geometry, algebraic topology, commutative algebra, representation theory, measure theory
 - **Later** — an export path from the fitting lab to DXF and SVG, so a traced curve can go straight into CAD
 
 ## Contributing
 
 The highest-value contribution right now is **upper-division and graduate mathematics** — the map currently stops at undergraduate. Differential geometry, algebraic topology, commutative algebra, representation theory, measure theory are all thin or missing.
 
-You do not need to read 360KB of JavaScript to contribute. See **[CONTRIBUTING.md](CONTRIBUTING.md)** — adding a cell means editing one JSON object and writing one definition.
+You do not need to read 410,000 characters of JavaScript to contribute. See **[CONTRIBUTING.md](CONTRIBUTING.md)** — adding a cell means editing one JSON object and writing one definition.
 
 For anything else: open an issue. Corrections to prerequisite edges are especially welcome — that is where the real errors hide.
 
@@ -87,7 +88,7 @@ If you use this in teaching, research, or a syllabus, please cite the DOI.
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {v1.11},
+  version   = {v1.14},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -113,7 +114,7 @@ The point of the split: you should be free to *build with* this, but not free to
 
 **数学地图**：一张从数数到概型的数学先修关系图。
 
-24 个课程格、124 个知识点、166 个目录条目，每一格都有教材级定义、章节出处，和一个可以拖着动的图。另有十四张交叉表：按对象、按结构阶数、按遗忘方向、按资源、按边界、按方法与猜法。
+24 个课程格、124 个知识点、171 个目录格（已画 166 格），每一格都有教材级定义、章节出处，和一个可以拖着动的图。另有十四张交叉表：按对象、按结构阶数、按遗忘方向、按资源、按边界、按方法与猜法。
 
 **为什么做这个**：现在的数学资源大多按年级、字母或主题排列，不写前置关系。学生卡住时，问题常常不在当前这一格，而在前面某一格。这张图把前置关系画出来。
 
@@ -121,7 +122,7 @@ The point of the split: you should be free to *build with* this, but not free to
 
 **全部是单文件 HTML，零依赖，离线可用。** 没有构建步骤、没有 CDN、没有追踪、没有服务器。
 
-**想一起做**：现在最缺的是本科高年级以上的内容——微分几何、代数拓扑、交换代数、表示论、测度论，要么很薄要么没有。加一格不需要读 36 万字符的代码，只要改一个 JSON 对象、写一段定义，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+**想一起做**：现在最缺的是本科高年级以上的内容——微分几何、代数拓扑、交换代数、表示论、测度论，要么很薄要么没有。加一格不需要读 41 万字符的代码，只要改一个 JSON 对象、写一段定义，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 **协议**：代码 AGPL-3.0-or-later，内容 CC BY-SA 4.0，数据 CC BY 4.0。你可以拿它去做产品，但改了之后作为网络服务提供，要把改动同样开源；不想承担这个义务，可以单独买商业授权。
 
@@ -149,8 +150,8 @@ Three scripts, in the order they are needed:
 
 ```bash
 python sync_defs.py          # data/defs.json → 页面内联（DEF6），幂等
-python build_single.py 1.11  # 生成 数学地图_v1.11.html
-python release.py 1.11 "改了什么"   # 打包 + 传 Zenodo + 发布
+python build_single.py 1.14  # 生成 数学地图_v1.14.html
+python release.py 1.14 "改了什么"   # 打包 + 传 Zenodo + 发布
 ```
 
 `sync_defs.py --check` 只报告两份定义是否分叉，不改文件。它已挂在 pre-commit 上：

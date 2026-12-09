@@ -56,7 +56,7 @@ translate one cell at a time, open a PR per batch.
 
 ## What is *not* wanted
 
-- **More cells for the sake of count.** 166 is enough to make the point. A padded cell is worse than an empty one.
+- **More cells for the sake of count.** 171 is enough to make the point. A padded cell is worse than an empty one.
 - **Speculative edges** ("these feel related"). Every edge must survive the question *can B be learned without A?*
 - **Reformatting PRs.** The files are hand-written single-file HTML on purpose. Running a formatter over them creates diffs nobody can review.
 
