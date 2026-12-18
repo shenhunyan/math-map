@@ -1,8 +1,8 @@
-/* 变式全集 · 闭包校验（三条性质 + 形态覆盖）
+/* 变式图谱 · 闭包校验（三条性质 + 形态覆盖）
    用法：node verify_closure.js        校验，退出码 0 表示全过
         node verify_closure.js --json  机器可读输出
    数据直接从 variations.html 的 <script> 里执行得到（OPS / SEEDS / CHAINS / ERRORS / NERRORS），
-   不依赖浏览器。改完页面数据后跑一遍即可；规则见 docs/变式全集_闭包校验与全集说明.md。 */
+   不依赖浏览器。改完页面数据后跑一遍即可；规则见 docs/变式图谱_闭包校验与全集说明.md。 */
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');

@@ -118,7 +118,7 @@ The point of the split: you should be free to *build with* this, but not free to
 
 **为什么做这个**：现在的数学资源大多按年级、字母或主题排列，不写前置关系。学生卡住时，问题常常不在当前这一格，而在前面某一格。这张图把前置关系画出来。
 
-**四个模块**：数学地图（全局结构）／变式全集（1998 个等价变形）／拟合实验室（一条曲线的 35 种写法）／诊断（12 题定位你卡在哪）。
+**四个模块**：数学地图（全局结构）／变式图谱（1998 个等价变形）／拟合实验室（一条曲线的 35 种写法）／诊断（12 题定位你卡在哪）。
 
 **全部是单文件 HTML，零依赖，离线可用。** 没有构建步骤、没有 CDN、没有追踪、没有服务器。
 
@@ -187,7 +187,7 @@ Three scripts, in the order they are needed:
 
 ```bash
 python sync_defs.py          # data/defs.json → 页面内联（DEF6），幂等
-node verify_closure.js       # 变式全集闭包校验：算子合法 / 链有落点 / 根唯一
+node verify_closure.js       # 变式图谱闭包校验：算子合法 / 链有落点 / 根唯一
 python build_single.py 1.14  # 生成 数学地图_v1.14.html
 python release.py 1.14 "改了什么"   # 打包 + 传 Zenodo + 发布
 ```

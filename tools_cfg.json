@@ -2,17 +2,23 @@
   "_note": "可独立打包的工具清单：文件名、依赖、单文件输出名、Release tag 前缀。打包脚本 scripts/pack_tool.py 读它。",
   "tools": {
     "variations": {
-      "title": "变式全集",
+      "title": "变式图谱",
       "page": "variations.html",
-      "deps": ["i18n.js", "mm_strings.js"],
-      "out": "变式全集_v1.15.html",
+      "deps": [
+        "i18n.js",
+        "mm_strings.js"
+      ],
+      "out": "变式图谱_v1.15.html",
       "verify": "verify_closure.js",
       "tag_prefix": "variations"
     },
     "fitting-lab": {
       "title": "拟合实验室",
       "page": "fitting-lab.html",
-      "deps": ["i18n.js", "mm_strings.js"],
+      "deps": [
+        "i18n.js",
+        "mm_strings.js"
+      ],
       "out": "拟合实验室_v1.15.html",
       "tag_prefix": "fitting-lab"
     }

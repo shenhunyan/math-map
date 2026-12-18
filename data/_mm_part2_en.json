@@ -222,7 +222,7 @@
  "变分导数 δF/δy": "Variational derivative δF/δy",
  "变分法求泛函 S[y] = ∫L(x, y, y′)dx 的极值，必要条件 δS = 0 给出 Euler–Lagrange 方程 ∂L/∂y − d/dx(∂L/∂y′) = 0。路径积分把 e^{iS/ħ} 对所有路径求和。": "The calculus of variations seeks the extrema of the functional S[y] = ∫L(x, y, y′)dx; the necessary condition δS = 0 gives the Euler–Lagrange equation ∂L/∂y − d/dx(∂L/∂y′) = 0. The path integral sums e^{iS/ħ} over all paths.",
  "变异视图 · 按六个算子分类": "Variations · by six operators",
- "变式全集": "Variations",
+ "变式图谱": "Variations",
  "叠的模空间：粗空间上每点挂一个群": "Moduli space of a stack: every point of the coarse space carries a group",
  "叠的粗化": "Coarsening of a stack",
  "古埃及": "Ancient Egypt",
