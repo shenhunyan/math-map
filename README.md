@@ -88,7 +88,7 @@ If you use this in teaching, research, or a syllabus, please cite the DOI.
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {v1.14},
+  version   = {v1.16},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -153,11 +153,11 @@ Three ways, all offline after download:
 git clone https://github.com/shenhunyan/math-map.git && cd math-map
 
 # 2) download the release bundle (source + single-file build, no git needed)
-#    https://github.com/shenhunyan/math-map/releases/latest  → math-map_v1.15_*.zip
+#    https://github.com/shenhunyan/math-map/releases/latest  → math-map_v1.16_*.zip
 #    unzip → open index.html
 
 # 3) single file only — one HTML, zero dependencies, works from a USB stick
-python build_single.py 1.15      # writes 数学地图_v1.15.html next to the repo
+python build_single.py 1.16      # writes 数学地图_v1.16.html next to the repo
 ```
 
 Every page is static: open the `.html` files directly in a browser, or serve the folder with
@@ -169,13 +169,13 @@ Every page is static: open the `.html` files directly in a browser, or serve the
 `i18n.js` and `mm_strings.js`, and nothing else from this repository.
 
 ```bash
-python pack_tool.py variations 1.15    # → variations_v1.15.zip     (0.5 MB, 5 files)
-python pack_tool.py fitting-lab 1.15   # → fitting-lab_v1.15.zip    (0.4 MB, 4 files)
+python pack_tool.py variations 1.16    # → variations_v1.16.zip     (0.5 MB, 5 files)
+python pack_tool.py fitting-lab 1.16   # → fitting-lab_v1.16.zip    (0.4 MB, 4 files)
 ```
 
 Each zip unzips flat: the page, its two dependencies, a per-tool `README.md`, and (for
 Variations) `verify_closure.js`. The same archives are on the releases:
-`variations-v1.15` and `fitting-lab-v1.15`. The tool list lives in `tools_cfg.json` — add an
+`variations-v1.16` and `fitting-lab-v1.16`. The tool list lives in `tools_cfg.json` — add an
 entry there and `pack_tool.py` picks it up, which is also the starting point if a tool is ever
 split into its own repository.
 

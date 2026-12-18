@@ -8,7 +8,7 @@
         "i18n.js",
         "mm_strings.js"
       ],
-      "out": "变式图谱_v1.15.html",
+      "out": "变式图谱_v1.16.html",
       "verify": "verify_closure.js",
       "tag_prefix": "variations"
     },
@@ -19,7 +19,7 @@
         "i18n.js",
         "mm_strings.js"
       ],
-      "out": "拟合实验室_v1.15.html",
+      "out": "拟合实验室_v1.16.html",
       "tag_prefix": "fitting-lab"
     }
   }

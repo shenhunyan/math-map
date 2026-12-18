@@ -33,6 +33,17 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 
 ## 版本
 
+### v1.16 · 2026-12-19 变式图谱 + 字体 + 打包
+- **改名**：变式全集 → **变式图谱**（页面 title / h1 / 导航 / 入口卡片 / README / tools_cfg / docs / 字典键；英文名仍 Variations）
+- **数学字体**：六页公式与符号元素改用数学衬线栈 `"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif`；正文与画布文字（math-map `txt()`、fitting-lab 6 处 ctx.font、curves）同步前置数学字体
+- **非算子症状 50 → 81**（+31）：三角函数与解三角形 7 · 排列组合与二项式定理 8 · 立体几何 6 · 解析几何 6 · 概率与统计 4；页面第四节与 index 卡片口径同步「82 算子错法 + 81 非算子症状」
+- **新增 `verify_closure.js`**：Node 版闭包校验（算子合法 / 链有落点 / 根唯一 + 13 算子覆盖）
+- **新增 `pack_tool.py` + `tools_cfg.json`**：按工具切包（variations / fitting-lab），生成 `<tool>_v<ver>.zip`
+- 修复：variations 旧链接指向不存在的 `数学地图_v0.5.html`；`math-map.html` 标题 v1.15 → v1.14 与页眉统一
+- README 增「Get a copy to run or package」与「Single-tool bundles」两段
+- 新增 `docs/会话开题_变式图谱.md` / `docs/会话开题_数学地图.md`（会话分工）
+- 数字：母式 209 · 形态 1998 · 算子 13 · 链 66（两步 32）· 错法 82 + 81 · 学段 小学18 初中21 高中121 本科49
+
 ### v1.15 · 2026-12-18 竖屏适配
 
 > 归档说明：2026-12-18 Zenodo 大文件上传故障（>1.24MB 返回 500），源码包拆为 3 个 part，合并方法见 README_v1.15.txt
