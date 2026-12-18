@@ -205,21 +205,7 @@
     .ops{grid-template-columns:1fr 1fr}
   }
 
-  /* 闭包校验面板 */
-  .cc-t{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 4px}
-  .cc-t th{text-align:left;font-size:11px;color:var(--muted);font-weight:500;padding:5px 8px;border-bottom:1px solid var(--line)}
-  .cc-t td{padding:6px 8px;border-bottom:1px solid #f0ece2;vertical-align:top;line-height:1.6}
-  .cc-ok{color:#3f6b4a;font-weight:600;font-size:11px}
-  .cc-no{color:#a44a3a;font-weight:600;font-size:11px}
-  .cc-sub{font-size:11.5px;color:var(--muted);margin:12px 0 6px}
-  .cc-cov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px}
-  .cc-row{display:grid;grid-template-columns:88px 1fr 30px;align-items:center;gap:8px;font-size:11px;padding:2px 0}
-  .cc-k{color:#4a453a;text-align:right;white-space:nowrap}
-  .cc-bar{display:block;height:7px;background:#f1ede2;border-radius:4px;overflow:hidden}
-  .cc-bar i{display:block;height:100%;background:#b3541e;border-radius:4px}
-  .cc-n{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#6a6155;text-align:right}
-  .cc-foot{font-size:11px;color:#8a7f68;margin-top:10px;letter-spacing:.01em}
-  @media (max-width:700px){.cc-cov{grid-template-columns:1fr}}
+  
 </style>
 
 <style>
@@ -241,9 +227,7 @@
     <a href="#sec2">二 · 209 母式</a>
     <a href="#sec3">三 · 66 链路</a>
     <a href="#sec4">四 · 错法表</a>
-    <a href="#sec5">五 · 边界</a>
-    <a href="#sec5b">五之二 · 校验</a>
-    <a href="#sec6">六 · 代价</a>
+    <a href="#sec6">五 · 代价</a>
   </nav>
   <h1><span class="zh">变式全集 · 一个式子的所有形态</span><span class="en">Variations · every form one expression can take</span></h1>
   <p class="sub"><span class="zh">
@@ -348,47 +332,7 @@
   </div>
   <div id="errs"></div>
 
-  <h2 id="sec5">五 · 为什么这不叫「全集」</h2>
-  <div class="box">
-    <b>严格意义上的全集不存在。</b>一个式子能写成什么样，取决于你允许用哪些操作——数学上没有「所有写法」这个东西。<br><br>
-    但<b>有界的东西存在</b>：如果你固定住算子集合（这 13 个），那么任何一个母式的形态集合是<b>有限的</b>，
-    而且可以由母式<b>机械地生成</b>。<br><br>
-    而且这个空间的形状是<b>图</b>，不是链，也不是树：<br>
-    <b>有环</b>——互逆算子对（展开↔因式分解、配方↔展开、取对数↔取指数、平方↔开方），走到那里会绕回来；<br>
-    <b>有分叉</b>——一对多算子（开方出 ±、解出出多支、绝对值出两支），一条变两条；<br>
-    <b>有真有假的边</b>——有些组合接得上但不前进（就是最后那 6 条循环链）。<br><br>
-    把环折叠、把分叉分别展开、把假边剔掉，剩下的<b>骨架</b>才能被逐条列尽——那就是第三节的 66 条。<br>
-    <b>所以「找闭包」是可行的，但它的形态是「可约简的有限图」，不是一条链。</b><br><br>
-    在这个意义上，「补全集」这个任务，正确的说法是：<br>
-    <span class="k">把算子表锁死，把母式清单铺满，然后逐个算它的闭包。</span><br><br>
-    于是「全集」变成了三件可完成的事：<br>
-    ① <b>算子表</b>——这一页就是，13 个。再加一个就会和已有的重复，或者它不再是等价变形（比如「放缩」会改变解集，所以它属于不等式的证明，不属于形态生成）。<br>
-    ② <b>母式清单</b>——中学大约 300–500 个公式与结论（圆锥曲线 146 条、高中公式 289 个，都是公开可查的量级），
-    每一个母式平均 6–10 个形态 → <b>约 3,000 个形态</b>。<br>
-    ③ <b>竞赛题型</b>——竞赛题之所以难，恰恰因为它的变形链更长：一道题要连走 3–5 个算子。
-    所以题型不需要单独的「形态库」，它需要的是一条<b>算子路径</b>。<br><br>
-    <b>这一页是第 ① 件和第 ③ 件的一部分，加上第 ② 件的 209/400。</b>剩下的 191 个母式是纯体力量，不是智力问题。
-  </div>
-
-  
-  <h2 id="sec5b"><span class="zh">五之二 · 闭包校验</span><span class="en">V · b — closure check</span><span class="dim"><span class="zh">这一页自己证明自己的三条性质</span><span class="en">the page proves its own three properties</span></span></h2>
-  <div class="box" id="ccbox">
-    <span class="zh"><b>任何「参考一下」都不可靠——下面这些数字全部在页面加载时由上面的数据现算，没有人工填写。</b><br>
-    三条性质如果同时成立，这个「形态闭包」才配叫闭包：
-    <b>① 算子合法</b>（每条形态标出的算子都在 13 个里）、
-    <b>② 链有落点</b>（每条两步链都能在某个母式的形态里找到同一个算子序列）、
-    <b>③ 根唯一</b>（每个母式恰好一个「母式本身」形态 o=[]）。<br>
-    下面是逐条核对的结果——它们是算出来的，不是写的。</span>
-    <span class="en"><b>Nothing here is taken on trust — every number below is computed at load time from the data above, none of it typed in.</b><br>
-    A "form closure" earns the name only when all three properties hold:
-    <b>① legal operators</b> (every operator tagged on a form is one of the 13),
-    <b>② chains have a home</b> (every two-step chain's operator sequence occurs as some form's o sequence),
-    <b>③ unique root</b> (each seed has exactly one o=[] form).<br>
-    Below is the item-by-item result — computed, not written.</span>
-    <div id="cc"></div>
-  </div>
-
-<h2 id="sec6">六 · 那个「代价」，在这里显出来了</h2>
+  <h2 id="sec6">五 · 那个「代价」，在这里显出来了</h2>
   <div class="box">
     你在《数学地图》第 8 节写的命题是：<b>每一次结构性扩张，都要付出一个具体性质的丧失。</b><br>
     在等价变形这一层，代价的形式是<b>直观性的丧失</b>，而且它是可以逐条标出来的：<br><br>
@@ -2512,7 +2456,16 @@ const DG = {
     ['答案和标准答案对不上', 'diff'],
     ['过程走不下去，卡在某一步', 'stuck'],
     ['答案对，但被扣了步骤分', 'partial'],
-    ['想系统自查一遍', 'T:__all']
+    ['想系统自查一遍', 'T:__all'],
+    ['不是做错，是这一类没搞懂（归纳法 / 命题概念 / 几何题…）', 'other']
+  ] },
+
+  other: { q: '哪一类没搞懂？', a: [
+    ['数学归纳法不会用', 'T:__method'],
+    ['命题、充分必要这些概念没搞懂', 'T:__logic'],
+    ['几何题不知道从哪下手', 'T:__geo'],
+    ['数列题不会', 'T:__seq'],
+    ['概率统计题不会', 'T:__prob']
   ] },
 
   diff: { q: '和标准答案比，差在哪里？', a: [
@@ -2705,6 +2658,43 @@ function dgResult(key) {
     return;
   }
 
+  /* ---- 非算子类：方法 / 逻辑 / 几何 / 数列 / 概率统计 ---- */
+  if (key.indexOf('__') === 0) {
+    const INFO = {
+      __method: { t: '你不是算子用错了，是这一类「方法」还没搭起来', d: '数学归纳法、反证法、分析法、综合法、待定系数法、构造法 —— 这些不是 13 个算子里的，它们是「怎么证、怎么想」的方法。它们各在一个母式里展开，点开看形态：', dom: '证明与逻辑', names: ['数学归纳法','证明方法：反证法与分析法','待定系数法与构造法'] },
+      __logic: { t: '这不是算子，是「命题与逻辑」的基本概念', d: '充分必要、四种命题、量词、德摩根 —— 这些不是「式子变形」，是「命题之间什么关系、真不真」。', dom: '证明与逻辑', names: ['集合与逻辑','常用逻辑用语：命题、充分条件与量词'] },
+      __geo: { t: '几何题先分清是「平面几何」还是「解析几何/向量」', d: '平面几何靠定理（勾股、圆周角、切割线、梅涅劳斯…）；解析几何靠坐标（直线方程、点到直线距离、法向量…）。两边各有自己的母式：', dom: '几何定理', names: null },
+      __seq: { t: '数列：先看是哪一类数列，再选方法', d: '等差/等比 / 递推 / 求和（裂项、错位、分组） / 归纳 / 极限 —— 这些母式覆盖了数列的主要套路：', dom: '数列与级数', names: null },
+      __prob: { t: '概率统计：先分清是「概率」还是「统计」', d: '概率（条件概率、贝叶斯、分布列、期望方差、二项/正态）与统计（抽样、直方图、百分位、回归、独立性检验）是两套语汇。', dom: '概率与线性代数', names: null }
+    };
+    const inf = INFO[key];
+    if (inf) {
+      const t = document.createElement('div');
+      t.className = 'dgrt';
+      t.textContent = inf.t;
+      box.appendChild(t);
+      const p = document.createElement('div');
+      p.className = 'dgwhy';
+      p.textContent = inf.d;
+      box.appendChild(p);
+      const list = (inf.names || []).map(function (n) { return SEEDS.find(function (sd) { return sd.n === n; }); }).filter(Boolean);
+      const ls = list.length ? list : SEEDS.filter(function (sd) { return (sd.c.split(' · ')[1] || '') === inf.dom; });
+      const ul = document.createElement('ul');
+      ul.className = 'dgul';
+      ls.slice(0, 12).forEach(function (sd) {
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = sd.n;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode('　' + sd.seed.slice(0, 40) + '　（' + sd.forms.length + ' 个形态）'));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      diagEl.appendChild(box);
+      return;
+    }
+  }
+
   const o = opMap[key];
   const dk = DK[key] || ['', ''];
   const t = document.createElement('div');
@@ -2816,89 +2806,7 @@ function apply() {
 }
 
 
-/* ================= 闭包校验 =================
-   三条性质 + 覆盖明细，全部现算。没有外部依赖、没有模型判断。 */
-function buildClosureCheck() {
-  var host = document.getElementById('cc');
-  if (!host) return;
-  var EN = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
-  function T(zh, en) { return EN ? en : zh; }
-  var OPK = OPS.map(function (o) { return o.k; });
-  var setK = {}; OPK.forEach(function (k) { setK[k] = 1; });
 
-  /* 1 operator legality: every o ⊆ OPK */
-  var badOps = [];
-  SEEDS.forEach(function (s) {
-    (s.forms || []).forEach(function (f) {
-      (f.o || []).forEach(function (k) { if (!setK[k]) badOps.push(s.n + ':' + k); });
-    });
-  });
-
-  /* 2 chains have a home: every non-dead, non-named 2-step chain p occurs as some form's o sequence */
-  var combos = {};
-  SEEDS.forEach(function (s) {
-    (s.forms || []).forEach(function (f) {
-      if (f.o && f.o.length) combos[f.o.join('>')] = (combos[f.o.join('>')] || 0) + 1;
-    });
-  });
-  var twoStep = CHAINS.filter(function (c) { return !c.dead && !c.nm && (c.p || []).length === 2; });
-  var noHome = twoStep.filter(function (c) { return !combos[c.p.join('>')]; });
-
-  /* 3 unique root: each seed has exactly one o=[] form */
-  var rootBad = [];
-  SEEDS.forEach(function (s) {
-    var n = (s.forms || []).filter(function (f) { return (f.o || []).length === 0; }).length;
-    if (n !== 1) rootBad.push(s.n + '=' + n);
-  });
-
-  /* coverage: 13 ops × 209 seeds */
-  var cov = {};
-  SEEDS.forEach(function (s) {
-    var o = {};
-    (s.forms || []).forEach(function (f) { (f.o || []).forEach(function (k) { o[k] = 1; }); });
-    OPK.forEach(function (k) { if (o[k]) cov[k] = (cov[k] || 0) + 1; });
-  });
-
-  function ok(b) { return b ? '<span class="cc-ok">' + T('通过','PASS') + '</span>' : '<span class="cc-no">' + T('不通过','FAIL') + '</span>'; }
-  function esc(x) { return String(x).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
-
-  var html = '';
-  html += '<table class="cc-t"><thead><tr><th>' + T('性质','Property') + '</th><th>' + T('结果','Result') + '</th><th>' + T('说明','Detail') + '</th></tr></thead><tbody>';
-  html += '<tr><td>' + T('① 算子合法','① Legal operators') + '</td><td>' + ok(badOps.length === 0) + '</td><td>' +
-    (badOps.length ? T('出现 ' + badOps.length + ' 个未知算子：','' + badOps.length + ' unknown operators: ') + esc(badOps.slice(0, 6).join(EN ? ', ' : '、')) :
-      T('每条形态标出的算子都在 13 个之内（' + Object.keys(combos).length + ' 种算子组合）',
-        'Every operator tagged on a form is among the 13 (' + Object.keys(combos).length + ' operator combinations)')) + '</td></tr>';
-  html += '<tr><td>' + T('② 链有落点','② Chains have a home') + '</td><td>' + ok(noHome.length === 0) + '</td><td>' +
-    (noHome.length ? T(noHome.length + ' 条两步链找不到对应形态：', noHome.length + ' two-step chains with no home form: ') + esc(noHome.map(function (c) { return c.n; }).join(EN ? ', ' : '、').slice(0, 120)) :
-      T(twoStep.length + ' 条两步链的算子序列全部能在母式形态里找到',
-        'All ' + twoStep.length + ' two-step chains have their operator sequence in some seed forms')) + '</td></tr>';
-  html += '<tr><td>' + T('③ 根唯一','③ Unique root') + '</td><td>' + ok(rootBad.length === 0) + '</td><td>' +
-    (rootBad.length ? T(rootBad.length + ' 个母式的「母式本身」不是恰好一条：', rootBad.length + ' seeds without exactly one root form: ') + esc(rootBad.slice(0, 5).join(EN ? ', ' : '、')) :
-      T(SEEDS.length + ' 个母式都恰好有一个 o=[] 的根形态', 'All ' + SEEDS.length + " seeds have exactly one o=[] root form")) + '</td></tr>';
-  html += '</tbody></table>';
-
-  html += '<div class="cc-sub">' + T('算子覆盖 · 每个算子被多少母式用到（共 ' + SEEDS.length + '）', 'Operator coverage · how many seeds use each operator (of ' + SEEDS.length + ')') + '</div>';
-  html += '<div class="cc-cov">';
-  OPK.forEach(function (k) {
-    var n = cov[k] || 0, pct = Math.round(n / SEEDS.length * 100);
-    html += '<div class="cc-row"><span class="cc-k">' + esc(opMap[k].s) + '</span>' +
-      '<span class="cc-bar"><i style="width:' + pct + '%"></i></span>' +
-      '<span class="cc-n">' + n + '</span></div>';
-  });
-  html += '</div>';
-
-  var total = 0; SEEDS.forEach(function (s) { total += (s.forms || []).length; });
-  html += '<div class="cc-foot">' + T('形态总数 <b>' + total + '</b>　·　母式 <b>' + SEEDS.length + '</b>　·　算子 <b>' + OPK.length + '</b>　·　链 <b>' + CHAINS.length + '</b>　·　错法 <b>' + ERRORS.length + '</b>　·　三条性质全部由本节数据现算',
-    'Forms <b>' + total + '</b> · seeds <b>' + SEEDS.length + '</b> · operators <b>' + OPK.length + '</b> · chains <b>' + CHAINS.length + '</b> · error patterns <b>' + ERRORS.length + '</b> · all three properties computed live from this page') + '</div>';
-
-  host.innerHTML = html;
-}
-buildClosureCheck();
-/* 切语言时重画：这个面板是 JS 生成的，切到 EN 后要重新算一遍文本 */
-if (typeof window.MM_SWITCH === 'function') {
-  var _origSwitch = window.MM_SWITCH;
-  window.MM_SWITCH = function (l) { _origSwitch(l); try { buildClosureCheck(); } catch (e) {} };
-}
 
 
 document.getElementById('s1').textContent = SEEDS.length;
