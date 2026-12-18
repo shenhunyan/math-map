@@ -144,6 +144,27 @@ The data itself is CC BY 4.0 — use it freely, credit the source.
 
 ---
 
+## Get a copy to run or package
+
+Three ways, all offline after download:
+
+```bash
+# 1) clone the whole repository
+git clone https://github.com/shenhunyan/math-map.git && cd math-map
+
+# 2) download the release bundle (source + single-file build, no git needed)
+#    https://github.com/shenhunyan/math-map/releases/latest  → math-map_v1.15_*.zip
+#    unzip → open index.html
+
+# 3) single file only — one HTML, zero dependencies, works from a USB stick
+python build_single.py 1.15      # writes 数学地图_v1.15.html next to the repo
+```
+
+Every page is static: open the `.html` files directly in a browser, or serve the folder with
+`python -m http.server` and point any static host at it.
+
+---
+
 ## Working on the content
 
 Three scripts, in the order they are needed:
