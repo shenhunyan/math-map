@@ -40,7 +40,7 @@ When a student fails at conic sections, the problem is almost never conic sectio
 | Module | What it does | Count |
 |---|---|---|
 | **[Math Map](math-map.html)** | The whole territory. Nineteen views — eight map views (course order, structure, operators, geometry, groups, physics, all tables, number systems) and eleven table views covering fourteen tables, from degree × variables to guesses and how they die. Every drawn cell opens into a draggable visual. | 24 cells · 124 points · 171 grid cells |
-| **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 197 seed forms → 1877 concrete variants, plus 66 operator chains and 51 named error patterns. A built-in closure check verifies three properties live at load time — legal operators, every 2-step chain has a home form, unique root per seed. | 1877 variants |
+| **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 198 seed forms → 1887 concrete variants, plus 66 operator chains and 51 named error patterns. A built-in closure check verifies three properties live at load time — legal operators, every 2-step chain has a home form, unique root per seed. | 1887 variants |
 | **[Fitting Lab](fitting-lab.html)** | Draw a curve by hand; get back every mathematical language that can describe it — conic, polar, Bézier, NURBS, Fourier, Chebyshev, spline, RBF, symbolic regression — ranked by parsimony, not just fit. | 35 families |
 | **[Diagnose](diagnose.html)** | 12 questions to locate which cell you're actually stuck in. Uses knowledge-space theory: if you can do B and B requires A, then you can do A. Two inference rules collapse 2²⁴ possibilities into a handful of questions. | 124 items · 12 questions |
 
@@ -118,7 +118,7 @@ The point of the split: you should be free to *build with* this, but not free to
 
 **为什么做这个**：现在的数学资源大多按年级、字母或主题排列，不写前置关系。学生卡住时，问题常常不在当前这一格，而在前面某一格。这张图把前置关系画出来。
 
-**四个模块**：数学地图（全局结构）／变式全集（1877 个等价变形）／拟合实验室（一条曲线的 35 种写法）／诊断（12 题定位你卡在哪）。
+**四个模块**：数学地图（全局结构）／变式全集（1887 个等价变形）／拟合实验室（一条曲线的 35 种写法）／诊断（12 题定位你卡在哪）。
 
 **全部是单文件 HTML，零依赖，离线可用。** 没有构建步骤、没有 CDN、没有追踪、没有服务器。
 
