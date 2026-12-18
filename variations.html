@@ -249,10 +249,10 @@
   <p class="sub"><span class="zh">
     <b>第一次用：点上面那条导航最左边的「错因自查 →」</b>，它会把孩子那句话落到具体哪一步错了；
     想查某个式子有哪些写法，再去第二节。<br>
-    这不是一份题集，是一台<b>形态生成器</b>：给定一个母式，用 13 个等价算子去走它，走到的每一个点就是一个形态；而这些算子串起来，就是 66 条链路；每个算子会出错的地方也固定，所以还能反着查——51 条常见错法。<br>
+    这不是一份题集，是一台<b>形态生成器</b>：给定一个母式，用 13 个等价算子去走它，走到的每一个点就是一个形态；而这些算子串起来，就是 66 条链路；每个算子会出错的地方也固定，所以还能反着查——82 条常见错法。<br>
     二级结论不是「另一个知识点」，它是<b>闭包里被命名的那个结点</b>——有人走到那里，发现它好用，就给它起了名字。<br>
     点上面的算子可以筛选：只看某一种变形产生的形态。
-  </span><span class="en">Start on the left of the tab bar above with the fault finder: it turns what a child said into the exact step they got wrong. To look up the forms of one expression, go to the second section.<br>This is not a problem set. It is a form generator: take one seed expression and walk it with thirteen equivalence operators; every point reached is a form. Chained, those operators give 66 routes, and each operator fails in its own way, which is where the 51 named errors come from.</span></p>
+  </span><span class="en">Start on the left of the tab bar above with the fault finder: it turns what a child said into the exact step they got wrong. To look up the forms of one expression, go to the second section.<br>This is not a problem set. It is a form generator: take one seed expression and walk it with thirteen equivalence operators; every point reached is a form. Chained, those operators give 66 routes, and each operator fails in its own way, which is where the 82 named errors come from.</span></p>
 
   <div class="stats">
     <div class="stat"><span class="n" id="s1">—</span><span class="l">母式</span></div>
@@ -317,7 +317,7 @@
   </p>
   <div id="chains"></div>
 
-  <h2 id="sec4">四 · 常见错法<span class="dim">51 条 · 错误不是题目的属性，是算子的属性</span></h2>
+  <h2 id="sec4">四 · 常见错法<span class="dim">82 条 · 错误不是题目的属性，是算子的属性</span></h2>
   <p class="lead">
     这一节是<b>反着用</b>的。上面三节是「怎么做对」，这一节是「做错时你在哪一步偏了」。<br>
     <b>先走一遍自查</b>（下面这个问答），它会把你说的那句话落到具体算子上；懒得走也可以直接在下面的表里搜。
@@ -2093,7 +2093,46 @@ const ERRORS = [
   { k: 'pow', s: '两边平方，解出来就是答案', w: '未验根，平方引入了增根', fix: '平方后每个根都代回原式检验' },
   { k: 'pow', s: '开方取正的那个就行', w: '漏负支，平方方程失根', fix: '开方写 ±，两支都要保留' },
   { k: 'pow', s: '不等式两边平方，方向不变', w: '平方改变大小关系，方向错', fix: '先定两边符号，再平方定方向' },
-  { k: 'pow', s: '√(x+1)=x−1，平方一下就好', w: '平方后漏掉 x−1 ≥ 0 的限制', fix: '平方前先写 x−1 ≥ 0 这个必要条件' }
+  { k: 'pow', s: '√(x+1)=x−1，平方一下就好', w: '平方后漏掉 x−1 ≥ 0 的限制', fix: '平方前先写 x−1 ≥ 0 这个必要条件' },
+  /* ---- 几何（平行线、圆、三角形） ---- */
+  { k: 'elim', s: '同位角相等当成条件用反了', w: '把「性质」当「判定」：由平行推出角相等，又用角相等定平行', fix: '分清判定与性质：同位角相等⇒平行；平行⇒同位角相等' },
+  { k: 'solve', s: '勾股定理不管直角都在用', w: '没确认是直角三角形就用 a²+b²=c²', fix: '先确认最大边所对是直角（或 c 是斜边）' },
+  { k: 'elim', s: '圆周角定理把圆心角忘成一半', w: '∠ACB=½∠AOB 写成 ∠ACB=∠AOB', fix: '同弧圆周角是圆心角的一半；直径所对是 90°' },
+  { k: 'trans', s: '切线判定只看「有交点」', w: '直线与圆有公共点≠相切', fix: '相切要 d=r；判定用 OP⊥l 且 P 在圆上' },
+  { k: 'elim', s: '圆幂定理选错割线', w: '点 P 在圆内用 PA·PB=PT² 会错', fix: '圆内 PA·PB=PC·PD；圆外才有 PT²=PA·PB' },
+  { k: 'coord', s: '点到直线距离公式忘绝对值', w: 'd=|Ax₀+By₀+C|/√(A²+B²) 漏绝对值', fix: '分子必带绝对值，分母是 √(A²+B²)' },
+  { k: 'elim', s: '两直线平行只看 k 相等，漏竖直线', w: '斜率不存在时 k₁=k₂ 不能判平行', fix: '先讨论斜率是否存在；用 A₁B₂−A₂B₁=0 更稳' },
+  { k: 'solve', s: '圆锥曲线联立后忘了判别式', w: '联立消元后没检查 Δ≥0 就取根', fix: '直线与曲线有两个交点要 Δ>0；一个交点要 Δ=0' },
+  { k: 'elim', s: '中点弦用了点差法却忘将中点代入', w: '点差法算出斜率 k 后忘代 (x₀,y₀)', fix: 'k=(y₀−?)/(x₀−?) 要代回中点坐标' },
+  { k: 'coord', s: '椭圆定义忘 2a>2c', w: '把 |PF₁|+|PF₂|=2a 当定义却取了 a<c', fix: '椭圆要求 2a>2c；双曲线 ||PF₁|−|PF₂||=2a 要 a<c' },
+
+  /* ---- 数列 ---- */
+  { k: 'solve', s: '等比求和公式忘 q≠1', w: 'Sₙ=a₁(1−qⁿ)/(1−q) 当 q≠1 只对；q=1 时是 na₁', fix: '先看公比 q 是否等于 1，等于 1 直接 Sₙ=na₁' },
+  { k: 'sub', s: '递推通项套公式时初始项没验', w: '由 aₙ₊₁=paₙ+q 求解时漏检验 a₁', fix: '通项求出后把 n=1 代回验是否吻合' },
+  { k: 'trans', s: '错位相减对齐错位', w: '把 aₙ 和 aₙ₊₁ 项数对错，相减对不齐', fix: '错位相减要按同次数对齐，从第二项开始错一位' },
+  { k: 'factor', s: '裂项后第一项和最后一项漏掉', w: '裂项相消只留中间，忘了首尾，或被连减两项', fix: '裂项后列出前三项和最后项，数清楚剩哪几项' },
+  { k: 'pow', s: '数学归纳第二步没用到归纳假设', w: 'n=k+1 时直接从 n=1 推，根本没用到「n=k 成立」', fix: '第二步必须出现「假设 n=k 成立」，否则不是归纳' },
+  { k: 'trans', s: '等差数列求和项数算错', w: 'a₁ 到 aₙ 项数是 n，不是 n−1', fix: '项数=(末项−首项)/公差+1，别凭感觉' },
+  { k: 'sub', s: '一阶线性递推化等比时配错常数', w: 'aₙ₊₁+q/(p−1) 与 p 搞错', fix: 'aₙ₊₁=paₙ+q 改写成 aₙ₊₁+q/(p−1)=p(aₙ+q/(p−1))，抄准' },
+
+  /* ---- 命题 / 逻辑 ---- */
+  { k: 'trans', s: '把「否命题」写成「否定命题」', w: '否命题是「若¬p 则¬q」，不是只否定结论', fix: '四种命题：原/逆（换头尾）/否（前提结论都否定）/逆否（换头尾且否定）' },
+  { k: 'elim', s: '「充分不必要」判反了', w: 'p⇒q 成立、q⇒p 不成立，p 才是「充分不必要」', fix: 'p 充分是说「有 p 就够」；q 必要是「没 q 不行」' },
+  { k: 'shift', s: '全称量词否定忘了换量词', w: '¬(∀x, p(x)) 写成 ∀x, ¬p(x)', fix: '全称否定成存在：¬(∀x,p)=∃x,¬p' },
+  { k: 'trans', s: '「且」「或」的否定搞反', w: '¬(p∧q) 写成 ¬p∧¬q', fix: '¬(p∧q)=¬p∨¬q；¬(p∨q)=¬p∧¬q（德摩根）' },
+  { k: 'elim', s: '用反证法假设时没有真正否定结论', w: '肯定侧写「假设结论不成立」却没把结论写成否定形式', fix: '反证第一步把结论严格取反（含量词的地方要换）' },
+  { k: 'trans', s: '逆命题与原命题混为一谈', w: 'p⇒q 成立就认为 q⇒p 也成立', fix: '原命题与逆否同真假；逆命题不一定' },
+
+  /* ---- 概率 / 统计 ---- */
+  { k: 'trans', s: '互斥事件当独立事件算', w: '把互斥（不能同时发生）当独立（互不影响）', fix: '互斥：P(A∩B)=0；独立：P(A∩B)=P(A)P(B)' },
+  { k: 'elim', s: '条件概率忘除以 P(A)', w: 'P(B|A) 只算 P(AB) 没除 P(A)', fix: 'P(B|A)=P(AB)/P(A)（P(A)>0）' },
+  { k: 'elim', s: '贝叶斯公式分母是全概率', w: 'P(A|B) 直接写成 P(B|A)', fix: 'P(A|B)=P(B|A)P(A)/P(B)，分母是边缘概率' },
+  { k: 'solve', s: '二项分布与超几何分不清', w: '不放回抽样还按二项分布算', fix: '二项：有放回/独立重复；超几何：不放回' },
+  { k: 'trans', s: 'E(X) 的线性性当只能相加', w: 'E(aX+b)=aE(X)+b 忘加常数 b', fix: 'E(aX+b)=aE(X)+b；D(aX+b)=a²D(X)' },
+  { k: 'elim', s: '独立性检验 χ² 自由度填错', w: '2×2 表的 df 写成 1 之外的值', fix: '2×2 表 df=(2−1)(2−1)=1' },
+  { k: 'solve', s: '回归系数 b̂ 的分母搞错', w: 'b̂ 的分母用成 ∑(xᵢ)² 而不是 ∑(xᵢ−x̄)²', fix: 'b̂=∑(xᵢ−x̄)(yᵢ−ȳ)/∑(xᵢ−x̄)²，注意是离差' },
+  { k: 'trans', s: '平均值与中位数混用判「平均水平」', w: '被极端值拉高时仍用平均数代表「一般水平」', fix: '中位数对极端值稳健；平均数对极端值敏感' },
+
 ];
 
 /* ============ 渲染 ============ */
