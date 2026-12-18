@@ -40,7 +40,7 @@ When a student fails at conic sections, the problem is almost never conic sectio
 | Module | What it does | Count |
 |---|---|---|
 | **[Math Map](math-map.html)** | The whole territory. Nineteen views — eight map views (course order, structure, operators, geometry, groups, physics, all tables, number systems) and eleven table views covering fourteen tables, from degree × variables to guesses and how they die. Every drawn cell opens into a draggable visual. | 24 cells · 124 points · 171 grid cells |
-| **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 209 seed forms → 1998 concrete variants, plus 66 operator chains and 82 named error patterns. A built-in closure check verifies three properties live at load time — legal operators, every 2-step chain has a home form, unique root per seed. | 1998 variants |
+| **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 209 seed forms → 1998 concrete variants, plus 66 operator chains, 82 operator error patterns and 81 non-operator symptoms. The three closure properties (legal operators, every 2-step chain has a home form, unique root per seed) are documented in `docs/` and verified by `verify_closure.js`. | 1998 variants |
 | **[Fitting Lab](fitting-lab.html)** | Draw a curve by hand; get back every mathematical language that can describe it — conic, polar, Bézier, NURBS, Fourier, Chebyshev, spline, RBF, symbolic regression — ranked by parsimony, not just fit. | 35 families |
 | **[Diagnose](diagnose.html)** | 12 questions to locate which cell you're actually stuck in. Uses knowledge-space theory: if you can do B and B requires A, then you can do A. Two inference rules collapse 2²⁴ possibilities into a handful of questions. | 124 items · 12 questions |
 
@@ -150,6 +150,7 @@ Three scripts, in the order they are needed:
 
 ```bash
 python sync_defs.py          # data/defs.json → 页面内联（DEF6），幂等
+node verify_closure.js       # 变式全集闭包校验：算子合法 / 链有落点 / 根唯一
 python build_single.py 1.14  # 生成 数学地图_v1.14.html
 python release.py 1.14 "改了什么"   # 打包 + 传 Zenodo + 发布
 ```
