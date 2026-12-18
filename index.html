@@ -5,7 +5,7 @@
 <html lang="zh-CN" class="lang-zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>数学地图 — 数学先修关系图</title>
 <meta name="description" content="24 个课程格、124 个知识点、171 个目录格。每一格都有教材级定义、章节出处，和一个可以拖动的图。">
 <meta property="og:type" content="website">
@@ -85,6 +85,17 @@
     .grid{grid-template-columns:1fr}
     .lede{font-size:15.5px}
     .langsw{position:static;margin:0 0 18px;justify-content:flex-end;margin-left:auto;width:max-content}
+  }
+
+  @supports (padding: max(0px)) {
+    .wrap{padding-left:max(22px, env(safe-area-inset-left));padding-right:max(22px, env(safe-area-inset-right));
+          padding-bottom:max(80px, calc(env(safe-area-inset-bottom) + 30px))}
+  }
+  @media (max-width:680px){
+    @supports (padding: max(0px)) {
+      .wrap{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right));
+            padding-bottom:max(60px, calc(env(safe-area-inset-bottom) + 20px))}
+    }
   }
 </style>
 </head>

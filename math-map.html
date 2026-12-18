@@ -5,7 +5,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>数学地图 · v1.14</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
@@ -364,13 +364,63 @@
   }
   @media (max-width:600px){
     .page{padding:18px 10px 40px}
-    #cur{grid-template-columns:26px repeat(6,minmax(64px,1fr));gap:4px;
-         overflow-x:auto;padding-bottom:8px}
-    #cur .hd{font-size:8.5px}
+    /* 6 列均分：53px 一列，中文格名 4 行内可读，不再需要横向滚动 */
+    #cur{grid-template-columns:24px repeat(6,minmax(0,1fr));gap:3px}
+    #cur .hd{font-size:9px}
+    #cur .ct{font-size:10px;line-height:1.35}
     table.mx{border-spacing:2px}
     table.mx th.rowh{width:30px;font-size:8px}
     table.mx td{font-size:8.5px;padding:3px 2px}
     .t2g{grid-template-columns:44px repeat(5,minmax(0,1fr));gap:5px}
+  }
+
+
+  /* 刘海屏安全区（viewport-fit=cover 之后才生效） */
+  @supports (padding: max(0px)) {
+    .page{padding-left:max(24px, env(safe-area-inset-left));padding-right:max(24px, env(safe-area-inset-right));
+          padding-bottom:max(70px, calc(env(safe-area-inset-bottom) + 30px))}
+  }
+  @media (max-width:860px){
+    @supports (padding: max(0px)) {
+      .page{padding-left:max(14px, env(safe-area-inset-left));padding-right:max(14px, env(safe-area-inset-right));
+            padding-bottom:max(50px, calc(env(safe-area-inset-bottom) + 20px))}
+    }
+  }
+  @media (max-width:600px){
+    @supports (padding: max(0px)) {
+      .page{padding-left:max(10px, env(safe-area-inset-left));padding-right:max(10px, env(safe-area-inset-right));
+            padding-bottom:max(40px, calc(env(safe-area-inset-bottom) + 16px))}
+    }
+  }
+  /* ===== 竖屏（窄屏）专项 ===== */
+  @media (max-width:700px){
+    /* 标签栏：19 个视图在窄屏上改成单行横向滚动，而不是叠成 800px 高的墙 */
+    .tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+          -webkit-overflow-scrolling:touch;scrollbar-width:none;
+          scroll-snap-type:x proximity;margin:0 -10px 14px;padding:0 10px;
+          gap:2px}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs::before{display:none}
+    .tab{flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:9px 12px;scroll-snap-align:start}
+    /* 搜索框：.tabs 现在横向滚动，19 个按钮后面的搜索框会被推到几千 px 外。
+       窄屏把它从 .tabs 里拿出来，单独一行放在标签栏下方。 */
+    #sbox{flex:0 0 auto;margin:0 0 8px 0;padding-bottom:0;position:relative;order:99;width:100%}
+    #sQ{width:100%;height:34px;font-size:12px;padding:0 12px}
+    #sR{left:0;right:auto;width:min(88vw,320px)}
+  }
+  @media (max-width:420px){
+    .tab{font-size:12px;padding:8px 10px}
+  }
+  /* 宽表格（表 7 / 10 / 11 / 12 / 14 的网格）在竖屏上按 min-content 撑破容器：
+     包一层横向滚动壳，保留列宽，不挤压文字 */
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  @media (max-width:700px){
+    .t7grid{min-width:560px}
+    .t10g{min-width:520px}
+    .t11g{min-width:540px}
+    .t12g{min-width:520px}
+    .t14g{min-width:500px}
+    .tscroll{padding-bottom:2px}
   }
   html.lang-en .tabs::before{content:'views'}
   html.lang-en .ct{font-size:11px;line-height:1.35}
@@ -381,6 +431,7 @@
      这里把列宽改成有下限，让整张表横向滚动，而不是把字挤出去。 */
   @media (max-width:600px){
     /* 学段名横排放不下「Undergraduate」，窄屏改回竖排——和中文版同样的处理 */
+    /* 与中文版一致：6 列均分，不再横向滚动（92px 下限会把 7 列撑到 670px） */
     html.lang-en #cur{grid-template-columns:24px repeat(6,minmax(92px,1fr));gap:4px;
                       overflow-x:auto;padding-bottom:8px}
     html.lang-en #cur .rl{writing-mode:vertical-rl;font-size:9.5px;line-height:1.15;
@@ -403,7 +454,7 @@
 .sri span{font-size:11.5px;color:#7d7566}
 .sri em{font-size:11px;color:#b3541e;font-style:normal}
 .sr0{padding:10px 12px;font-size:11.5px;color:#7d7566}
-@media (max-width:640px){#sQ{width:132px;height:28px;font-size:11.5px}#sR{width:min(92vw,360px)}}
+@media (max-width:640px){#sQ{width:100%;height:34px;font-size:12px}#sR{width:min(92vw,340px)}}
 </style>
 <!-- ==DIAG:START== --><style>
 .diagbar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -7211,6 +7262,7 @@ function buildT7() {
      + L2('<b>这张表量出的事</b>：167 格定义里，以对象命名的 165 格全部落在第 1 阶；名字里带「映射 / 同态 / 同构」的只有 2 格；第 3 阶以上没有任何一格。<br>也就是说，<b>这份地图覆盖了对象，但没有覆盖对象之间的关系</b>——而后者正是 1945 年以后整个数学的主线。<br>第 1 阶不是终点，是起点。',
           '<b>What the table measures</b>: of 167 cells, 165 are named after objects and sit in the first order; two are named after maps; nothing reaches the third. <br>In other words, <b>the map covers objects but not the arrows between them</b> — which is where most of mathematics has lived since 1945. <br>The first order is a starting point, not the end.')
      + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
   t7El.innerHTML = h;
 }
 buildT7();
@@ -7345,6 +7397,7 @@ function buildT10() {
      + L('注意第二行的例外：<b>「P 与 NP」那一格是唯一有未决问题的</b>——它不是「不知道答案」，而是「不知道这个问题本身是否可解」。',
          'Note the exception in the second row: <b>P versus NP is the only cell holding an open question</b> — not an unknown answer, but an unknown whether the question itself is answerable.')
      + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
   t10El.innerHTML = h;
   t10El.querySelectorAll('.c[data-k]').forEach(function (el) {
     var k = el.getAttribute('data-k');
@@ -7416,6 +7469,7 @@ function buildT11() {
      + L2('<b>两条要写进图注的话</b><br>① <b>语言与判定不是两条边界在顶端重合，而是同一类问题</b>——在有效编码下，判定「串是否属于某语言」本身就是一个判定问题；能枚举成员，不保证能判定成员资格。逻辑那一列独立，落在「在哪个模型中真」与「由哪个理论可证」之间。<br>② <b>第四列与前三条性质不同</b>：前三条说「这里过不去」，第四条给的是一个可判定的判据。说成「这里没有边界」是过头的——<b>存在不能生成的网络</b>，成果恰恰是能辨认这条线。<br>③ 这张地图自己的「能不能画」（数论无矩阵、Galois 群无图）是<b>编辑判据，不是定理</b>，所以不列入本表；否则会让人以为「画不出」与「不可判定」同源。',
           '<b>Two things for the caption</b><br>① <b>Language and decidability are one question, not two walls that meet at the top</b> — under an effective encoding, deciding membership in a language is itself a decision problem; enumerating the members does not decide them. The logic column stands apart, between what is true in a model and what a theory proves.<br>② <b>The fourth column is of a different kind</b>: the first three say the wall is there, the fourth gives a decidable criterion. Calling that "no boundary" overstates it — <b>some networks cannot be generated</b>, and the result is precisely that this line can be recognised.<br>③ This map\u2019s own "can it be drawn" (no matrix for number theory, no picture for a Galois group) is an <b>editorial criterion, not a theorem</b>, and stays out of the table.')
      + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
   t11El.innerHTML = h;
 }
 buildT11();
@@ -7468,6 +7522,7 @@ function buildT12() {
      + L2('<b>两处要专门说明</b><br>① <b>DLR 那一行四个点只有一个</b>——这不是漏填，是结论：这套规则只谈「能不能造出来」，造出来之后的语言、逻辑、判定问题它一概不答。<br>② <b>NP 完全不在这张表里</b>。它不是边界，是同一层内部的代价差异，归表 10（资源与迭代）。把它放在这里，会让人以为 P≠NP 与停机问题同源。<br>③ 连续统假设那行两个○，反映了一个悬而未决的归类：书里把它放判定层（靠「逐一标出子集」这个动作失败），但从机制看它靠力迫法造模型，更接近「真 vs 可证」。<b>两处不一致，选一个即可，本表暂用逻辑层。</b>',
           '<b>Two notes</b><br>① <b>The DLR row has a single mark</b> — not an omission but the result: these rules speak only of what can be built, and say nothing about the language, logic or decidability of what comes out.<br>② <b>NP-completeness is absent</b> on purpose. It is not a wall but a cost difference inside one layer, and belongs to table 10. Putting it here would suggest P versus NP shares a mechanism with halting.<br>③ The continuum hypothesis carries two hollow marks because its placement is genuinely unsettled: the book files it under decidability, while the mechanism — forcing a model — is closer to true-versus-provable. One choice is needed; this table uses logic.')
      + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
   t12El.innerHTML = h;
 }
 buildT12();
@@ -7540,6 +7595,7 @@ function buildT14() {
   });
   h += '</div>';
   h += '<div class="t7note">' + L2('<b>为什么最后一列要上色</b>：前面三列是「猜得对不对」的原料，最后一列是<b>裁判</b>。数学里最省时间的做法不是多猜，而是先问「这个猜法最怕什么」。<br><b>与表 13 的接口</b>：猜出来之后交给保真类方法收尾——枚举归纳给的猜想，靠反例杀；反例杀不掉的，才轮到数学归纳或反证去证。<b>猜与证是接力，不是对立。</b>', '<b>Why the last column is marked</b>: the first three describe how a guess is made; the last is the judge. The cheapest thing in mathematics is not to guess more but to ask first what would kill this kind of guess.<br><b>The handoff to table 13</b>: sound methods finish what amplification starts. A conjecture from enumeration dies by counterexample; what survives is then proved by induction or contradiction.') + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
   t14El.innerHTML = h;
 }
 buildT14();
@@ -7623,6 +7679,29 @@ function drawT7Icons() {
 }
 drawT7Icons();
 
+
+
+/* 竖屏：搜索框原来挂在 .tabs 里，标签栏改成横向滚动后它会被推到几千 px 外。
+   窄屏下把 #sbox 搬到 .tabs 上方单独一行；宽屏搬回 .tabs 末尾。 */
+(function () {
+  function placeSearchBox() {
+    var sb = document.getElementById('sbox');
+    var tabs = document.querySelector('.tabs');
+    if (!sb || !tabs) return;
+    var slot = document.getElementById('sboxSlot');
+    if (!slot) {
+      slot = document.createElement('div');
+      slot.id = 'sboxSlot';
+      tabs.parentNode.insertBefore(slot, tabs);
+    }
+    var narrow = window.matchMedia('(max-width:700px)').matches;
+    if (narrow) { if (sb.parentNode !== slot) slot.appendChild(sb); }
+    else { if (sb.parentNode !== tabs) tabs.appendChild(sb); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeSearchBox);
+  else placeSearchBox();
+  window.addEventListener('resize', placeSearchBox);
+})();
 
 </script>
 </body>

@@ -5,7 +5,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>变式全集 · 一个式子的所有形态</title>
 <style>
   :root{
@@ -138,6 +138,13 @@
   h2{scroll-margin-top:58px}
   #diag{scroll-margin-top:58px}
   @media (max-width:700px){.nav{margin:-26px -14px 16px;padding:8px 14px}}
+  /* 窄屏：吸顶导航 7 个胶囊在 390px 下要 629px，靠横向滚动；给滚动一个可见提示并略缩间距 */
+  @media (max-width:520px){
+    .nav{gap:4px;padding:7px 12px;scrollbar-width:thin}
+    .nav::-webkit-scrollbar{display:block;height:4px}
+    .nav::-webkit-scrollbar-thumb{background:#d8cfbb;border-radius:3px}
+    .nav a{font-size:11.5px;padding:3px 9px}
+  }
   #diag{background:#fff;border:1px solid var(--line);border-radius:12px;
         padding:15px 17px;margin:0 0 16px}
   .dgbar{display:flex;align-items:center;gap:8px;margin-bottom:11px}
