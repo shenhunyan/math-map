@@ -163,6 +163,22 @@ python build_single.py 1.15      # writes 数学地图_v1.15.html next to the re
 Every page is static: open the `.html` files directly in a browser, or serve the folder with
 `python -m http.server` and point any static host at it.
 
+### Single-tool bundles
+
+`variations.html` and `fitting-lab.html` are self-contained tools: each needs only itself plus
+`i18n.js` and `mm_strings.js`, and nothing else from this repository.
+
+```bash
+python pack_tool.py variations 1.15    # → variations_v1.15.zip     (0.5 MB, 5 files)
+python pack_tool.py fitting-lab 1.15   # → fitting-lab_v1.15.zip    (0.4 MB, 4 files)
+```
+
+Each zip unzips flat: the page, its two dependencies, a per-tool `README.md`, and (for
+Variations) `verify_closure.js`. The same archives are on the releases:
+`variations-v1.15` and `fitting-lab-v1.15`. The tool list lives in `tools_cfg.json` — add an
+entry there and `pack_tool.py` picks it up, which is also the starting point if a tool is ever
+split into its own repository.
+
 ---
 
 ## Working on the content
