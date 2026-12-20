@@ -41,6 +41,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25400517"
     description: "Version 1.16"
+  - type: doi
+    value: "10.5281/zenodo.25437810"
+    description: "Version 1.17"
 keywords:
   - mathematics
   - knowledge graph
