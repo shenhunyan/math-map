@@ -39,9 +39,14 @@ def js_lit(v):
 def build_block(items):
     out = [START, "const DEF6 = {"]
     for k, v in items.items():
-        out.append("  %s: { k: %s, d: %s, t: %s, s: %s }," % (
+        extra = ""
+        if v.get("st"):
+            extra += ", st: %s" % js_lit(v["st"])
+        if v.get("as"):
+            extra += ", as: %s" % js_lit(v["as"])
+        out.append("  %s: { k: %s, d: %s, t: %s, s: %s%s }," % (
             js_lit(k), js_lit(v.get("k", "")), js_lit(v.get("d", "")),
-            js_lit(v.get("t", "")), js_lit(v.get("s", []))))
+            js_lit(v.get("t", "")), js_lit(v.get("s", [])), extra))
     out.append("};")
     out.append(END)
     return "\n".join(out)

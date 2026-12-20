@@ -4,7 +4,7 @@
 
 by shenhunyan（神魂魇）
 
-**A prerequisite graph of mathematics — 24 course cells, 124 knowledge points, 171 catalogue cells.**
+**A prerequisite graph of mathematics — 24 course cells, 124 knowledge points, 171 catalogue cells, 202 definitions.**
 Each cell carries a textbook-level definition and a citation to the exact chapter; 166 of the 171 open into a visual you can drag.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24246636.svg)](https://doi.org/10.5281/zenodo.24246636)
@@ -39,14 +39,14 @@ When a student fails at conic sections, the problem is almost never conic sectio
 
 | Module | What it does | Count |
 |---|---|---|
-| **[Math Map](math-map.html)** | The whole territory. Nineteen views — eight map views (course order, structure, operators, geometry, groups, physics, all tables, number systems) and eleven table views covering fourteen tables, from degree × variables to guesses and how they die. Every drawn cell opens into a draggable visual. | 24 cells · 124 points · 171 grid cells |
+| **[Math Map](math-map.html)** | The whole territory. Twenty views — eight map views (course order, structure, operators, geometry, groups, physics, all tables, number systems) and twelve table views covering fifteen tables, from degree × variables to guesses and how they die. Every drawn cell opens into a draggable visual. | 24 cells · 124 points · 171 grid cells · 202 definitions |
 | **[Variations](variations.html)** | Every algebraic transformation, closed under composition. 13 equivalence operators applied to 209 seed forms → 1998 concrete variants, plus 66 operator chains, 82 operator error patterns and 81 non-operator symptoms. The three closure properties (legal operators, every 2-step chain has a home form, unique root per seed) are documented in `docs/` and verified by `verify_closure.js`. | 1998 variants |
 | **[Fitting Lab](fitting-lab.html)** | Draw a curve by hand; get back every mathematical language that can describe it — conic, polar, Bézier, NURBS, Fourier, Chebyshev, spline, RBF, symbolic regression — ranked by parsimony, not just fit. | 35 families |
 | **[Diagnose](diagnose.html)** | 12 questions to locate which cell you're actually stuck in. Uses knowledge-space theory: if you can do B and B requires A, then you can do A. Two inference rules collapse 2²⁴ possibilities into a handful of questions. | 124 items · 12 questions |
 
 Everything is a **single HTML file, zero dependencies, works offline**. No build step, no CDN, no tracking, no server.
 
-**Language.** The site is bilingual: Chinese and English, switched from any page, with the choice remembered. Definitions, table text, panel labels, the legend and canvas annotations all follow the switch. All nineteen views are fully English — a headless scan of every view finds no Chinese left in English mode. The English edition is translated against Stewart, Strang, Axler, Rudin and Durrett, not against a translated glossary, because half the terms in a Chinese maths curriculum do not survive a literal translation.
+**Language.** The site is bilingual: Chinese and English, switched from any page, with the choice remembered. Definitions, table text, panel labels, the legend and canvas annotations all follow the switch. All twenty views are fully English — a headless scan of every view finds no Chinese left in English mode. The English edition is translated against Stewart, Strang, Axler, Rudin and Durrett, not against a translated glossary, because half the terms in a Chinese maths curriculum do not survive a literal translation.
 
 ![Fitting Lab — one curve in, every family of equations that can describe it out, ranked by error × parsimony](assets/fitting.png)
 
@@ -60,6 +60,7 @@ Number theory is deliberately absent as a matrix. Class groups, Galois groups, �
 
 ## Roadmap
 
+- **v1.17** — table 15, packaged algebras: eleven ways a new layer gets wrapped into an algebra (matrix, group, tensor, exterior, symmetric, Clifford, enveloping, derived category, plus three frontier entries — A∞, derived algebraic geometry, condensed algebra) with a status field (`curriculum` / `textbook` / `frontier`) and an `as_of` date; it is a separate table, not an "L5" row of table 2, because table 2's L/D axis sorts functions, not layers; 202 definitions, twenty views, fifteen tables. Also fixes the timeline not re-rendering when the language is switched
 - **v1.13** — every number on the page measured rather than remembered: nineteen views, fourteen tables, 191 definitions, 171 cells of which 166 are drawn
 - **v1.12** — the last 155 Chinese strings cleared out of English mode; all nineteen views switch cleanly. Two mechanism bugs: the localiser skipped inline `<i>/<b>` blocks, and CSS `::before` labels never pass through the DOM at all
 - **v1.11** — four more tables: the four boundaries, where each open problem sits against them, methods sorted by fidelity, and guesses sorted by how they die. Table 9 went fully bilingual, down to its source lines
@@ -88,7 +89,7 @@ If you use this in teaching, research, or a syllabus, please cite the DOI.
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {v1.16},
+  version   = {v1.17},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -114,7 +115,7 @@ The point of the split: you should be free to *build with* this, but not free to
 
 **数学地图**：一张从数数到概型的数学先修关系图。
 
-24 个课程格、124 个知识点、171 个目录格（已画 166 格），每一格都有教材级定义、章节出处，和一个可以拖着动的图。另有十四张交叉表：按对象、按结构阶数、按遗忘方向、按资源、按边界、按方法与猜法。
+24 个课程格、124 个知识点、171 个目录格（已画 166 格）与 202 条定义，每一格都有教材级定义、章节出处，和一个可以拖着动的图。另有十五张交叉表：按对象、按结构阶数、按遗忘方向、按资源、按边界、按方法、按猜法，以及表 15 封装代数（把一个新层包成可计算的代数：11 次封装，含 3 条带 `as_of` 的未教材化前沿条目）。
 
 **为什么做这个**：现在的数学资源大多按年级、字母或主题排列，不写前置关系。学生卡住时，问题常常不在当前这一格，而在前面某一格。这张图把前置关系画出来。
 
@@ -135,8 +136,8 @@ The map's contents are also a small package, so the data can be read without a b
 ```python
 import mathmap
 mathmap.cells()    # 24 course cells: stage, strand, prerequisites, item list
-mathmap.defs()     # 191 definitions: statement, key result, textbook source
-mathmap.tables()   # what each of the fourteen tables asks
+mathmap.defs()     # 202 definitions: statement, key result, textbook source
+mathmap.tables()   # what each of the fifteen tables asks
 ```
 
 `pip install "git+https://github.com/shenhunyan/math-map#subdirectory=."` then `import mathmap`.
@@ -153,11 +154,11 @@ Three ways, all offline after download:
 git clone https://github.com/shenhunyan/math-map.git && cd math-map
 
 # 2) download the release bundle (source + single-file build, no git needed)
-#    https://github.com/shenhunyan/math-map/releases/latest  → math-map_v1.16_*.zip
+#    https://github.com/shenhunyan/math-map/releases/latest  → math-map_v1.17_*.zip
 #    unzip → open index.html
 
 # 3) single file only — one HTML, zero dependencies, works from a USB stick
-python build_single.py 1.16      # writes 数学地图_v1.16.html next to the repo
+python build_single.py 1.17      # writes 数学地图_v1.17.html next to the repo
 ```
 
 Every page is static: open the `.html` files directly in a browser, or serve the folder with
@@ -169,13 +170,13 @@ Every page is static: open the `.html` files directly in a browser, or serve the
 `i18n.js` and `mm_strings.js`, and nothing else from this repository.
 
 ```bash
-python pack_tool.py variations 1.16    # → variations_v1.16.zip     (0.5 MB, 5 files)
-python pack_tool.py fitting-lab 1.16   # → fitting-lab_v1.16.zip    (0.4 MB, 4 files)
+python pack_tool.py variations 1.17    # → variations_v1.17.zip     (0.5 MB, 5 files)
+python pack_tool.py fitting-lab 1.17   # → fitting-lab_v1.17.zip    (0.4 MB, 4 files)
 ```
 
 Each zip unzips flat: the page, its two dependencies, a per-tool `README.md`, and (for
 Variations) `verify_closure.js`. The same archives are on the releases:
-`variations-v1.16` and `fitting-lab-v1.16`. The tool list lives in `tools_cfg.json` — add an
+`variations-v1.17` and `fitting-lab-v1.17`. The tool list lives in `tools_cfg.json` — add an
 entry there and `pack_tool.py` picks it up, which is also the starting point if a tool is ever
 split into its own repository.
 
@@ -188,8 +189,8 @@ Three scripts, in the order they are needed:
 ```bash
 python sync_defs.py          # data/defs.json → 页面内联（DEF6），幂等
 node verify_closure.js       # 变式图谱闭包校验：算子合法 / 链有落点 / 根唯一
-python build_single.py 1.14  # 生成 数学地图_v1.14.html
-python release.py 1.14 "改了什么"   # 打包 + 传 Zenodo + 发布
+python build_single.py 1.17  # 生成 数学地图_v1.17.html
+python release.py 1.17 "改了什么"   # 打包 + 传 Zenodo + 发布
 ```
 
 `sync_defs.py --check` 只报告两份定义是否分叉，不改文件。它已挂在 pre-commit 上：

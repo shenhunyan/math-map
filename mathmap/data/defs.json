@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "math-map.html",
-  "count": 191
+  "count": 202
  },
  "defs": {
   "定点": {
@@ -1683,6 +1683,127 @@
    "s": [
     "Bott–Tu, Ch.II–III（Mayer–Vietoris 序列、de Rham 定理）；Hatcher, §2.2"
    ]
+  },
+  "矩阵代数": {
+   "k": "E1 · 线性映射的代数",
+   "d": "矩阵代数 M_n(K) 是 K 上 n×n 矩阵在矩阵乘法 (AB)_{ij} = Σ_k A_{ik}B_{kj} 下的结合代数，单位元为 I_n。矩阵乘法就是线性映射的复合在基下的坐标：M_n(K) ≅ End_K(Kⁿ)。",
+   "t": "m×n 矩阵与线性映射 Kⁿ → Kᵐ 一一对应；可逆 ⇔ 行列式非零。n ≥ 2 时矩阵乘法不交换（AB ≠ BA 一般成立），但保持结合律。",
+   "s": [
+    "Strang《Introduction to Linear Algebra》§2.4",
+    "Dummit & Foote《Abstract Algebra》§11.2"
+   ],
+   "st": "curriculum",
+   "as": "2026-12-20"
+  },
+  "群代数": {
+   "k": "E2 · 群的线性化",
+   "d": "群代数 K[G] 是以 G 的元素为基的自由 K-向量空间，乘法由基的乘法双线性扩张：(Σ a_g g)(Σ b_h h) = Σ a_g b_h · gh。",
+   "t": "G 的 K-线性表示与左 K[G]-模一一对应。Maschke 定理：∣G∣ 在 K 中可逆（如 char K = 0）⇒ K[G] 半单，每个有限维表示完全可约。",
+   "s": [
+    "Serre《Linear Representations of Finite Groups》第 6 章",
+    "Dummit & Foote《Abstract Algebra》§18.1"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "张量代数": {
+   "k": "E3 · 向量空间的自由代数",
+   "d": "张量代数 T(V) = ⊕_{n≥0} V^{⊗n}（V^{⊗0} = K），乘法是张量的拼接：(v₁⊗⋯⊗v_p)(w₁⊗⋯⊗w_q) = v₁⊗⋯⊗v_p⊗w₁⊗⋯⊗w_q。满足万有性质：任意线性映射 V → A（A 为结合代数）唯一延拓为代数同态 T(V) → A。",
+   "t": "T(V) 是 V 生成的自由结合代数；任意多重线性映射 V^k → W 对应线性映射 V^{⊗k} → W，张量积因此成为多重线性映射的总开关。",
+   "s": [
+    "Bourbaki《Algebra I》Ch.III §5",
+    "Dummit & Foote《Abstract Algebra》§11.5"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "外代数": {
+   "k": "E4 · 交错乘法",
+   "d": "外代数 Λ(V) = T(V)/I，I 是由全体 v⊗v（v ∈ V）生成的理想。于是对 v, w ∈ V 有 v∧w = −w∧v、v∧v = 0；Λ(V) 为分次交换代数，dim Λ^k(V) = C(n, k)（n = dim V）。",
+   "t": "Λ^n(V) ≅ K（det 的所在）；对偶地，Λ(T*M) 是 M 上的微分形式代数，外微分 d 是保 Λ 次数的导子。",
+   "s": [
+    "Bourbaki《Algebra I》Ch.III §7",
+    "Dummit & Foote《Abstract Algebra》§11.5"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "对称代数": {
+   "k": "E4′ · 交换乘法",
+   "d": "对称代数 S(V) = T(V)/⟨v⊗w − w⊗v⟩，分次交换。V 取基 e₁,…,eₙ 时 S(V) ≅ K[e₁,…,eₙ] 是 V 上的多项式代数；满足万有性质：任意线性映射 V → A（A 为交换代数）唯一延拓为代数同态 S(V) → A。",
+   "t": "S^k(V) 对偶于 V 上的 k 次齐次多项式；它也是代数几何坐标环的来源（多项式环即对称代数）。",
+   "s": [
+    "Bourbaki《Algebra I》Ch.III §6",
+    "Lang《Algebra》Ch.XVI §6"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "Clifford 代数": {
+   "k": "E5 · 把二次型写进乘法",
+   "d": "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。等价地：uv + vu = 2B(u, v)。",
+   "t": "q 非退化时 Cl(V, q) 作为向量空间同构于 Λ(V)（Chevalley）。四元数 ℍ = Cl(ℝ², −(x²+y²))；Cl(ℝ³, x²+y²+z²) 的复化 ≅ M₂(ℂ)，Pauli 矩阵是其生成元。",
+   "s": [
+    "Garling《Clifford Algebras: An Introduction》Ch.2–4",
+    "Lounesto《Clifford Algebras and Spinors》Ch.1"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "包络代数": {
+   "k": "E6 · 李代数的结合化",
+   "d": "李代数 g 的泛包络代数 U(g) = T(g)/⟨x⊗y − y⊗x − [x,y] : x, y ∈ g⟩。满足万有性质：若线性映射 φ: g → A（A 为结合代数）满足 φ([x,y]) = φ(x)φ(y) − φ(y)φ(x)，则 φ 唯一延拓为代数同态 U(g) → A。",
+   "t": "Poincaré–Birkhoff–Witt 定理：取 g 的一组基 x₁<…<x_n，则 x₁^{i₁}…x_n^{i_n} 构成 U(g) 的基，故 g → U(g) 单射；U(g) 把李代数的表示论搬进结合代数的语言。",
+   "s": [
+    "Humphreys《Introduction to Lie Algebras and Representation Theory》§17",
+    "Dixmier《Enveloping Algebras》Ch.2（PBW 定理）"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "导出范畴": {
+   "k": "E7 · 复形的局部化",
+   "d": "设 A 为 Abel 范畴。复形范畴 Ch(A) 模去链同伦得同伦范畴 K(A)，再把拟同构类局部化为可逆，得导出范畴 D(A)；对象是复形，态射 Hom_{D(A)}(X, Y) = Hom_{K(A)}(X, Y) 在拟同构处的局部化。",
+   "t": "D(A) 是三角范畴；Ext^n_A(M, N) ≅ Hom_{D(A)}(M, N[n])，Tor_n 同理；同伦等价成为同构，导出函子成为 D(A) 内的 Hom。",
+   "s": [
+    "Weibel《An Introduction to Homological Algebra》Ch.10",
+    "Gelfand–Manin《Methods of Homological Algebra》Ch.III（导出范畴）"
+   ],
+   "st": "textbook",
+   "as": "2026-12-20"
+  },
+  "A∞-代数": {
+   "k": "F1 · 前沿（尚未教材化）",
+   "d": "A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。m₁² = 0；m₂ 在同调上诱导乘法，m_k（k ≥ 3）度量结合律的「同伦故障」。",
+   "t": "Kadeishvili：H*(A) 可继承 A∞ 结构；H*(m₂) 是结合代数，而高阶 m_k 精化它。dg 代数是 m_{k≥3} = 0 的特例。",
+   "s": [
+    "Keller, Introduction to A∞-algebras and modules, Homology Homotopy Appl. 3 (2001) 1–35",
+    "Stasheff, Homotopy associativity of H-spaces I, Trans. AMS 108 (1963) 275–292"
+   ],
+   "st": "frontier",
+   "as": "2026-12-20"
+  },
+  "导出代数几何": {
+   "k": "F2 · 前沿（尚未教材化）",
+   "d": "导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。主要来源：Toën–Vezzosi 的 HAG（dg 概型）与 Lurie 的《Derived Algebraic Geometry》系列 / 《Higher Algebra》。",
+   "t": "在任意特征（尤其特征 p）与任意基上重建形变理论与交叠理论；经典代数几何是取 π₀（0-截断）后的影子。",
+   "s": [
+    "Toën–Vezzosi, Homotopical Algebraic Geometry II, Mem. AMS 193 (2008), no. 902",
+    "Lurie, Higher Algebra (2017 定稿) / Derived Algebraic Geometry I–VI (2009–)"
+   ],
+   "st": "frontier",
+   "as": "2026-12-20"
+  },
+  "凝聚代数": {
+   "k": "F3 · 前沿（尚未教材化）",
+   "d": "凝聚代数（Clausen–Scholze）把带拓扑的环、模、群重建为「有限性集（profinite set）」上的层：一个凝聚集是函子 {有限离散集}^op → Set 满足层条件，按基数取余极限延拓到 profinite 集；凝聚交换群构成 Abel 范畴，凝聚张量积使其成为对称单闭范畴。",
+   "t": "凝聚交换群范畴是 Abel 范畴（有紧投射生成元 R[S]），导出函子理论成立；「固态」（solid）模是其完备化，实数的离散拓扑与通常拓扑的差异在凝聚范畴中不再退化。",
+   "s": [
+    "Clausen–Scholze, Lectures on Condensed Mathematics (2019 讲授，2026 修订)",
+    "Scholze 讲义 Lecture I–V（凝聚集 / 凝聚交换群 / 固态模）"
+   ],
+   "st": "frontier",
+   "as": "2026-12-20"
   }
  }
 }

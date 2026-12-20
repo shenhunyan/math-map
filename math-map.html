@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.16</title>
+<title>数学地图 · v1.17</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
 <script src="hist_en.js"></script>
@@ -101,7 +101,25 @@
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
-  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12,#t13,#t14{display:none}
+  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t7,#t8,#t9,#t10,#t11,#t12,#t13,#t14,#t15{display:none}
+  .t15g{display:grid;grid-template-columns:168px repeat(5,minmax(0,1fr));gap:6px;margin-top:14px;align-items:stretch}
+  .t15g .h{font-size:11px;color:#6a6155;letter-spacing:.02em;padding:6px 4px;border-bottom:1px solid #e4e0d6;line-height:1.5}
+  .t15g .k{font-size:12px;color:#1c1b19;padding:8px 9px;background:#faf9f6;border-right:1px solid #e4e0d6;
+           border-radius:4px 0 0 4px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer}
+  .t15g .k b{font-weight:600;color:#1c1b19;font-size:12px;line-height:1.45}
+  .t15g .k:hover b{color:#b3541e}
+  .t15g .k i{font-style:normal;font-size:10px;color:#8a8578;letter-spacing:.02em;line-height:1.35;white-space:nowrap}
+  .t15g .k .row2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .t15g .c{font-size:11.5px;line-height:1.6;color:#4a453a;padding:9px 8px;background:#fff;border:1px solid #e4e0d6;border-radius:5px}
+  .t15g .c b{color:#b3541e;font-weight:600}
+  .t15g .c.orig{background:#faf9f6;color:#57503f}
+  .t15g .c.pre{font-size:11px;color:#6a6155}
+  .st-b{display:inline-block;font-size:10px;line-height:1;padding:3px 5px;border-radius:6px;letter-spacing:.02em;white-space:nowrap;align-self:flex-start;font-weight:600}
+  .st-b.c{background:#f2f5fa;border:1px solid #cdd8e8;color:#2b4f81}
+  .st-b.t{background:#f4efe1;border:1px solid #e4e0d6;color:#57503f}
+  .st-b.f{background:#fdf8f4;border:1px solid #e8d3c2;color:#b3541e}
+  .t15leg{display:flex;gap:14px;font-size:11px;color:#6a6155;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .t15leg span{display:inline-flex;align-items:center;gap:5px}
   .t12g{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:0;margin-top:14px;border-top:1px solid #e4e0d6}
   .t12g .h{font-size:11px;color:#1c1b19;font-weight:600;padding:8px 6px;border-bottom:1px solid #e4e0d6;text-align:center;background:#faf9f6}
   .t12g .q{font-size:11.5px;color:#4a453a;padding:9px 8px;border-bottom:1px solid #f0ece2;display:flex;align-items:center}
@@ -420,6 +438,7 @@
     .t11g{min-width:540px}
     .t12g{min-width:520px}
     .t14g{min-width:500px}
+    .t15g{min-width:760px}
     .tscroll{padding-bottom:2px}
   }
   html.lang-en .tabs::before{content:'views'}
@@ -477,14 +496,14 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    v1.14　·　<b>十九个视图 · 十四张表 · 191 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
-    课程序 / 结构序（次数×变元）／算子序 / 几何序 / 群论序 / 物理序／全表对照（<b>已画的格子可点开</b>）／数系（ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ⊂ℍ⊂𝕆⊂𝕊）／表 5 代数结构／表 2 运算层级／表 6 历史<br>
+    v1.17　·　<b>二十个视图 · 十五张表 · 202 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
+    课程序 / 结构序（次数×变元）／算子序 / 几何序 / 群论序 / 物理序／全表对照（<b>已画的格子可点开</b>）／数系（ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ⊂ℍ⊂𝕆⊂𝕊）／表 5 代数结构／表 2 运算层级／表 15 封装代数／表 6 历史<br>
     元结构八张：<b>表 7 阶数</b> · 表 8 遗忘 · 表 9 判位 · 表 10 资源 · <b>表 11 四条边界</b> · 表 12 问题定位 · 表 13 方法 · 表 14 猜的表<br>
     <b>点开任意一格即可动它</b>：拖滑块改参数（不拖就自动演示）· 拖动平移 · 滚轮缩放 · 三维格拖动旋转（Shift 拖动平移）· 双击复位<br>
     每格另附一张「等价变形账本」——同一对象换写法，不算换知识点<br>
     <span style="color:#a89c84;font-size:12.5px">学段对照：小学 ≈ Grades 1–6　初中 ≈ Grades 7–9　高中 ≈ Grades 10–12　本科 ≈ Undergraduate　·　窄屏下表格可左右滑动</span>
-  </span><span class="en">v1.14　·　<b>nineteen views · fourteen tables · 191 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
-    course order / structure (degree × variables) / operators / geometry / groups / physics / all tables / number systems / table 5 / table 2 / table 6<br>
+  </span><span class="en">v1.17　·　<b>twenty views · fifteen tables · 202 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
+    course order / structure (degree × variables) / operators / geometry / groups / physics / all tables / number systems / table 5 / table 2 / table 15 / table 6<br>
     eight meta-tables: <b>7 order of structure</b> · 8 forgetting · 9 placement · 10 resources · <b>11 four boundaries</b> · 12 problem location · 13 methods · 14 guesses<br>
     <b>click any cell to open it</b>: drag the sliders, pan, zoom, rotate a 3D cell by dragging (hold Shift to pan), double-click to reset<br>
     stage guide: primary ≈ Grades 1–6, middle ≈ Grades 7–9, high ≈ Grades 10–12, undergraduate
@@ -493,7 +512,7 @@
 <!-- ==DIAG:START== -->
 <!-- ==OVERVIEW:START== -->
 <div class="ovw">
-  <div class="ovw-h"><span class="zh">十四张表 · 前六张问「有什么」，后八张问「第几层」「怎么降」「算得出来吗」「哪里过不去」「怎么推」「怎么想到」</span><span class="en">Fourteen tables — six ask what exists; eight ask at which order, what is forgotten, whether it can be computed, where the wall is, how to derive, and how a guess arises</span></div>
+  <div class="ovw-h"><span class="zh">十五张表 · 前六张问「有什么」，后八张问「第几层」「怎么降」「算得出来吗」「哪里过不去」「怎么推」「怎么想到」；表 15 问「新东西封装成什么代数」</span><span class="en">Fifteen tables — six ask what exists; eight ask at which order, what is forgotten, whether it can be computed, where the wall is, how to derive, and how a guess arises; table 15 asks what a new layer gets packaged as</span></div>
   <div class="ovw-row">
     <span class="ovw-lab"><span class="zh">内容</span><span class="en">Content</span></span>
     <a class="ovw-b" data-view="t2"><span class="zh">表 1 · 次数 × 变元</span><span class="en">Table 1 · degree × vars</span></a>
@@ -512,6 +531,7 @@
     <a class="ovw-b sk" data-view="t13"><span class="zh">表 13 · 方法表</span><span class="en">Table 13 · methods</span></a>
     <a class="ovw-b sk" data-view="t12"><span class="zh">表 12 · 问题定位</span><span class="en">Table 12 · problem map</span></a>
     <a class="ovw-b sk" data-view="t11"><span class="zh">表 11 · 四条边界</span><span class="en">Table 11 · four boundaries</span></a>
+    <a class="ovw-b sk" data-view="t15"><span class="zh">表 15 · 封装代数</span><span class="en">Table 15 · packaged algebras</span></a>
   </div>
 </div>
 <!-- ==OVERVIEW:END== -->
@@ -540,6 +560,7 @@
     <button class="tab" data-view="t8"><span class="zh">表 8 · 遗忘的方向（结构之间怎么降）</span><span class="en">Table 8 · what each map forgets</span></button>
     <button class="tab" data-view="t7"><span class="zh">表 7 · 结构阶数 k（对象 → 映射 → 关系 → 空间）</span><span class="en">Table 7 · order of structure</span></button>
     <button class="tab" data-view="t6"><span class="zh">表 6 · 历史时间轴</span><span class="en">Table 6 · timeline</span></button>
+    <button class="tab" data-view="t15"><span class="zh">表 15 · 封装代数（新层封装成什么）</span><span class="en">Table 15 · packaged algebras</span></button>
   </div>
 
   <div id="cur"></div>
@@ -561,6 +582,7 @@
   <div id="t12"></div>
   <div id="t13"></div>
   <div id="t14"></div>
+  <div id="t15"></div>
   <div id="t9"><div class="nsec" style="padding:0 0 50px">
 <div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px"><span class="zh">表 9 · 新补的二十四格　已判位置</span><span class="en">Table 9 · twenty-four drafted cells, placed</span></div>
 <div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:800px"><span class="zh">每条都标了<b>判定去向</b>和<b>为什么去那里</b>。判据只有一条：这一格被什么问题逼出来，就放到回答那个问题的地方——不为了填满格子的空位而硬塞。<br>结果：<b>表 2 收 4 格、表 3 收 6 格、表 1 收 3 格、表 8 加 3 条边、另开表 10 收 7 格</b>。</span><span class="en">Each card carries its <b>destination</b> and the <b>reason for it</b>. One criterion: a cell goes where the question that forced it is answered, not where a gap happens to be.<br>Outcome: <b>four into table 2, six into table 3, three onto the edge of table 1, three as new edges in table 8, and the rest needing an axis the map lacked</b> — resources and iteration.</span></div>
@@ -3712,6 +3734,7 @@ const t11El = document.getElementById('t11');
 const t12El = document.getElementById('t12');
 const t13El = document.getElementById('t13');
 const t14El = document.getElementById('t14');
+const t15El = document.getElementById('t15');
 const stcEl = document.getElementById('stc');
 const varEl = document.getElementById('var');
 const geoEl = document.getElementById('geo');
@@ -4082,6 +4105,7 @@ function buildStc() {
 window.MM_ONLANG = function () {
   try { buildCur(); } catch (e) {}
   try { buildStc(); } catch (e) {}
+  try { buildT6(); } catch (e) {}
   /* 重建会生成新画布，旧的要摘掉，否则缩略图循环还在画已经不显示的 canvas */
   for (let i = CARDS.length - 1; i >= 0; i--) {
     if (!document.body.contains(CARDS[i].cv)) CARDS.splice(i, 1);
@@ -4094,7 +4118,7 @@ function setView(v) {
     ['cur', curEl, 'grid'], ['stc', stcEl, 'grid'], ['var', varEl, 'block'],
     ['geo', geoEl, 'block'], ['grp', grpEl, 'block'], ['phy', phyEl, 'block'],
     ['mx', mxEl, 'block'], ['num', numEl, 'block'], ['t2', t2El, 'block'],
-    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block'], ['t13', t13El, 'block'], ['t14', t14El, 'block']
+    ['t5', t5El, 'block'], ['t6', t6El, 'block'], ['t7', t7El, 'block'], ['t8', t8El, 'block'], ['t9', t9El, 'block'], ['t10', t10El, 'block'], ['t11', t11El, 'block'], ['t12', t12El, 'block'], ['t13', t13El, 'block'], ['t14', t14El, 'block'], ['t15', t15El, 'block']
   ];
   map.forEach(function (m) {
     if (!m[1]) return;
@@ -5223,6 +5247,21 @@ function buildT2() {
     });
   });
   t2El.appendChild(wrap);
+
+  /* 表 2 的指针块：封装代数不在 L/D 轴上，另见 表 15 */
+  (function () {
+    var p = document.createElement('div');
+    p.className = 't2ext';
+    p.style.marginTop = '14px';
+    p.innerHTML = '<div class="lb">' + L2('L 之外<br>封装 → 表 15', 'outside L<br>packaging → table 15') + '</div>'
+      + '<div class="it" data-go="t15" style="cursor:pointer">'
+      + '<b>' + L2('封装代数 · 把层包成代数', 'Packaged algebras · wrap a layer into an algebra') + '</b>'
+      + '<span>' + L2('L 管「一个函数怎么写出来」，D 管「表达式套了几层」。封装不在轴上：它把一整个层（群、李代数、链复形、同伦相干性）包成有乘法的代数——见表 15（11 次封装，含 3 条前沿）。',
+                       'L asks how a function is written, D how deep an expression nests. Packaging is off that axis: it wraps a whole layer (a group, a Lie algebra, complexes, homotopy coherence) into an algebra with a product — see table 15 (11 packagings, 3 of them frontier).')
+      + '</span></div>';
+    p.querySelector('[data-go]').addEventListener('click', function () { setView('t15'); });
+    t2El.appendChild(p);
+  })();
 }
 buildT2();
 
@@ -7139,6 +7178,17 @@ const DEF6 = {
   "层与茎": { k: "同调", d: "层 F 给每个开集 U 一个截面群 F(U) 并配限制映射，满足局部性（在覆盖上相等则整体相等）与粘合性（相容的局部截面唯一粘成整体）。茎 F_x 是各邻域截面群沿限制映射的直极限，记录任意小邻域的信息。", t: "层态射是同构当且仅当它在每个茎上诱导同构——层的信息可逐点检验。", s: ["Iversen, Cohomology of Sheaves, Ch.II（Sheaves）；Hartshorne, Algebraic Geometry, §II.1"] },
   "Čech 上同调与层上同调": { k: "同调", d: "对开覆盖 𝒰 = {Uᵢ}，Čech p-上链 Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ})，差分取交替和，再对覆盖取正向极限得 Ȟᵖ(X, F)。层上同调 Hᵖ(X, F) 由内射消解定义为 F 的右导出函子。", t: "Leray 定理：若覆盖 𝒰 的每个有限交都是 F-无圈的，则 Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F)。", s: ["Bott–Tu, Differential Forms in Algebraic Topology, Ch.II（Čech 上同调与 Leray 定理）"] },
   "同调与「局部—整体」原则": { k: "同调", d: "把空间切成可计算的小块，块上的局部数据由链群记录，块与块的重叠由交集上的链群记录，边缘算子把它们串成复形；整体不变量就是该复形的同调。同调因此不是「数洞」，而是精确度量局部数据粘成整体时遇到的障碍。", t: "de Rham 定理：H^p_dR(M) ≅ Hᵖ(M; ℝ)——局部坐标里的闭形式算出的正是整体拓扑。", s: ["Bott–Tu, Ch.II–III（Mayer–Vietoris 序列、de Rham 定理）；Hatcher, §2.2"] },
+  "矩阵代数": { k: "E1 · 线性映射的代数", d: "矩阵代数 M_n(K) 是 K 上 n×n 矩阵在矩阵乘法 (AB)_{ij} = Σ_k A_{ik}B_{kj} 下的结合代数，单位元为 I_n。矩阵乘法就是线性映射的复合在基下的坐标：M_n(K) ≅ End_K(Kⁿ)。", t: "m×n 矩阵与线性映射 Kⁿ → Kᵐ 一一对应；可逆 ⇔ 行列式非零。n ≥ 2 时矩阵乘法不交换（AB ≠ BA 一般成立），但保持结合律。", s: ["Strang《Introduction to Linear Algebra》§2.4", "Dummit & Foote《Abstract Algebra》§11.2"], st: "curriculum", as: "2026-12-20" },
+  "群代数": { k: "E2 · 群的线性化", d: "群代数 K[G] 是以 G 的元素为基的自由 K-向量空间，乘法由基的乘法双线性扩张：(Σ a_g g)(Σ b_h h) = Σ a_g b_h · gh。", t: "G 的 K-线性表示与左 K[G]-模一一对应。Maschke 定理：∣G∣ 在 K 中可逆（如 char K = 0）⇒ K[G] 半单，每个有限维表示完全可约。", s: ["Serre《Linear Representations of Finite Groups》第 6 章", "Dummit & Foote《Abstract Algebra》§18.1"], st: "textbook", as: "2026-12-20" },
+  "张量代数": { k: "E3 · 向量空间的自由代数", d: "张量代数 T(V) = ⊕_{n≥0} V^{⊗n}（V^{⊗0} = K），乘法是张量的拼接：(v₁⊗⋯⊗v_p)(w₁⊗⋯⊗w_q) = v₁⊗⋯⊗v_p⊗w₁⊗⋯⊗w_q。满足万有性质：任意线性映射 V → A（A 为结合代数）唯一延拓为代数同态 T(V) → A。", t: "T(V) 是 V 生成的自由结合代数；任意多重线性映射 V^k → W 对应线性映射 V^{⊗k} → W，张量积因此成为多重线性映射的总开关。", s: ["Bourbaki《Algebra I》Ch.III §5", "Dummit & Foote《Abstract Algebra》§11.5"], st: "textbook", as: "2026-12-20" },
+  "外代数": { k: "E4 · 交错乘法", d: "外代数 Λ(V) = T(V)/I，I 是由全体 v⊗v（v ∈ V）生成的理想。于是对 v, w ∈ V 有 v∧w = −w∧v、v∧v = 0；Λ(V) 为分次交换代数，dim Λ^k(V) = C(n, k)（n = dim V）。", t: "Λ^n(V) ≅ K（det 的所在）；对偶地，Λ(T*M) 是 M 上的微分形式代数，外微分 d 是保 Λ 次数的导子。", s: ["Bourbaki《Algebra I》Ch.III §7", "Dummit & Foote《Abstract Algebra》§11.5"], st: "textbook", as: "2026-12-20" },
+  "对称代数": { k: "E4′ · 交换乘法", d: "对称代数 S(V) = T(V)/⟨v⊗w − w⊗v⟩，分次交换。V 取基 e₁,…,eₙ 时 S(V) ≅ K[e₁,…,eₙ] 是 V 上的多项式代数；满足万有性质：任意线性映射 V → A（A 为交换代数）唯一延拓为代数同态 S(V) → A。", t: "S^k(V) 对偶于 V 上的 k 次齐次多项式；它也是代数几何坐标环的来源（多项式环即对称代数）。", s: ["Bourbaki《Algebra I》Ch.III §6", "Lang《Algebra》Ch.XVI §6"], st: "textbook", as: "2026-12-20" },
+  "Clifford 代数": { k: "E5 · 把二次型写进乘法", d: "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。等价地：uv + vu = 2B(u, v)。", t: "q 非退化时 Cl(V, q) 作为向量空间同构于 Λ(V)（Chevalley）。四元数 ℍ = Cl(ℝ², −(x²+y²))；Cl(ℝ³, x²+y²+z²) 的复化 ≅ M₂(ℂ)，Pauli 矩阵是其生成元。", s: ["Garling《Clifford Algebras: An Introduction》Ch.2–4", "Lounesto《Clifford Algebras and Spinors》Ch.1"], st: "textbook", as: "2026-12-20" },
+  "包络代数": { k: "E6 · 李代数的结合化", d: "李代数 g 的泛包络代数 U(g) = T(g)/⟨x⊗y − y⊗x − [x,y] : x, y ∈ g⟩。满足万有性质：若线性映射 φ: g → A（A 为结合代数）满足 φ([x,y]) = φ(x)φ(y) − φ(y)φ(x)，则 φ 唯一延拓为代数同态 U(g) → A。", t: "Poincaré–Birkhoff–Witt 定理：取 g 的一组基 x₁<…<x_n，则 x₁^{i₁}…x_n^{i_n} 构成 U(g) 的基，故 g → U(g) 单射；U(g) 把李代数的表示论搬进结合代数的语言。", s: ["Humphreys《Introduction to Lie Algebras and Representation Theory》§17", "Dixmier《Enveloping Algebras》Ch.2（PBW 定理）"], st: "textbook", as: "2026-12-20" },
+  "导出范畴": { k: "E7 · 复形的局部化", d: "设 A 为 Abel 范畴。复形范畴 Ch(A) 模去链同伦得同伦范畴 K(A)，再把拟同构类局部化为可逆，得导出范畴 D(A)；对象是复形，态射 Hom_{D(A)}(X, Y) = Hom_{K(A)}(X, Y) 在拟同构处的局部化。", t: "D(A) 是三角范畴；Ext^n_A(M, N) ≅ Hom_{D(A)}(M, N[n])，Tor_n 同理；同伦等价成为同构，导出函子成为 D(A) 内的 Hom。", s: ["Weibel《An Introduction to Homological Algebra》Ch.10", "Gelfand–Manin《Methods of Homological Algebra》Ch.III（导出范畴）"], st: "textbook", as: "2026-12-20" },
+  "A∞-代数": { k: "F1 · 前沿（尚未教材化）", d: "A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。m₁² = 0；m₂ 在同调上诱导乘法，m_k（k ≥ 3）度量结合律的「同伦故障」。", t: "Kadeishvili：H*(A) 可继承 A∞ 结构；H*(m₂) 是结合代数，而高阶 m_k 精化它。dg 代数是 m_{k≥3} = 0 的特例。", s: ["Keller, Introduction to A∞-algebras and modules, Homology Homotopy Appl. 3 (2001) 1–35", "Stasheff, Homotopy associativity of H-spaces I, Trans. AMS 108 (1963) 275–292"], st: "frontier", as: "2026-12-20" },
+  "导出代数几何": { k: "F2 · 前沿（尚未教材化）", d: "导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。主要来源：Toën–Vezzosi 的 HAG（dg 概型）与 Lurie 的《Derived Algebraic Geometry》系列 / 《Higher Algebra》。", t: "在任意特征（尤其特征 p）与任意基上重建形变理论与交叠理论；经典代数几何是取 π₀（0-截断）后的影子。", s: ["Toën–Vezzosi, Homotopical Algebraic Geometry II, Mem. AMS 193 (2008), no. 902", "Lurie, Higher Algebra (2017 定稿) / Derived Algebraic Geometry I–VI (2009–)"], st: "frontier", as: "2026-12-20" },
+  "凝聚代数": { k: "F3 · 前沿（尚未教材化）", d: "凝聚代数（Clausen–Scholze）把带拓扑的环、模、群重建为「有限性集（profinite set）」上的层：一个凝聚集是函子 {有限离散集}^op → Set 满足层条件，按基数取余极限延拓到 profinite 集；凝聚交换群构成 Abel 范畴，凝聚张量积使其成为对称单闭范畴。", t: "凝聚交换群范畴是 Abel 范畴（有紧投射生成元 R[S]），导出函子理论成立；「固态」（solid）模是其完备化，实数的离散拓扑与通常拓扑的差异在凝聚范畴中不再退化。", s: ["Clausen–Scholze, Lectures on Condensed Mathematics (2019 讲授，2026 修订)", "Scholze 讲义 Lecture I–V（凝聚集 / 凝聚交换群 / 固态模）"], st: "frontier", as: "2026-12-20" },
 };
 /* ==DEF6:SYNC:END== */
 
@@ -7152,9 +7202,10 @@ function fillDef(cell) {
   const wrap = document.getElementById('mDefWrap');
   if (!D0) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
-  document.getElementById('mDefKind').textContent = D0.k || '';
   const enMode = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
   const EN = (enMode && typeof MM_DEFS !== 'undefined') ? MM_DEFS[key] : null;
+  document.getElementById('mDefKind').textContent =
+    ((enMode && EN && EN.k) ? EN.k : (D0.k || '')) + (D0.as ? ('  ·  as_of ' + D0.as) : '');
   const dt = document.getElementById('mDef');
   dt.innerHTML = (EN && EN.d) ? EN.d : D0.d;
   const th = document.getElementById('mThm');
@@ -7599,6 +7650,152 @@ function buildT14() {
   t14El.innerHTML = h;
 }
 buildT14();
+
+/* ================= 表 15 · 封装代数 =================
+   「越来越抽象的东西封装为代数」不落在表 2 的 L/D 轴上，而是另一根轴：
+   每封装一次，就把一个层（结构、映射、范畴）包成一个有乘法的代数对象，让它能被『算』。
+   列：输入层 / 前置 / 新乘法法则 / 阶（表 7：输入→输出）/ 封装层数（从原始对象数起套了几次）。
+   前沿条目带 as_of 日期、来源与「尚未教材化」，定义在 data/defs.json（st=frontier）。 */
+function buildT15() {
+  var ST = {
+    curriculum: ['已入课标', 'in curriculum'],
+    textbook: ['已进教材', 'in textbooks'],
+    frontier: ['前沿 · 尚未教材化', 'frontier · not yet in textbooks']
+  };
+  var COLS = [['输入层（封装自）', 'input layer'], ['前置', 'prerequisite'],
+              ['新乘法法则', 'the new product'], ['阶 k（表 7）', 'order k (table 7)'],
+              ['封装层数', 'layers']];
+  var ROWS = [
+    ['E1', '矩阵代数', 'Matrix algebra', 'curriculum', '2026-12-20',
+     '线性映射 End(V)（k = 2）', 'linear maps End(V) (k = 2)',
+     '线性映射的基表示 · 向量空间', 'maps in a basis · vector spaces',
+     '复合：矩阵乘法 (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ', 'composition: (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ',
+     '2 → 1', '1'],
+    ['E2', '群代数', 'Group algebra', 'textbook', '2026-12-20',
+     '群 G（k = 1）', 'a group G (k = 1)',
+     '群 · 域 · 以 G 为基的自由空间', 'groups · fields · free space on G',
+     '群律双线性扩张：(Σa_g g)(Σb_h h) = Σ a_g b_h gh', 'the group law, bilinearly: (Σa_g g)(Σb_h h) = Σ a_g b_h gh',
+     '1 → 1', '1'],
+    ['E3', '张量代数', 'Tensor algebra', 'textbook', '2026-12-20',
+     '向量空间 V（k = 1）', 'a vector space V (k = 1)',
+     '张量积 · 结合代数', 'tensor product · associative algebras',
+     '拼接 (v₁⊗…⊗v_p)(w₁⊗…⊗w_q) = v₁⊗…⊗v_p⊗w₁⊗…⊗w_q', 'concatenation (v₁⊗…⊗v_p)(w₁⊗…⊗w_q) = v₁⊗…⊗v_p⊗w₁⊗…⊗w_q',
+     '1 → 1', '1'],
+    ['E4', '外代数', 'Exterior algebra', 'textbook', '2026-12-20',
+     '张量代数 T(V) 的商', 'a quotient of T(V)',
+     '张量代数 · 理想与商', 'tensor algebra · ideals and quotients',
+     '反交换：v∧w = −w∧v，v∧v = 0', 'alternating: v∧w = −w∧v, v∧v = 0',
+     '1 → 1', '2'],
+    ['E4′', '对称代数', 'Symmetric algebra', 'textbook', '2026-12-20',
+     '张量代数 T(V) 的商', 'a quotient of T(V)',
+     '张量代数 · 交换化', 'tensor algebra · making it commutative',
+     '交换：v⊗w = w⊗v ⇒ 多项式环', 'commutative: v⊗w = w⊗v ⇒ polynomial ring',
+     '1 → 1', '2'],
+    ['E5', 'Clifford 代数', 'Clifford algebra', 'textbook', '2026-12-20',
+     '向量空间 + 二次型 q', 'a vector space with a quadratic form q',
+     '张量代数 · 二次型及其极化', 'tensor algebra · quadratic forms and polarisation',
+     'uv + vu = 2B(u, v)', 'uv + vu = 2B(u, v)',
+     '1 → 1', '2'],
+    ['E6', '包络代数', 'Universal enveloping algebra', 'textbook', '2026-12-20',
+     '李代数 g（k = 1）', 'a Lie algebra g (k = 1)',
+     '李代数 · 张量代数', 'Lie algebras · tensor algebra',
+     'x⊗y − y⊗x = [x, y]（把括号变成乘法）', 'x⊗y − y⊗x = [x, y] (the bracket becomes a product)',
+     '1 → 1', '2'],
+    ['E7', '导出范畴', 'Derived category', 'textbook', '2026-12-20',
+     'Abel 范畴的复形（映射的序列，k = 2）', 'complexes in an abelian category (sequences of maps, k = 2)',
+     'Abel 范畴 · 复形 · 链同伦', 'abelian categories · complexes · chain homotopy',
+     '拟同构变为可逆；Extⁿ ≅ Hom(M, N[n])', 'quasi-isomorphisms become invertible; Extⁿ ≅ Hom(M, N[n])',
+     '2 → 3', '2'],
+    ['F1', 'A∞-代数', 'A∞-algebra', 'frontier', '2026-12-20',
+     'dg 代数（m_{k≥3} = 0）', 'dg algebras (m_{k≥3} = 0)',
+     '导出范畴 · 同伦 · Koszul 符号', 'derived categories · homotopy · Koszul signs',
+     '一族 m_k（|m_k| = 2−k）满足 Stasheff 关系', 'maps m_k (|m_k| = 2−k) satisfying the Stasheff relations',
+     '1 → 3', '3'],
+    ['F2', '导出代数几何', 'Derived algebraic geometry', 'frontier', '2026-12-20',
+     '概型 + E∞-环谱', 'schemes + E∞-ring spectra',
+     '导出范畴 · 谱 · 模型范畴 / ∞-范畴', 'derived categories · spectra · model or ∞-categories',
+     '交换环 → E∞-环，概型 → 导出概型（取 π₀ 退回经典）', 'rings → E∞-rings, schemes → derived schemes (π₀ returns the classical shadow)',
+     '1 → 3', '3'],
+    ['F3', '凝聚代数', 'Condensed algebra', 'frontier', '2026-12-20',
+     '拓扑环 / 拓扑模（原本不成 Abel 范畴）', 'topological rings / modules (not abelian to begin with)',
+     '拓扑群 · 层论 · 导出范畴', 'topological groups · sheaves · derived categories',
+     '凝聚张量积（逐层张量再层化）；solid 完备化', 'condensed tensor product (tensor on profinite sets, then sheafify); solid completion',
+     '1 → 1', '2']
+  ];
+
+  var h = '<div class="nsec" style="padding:0 0 40px">';
+  h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">'
+     + L2('表 15 · 封装代数　把一个新层包成代数，让它能被算',
+          'Table 15 · packaged algebras — wrapping a new layer into an algebra so it can be computed with')
+     + '</div>';
+  h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:820px">'
+     + L2('表 2 的 L/D 轴管的是<b>一个函数怎么写出来</b>：L 是允许的运算种类，D 是表达式套了几层。'
+          + '封装代数不在这条轴上——它的输入不是函数，是一整个层（结构、映射、范畴）。'
+          + '这里记 11 次封装：<b>输入层 → 封出来的代数 → 改写了哪条乘法法则</b>，以及它在表 7 的哪个阶、从原始对象数起套了几次。'
+          + '每行可点开，看严格定义与出处；最后一列是状态与核验日期。',
+          'The L/D axis of table 2 asks <b>how a function is written</b>: L is the kind of operation allowed, D the nesting of an expression. '
+          + 'Packaged algebras do not sit on that axis — the input is not a function but a whole layer (structure, map, category). '
+          + 'This records eleven packagings: <b>input layer → the algebra it becomes → which product rule it rewrites</b>, plus its order in table 7 and how many layers deep it sits. '
+          + 'Every row opens; the last column carries the status and the verification date.')
+
+     + L2('　读法：<b>阶 k</b> 一列记「输入层在表 7 的阶 → 封出来的代数所在的阶」；<b>封装层数</b> 一列记从原始向量空间 / 集合数起，乘法被套了几次才能写出这条法则（一次张量代数算 1 层，再加商或二次型算 2 层，再套同伦相干算 3 层）。',
+          '　How to read: <b>order k</b> records the order of the input layer in table 7 → the order of the algebra that comes out; <b>layers</b> counts, from the raw vector space or set, how many times the product has been wrapped (one tensor algebra is 1; a quotient or a quadratic form on top is 2; homotopy coherence on top of that is 3).')     + '</div>';
+  h += '<div class="t15g"><div class="h">' + L2('封装 ＼ 维度', 'packaging ＼ aspect') + '</div>';
+  COLS.forEach(function (c) { h += '<div class="h">' + L2(c[0], c[1]) + '</div>'; });
+  ROWS.forEach(function (r) {
+    var code = r[0], zh = r[1], en = r[2], st = r[3], as = r[4];
+    var sb = ST[st];
+    var badge = '<span class="st-b ' + (st === 'curriculum' ? 'c' : st === 'textbook' ? 't' : 'f') + '">'
+      + L2(sb[0], sb[1]) + '</span>';
+    h += '<div class="k" data-k="' + zh + '" data-en="' + en + '">'
+      + '<b>' + L2(code + '　' + zh, code + '　' + en) + '</b>'
+      + '<div class="row2">' + badge + '<i>' + L2('as_of ' + as + '　·　点开看定义', 'as_of ' + as + '　·　click for definition') + '</i></div></div>';
+    h += '<div class="c">' + L2(r[5], r[6]) + '</div>';
+    h += '<div class="c">' + L2(r[7], r[8]) + '</div>';
+    h += '<div class="c"><b>' + L2(r[9], r[10]) + '</b></div>';
+    h += '<div class="c" style="text-align:center">' + r[11] + '</div>';
+    h += '<div class="c" style="text-align:center">' + r[12] + '</div>';
+  });
+  h += '</div>';
+
+  h += '<div class="t15leg">'
+     + '<span>' + L2('口径', 'Status key') + '：</span>'
+     + '<span><i class="st-b c">' + L2('已入课标', 'in curriculum') + '</i>' + L2('现行课标或必修/选修教材', 'current standards or school textbooks') + '</span>'
+     + '<span><i class="st-b t">' + L2('已进教材', 'in textbooks') + '</i>' + L2('经典本科/研究生教材有专门章节', 'a chapter in a standard text') + '</span>'
+     + '<span><i class="st-b f">' + L2('前沿', 'frontier') + '</i>' + L2('只在论文/讲义，尚未教材化；带 as_of 日期', 'papers and lecture notes only, not yet in textbooks; carries as_of') + '</span>'
+     + '</div>';
+
+  h += '<div class="t7note">'
+     + L2('<b>为什么不是表 2 的「L5」</b>：把封装记成表 2 的第六行，会得到一条假判据——表 2 的判据（有限次四则 + 根式 + exp/log）只筛「一元函数」，而封装的对象是层，不是函数。'
+          + '所以封装另立一张表，但它和表 2 挨着：<b>表 2 的 D 数函数表达式套了几层，表 15 的「封装层数」数代数化套了几层</b>；前者筛函数，后者造代数。<br>'
+          + '<b>为什么叫封装</b>：每一次封装做的是同一件事——给新层一个乘法，让这个层的复合变成可结合、可计算的代数。群 → 群代数（让表示变成模）；李代数 → 包络代数（PBW 把括号变成乘法）；链复形 → 导出范畴（让拟同构变成同构）；结合律的同伦故障 → A∞ 的 m_k（把失败量成代数）。<br>'
+          + '<b>什么时候是「新代数」而不是「换个说法」</b>：旧对象能原样嵌进去、乘法在旧对象上还原为原来的复合，才算封装成功——嵌入不进去（或乘法不还原），就只是改写。',
+          '<b>Why this is not an "L5" row of table 2</b>: recording packaging as a sixth row would give a false criterion — the test of table 2 (finitely many field operations + roots + exp/log) sifts univariate functions, whereas the object being packaged is a layer, not a function. '
+          + 'So packaging gets its own table, next to table 2: <b>D in table 2 counts how deep a function expression nests; the "layers" column counts how deep the algebraisation nests</b> — one sifts functions, the other builds algebras.<br>'
+          + '<b>Why "packaging"</b>: every row does the same thing — give the new layer a product so its composition becomes an associative, computable algebra. Groups → group algebra (representations become modules); Lie algebras → enveloping algebra (PBW turns the bracket into a product); complexes → derived category (quasi-isomorphisms become isomorphisms); the homotopy failure of associativity → the m_k of an A∞-algebra.<br>'
+          + '<b>When is it a new algebra rather than a restatement</b>: only if the old object embeds unchanged and the product restricts to the old composition. If it will not embed, or the product does not restrict, it is a rewrite and not a packaging.')
+     + '</div></div>';
+  h = '<div class="tscroll">' + h + '</div>';
+  t15El.innerHTML = h;
+
+  t15El.querySelectorAll('.k[data-k]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var key = el.getAttribute('data-k');
+      var en = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
+      openModal({
+        t: key, defKey: key, eq: '', note: '', items: [],
+        def: ''
+      }, en ? 'Table 15 · packaged algebras' : '表 15　·　封装代数');
+      if (en && el.getAttribute('data-en')) {
+        document.getElementById('mTitle').textContent = el.getAttribute('data-en');
+      }
+      if (typeof MM_LOCALIZE === 'function' && en) MM_LOCALIZE(document.getElementById('ov'));
+    });
+  });
+}
+buildT15();
+
+/* 表 15 的封装徽章在英文模式由 L2 处理，单元格内多段文本也都是 L2，无需字典。 */
 
 /* 表 9 的候选卡片：点开看完整定义（定义已在 DEF 里，按格名查） */
 document.querySelectorAll('#t9 .c9').forEach(function (card) {

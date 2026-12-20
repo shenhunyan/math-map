@@ -3,17 +3,18 @@ message: "If you use this work, please cite it as below."
 title: "Math Map: a knowledge map from counting to the octonions"
 abstract: >-
   A single-file, dependency-free map of mathematics from primary school to
-  undergraduate level: 171 catalogue cells (166 drawn) and 191 definitions, arranged by subject and
-  cut again by fourteen cross-tables - degree x variables, structure and its
-  order, forgetting, resources, the four boundaries, where each open problem
-  sits, methods by fidelity, and guesses by how they die. A companion fitting
-  lab identifies the family a hand-drawn curve most likely belongs to.
+  undergraduate level: 171 catalogue cells (166 drawn), 202 definitions, and fifteen
+  tables - degree x variables, operators and nesting, structure and its order,
+  forgetting, resources, the four boundaries, where each open problem sits,
+  methods by fidelity, guesses by how they die, and eleven packaged algebras
+  (with three frontier entries dated by as_of). A companion fitting lab
+  identifies the family a hand-drawn curve most likely belongs to.
 type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.16"
-date-released: "2026-12-19"
+version: "1.17"
+date-released: "2026-12-20"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"
 url: "https://github.com/shenhunyan/math-map"
@@ -37,6 +38,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25376504"
     description: "Version 1.15"
+  - type: doi
+    value: "10.5281/zenodo.25400517"
+    description: "Version 1.16"
 keywords:
   - mathematics
   - knowledge graph

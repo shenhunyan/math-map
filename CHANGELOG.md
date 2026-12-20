@@ -33,6 +33,15 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 
 ## 版本
 
+### v1.17 · 2026-12-20 表 15「封装代数」+ 前沿层 status / as_of
+- **新表 15 · 封装代数**（`data-view="t15"`，第 20 个视图）：把「越来越抽象的东西封装为代数」落成实体表——输入层（封装自）/ 前置 / 新乘法法则 / 阶 k（表 7）/ 封装层数，11 行：
+  - E1 矩阵代数（已入课标：选修 A 类「空间向量与代数」含三阶矩阵与等距变换）· E2 群代数 · E3 张量代数 · E4 外代数 · E4′ 对称代数 · E5 Clifford 代数 · E6 包络代数 · E7 导出范畴（已进教材）；F1 A∞-代数 · F2 导出代数几何 · F3 凝聚代数（前沿 · 尚未教材化）
+- **为什么不是表 2 的「L5」**：表 2 的 L/D 判据（有限次四则 + 根式 + exp/log）只筛一元函数；封装的对象是一整个层。另立表 15，并在表 2 底部加指针块（点开跳表 15）
+- **前沿层**：定义条目新增 `st`（curriculum / textbook / frontier）与 `as`（as_of 日期）→ `data/defs.json` 与 `defs_en.js` 各 +11 条（191 → 202）；弹窗定义类型标签显示 `as_of`；表 15 行头有状态徽章（已入课标 / 已进教材 / 前沿 · 尚未教材化）
+- **三处出处与日期**：前沿条目全部带 `as_of 2026-12-20` 与来源（Keller 2001 / Stasheff 1963；Toën–Vezzosi 2008 / Lurie 2017；Clausen–Scholze 2019）
+- **修复**：切换语言时时间轴（表 6）不重绘、英文模式残留 84 处中文 → `MM_ONLANG` 补 `buildT6()`
+- **联动**：`sync_defs.py` 增 `st` / `as` 字段透传（DEF6）；`mathmap` 包 202 定义 / 15 表 / 1.17；README / index / CITATION 数字同步；标题 v1.17
+
 ### v1.16 · 2026-12-19 变式图谱 + 字体 + 打包
 - **改名**：变式全集 → **变式图谱**（页面 title / h1 / 导航 / 入口卡片 / README / tools_cfg / docs / 字典键；英文名仍 Variations）
 - **数学字体**：六页公式与符号元素改用数学衬线栈 `"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif`；正文与画布文字（math-map `txt()`、fitting-lab 6 处 ctx.font、curves）同步前置数学字体

@@ -3,8 +3,8 @@
 三样东西，各自独立：
 
     cells()    24 个课程格（学段 / 分支 / 前置 / 知识点清单）
-    defs()     191 格定义（定义 / 关键结论 / 教材出处）
-    tables()   十四张表的行列语义
+    defs()     202 格定义（定义 / 关键结论 / 教材出处）
+    tables()   十五张表的行列语义
 
     frame("cells")   需要 pandas 时用它，一行 DataFrame
 
@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-__version__ = "1.16"
+__version__ = "1.17"
 __all__ = ["cells", "defs", "tables", "frame", "cell", "definition"]
 
 _D = Path(__file__).parent / "data"
@@ -32,12 +32,12 @@ def cells() -> list[dict]:
 
 
 def defs() -> dict[str, dict]:
-    """191 格定义：{名称: {k: 数学对象, d: 定义, t: 关键结论, s: [出处]}}"""
+    """202 格定义：{名称: {k: 数学对象, d: 定义, t: 关键结论, s: [出处]}}"""
     return _load("defs.json")["defs"]
 
 
 def tables() -> list[dict]:
-    """十四张表的行列语义与它回答的问题"""
+    """十五张表的行列语义与它回答的问题"""
     return _load("tables.json")["tables"]
 
 
