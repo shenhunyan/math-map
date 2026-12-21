@@ -7,15 +7,19 @@ abstract: >-
   tables - degree x variables, operators and nesting, structure and its order,
   forgetting, resources, the four boundaries, where each open problem sits,
   methods by fidelity, guesses by how they die, eleven packaged algebras
-  (with three frontier entries dated by as_of), and results placed by cell,
-  tier and status (with 2026 AI results marked by verification level and as_of).
+  (with three frontier entries), and results placed by cell, tier and status
+  (38 theorems and conjectures, 2026 AI results marked by verification level,
+  each with seven coordinates and sources). Every definition opens with a
+  one-sentence idea and why it was needed, with the strict definition and
+  scope one click deeper; classifications proposed by the project are marked
+  as such.
   A companion fitting lab identifies the family a hand-drawn curve most likely
   belongs to.
 type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.19"
+version: "1.20"
 date-released: "2026-12-21"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"

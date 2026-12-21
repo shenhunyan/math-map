@@ -12,6 +12,8 @@ PAGE = "math-map.html"
 DATA = "data/defs.json"
 START = "/* ==DEF6:SYNC:START== */"
 END = "/* ==DEF6:SYNC:END== */"
+LSTART = "/* ==DEF_LAYER:SYNC:START== */"
+LEND = "/* ==DEF_LAYER:SYNC:END== */"
 
 
 def load():
@@ -52,12 +54,37 @@ def build_block(items):
     return "\n".join(out)
 
 
+def build_layers(items):
+    """分层解释：e 一句话 / w 为什么需要 / l 能力与限制。全量写进独立区块，不依赖五块手写 DEF。"""
+    out = [LSTART, "const DEF_LAYER = {"]
+    for k, v in items.items():
+        if not (v.get("e") or v.get("w") or v.get("l")):
+            continue
+        out.append("  %s: { e: %s, w: %s, l: %s }," % (
+            js_lit(k), js_lit(v.get("e", "")), js_lit(v.get("w", "")), js_lit(v.get("l", ""))))
+    out.append("};")
+    out.append(LEND)
+    return "\n".join(out)
+
+
+def layer_diff(data, page):
+    have = {}
+    m = re.search(re.escape(LSTART) + r"(.*?)" + re.escape(LEND), page, re.S)
+    if m:
+        for km in re.finditer(r"^  ('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"): \{ e: (.*?), w: (.*?), l: (.*?) \},$", m.group(1), re.M):
+            k = json.loads(km.group(1))
+            have[k] = (json.loads(km.group(2)), json.loads(km.group(3)), json.loads(km.group(4)))
+    want = {k: (v.get("e", ""), v.get("w", ""), v.get("l", "")) for k, v in data.items()}
+    return {k: v for k, v in want.items() if have.get(k) != v}
+
+
 def main():
     check = "--check" in sys.argv
     data, page = load()
     have = page_keys(page, 5)   # 只对手写块判缺；DEF6 本身要重算，不能作为依据
     missing = {k: v for k, v in data.items() if k not in have}
 
+    ldiff = layer_diff(data, page)
     if check:
         # 检查时要连 DEF6 一起比，否则永远报"缺"
         missing = {k: v for k, v in data.items() if k not in page_keys(page, 6)}
@@ -65,7 +92,8 @@ def main():
         print("defs.json %d 条 · 页面内联 %d 条" % (len(data), len(page_keys(page, 6))))
         print("页面缺 %d 条：%s" % (len(missing), "、".join(list(missing)[:6]) or "无"))
         print("仅页面有 %d 条：%s" % (len(extra), "、".join(extra[:6]) or "无"))
-        sys.exit(1 if missing else 0)
+        print("分层解释落后 %d 条：%s" % (len(ldiff), "、".join(list(ldiff)[:6]) or "无"))
+        sys.exit(1 if (missing or ldiff) else 0)
 
     block = build_block(missing)
     if START in page:
@@ -74,8 +102,19 @@ def main():
         # 插在 const DEF = Object.assign 之前，并把 DEF6 加进合并
         page = page.replace("const DEF = Object.assign({}, DEF1, DEF2, DEF3, DEF4, DEF5);",
                             block + "\n\nconst DEF = Object.assign({}, DEF1, DEF2, DEF3, DEF4, DEF5, DEF6);", 1)
+    lb = build_layers(data)
+    if LSTART in page:
+        page = re.sub(re.escape(LSTART) + r".*?" + re.escape(LEND), lambda m: lb, page, flags=re.S)
+    else:
+        anchor = "const DEF = Object.assign({}, DEF1, DEF2, DEF3, DEF4, DEF5, DEF6);"
+        assert page.count(anchor) == 1
+        page = page.replace(anchor, lb + "\n\n" + anchor, 1)
+    if "window.DEF = DEF;" not in page:
+        page = page.replace("const DEF = Object.assign({}, DEF1, DEF2, DEF3, DEF4, DEF5, DEF6);",
+                            "const DEF = Object.assign({}, DEF1, DEF2, DEF3, DEF4, DEF5, DEF6);\nwindow.DEF = DEF;", 1)
     io.open(PAGE, "w", encoding="utf-8", newline="").write(page)
     print("已把 %d 条补进 DEF6：%s" % (len(missing), "、".join(missing) or "无"))
+    print("分层解释已同步（滞后 %d 条）" % len(ldiff))
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = HERE                    # 页面所在的 math-map/
 OUT_ROOT = os.path.dirname(HERE)  # 单文件输出到上一级
 
-INLINE = ['i18n.js', 'defs_en.js', 'hist_en.js', 'mm_strings.js']
+INLINE = ['i18n.js', 'defs_en.js', 'hist_en.js', 'mm_strings.js', 'layers_en.js', 'results_data.js']
 PAGES = ['index.html', 'variations.html', 'fitting-lab.html', 'diagnose.html', 'math-map.html']
 
 
