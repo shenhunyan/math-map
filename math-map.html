@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.18</title>
+<title>数学地图 · v1.19</title>
 <script src="i18n.js"></script>
 <script src="defs_en.js"></script>
 <script src="hist_en.js"></script>
@@ -101,7 +101,7 @@
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
-  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t10{display:none}
+  #geo,#grp,#phy,#mx,#num,#t2,#t5,#t6,#t10,#t16{display:none}
   .vgrp{display:none}
   .vgrp.on{display:block}
   .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px dashed #e4e0d6}
@@ -117,6 +117,23 @@
   .t9g .n:hover{color:#b3541e}
   .t9g .d{font-size:11px;color:#2b4f81;padding:8px 6px;border-bottom:1px solid #f4f0e6;line-height:1.5}
   .t9g .w{font-size:11.5px;color:#4a453a;padding:8px 6px;border-bottom:1px solid #f4f0e6;line-height:1.6}
+  .t16g{margin-top:12px;border-top:1px solid #e4e0d6}
+  .t16g .t16h,.t16g summary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.2fr) 132px 216px;column-gap:8px;align-items:start}
+  .t16g .t16h{font-size:11px;color:#6a6155;padding:7px 4px;border-bottom:1px solid #e4e0d6;background:#faf9f6}
+  .t16grp{font-size:11.5px;color:#b3541e;font-weight:600;letter-spacing:.04em;padding:14px 6px 5px;border-bottom:1px solid #f0ece2}
+  .t16d{border-bottom:1px solid #f4f0e6}
+  .t16d summary{list-style:none;cursor:pointer;padding:8px 4px}
+  .t16d summary::-webkit-details-marker{display:none}
+  .t16d summary:hover .t16n b{color:#b3541e}
+  .t16n b{display:block;font-size:12.5px;font-weight:600;color:#1c1b19;line-height:1.5}
+  .t16at{font-size:11.5px;color:#4a453a;line-height:1.65}
+  .t16k .st-b{white-space:normal;line-height:1.35;text-align:left}
+  .t16st .st-b{white-space:normal;line-height:1.35;text-align:left}
+  .t16go{display:inline-block;margin-top:4px;font-size:11px;color:#b3541e;text-decoration:none;border-bottom:1px dotted #d8b79f}
+  .t16go:hover{border-bottom-style:solid}
+  .t16st i{display:block;font-style:normal;font-size:10.5px;color:#8a8578;line-height:1.4;margin-top:3px}
+  .t16x{padding:4px 8px 12px 12px;border-left:2px solid #e8d3c2;margin:2px 0 10px 4px;font-size:12px;line-height:1.9;color:#3f3a33}
+  .t16src{font-size:11px;color:#8a8578;margin-top:6px;line-height:1.6}
   @media (max-width:700px){ .t9g{min-width:640px} }
   .t15g{display:grid;grid-template-columns:168px repeat(5,minmax(0,1fr));gap:6px;margin-top:14px;align-items:stretch}
   .t15g .h{font-size:11px;color:#6a6155;letter-spacing:.02em;padding:6px 4px;border-bottom:1px solid #e4e0d6;line-height:1.5}
@@ -448,6 +465,7 @@
     .t12g{min-width:520px}
     .t14g{min-width:500px}
     .t15g{min-width:760px}
+    .t16g{min-width:860px}
     .tscroll{padding-bottom:2px}
   }
   html.lang-en .tabs::before{content:'views'}
@@ -505,18 +523,18 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    v1.18　·　<b>十五个视图 · 十五张表 · 202 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
+    v1.19　·　<b>十六个视图 · 十六张表 · 202 条定义 · 六张内容表 171 格（已画 166 格）· 每格附严格定义与教材出处</b>　·　右上角可搜索定位<br>
     <b>点开任意一格即可动它</b>：拖滑块改参数（不拖就自动演示）· 拖动平移 · 滚轮缩放 · 三维格拖动旋转（Shift 拖动平移）· 双击复位；每格另附一张「等价变形账本」——同一对象换写法，不算换知识点<br>
-    <span style="color:#a89c84;font-size:12.5px">学段对照：小学 ≈ Grades 1–6　初中 ≈ Grades 7–9　高中 ≈ Grades 10–12　本科 ≈ Undergraduate　·　窄屏下表格可左右滑动　·　骨架 7/8/15、边界 11/12、推演 13/14 合为同组标签</span>
-  </span><span class="en">v1.18　·　<b>fifteen views · fifteen tables · 202 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
+    <span style="color:#a89c84;font-size:12.5px">学段对照：小学 ≈ Grades 1–6　初中 ≈ Grades 7–9　高中 ≈ Grades 10–12　本科 ≈ Undergraduate　·　窄屏下表格可左右滑动　·　骨架 7/8/15、边界 11/12、推演 13/14 合为同组标签　·　<b>表 16 成果定位</b>：定理与猜想落在哪一格、哪一档、现在是什么状态（含 2026 年 AI 结果，标核验状态与 as_of）</span>
+  </span><span class="en">v1.19　·　<b>sixteen views · sixteen tables · 202 definitions · 171 cells in six content tables (166 drawn) · every cell carries a definition and a citation</b>　·　search in the top right<br>
     <b>click any cell to open it</b>: drag the sliders, pan, zoom, rotate a 3D cell by dragging (hold Shift to pan), double-click to reset; each cell also carries an equivalence ledger — the same object respelled, not a new point<br>
-    stage guide: primary ≈ Grades 1–6, middle ≈ Grades 7–9, high ≈ Grades 10–12, undergraduate　·　tables scroll sideways on narrow screens　·　tables 7/8/15, 11/12 and 13/14 share one grouped tab
+    stage guide: primary ≈ Grades 1–6, middle ≈ Grades 7–9, high ≈ Grades 10–12, undergraduate　·　tables scroll sideways on narrow screens　·　tables 7/8/15, 11/12 and 13/14 share one grouped tab　·　<b>table 16 places results</b>: which cell, which tier, what status — including 2026 AI results with verification status and as_of
   </span></p>
 
 <!-- ==DIAG:START== -->
 <!-- ==OVERVIEW:START== -->
 <div class="ovw">
-  <div class="ovw-h"><span class="zh">十五张表 · 七组：<b>内容 1–6</b>（有什么）· <b>骨架 7 / 8 / 15</b>（第几层 / 怎么降 / 封装成什么）· <b>资源 10</b>（算不算得出）· <b>边界 11 / 12</b>（哪里过不去）· <b>推演 13 / 14</b>（怎么推 / 怎么想）；表 9 判位并入全表对照</span><span class="en">Fifteen tables in seven groups: <b>content 1–6</b> (what exists) · <b>frame 7 / 8 / 15</b> (at which order / what is forgotten / packaged as) · <b>resources 10</b> (can it be computed) · <b>boundaries 11 / 12</b> (where the wall is) · <b>derivation 13 / 14</b> (how to derive / how a guess arises); table 9, the placement ledger, sits inside all tables</span></div>
+  <div class="ovw-h"><span class="zh">十六张表 · 八组：<b>内容 1–6</b>（有什么）· <b>骨架 7 / 8 / 15</b>（第几层 / 怎么降 / 封装成什么）· <b>资源 10</b>（算不算得出）· <b>边界 11 / 12</b>（哪里过不去）· <b>推演 13 / 14</b>（怎么推 / 怎么想）· <b>表 16 成果定位</b>（一条定理或猜想落在哪、算什么地位、是否已确立）；表 9 判位并入全表对照</span><span class="en">Sixteen tables in eight groups: <b>content 1–6</b> (what exists) · <b>frame 7 / 8 / 15</b> (at which order / what is forgotten / packaged as) · <b>resources 10</b> (can it be computed) · <b>boundaries 11 / 12</b> (where the wall is) · <b>derivation 13 / 14</b> (how to derive / how a guess arises) · <b>table 16 placing results</b> (which cell a theorem or conjecture lands in, its tier, whether it is settled); table 9, the placement ledger, sits inside all tables</span></div>
 </div>
 <!-- ==OVERVIEW:END== -->
 <div class="diagbar">
@@ -536,6 +554,7 @@
     <button class="tab" data-view="t2"><span class="zh">表 2 · 运算层级 × 嵌套（可点开）</span><span class="en">Table 2 · operator level × nesting (clickable)</span></button>
     <button class="tab" data-view="t5"><span class="zh">表 5 · 代数结构（可点开）</span><span class="en">Table 5 · algebraic structures (clickable)</span></button>
     <button class="tab" data-view="t6"><span class="zh">表 6 · 历史时间轴</span><span class="en">Table 6 · timeline</span></button>
+    <button class="tab" data-view="t16"><span class="zh">表 16 · 成果定位（定理与猜想落在哪）</span><span class="en">Table 16 · placing results</span></button>
     <button class="tab" data-view="t7w"><span class="zh">表 7 · 8 · 15 骨架三表（阶数 / 遗忘 / 封装）</span><span class="en">Tables 7 · 8 · 15 · frame (order / forgetting / packaging)</span></button>
     <button class="tab" data-view="t10"><span class="zh">表 10 · 资源与迭代（能不能算、要多少步）</span><span class="en">Table 10 · resources and iteration</span></button>
     <button class="tab" data-view="t11w"><span class="zh">表 11 · 12 边界与定位（哪里过不去）</span><span class="en">Tables 11 · 12 · boundaries and placement</span></button>
@@ -553,6 +572,7 @@
   <div id="t2"></div>
   <div id="t5"></div>
   <div id="t6"></div>
+  <div id="t16"></div>
   <div id="t7w" class="vgrp">
     <div class="subtabs">
       <button class="stab on" data-sub="t7"><span class="zh">表 7 · 结构阶数 k</span><span class="en">Table 7 · order of structure</span></button>
@@ -586,6 +606,7 @@
     <span class="zh"><b>刻度</b>　坐标轴上的数字是一格一个单位；网格会随缩放自动换成 1、2、5 的整数倍，所以任意缩放下比例都不变。</span><span class="en"><b>Scale</b>  Numbers on the axes count one cell per unit. The grid switches to round steps of 1, 2 or 5 as you zoom, so the scale stays honest at any magnification.</span><br>
     <span class="zh"><b>表 2 · 运算层级</b>　行是运算的种类（算术 → 代数 → 初等超越 → 特殊函数 → 隐式与泛函），列是嵌套深度。<b>判据只有一条</b>：能不能用「有限次四则 + 根式 + exp/log」写出来；写不出来的才进 L3/L4。</span><span class="en"><b>Table 2 · operator level</b>  Rows are kinds of operation (arithmetic → algebraic → elementary transcendental → special functions → implicit and functional); columns are nesting depth. There is <b>one test</b>: can it be written with finitely many field operations, roots, exp and log? Only what fails that test goes in L3/L4.</span><br>
     <span class="zh"><b>表 5 · 代数结构</b>　左边是「展开」（二项式、三项式、多项式定理给系数），右边是「型」（一次型、三次型、d 次型给张量）。系数是组合数，张量是系数的几何。</span><span class="en"><b>Table 5 · algebraic structure</b>  The left side is expansion (the binomial, trinomial and multinomial theorems give coefficients); the right side is forms (linear, cubic, degree-d give tensors). Coefficients are binomial numbers; a tensor is the geometry of those coefficients.</span><br>
+    <span class="zh"><b>表 16 · 成果定位</b>　一个定理或猜想落在哪张表的哪一格、算哪一档、现在是什么状态。四列是「成果（谁·何时）→ 落点 → 地位 → 状态」，每条可点开看陈述、为什么重要、出处。2026 年的 AI 结果单列成组并逐条标核验程度（已发表 / 精确证书 / Lean 通过 / 仅声称）；本表只记位置与状态，不替数学界下结论——同一问题在「仍悬」和「声称」两处出现并不矛盾，猜想的地位由共同体确认。</span><span class="en"><b>Table 16 · placing results</b>  Where a theorem or conjecture lands (table and cell), which tier it sits in, and what its status is. Four columns: result (who, when) → location → tier → status; click a row for statement, why it matters, sources. 2026 AI results form separate groups with explicit verification levels (published / certified / Lean-checked / claimed only). The table records position and status, not a verdict — the same problem appearing as open and as claimed is not a contradiction.</span><br>
     <span class="zh"><b>表 6 · 历史</b>　每一个节点都在说「这一格是被什么问题逼出来的」。用法是反过来读：先看想讲的那一格，再问它是谁、为了解决什么。</span><span class="en"><b>Table 6 · history</b>  Every node says which problem forced that cell into existence. Read it backwards: pick the cell you want to teach, then ask who made it and what they were trying to solve.</span><br>
     <span class="zh"><b>数系</b>　八级台阶从 ℕ 走到 𝕊（十六元数），每一级都用一条性质换一条能力：ℤ 换到减法、ℚ 换到除法、ℝ 换到极限、ℂ 换到代数闭，然后依次失去交换律、结合律、可除性。第十三级不存在——Hurwitz 定理说 ℝ 上的可除代数到 8 维为止。旁边那张性质矩阵把七种「维度」（交换、结合、可除、有序、完备、代数闭、可数）并排，每一列从上往下读，第一个「不」就是那条性质的分界线。</span><span class="en"><b>Number systems</b>  Eight steps run from ℕ to 𝕊 (the sedenions), each trading one property for one ability: ℤ buys subtraction, ℚ division, ℝ limits, ℂ algebraic closure — after which commutativity, associativity and divisibility go, in that order. There is no thirteenth step: Hurwitz's theorem says division algebras over ℝ stop at dimension 8. The property matrix alongside lines up seven axes (commutative, associative, divisible, ordered, complete, algebraically closed, countable); read each column downwards and the first 'no' is where that property ends.</span><br>
     <span class="zh"><b>全表对照</b>　最后一页把《数学地图》六张表逐格摊开，共 171 格。已画的 166 格是白底实线；斜纹格是「数学上存在、本页还没做」；另有两类要分清——「存在但几乎没有例子」（如表 3 的 C2×M4）与「这一格不适用」（如参数曲线对 n=1）。<b>「逻辑上不可能」的格子其实极少</b>：数学里的空白绝大多数是「还没人去看」，不是「不可能存在」，所以这一栏只在有定理依据时才标。</span><span class="en"><b>Full grid</b>  The last page lays out the six tables cell by cell, 171 in all. The 166 drawn cells are solid on white; hatched cells exist in mathematics but are not built here. Two further cases must be kept apart: 'exists but has almost no examples' (such as C2×M4 in Table 3) and 'does not apply' (such as parametric curves at n=1). <b>Cells that are logically impossible are in fact very rare</b>: most blanks in mathematics are places nobody has looked, not places that cannot exist, so that mark is used only where a theorem backs it.</span><br>
@@ -3595,6 +3616,7 @@ const numEl = document.getElementById('num');
 const t2El = document.getElementById('t2');
 const t5El = document.getElementById('t5');
 const t6El = document.getElementById('t6');
+const t16El = document.getElementById('t16');
 const t7El = document.getElementById('t7');
 const t8El = document.getElementById('t8');
 const t10El = document.getElementById('t10');
@@ -4006,6 +4028,7 @@ function setView(v) {
     ['geo', geoEl, 'block'], ['grp', grpEl, 'block'], ['phy', phyEl, 'block'],
     ['mx', mxEl, 'block'], ['num', numEl, 'block'], ['t2', t2El, 'block'],
     ['t5', t5El, 'block'], ['t6', t6El, 'block'],
+    ['t16', t16El, 'block'],
     ['t7w', document.getElementById('t7w'), 'block'],
     ['t10', t10El, 'block'],
     ['t11w', document.getElementById('t11w'), 'block'],
@@ -7811,6 +7834,298 @@ function buildT15() {
 buildT15();
 
 /* 表 15 的封装徽章在英文模式由 L2 处理，单元格内多段文本也都是 L2，无需字典。 */
+
+/* ================= 表 16 · 成果定位 =================
+   普通读者的问题：一个定理或猜想，在这张地图的哪一格、算第几档、现在是证了还是只是声称。
+   四列：成果（谁 · 何时）/ 落点（哪张表 · 哪一格；表外就写表外）/ 地位（五档）/ 状态（含 as_of）。
+   每条带 <details>：陈述 + 为什么重要 + 出处。2026 的 AI 条目一律带日期，并区分
+   「已确立（论文/精确证书/外部核验）」与「声称 · 核验中 / 争议」——地图只记位置与状态，不替数学界下判决。 */
+function buildT16() {
+  var AS = 'as_of 2026-12-21';
+  var TIER = ['教材基石', '世纪里程碑', '千禧题 / 世纪悬案', '领域里程碑 / 纪录', '前沿 · 核验中'];
+  var T16 = [
+    { gz: 'A · 已进教材的基石（古代到 20 世纪）', ge: 'A · Foundations already in textbooks (antiquity to the 20th c.)', rows: [
+      { n: '勾股定理', ne: 'Pythagorean theorem', go: '勾股定理', w: '纪元前 · 希腊 / 中国古算法', we: '1st millennium BC · Greek / ancient Chinese',
+        at: '课程序 · 初中「勾股定理」· 表 1 (d=2, n=2)', ate: 'course map · middle school; table 1 (d=2, n=2)',
+        tz: '教材基石', te: 'textbook cornerstone', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　直角三角形两直角边平方和等于斜边平方：a² + b² = c²。等价于说 x² + y² = z² 有整数解族。<br><b>地位</b>　它是表 1 的 (d=2, n=2) 那一格，也是「数」和「形」第一次被同一个等式连起来。后面的二次型、二次曲面、距离公式都是它换 d 和 n 再说一遍。',
+        de: '<b>Statement</b>　In a right triangle the squares on the legs add to the square on the hypotenuse: a² + b² = c². Equivalently x² + y² = z² has families of integer solutions.<br><b>Why here</b>　It is cell (d=2, n=2) of table 1 and the first equation tying number to shape; quadratic forms and quadratic surfaces are the same statement with d and n changed.',
+        srcz: '欧几里得《几何原本》I.47；《九章算术》勾股章', srce: 'Euclid, Elements I.47; Nine Chapters, Gougu chapter' },
+      { n: '微积分基本定理', ne: 'Fundamental theorem of calculus', go: '极限 · 导数 · 积分 · 级数', w: '17 世纪 · Newton / Leibniz', we: '17th c. · Newton / Leibniz',
+        at: '课程序 · 本科「极限 · 导数 · 积分 · 级数」· 表 2 L4（积分算子）', ate: 'course map · undergraduate analysis; table 2 L4 (integration operator)',
+        tz: '教材基石', te: 'textbook cornerstone', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　微分与积分互为逆运算：∫ₐᵇ f′ = f(b) − f(a)。<br><b>地位</b>　表 2 里「有限次四则 + 根式 + exp/log」写不出来的运算进 L4，积分是第一个 L4 对象。它把「无限求和」压成一个能算的量，整座分析都建在这上面。',
+        de: '<b>Statement</b>　Differentiation and integration are inverse operations: ∫ₐᵇ f′ = f(b) − f(a).<br><b>Why here</b>　Integration is the first object that cannot be written with finitely many field operations, roots, exp and log — an L4 object of table 2. It compresses an infinite sum into a computable quantity.',
+        srcz: '任何标准本科微积分教材（Spivak《Calculus》Ch.14）', srce: 'Any standard undergraduate analysis text (Spivak, Calculus, Ch.14)' },
+      { n: '伽罗瓦理论', ne: 'Galois theory', w: '1832 · 伽罗瓦（Abel / Ruffini 先声）', we: '1832 · Galois (after Abel / Ruffini)',
+        at: '表 1 · 五次及以上 · 表 5 · 群与域', ate: 'table 1 · degree five and above; table 5 · group and field',
+        tz: '范式奠基', te: 'paradigm shift', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　一个多项式方程能不能用根式求解，由它的根在置换群（伽罗瓦群）里的对称性决定：对 n ≥ 5 的通用方程，对称群 Sₙ 不可解，故不存在根式通解。<br><b>地位</b>　把「解方程」变成「看群结构」，是表 5 从对象走向结构的第一块路标。',
+        de: '<b>Statement</b>　Solvability by radicals is decided by the symmetry group of the roots: for n ≥ 5 the symmetric group Sₙ is not solvable, so there is no general radical solution.<br><b>Why here</b>　It turns solving equations into reading group structure — the first signpost from objects to structures in table 5.',
+        srcz: 'Galois 手稿（1832）；Stewart《Galois Theory》', srce: 'Galois manuscripts (1832); Stewart, Galois Theory' },
+      { n: '哥德尔不完备定理', ne: 'Gödel’s incompleteness theorems', w: '1931 · Gödel', we: '1931 · Gödel',
+        at: '表 11 · 逻辑边界（可证 ⊂ 真）· 表 10 可判定', ate: 'table 11 · the logic boundary; table 10 · decidability',
+        tz: '边界定理', te: 'boundary theorem', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　任何足够强、相容、可递归公理化的一阶理论里，都存在既不可证也不可否证的句子；这样的理论也不能在内部证明自身的相容性。<br><b>地位</b>　表 11 的第二列（逻辑）：它划的是「可证」与「真」之间的界，不是「可算」与「不可算」的界。',
+        de: '<b>Statement</b>　Any consistent, recursively axiomatised first-order theory strong enough to represent arithmetic has a sentence neither provable nor refutable in it; and it cannot prove its own consistency.<br><b>Why here</b>　Column two of table 11: it is the line between provable and true — not between computable and uncomputable.',
+        srcz: 'Gödel 1931；Enderton《A Mathematical Introduction to Logic》Ch.3', srce: 'Gödel 1931; Enderton, A Mathematical Introduction to Logic, Ch.3' },
+      { n: '图灵机与停机问题', ne: 'Turing machines and the halting problem', w: '1936 · Turing', we: '1936 · Turing',
+        at: '表 10 · 可判定行 × 无界列（停机问题）· 表 11 判定边界', ate: 'table 10 · decidable row × unbounded column; table 11 · decidability boundary',
+        tz: '奠基定理', te: 'founding theorem', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　把「能算」形式化为图灵机：有限步后停机并输出。不存在一台图灵机能对每个程序都判定它会不会停。<br><b>地位</b>　表 10 的整个「可判定」行由它定义；表 11 的判定边界（递归 ⊂ r.e.）也是它划的。',
+        de: '<b>Statement</b>　Computation is formalised as a Turing machine: halt in finitely many steps with an output. No machine decides, for every program, whether it halts.<br><b>Why here</b>　It defines the whole decidable row of table 10 and draws the decidability boundary of table 11 (recursive ⊂ r.e.).',
+        srcz: 'Turing 1936；Sipser《Introduction to the Theory of Computation》Ch.4', srce: 'Turing 1936; Sipser, Introduction to the Theory of Computation, Ch.4' },
+      { n: '格罗滕迪克概型', ne: 'Grothendieck schemes', go: 'Spec(R)', w: '1960 年代 · Grothendieck（EGA）', we: '1960s · Grothendieck (EGA)',
+        at: '表 3 · Spec(R)（几何视角）· 表 7 阶 1 结构', ate: 'table 3 · Spec(R); table 7 · order 1, structure',
+        tz: '范式奠基', te: 'paradigm shift', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　任一交换环 R 的素理想谱 Spec(R) 配上扎里斯基拓扑与结构层，就成为一个「空间」；几何对象变成环上的相对概念。<br><b>地位</b>　表 3 把「局部模型 → 全局拓扑」这跟轴用到了代数上：概型是第 1 阶结构，叠（stack）再升到更高阶。',
+        de: '<b>Statement</b>　The prime spectrum Spec(R) of any commutative ring, with the Zariski topology and structure sheaf, is a space; geometry becomes relative over a base ring.<br><b>Why here</b>　It applies the local-model → global-topology axis of table 3 to algebra: a scheme is an order-1 structure, a stack climbs higher.',
+        srcz: 'Grothendieck–Dieudonné《EGA》I（1960）', srce: 'Grothendieck–Dieudonné, EGA I (1960)' },
+      { n: '阿蒂亚–辛格指标定理', ne: 'Atiyah–Singer index theorem', w: '1963 · Atiyah / Singer', we: '1963 · Atiyah / Singer',
+        at: '表 3 · 局部（符号）× 全局（指标）', ate: 'table 3 · local symbol × global index',
+        tz: '世纪里程碑', te: 'landmark of the century', cls: 'c', sz: '已证 · 教材', se: 'proved · textbook',
+        dz: '<b>陈述</b>　紧流形上椭圆算子的解析指标（解空间的维数差）等于其拓扑指标（由符号与示性类决定）。<br><b>地位</b>　表 3 那跟「局部模型 × 全局拓扑」轴的顶点：局部能拆、全局才算得出，中间靠指标等式接起来。',
+        de: '<b>Statement</b>　For an elliptic operator on a compact manifold the analytic index (a difference of solution-space dimensions) equals its topological index, computed from the symbol and characteristic classes.<br><b>Why here</b>　The summit of the local × global axis of table 3: local data and a global invariant are equated.',
+        srcz: 'Atiyah–Singer 1963；任何研究生指标理论教材', srce: 'Atiyah–Singer 1963; any graduate text on index theory' }
+    ] },
+    { gz: 'B · 20 世纪攻下的世纪悬案（人类）', ge: 'B · Century-old problems settled in the 20th c. (human)', rows: [
+      { n: '费马大定理', ne: 'Fermat’s Last Theorem', go: '模形式的基本域', w: '1637 提出 · 1995 Wiles–Taylor', we: 'posed 1637 · proved 1995 by Wiles–Taylor',
+        at: '表 1 · 平面曲线 xⁿ+yⁿ=zⁿ · 表 2 模形式基本域', ate: 'table 1 · plane curves xⁿ+yⁿ=zⁿ; table 2 · modular forms',
+        tz: '世纪里程碑', te: 'landmark of the century', cls: 'c', sz: '已证（1995）', se: 'proved (1995)',
+        dz: '<b>陈述</b>　n > 2 时 xⁿ + yⁿ = zⁿ 没有正整数解。<br><b>地位</b>　它真正被证明靠的是「椭圆曲线 → 模形式」的对应（谷山–志村–韦伊猜想的一大块），把表 1 的曲线格与表 2 的模形式格接在了一起。',
+        de: '<b>Statement</b>　For n > 2 the equation xⁿ + yⁿ = zⁿ has no solution in positive integers.<br><b>Why here</b>　It fell via the elliptic-curve ↔ modular-form correspondence (a large part of modularity), wiring a curve cell of table 1 to the modular-form cell of table 2.',
+        srcz: 'Wiles, Ann. of Math. 141 (1995)；Taylor–Wiles 同卷', srce: 'Wiles, Ann. of Math. 141 (1995); Taylor–Wiles, same volume' },
+      { n: '四色定理', ne: 'Four colour theorem', w: '1852 提出 · 1976 Appel–Haken', we: 'posed 1852 · proved 1976 by Appel–Haken',
+        at: '表 1 图（本页无格）· 表 10 有限步（首次计算机穷举）', ate: 'table 1 graphs (no cell here); table 10 · finitely many steps',
+        tz: '世纪悬案 → 已证', te: 'century-old → proved', cls: 'c', sz: '已证（1976）', se: 'proved (1976)',
+        dz: '<b>陈述</b>　任何平面地图都能用四种颜色染色，使相邻区域不同色。<br><b>地位</b>　第一个依赖计算机穷举验证的重大证明——表 10 的「有限步」第一次成了证明的一部分。地图本身没有图论格，这是表外结果。',
+        de: '<b>Statement</b>　Every planar map can be coloured with four colours so that adjacent regions differ.<br><b>Why here</b>　The first major proof relying on computer exhaustion — finitely many steps became part of a proof. This map has no graph cell; it sits outside the tables.',
+        srcz: 'Appel–Haken, Illinois J. Math. 21 (1977)', srce: 'Appel–Haken, Illinois J. Math. 21 (1977)' },
+      { n: '开普勒球堆积猜想与 Flyspeck', ne: 'Kepler conjecture and Flyspeck', w: '1611 提出 · 1998 Hales · 2017 形式化', we: 'posed 1611 · 1998 Hales · formalised 2017',
+        at: '表 1 · 球堆积（三维，本页无格）', ate: 'table 1 · sphere packing in 3D (no cell here)',
+        tz: '世纪悬案 → 已证', te: 'century-old → proved', cls: 'c', sz: '已证（1998 / 2017）', se: 'proved (1998 / 2017)',
+        dz: '<b>陈述</b>　三维空间中最密的球堆积密度是 π/√18 ≈ 0.7405，由面心立方 / 六方最密排法达到。<br><b>地位</b>　与 2016 年 Viazovska 的 8 维、24 维解连起来看：球堆积是表 1 高维几何的旗舰问题。',
+        de: '<b>Statement</b>　The densest packing of congruent spheres in 3-space has density π/√18 ≈ 0.7405, attained by the fcc / hcp arrangements.<br><b>Why here</b>　Together with Viazovska’s 8- and 24-dimensional solutions it is the flagship of high-dimensional geometry in table 1.',
+        srcz: 'Hales, Ann. of Math. 162 (2005)；Hales et al., Forum Math. Pi 5 (2017)', srce: 'Hales, Ann. of Math. 162 (2005); Hales et al., Forum Math. Pi 5 (2017)' },
+      { n: '庞加莱猜想', ne: 'Poincaré conjecture', w: '1904 提出 · 2003 Perelman', we: 'posed 1904 · 2003 Perelman',
+        at: '表 3 · 拓扑 / 微分拓扑（几何化）', ate: 'table 3 · topology / differential topology',
+        tz: '千禧题 → 已解', te: 'Millennium problem → solved', cls: 'c', sz: '已证（2003）', se: 'proved (2003)',
+        dz: '<b>陈述</b>　单连通的闭三维流形同胚于三维球面 S³；更强的是 Thurston 几何化猜想。<br><b>地位</b>　表 3 的「全局拓扑」那一半被一个局部模型（里奇流）整体判定，是「局部 → 全局」最干净的一次胜利。',
+        de: '<b>Statement</b>　A simply connected closed 3-manifold is homeomorphic to S³; more generally Thurston’s geometrisation.<br><b>Why here</b>　The global-topology half of table 3 is decided by a local flow (Ricci flow) — the cleanest local → global victory.',
+        srcz: 'Perelman 2002–2003（arXiv）；Morgan–Tian 等验证', srce: 'Perelman 2002–2003 preprints; verified by Morgan–Tian and others' },
+      { n: '有限单群分类', ne: 'Classification of finite simple groups', w: '1955–2004 · 百余位作者', we: '1955–2004 · over a hundred authors',
+        at: '表 5 · 群 · 群论序', ate: 'table 5 · groups; group order view',
+        tz: '世纪工程 → 已证', te: 'century programme → proved', cls: 'c', sz: '已证（2004 补完）', se: 'proved (completed 2004)',
+        dz: '<b>陈述</b>　每个有限单群同构于 18 族无限族之一，或 26 个散在群之一。<br><b>地位</b>　长达万页的「分类」说明表 5 的群那一格可以穷尽——代价是它的证明把表 10 的有限步推到了人类协作的极限。',
+        de: '<b>Statement</b>　Every finite simple group is isomorphic to one of 18 infinite families or one of 26 sporadic groups.<br><b>Why here</b>　A classification running to thousands of pages: the group cell of table 5 is exhaustible, at the cost of pushing finite collaboration to its limit.',
+        srcz: 'Aschbacher–Smith（quasithin, 2004）；Gorenstein–Lyons–Solomon 综述', srce: 'Aschbacher–Smith (quasithin, 2004); Gorenstein–Lyons–Solomon survey' },
+      { n: '孪生素数有界间隔', ne: 'Bounded gaps between primes', w: '2013 张益唐 → 246（Polymath8b）', we: '2013 Zhang Yitang → gap 246 (Polymath8b)',
+        at: '表 1 · 一维素数（n=1）', ate: 'table 1 · one-variable primes (n=1)',
+        tz: '纪录推进', te: 'record advance', cls: 'c', sz: '已证（2013）', se: 'proved (2013)',
+        dz: '<b>陈述</b>　存在常数 C，使无穷多对素数之差小于 C（张益唐先证 C = 7×10⁷，Polymath8b 降到 246）。<br><b>地位</b>　表 1 的一维格（n=1）里素数分布的结果；它没有证明孪生素数猜想本身（C = 2），只把它变成「有限」问题。',
+        de: '<b>Statement</b>　There is a constant C such that infinitely many pairs of primes differ by less than C (Zhang: 7×10⁷; Polymath8b: 246).<br><b>Why here</b>　A result in the one-variable cell (n=1) of table 1; it does not prove the twin-prime conjecture (C = 2) but makes it finite.',
+        srcz: 'Zhang, Ann. of Math. 179 (2014)；Polymath8b, Res. Math. Sci. (2014)', srce: 'Zhang, Ann. of Math. 179 (2014); Polymath8b, Res. Math. Sci. (2014)' },
+      { n: '8 维与 24 维球堆积', ne: 'Sphere packing in dimensions 8 and 24', go: '模形式的基本域', w: '2016–2017 · Viazovska 等', we: '2016–2017 · Viazovska et al.',
+        at: '表 1 · 球堆积 (d=8, 24) · 表 2 模形式', ate: 'table 1 · sphere packing (d=8, 24); table 2 · modular forms',
+        tz: '世纪里程碑', te: 'landmark of the century', cls: 'c', sz: '已证（2016 / 2017）', se: 'proved (2016 / 2017)',
+        dz: '<b>陈述</b>　E8 格与 Leech 格分别是 8 维和 24 维的最密球堆积；用模形式构造出「神奇函数」给出上界，与格的下界相合。<br><b>地位</b>　和表 2 的模形式格连上了：堆积问题（表 1）的解来自模形式（表 2）。',
+        de: '<b>Statement</b>　The E8 and Leech lattices are optimal in dimensions 8 and 24; modular forms construct the “magic functions” giving matching upper bounds.<br><b>Why here</b>　It links the packing problem (table 1) to modular forms (table 2).',
+        srcz: 'Viazovska, Ann. of Math. 185 (2017)；Cohn–Kumar–Miller–Radchenko–Viazovska 同卷', srce: 'Viazovska, Ann. of Math. 185 (2017); Cohn–Kumar–Miller–Radchenko–Viazovska, same volume' }
+    ] },
+    { gz: 'C · 还在等人攻的千禧题（人类尚未解决）', ge: 'C · Millennium problems still open', rows: [
+      { n: '黎曼猜想', ne: 'Riemann hypothesis', go: 'ζ(s)\u3000Riemann', w: '1859 · Riemann', we: '1859 · Riemann',
+        at: '表 2 · L4 ζ(s) 零点 · 表 3 全局', ate: 'table 2 · L4 ζ(s) zeros; table 3 global',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬（2026-11 有 AI 声称，见 E）', se: 'open (an AI claim appeared 2026-11; see E)',
+        dz: '<b>陈述</b>　ζ(s) 所有非平凡零点都在临界线 Re(s) = 1/2 上。<br><b>地位</b>　表 2 特殊函数层的 ζ(s)；它管着素数分布的误差项。目前人类已知至少 41.6% 的零点在线上（Conrey 1989），2026 年有 AI 把这一比例推到 67.2%（见 D）。',
+        de: '<b>Statement</b>　All non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2.<br><b>Why here</b>　ζ(s) is a special-function object of table 2; it governs the error term in prime distribution. At least 41.6% of zeros are known to lie on the line (Conrey 1989); an AI result in 2026 pushed this to 67.2% (see D).',
+        srcz: 'Riordan《An Introduction to the Theory of Numbers》；Conrey 1989', srce: 'standard number theory texts; Conrey 1989' },
+      { n: 'BSD 猜想', ne: 'Birch and Swinnerton-Dyer conjecture', go: '椭圆曲线', w: '1965 · Birch / Swinnerton-Dyer', we: '1965 · Birch / Swinnerton-Dyer',
+        at: '表 1 · 椭圆曲线', ate: 'table 1 · elliptic curves',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬（2026-12-19 有声称，见 E）', se: 'open (claim of 2026-12-19; see E)',
+        dz: '<b>陈述</b>　椭圆曲线的有理点群秩等于其 L 函数在 s = 1 处的零点阶；强版本还预言首项系数。<br><b>地位</b>　表 1 的椭圆曲线格（三次曲线）；它把算术（秩）和分析（L 函数）接在一起。克雷研究所截至 2026-12-20 仍列为未解。',
+        de: '<b>Statement</b>　The rank of the Mordell–Weil group equals the order of vanishing of L(E, s) at s = 1; the strong form predicts the leading coefficient.<br><b>Why here</b>　The elliptic-curve cell of table 1; it ties arithmetic (rank) to analysis (L-function). The Clay Institute still lists it as open as of 2026-12-20.',
+        srcz: 'Silverman《The Arithmetic of Elliptic Curves》', srce: 'Silverman, The Arithmetic of Elliptic Curves' },
+      { n: 'P 与 NP', ne: 'P versus NP', w: '1971 · Cook / Levin', we: '1971 · Cook / Levin',
+        at: '表 10 · 复杂度行 × 多项式列', ate: 'table 10 · complexity row × polynomial column',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬', se: 'open',
+        dz: '<b>陈述</b>　验证一个解是否和求出它的难度本质相同？即 P = NP 吗？<br><b>地位</b>　表 10 的「多项式」这一列整列挂在它上面；表 11 的四条边界管不到它——它是资源问题，不是可判定性问题。',
+        de: '<b>Statement</b>　Is checking a solution as hard as finding one — does P = NP?<br><b>Why here</b>　The entire polynomial column of table 10 hangs on it; the four boundaries of table 11 do not touch it, because it is a resource question, not a decidability one.',
+        srcz: 'Cook 1971；Sipser Ch.7', srce: 'Cook 1971; Sipser Ch.7' },
+      { n: 'Hodge 猜想', ne: 'Hodge conjecture', w: '1950 · Hodge', we: '1950 · Hodge',
+        at: '表 1 · 代数簇（本页无格）', ate: 'table 1 · algebraic varieties (no cell here)',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬', se: 'open',
+        dz: '<b>陈述</b>　光滑射影代数簇上的有理 (p,p) 上同调类都是代数闭链类。<br><b>地位</b>　表 3 的拓扑（上同调）与表 1 的代数簇之间的桥还没修好；本页尚没有代数簇这一格。',
+        de: '<b>Statement</b>　Every rational (p,p) cohomology class on a smooth projective variety is a class of algebraic cycles.<br><b>Why here</b>　The bridge between topology (cohomology, table 3) and varieties (table 1) is unbuilt; this map has no variety cell yet.',
+        srcz: '任何代数几何研究生教材；Clay 官方问题陈述', srce: 'graduate algebraic geometry texts; Clay problem statement' },
+      { n: 'Yang–Mills 质量间隙', ne: 'Yang–Mills existence and mass gap', go: '李代数与指数映射', w: '1954 规范场 · 2000 千禧题', we: '1954 gauge theory · 2000 Millennium list',
+        at: '表 3 · 纤维丛 · Yang–Mills 瞬子', ate: 'table 3 · fibre bundles; Yang–Mills instanton',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬', se: 'open',
+        dz: '<b>陈述</b>　存在一个四维量子 Yang–Mills 理论，满足公理且质量间隙 > 0。<br><b>地位</b>　表 3 的纤维丛 / 规范场格：局部模型是李代数（表 15 的包络代数），全局是瞬子模空间，量子化这一步还是空白。',
+        de: '<b>Statement</b>　A four-dimensional quantum Yang–Mills theory exists satisfying the axioms with a positive mass gap.<br><b>Why here</b>　The fibre-bundle / gauge cell of table 3: local model a Lie algebra (an enveloping algebra in table 15), global the instanton moduli space; quantisation remains missing.',
+        srcz: 'Jaffe–Witten 2000（Clay 问题陈述）', srce: 'Jaffe–Witten 2000 (Clay problem statement)' },
+      { n: 'Navier–Stokes 存在与光滑性', ne: 'Navier–Stokes existence and smoothness', go: 'Navier–Stokes 弱解', w: '19 世纪方程 · 2000 千禧题', we: '19th c. equations · 2000 Millennium list',
+        at: '表 2 · L4 · Navier–Stokes 弱解', ate: 'table 2 · L4; Navier–Stokes weak solution',
+        tz: '千禧题 · 仍悬', te: 'Millennium problem · open', cls: 't', sz: '仍悬（2026-09 有声称，见 E）', se: 'open (claim of 2026-09; see E)',
+        dz: '<b>陈述</b>　三维不可压缩 Navier–Stokes 方程从光滑初值出发，是否总有全局光滑解；或是否有有限时间爆破？<br><b>地位</b>　表 2 最右列（隐式 / PDE）的旗舰；本页已有「Navier–Stokes 弱解」格。',
+        de: '<b>Statement</b>　Do smooth initial data for the 3D incompressible Navier–Stokes equations always yield global smooth solutions, or can solutions blow up in finite time?<br><b>Why here</b>　The flagship of the implicit / PDE column of table 2; this map already has a Navier–Stokes weak-solution cell.',
+        srcz: 'Fefferman 2000（Clay 问题陈述）', srce: 'Fefferman 2000 (Clay problem statement)' }
+    ] },
+    { gz: 'D · 2026 年 AI 交出的结果（已发表 / 有精确证书 / 有外部核验）', ge: 'D · 2026 results from AI (published / certified / externally checked)', rows: [
+      { n: 'Erdős 单位距离猜想被否证', ne: 'Erdős unit-distance conjecture disproved', w: '2026-05-20 · OpenAI 内部推理模型', we: '2026-05-20 · OpenAI internal reasoning model',
+        at: '表外 · 组合几何（表 13 · 构造性反例）', ate: 'outside the tables · combinatorial geometry (table 13, constructive counterexample)',
+        tz: '前沿 · 80 年悬案终结', te: 'frontier · 80-year problem settled', cls: 'c', sz: '已否证 · 有伴读论文', se: 'disproved · companion paper',
+        dz: '<b>陈述</b>　Erdős 1946 年猜想：平面 n 个点中单位距离对至多 n^{1+o(1)}。新构造给出无穷多 n，单位距离对至少 n^{1+δ}（Sawin 细化 δ = 0.014）。证明借自代数数论：用类域塔与 Golod–Shafarevich 理论造数域。<br><b>地位</b>　本页没有组合几何的格，记「表外」；方法上它是表 13 的「构造性反例」第一次由 AI 独立完成。九位数学家写了伴读论文，Gowers 称「AI 数学的里程碑」。',
+        de: '<b>Statement</b>　Erdős (1946) conjectured at most n^{1+o(1)} unit distances among n planar points. A new construction gives infinitely many n with at least n^{1+δ} (Sawin: δ = 0.014). The proof uses algebraic number theory: class field towers and Golod–Shafarevich.<br><b>Why here</b>　No combinatorial-geometry cell exists in this map; the method is a constructive counterexample (table 13) done autonomously by AI. Nine mathematicians wrote a companion paper; Gowers calls it a milestone in AI mathematics.',
+        srcz: 'OpenAI 公告 2026-05-20；Planar Point Sets with Many Unit Distances（伴读论文）', srce: 'OpenAI announcement 2026-05-20; Planar Point Sets with Many Unit Distances (companion paper)' },
+      { n: 'AlphaProof Nexus：9 道 Erdős 问题 + 44 条 OEIS 猜想', ne: 'AlphaProof Nexus: 9 Erdős problems + 44 OEIS conjectures', w: '2026-05-21 · DeepMind', we: '2026-05-21 · DeepMind',
+        at: '表 10 · 有限步（Lean 可判定）· 表 11 逻辑', ate: 'table 10 · finitely many steps (Lean-checkable); table 11 logic',
+        tz: '领域里程碑 · 研究级自动化', te: 'field landmark · automation', cls: 'c', sz: '已证 · Lean 通过 · Science', se: 'proved · Lean-checked · Science',
+        dz: '<b>陈述</b>　在 353 个开放的 Erdős 问题中自主解决 9 个（2 个悬置 56 年），在 OEIS 492 条开放猜想中证明 44 条；每题成本数百美元，最低 7.5 美元。完整版 Agent D 调用 AlphaProof 与进化搜索。<br><b>地位</b>　表 10「有限步」列被 Lean 编译器兑现：每一步都机器可判定，所以「证明」第一次能由自动系统闭环搜索。',
+        de: '<b>Statement</b>　Solved 9 of 353 open Erdős problems (two open for 56 years) and proved 44 of 492 open OEIS conjectures; a few hundred dollars per problem, as low as $7.5. The full Agent D calls AlphaProof and evolutionary search.<br><b>Why here</b>　The finite-steps column of table 10 cashed out by a machine: each step is decidable, so proof search can close the loop.',
+        srcz: 'arXiv:2605.22763；Science (2026-10-08)；alphaproof-nexus-results 仓库', srce: 'arXiv:2605.22763; Science (2026-10-08); alphaproof-nexus-results repo' },
+      { n: '三维雅可比猜想反例（连带 Dixmier / Poisson 猜想）', ne: 'Jacobian conjecture counterexample in dimension 3 (and Dixmier / Poisson)', w: '2026-07-20 · Alpöge + Claude Fable 5', we: '2026-07-20 · Alpöge + Claude Fable 5',
+        at: '表 1 · 多项式映射 (d=3, n=3) · 表 7 阶 2 映射', ate: 'table 1 · polynomial maps (d=3, n=3); table 7 · order 2, maps',
+        tz: '前沿 · 87 年悬案（三维+）', te: 'frontier · 87-year problem', cls: 'c', sz: '已否证 · 独立验证；二维仍悬', se: 'disproved · checked · dim 2 open',
+        dz: '<b>陈述</b>　雅可比猜想（Keller 1939）：若多项式映射 F: ℂⁿ→ℂⁿ 的雅可比行列式是非零常数，则 F 有 polynomial 逆。反例：F(x,y,z) = ((1+xy)³z + y²(1+xy)(4+3xy), y + 3x(1+xy)²z + 3xy²(4+3xy), 2x − 3x²y − x³z)，det JF = −2，但三个不同点映到同一点 (−¼,0,0)。<br><b>地位</b>　表 1 的三元三次映射格；表 7 的第 2 阶（映射）。因稳定等价，Dixmier 猜想与 Poisson 猜想同时被证伪；二维情形（张益唐当年攻的方向）仍开放。',
+        de: '<b>Statement</b>　Jacobian conjecture (Keller 1939): if det JF is a nonzero constant for a polynomial map F: ℂⁿ→ℂⁿ, then F has a polynomial inverse. Counterexample in ℂ³ with det JF = −2, but three distinct points map to (−¼,0,0).<br><b>Why here</b>　The cubic-map cell of table 1 and order 2 (maps) of table 7. By stable equivalence it also refutes the Dixmier and Poisson conjectures; dimension 2 stays open.',
+        srcz: 'Alpöge 2026-07-20（X 帖）；Lean 核验（K. Buzzard）；无 arXiv 预印本', srce: 'Alpöge 2026-07-20 (post); Lean check (K. Buzzard); no arXiv preprint' },
+      { n: '十项进展 · 高维球堆积上界', ne: 'Ten advances · high-dimensional sphere packing bounds', w: '2026-08-01 · OpenAI Astra（内部版）', we: '2026-08-01 · OpenAI Astra (internal)',
+        at: '表 1 · 球堆积（高维）', ate: 'table 1 · sphere packing (high dimension)',
+        tz: '前沿 · 争议', te: 'frontier · contested', cls: 'f', sz: '声称 · 署名与归属有争议', se: 'claimed · disputed',
+        dz: '<b>陈述</b>　球堆积密度的新上界，降到 Cohn–Elkies 阈值；同批还有二元码、球面码的指数级改进。<br><b>地位</b>　表 1 的球堆积格。外部审计未发现实质数学错误，但数学家指出球堆积证明依赖 Miller 等 2016 年的论证而未充分署名；作者署名是否应算 AI 本身也在争论中。',
+        de: '<b>Statement</b>　New upper bounds on sphere-packing density down to the Cohn–Elkies threshold, plus exponential improvements for binary and spherical codes.<br><b>Why here</b>　The sphere-packing cell of table 1. An external audit found no confirmed error, but mathematicians noted the proof leans on Miller et al. (2016) without due attribution; authorship itself is contested.',
+        srcz: 'OpenAI《Ten advances》2026-08-01；独立审计 arXiv:2608.14673', srce: 'OpenAI, Ten advances, 2026-08-01; independent audit arXiv:2608.14673' },
+      { n: '十项进展 · 非 sofic 群的存在性', ne: 'Ten advances · existence of non-sofic groups', w: '2026-08-01 · OpenAI Astra（内部版）', we: '2026-08-01 · OpenAI Astra (internal)',
+        at: '表 5 · 群 · 表 7 阶 1 结构', ate: 'table 5 · groups; table 7 · order 1, structure',
+        tz: '前沿 · 群论核心悬案', te: 'frontier · group theory question', cls: 'f', sz: '声称 · 有争议', se: 'claimed · contested',
+        dz: '<b>陈述</b>　构造出非 sofic 群（sofic 群是有限群的「极限」，Gromov–Weiss 是否所有可数群都 sofic 长期开放）。<br><b>地位</b>　表 5 的群格；sofic 性属于「群能不能被有限置换逼近」，不落在表 7 的任一阶单独一列。',
+        de: '<b>Statement</b>　A construction of a non-sofic group (sofic groups are limits of finite groups; whether every countable group is sofic was a long-standing open question of Gromov–Weiss).<br><b>Why here</b>　The group cell of table 5; soficity asks whether a group is approximable by finite actions, not a single order of table 7.',
+        srcz: 'OpenAI《Ten advances》2026-08-01', srce: 'OpenAI, Ten advances, 2026-08-01' },
+      { n: '十项进展 · Connes 刚性猜想反例', ne: 'Ten advances · counterexample to Connes rigidity', w: '2026-08-01 · OpenAI Astra（内部版）', we: '2026-08-01 · OpenAI Astra (internal)',
+        at: '表 15 · 冯·诺依曼代数（本页无格）', ate: 'table 15 · von Neumann algebras (no cell here)',
+        tz: '前沿 · 公开异议', te: 'frontier · objection', cls: 'f', sz: '声称 · 被公开质疑', se: 'claimed · challenged',
+        dz: '<b>陈述</b>　声称构造两个不同构、都满足 ICC 与性质 (T) 的群，却有同构的冯·诺依曼代数——否定 Connes 刚性猜想。<br><b>地位</b>　算子代数不在本页任何格；发布后次日即有人（J. L. Nielsen）逐行追 Lean 代码，称其中一个群并不满足性质 (T)。状态应读作「未定」。',
+        de: '<b>Statement</b>　Claims two non-isomorphic groups with ICC and property (T) whose von Neumann algebras are isomorphic — a disproof of Connes’s rigidity conjecture.<br><b>Why here</b>　Operator algebras have no cell on this map; a day later J. L. Nielsen traced the Lean code line by line and argued one constructed group lacks property (T). Read the status as unsettled.',
+        srcz: 'OpenAI《Ten advances》2026-08-01；Nielsen 的逐行核查回应', srce: 'OpenAI, Ten advances, 2026-08-01; Nielsen’s line-by-line response' },
+      { n: '十项进展 · 算术电路下界与其余六项', ne: 'Ten advances · arithmetic circuit lower bounds and the other six', w: '2026-08-01 · OpenAI Astra（内部版）', we: '2026-08-01 · OpenAI Astra (internal)',
+        at: '表 10 · 复杂度行', ate: 'table 10 · complexity row',
+        tz: '前沿 · 核验中', te: 'frontier · under review', cls: 'f', sz: '声称 · Lean 已过 · 未经同行评审', se: 'claimed · Lean-checked · unreviewed',
+        dz: '<b>陈述</b>　积和式的算术电路与公式下界，含 n⁴/log n 的公式下界；其余六项：量子博弈并行重复指数界、最近向量问题的多项式因子近似困难性、Ehrhart 体积猜想、多色三角 Ramsey 数 (Erdős 183) 超指数下界、极值图论紧致性与退化性猜想 (Erdős 146 / 180)。<br><b>地位</b>　全部落在表 10 的复杂度 / 资源层；十项共用约 2,000 美元推理成本，全部形式化为 Lean。',
+        de: '<b>Statement</b>　Lower bounds for the permanent in arithmetic circuits and formulas, including an n⁴/log n formula bound; plus exponential parallel repetition for quantum games, polynomial-factor hardness of CVP, the Ehrhart volume conjecture, superexponential multicolour triangle Ramsey numbers (Erdős 183), and the extremal compactness and degeneracy conjectures (Erdős 146 / 180).<br><b>Why here</b>　All sit in the complexity / resource layer of table 10; about $2,000 of inference in total, all formalised in Lean.',
+        srcz: 'OpenAI《Ten advances》2026-08-01；github.com/openai/ten-proofs', srce: 'OpenAI, Ten advances, 2026-08-01; github.com/openai/ten-proofs' },
+      { n: '黎曼 ζ 临界线零点占比 41.6% → 67.2%', ne: 'Zeros of ζ on the critical line: 41.6% → 67.2%', go: 'ζ(s)\u3000Riemann', w: '2026-08 · Anthropic Claude', we: '2026-08 · Anthropic Claude',
+        at: '表 2 · L4 ζ(s)', ate: 'table 2 · L4 ζ(s)',
+        tz: '前沿 · 纪录推进', te: 'frontier · record advance', cls: 'c', sz: '新下界 · 已公布', se: 'new lower bound · announced',
+        dz: '<b>陈述</b>　把黎曼 ζ 函数在临界线上的零点占比已知下界从 41.6%（Conrey 1989）提高到 67.2%。<br><b>地位</b>　不是证明黎曼猜想，而是把「至少有多少在线上」这个下界往前推——与 11 月「声称证明 RH」是两件不同的事。',
+        de: '<b>Statement</b>　Raises the known proportion of zeros of ζ on the critical line from 41.6% (Conrey 1989) to 67.2%.<br><b>Why here</b>　Not a proof of RH but a record on the lower bound — distinct from the November claim of a proof.',
+        srcz: 'Anthropic 公告（2026-08）；多家媒体报道', srce: 'Anthropic announcement (2026-08); press reports' },
+      { n: '矩阵乘法指数 ω < 2.371177', ne: 'Matrix multiplication exponent ω < 2.371177', w: '2026-08 arXiv · DeepMind AlphaEvolve + Alman 等', we: 'arXiv 2026-08 · DeepMind AlphaEvolve + Alman et al.',
+        at: '表 10 · 复杂度行 × 代数算法', ate: 'table 10 · complexity row × algebraic algorithms',
+        tz: '前沿 · 57 年纪录', te: 'frontier · 57-year record', cls: 'c', sz: '已给精确证书（有理数算术）', se: 'certified in exact rational arithmetic',
+        dz: '<b>陈述</b>　把矩阵乘法指数上界从 2.371339 推到 2.371177（n×n 矩阵乘法 O(n^ω)）。方法：重写组合损失优化问题，参数规模约 700 万，再用 AlphaEvolve 改进优化器。<br><b>地位</b>　表 10 是「资源」表；ω 是代数复杂度最基础的常数之一。改进只有 1.6×10⁻⁴，但以精确有理证书给出，不依赖浮点。',
+        de: '<b>Statement</b>　Improves the upper bound on ω from 2.371339 to 2.371177 (n×n matrix multiplication in O(n^ω)). Reformulated the combination-loss optimisation (~7M parameters) and used AlphaEvolve to improve the optimiser itself.<br><b>Why here</b>　Table 10 is the resource table; ω is a fundamental constant of algebraic complexity. The gain is 1.6×10⁻⁴ but comes with an exact rational certificate.',
+        srcz: 'arXiv:2608.16884；DeepMind 公告 2026-09-01', srce: 'arXiv:2608.16884; DeepMind announcement 2026-09-01' },
+      { n: '费马大定理完整 Lean 形式化', ne: 'Complete Lean formalisation of Fermat’s Last Theorem', go: '模形式的基本域', w: '2026-09-04 · Anthropic + Imperial College', we: '2026-09-04 · Anthropic + Imperial College',
+        at: '表 10 · 有限步（机器可检）· 表 11 逻辑', ate: 'table 10 · finitely many steps; table 11 logic',
+        tz: '前沿 · 形式化里程碑', te: 'frontier · formalisation milestone', cls: 'c', sz: '已通过 Lean 核验 · 有独立佐证', se: 'Lean-checked · independently corroborated',
+        dz: '<b>陈述</b>　用 Claude 把费马大定理的完整证明翻译成 Lean 代码（Prove2Me 框架），机器逐行核验通过。<br><b>地位</b>　这是表 11 的「可证」与表 10 的「有限步」合流：证明不只被相信，而是被编译器检查。注意它形式化的是 1995 年的既有证明，不是新定理。',
+        de: '<b>Statement</b>　Claude translated the complete proof of FLT into Lean (Prove2Me); the kernel checks it line by line.<br><b>Why here</b>　The provable of table 11 meets finitely many steps of table 10: the proof is not merely believed but machine-checked. It formalises an existing (1995) proof, not a new theorem.',
+        srcz: 'Anthropic 公告 2026-09-04；anthropics/fermats-last-theorem', srce: 'Anthropic announcement 2026-09-04; anthropics/fermats-last-theorem' },
+      { n: '五维最密双格平移球堆积的分类', ne: 'Classification of the densest double-lattice packings in 5D', w: '2026-10-22 · Claude Opus 5.5（Claude Code）', we: '2026-10-22 · Claude Opus 5.5 (Claude Code)',
+        at: '表 1 · 球堆积 (d=5)', ate: 'table 1 · sphere packing (d=5)',
+        tz: '领域里程碑', te: 'field landmark', cls: 'c', sz: '论文已发布（AI 协助）', se: 'paper published (AI-assisted)',
+        dz: '<b>陈述</b>　证明并分类五维空间中的最密双格平移球堆积。<br><b>地位</b>　接在 8 维 / 24 维（Viazovska）之后；五维不是模形式直接给界，而是分类问题。属于表 1 高维几何，本页尚无 5 维堆积格。',
+        de: '<b>Statement</b>　Proves and classifies the densest double-lattice translative packings in five dimensions.<br><b>Why here</b>　Follows dimensions 8 and 24 (Viazovska); in 5D the problem is classification rather than a modular-form bound. Table 1, high-dimensional geometry; no 5D packing cell exists yet.',
+        srcz: 'arXiv:2610.00479', srce: 'arXiv:2610.00479' },
+      { n: 'Nesterov 加速梯度法的点收敛', ne: 'Point convergence of Nesterov accelerated gradient', w: '2025-10-27 · Jang / Ryu（UCLA）+ GPT-5', we: '2025-10-27 · Jang / Ryu (UCLA) + GPT-5',
+        at: '表 10 · 稳定性行 · 迭代收敛', ate: 'table 10 · stability row · iteration convergence',
+        tz: '领域里程碑 · 42 年悬案', te: 'field landmark · 42-year problem', cls: 'c', sz: '已证 · 论文（arXiv）', se: 'proved · paper (arXiv)',
+        dz: '<b>陈述</b>　Nesterov 加速梯度法（1983）的迭代点是否收敛到一个具体极小点，悬了 42 年；答案是会。<br><b>地位</b>　表 10 的「稳定性」行：它问的是迭代过程本身稳不稳，不是算不算得出。GPT-5 给出若干关键结构想法，人类验证并成文。',
+        de: '<b>Statement</b>　Whether the iterates of Nesterov accelerated gradient (1983) converge to a definite minimiser was open for 42 years; they do.<br><b>Why here</b>　The stability row of table 10: it asks whether iteration settles, not whether it computes. GPT-5 supplied key structural ideas; humans verified and wrote the proof.',
+        srcz: 'arXiv:2510.23513', srce: 'arXiv:2510.23513' },
+      { n: 'KLS 猜想', ne: 'KLS conjecture', w: '2026-10-04 · Bizeul / Klartag / Lehec + ChatGPT', we: '2026-10-04 · Bizeul / Klartag / Lehec + ChatGPT',
+        at: '表外 · 凸几何 / 概率（无格）', ate: 'outside the tables · convex geometry / probability',
+        tz: '领域悬案 → 已证', te: 'field conjecture → proved', cls: 'c', sz: '已证 · 论文已发布', se: 'proved · paper published',
+        dz: '<b>陈述</b>　KLS（Kannan–Lovász–Simonovits）猜想：凸体的等周常数有与维数无关的上界，等价于「随机行列式的四阶矩增长受控」。<br><b>地位</b>　本页无凸几何格，记表外。作者致谢称多数证明与想法来自 ChatGPT；这属于「AI 深度参与、人类负责论证与写作」。',
+        de: '<b>Statement</b>　The KLS conjecture: the Cheeger constant of a convex body is bounded independently of dimension, equivalently a bound on the fourth moment of random determinants.<br><b>Why here</b>　No convex-geometry cell exists here. The authors credit ChatGPT for most proofs and ideas; humans verified and wrote the paper.',
+        srcz: 'Bizeul–Klartag–Lehec 2026（arXiv）；多家报道', srce: 'Bizeul–Klartag–Lehec 2026; press reports' }
+    ] },
+    { gz: 'E · 2026 年 AI 的「声称」——核验中，不要当作已定结论', ge: 'E · 2026 AI claims — under review, not settled', rows: [
+      { n: '黎曼猜想与广义黎曼猜想的 Lean 归档', ne: 'Riemann and generalised Riemann hypothesis: Lean archive', go: 'ζ(s)\u3000Riemann', w: '2026-11-20 · Alpöge + Claude', we: '2026-11-20 · Alpöge + Claude',
+        at: '表 2 · L4 ζ(s) · 表 3 全局', ate: 'table 2 · L4 ζ(s); table 3 global',
+        tz: '千禧题 · 声称', te: 'Millennium problem · claim', cls: 'f', sz: '声称 · 社区编译通过 · 无同行评审', se: 'claimed · compiles · unreviewed',
+        dz: '<b>陈述</b>　公开约 1700 万行 Lean 形式化（175,187 个模块），并称证明了黎曼猜想与广义黎曼猜想；次日 Lean / Mathlib 社区声明机器编译通过。<br><b>地位</b>　「编译通过」只说明 Lean 代码合法地证明了它声明的命题，不等于数学界已确认该命题就是黎曼猜想、也不等于证明经过同行评审。截至 2026-12-21 应读作「声称」。',
+        de: '<b>Statement</b>　Published about 17 million lines of Lean (175,187 modules) and claims a proof of RH and GRH; the next day the Lean / Mathlib community reported that it compiles.<br><b>Why here</b>　Compilation shows the code proves the stated propositions; it does not mean the community has accepted that these are RH, nor that peer review happened. As of 2026-12-21 read it as a claim.',
+        srcz: 'alpo.ge 归档；Lean/Mathlib 社区声明 2026-11-21', srce: 'alpo.ge archive; Lean/Mathlib community statement 2026-11-21' },
+      { n: 'Navier–Stokes 存在与光滑性（AI 声称）', ne: 'Navier–Stokes existence and smoothness (AI claim)', go: 'Navier–Stokes 弱解', w: '2026-09-08 · OpenAI GPT-6 Astra', we: '2026-09-08 · OpenAI GPT-6 Astra',
+        at: '表 2 · L4 弱解', ate: 'table 2 · L4 weak solution',
+        tz: '千禧题 · 争议', te: 'Millennium problem · contested', cls: 'f', sz: '声称 · 争议', se: 'claimed · contested',
+        dz: '<b>陈述</b>　称以约一万个并发智能体、88 小时给出三维 Navier–Stokes 存在性与光滑性证明，公开 166 页论文与 Lean 代码。<br><b>地位</b>　与 C 组「仍悬」请对照看：克雷研究所未确认，数学界对 166 页论证的审查尚未完成。属于「有工件、未定论」。',
+        de: '<b>Statement</b>　Claims a proof of 3D Navier–Stokes existence and smoothness from about 10,000 concurrent agents over 88 hours, with a 166-page paper and Lean code.<br><b>Why here</b>　Compare the open entry in group C: Clay has not confirmed it and review is unfinished. Artifacts exist; the verdict does not.',
+        srcz: 'OpenAI 公告 2026-09-08', srce: 'OpenAI announcement 2026-09-08' },
+      { n: '比尔猜想（与费马大定理的一个新证明）', ne: 'Beal conjecture (and a new proof of FLT)', w: '2026-12-14 · OpenAI 内部模型', we: '2026-12-14 · OpenAI internal model',
+        at: '表 1 · xⁱ+yʲ=zᵏ（三元）', ate: 'table 1 · xⁱ+yʲ=zᵏ (three variables)',
+        tz: '数论悬案 · 核验中', te: 'number theory · review', cls: 'f', sz: 'Lean 通过（Sutherland）· 论文未经评审', se: 'Lean passed (Sutherland) · unreviewed',
+        dz: '<b>陈述</b>　45 页手稿声称证明比尔猜想：若 xⁱ+yʲ=zᵏ（i,j,k ≥ 3）有正整数解，则 x,y,z 有公共素因子；指数相等时给出费马大定理的新证明。<br><b>地位</b>　MIT 的 Andrew Sutherland 报告 Lean 核查通过；但仓库声明 Lean 走的是与论文不同的路线，仅覆盖比尔与费马两命题。论文本身尚无人审读。',
+        de: '<b>Statement</b>　A 45-page manuscript claims the Beal conjecture: if xⁱ+yʲ=zᵏ with i,j,k ≥ 3 has positive solutions then x,y,z share a prime factor; equal exponents give a new proof of FLT.<br><b>Why here</b>　MIT’s Andrew Sutherland reports the Lean check passed; but the repo says the Lean route differs from the paper and covers only Beal and FLT. The paper is unread by others.',
+        srcz: 'openai/math 仓库（第 385 组）；Sutherland 的核查报告', srce: 'openai/math repo (family 385); Sutherland’s report' },
+      { n: 'BSD 秩猜想（AI 声称）', ne: 'BSD rank conjecture (AI claim)', go: '椭圆曲线', w: '2026-12-19 · OpenAI 内部模型', we: '2026-12-19 · OpenAI internal model',
+        at: '表 1 · 椭圆曲线', ate: 'table 1 · elliptic curves',
+        tz: '千禧题 · 声称', te: 'Millennium problem · claim', cls: 'f', sz: '声称 · 无独立核验 · 克雷仍列未解', se: 'claimed · unchecked · Clay still open',
+        dz: '<b>陈述</b>　896 页预印本声称：对有理数域上每条椭圆曲线，代数秩等于解析秩（即 L 函数在 s=1 的零点阶）。强版本（首项系数）未在一般情形确定。<br><b>地位</b>　就是 C 组那一格。发布方自述「原始研究数据，不是精修论文」；未披露同行评审或独立复现。',
+        de: '<b>Statement</b>　An 896-page preprint claims that for every elliptic curve over ℚ the algebraic rank equals the analytic rank (order of vanishing of L at s = 1). The strong form (leading coefficient) is not settled in general.<br><b>Why here</b>　It is the same cell as group C. The publisher calls the material raw research data rather than a polished paper; no peer review or independent replication is reported.',
+        srcz: 'OpenAI 预印本 2026-12-19；openai/math 仓库更新记录', srce: 'OpenAI preprint 2026-12-19; openai/math history' },
+      { n: '批量手稿：722 篇 / 372 个成果族', ne: 'Bulk manuscripts: 722 papers / 372 result families', w: '2026-10 起 · OpenAI 内部模型', we: 'from 2026-10 · OpenAI internal models',
+        at: '全图（表 6 时间轴的 2026 段）', ate: 'whole map (2026 stretch of table 6)',
+        tz: '范式信号', te: 'paradigm signal', cls: 'f', sz: '声称 · 核验中', se: 'claimed · under review',
+        dz: '<b>陈述</b>　2026-10-06 一次性发布 722 篇模型生成手稿，归为 372 个成果族；此后 11 月至 12 月继续以「族」为单位更新（含 Schanuel、abc、Vojta–Zilber–Pink、Beal、BSD 等）。<br><b>地位</b>　这已经不是单个定理，而是「证明产出速度」这件事本身——表 6 的历史轴在 2026 年突然变密。官方明确提醒：未形式化的部分可能有错。',
+        de: '<b>Statement</b>　722 model-generated manuscripts in 372 result families released 2026-10-06, with further families through November–December (Schanuel, abc, Vojta–Zilber–Pink, Beal, BSD).<br><b>Why here</b>　This is no longer one theorem but the production rate of proofs itself — the 2026 end of the timeline in table 6 turns dense. The publisher warns that unformalised parts may be wrong.',
+        srcz: 'github.com/openai/math（history.md）', srce: 'github.com/openai/math (history.md)' }
+    ] }
+  ];
+
+  var h = '<div class="nsec" style="padding:0 0 40px">';
+  h += '<div class="hd" style="font-size:13px;color:#1c1b19;font-weight:600;margin-bottom:6px">'
+     + L2('表 16 · 成果定位　一个定理或猜想，落在地图的哪一格、算哪一档、现在是什么状态',
+          'Table 16 · placing results — which cell, which tier, and what status') + '</div>';
+  h += '<div style="font-size:12px;color:#6a6155;line-height:1.8;max-width:860px">'
+     + L2('前三列是坐标：<b>成果</b>（谁、何时）→ <b>落点</b>（哪张表的哪一格；本页没有对应格就老实写「表外」）→ <b>地位</b>（五档）。第四列是<b>状态</b>：已证 / 已否证 / 仍悬 / 声称。每条可点开看陈述、为什么重要、出处。<br>'
+          + '<b>截至 2026-12-21</b>：2026 年的 AI 条目多为公告或预印本，<b>未经同行评审</b>；本表只记「位置与状态」，不替数学界下结论。颜色：<span style="color:#2b4f81">蓝＝已确立</span>（教材 / 论文 / 精确证书）、<span style="color:#6a6155">棕＝悬而未决</span>、<span style="color:#b3541e">橙＝前沿 / 声称</span>。',
+          'The first three columns give coordinates: <b>result</b> (who, when) → <b>where it lands</b> (which table and cell; if this map has no cell, it says so) → <b>tier</b> (five grades). The fourth column is <b>status</b>: proved / disproved / open / claimed. Click any row for the statement, why it matters, and sources.<br>'
+          + '<b>As of 2026-12-21</b>: most 2026 AI items are announcements or preprints, <b>not peer-reviewed</b>; this table records position and status, not a verdict. Colours: <span style="color:#2b4f81">blue = established</span> (textbook / paper / certificate), <span style="color:#6a6155">tan = open</span>, <span style="color:#b3541e">rust = frontier / claimed</span>.')
+     + '</div>';
+  h += '<div class="t16g">';
+  h += '<div class="t16h"><span>' + L2('成果（谁 · 何时）', 'result (who · when)') + '</span>'
+     + '<span>' + L2('落点（哪张表 · 哪一格）', 'where it lands (table · cell)') + '</span>'
+     + '<span>' + L2('地位', 'tier') + '</span>'
+     + '<span>' + L2('状态（截至 as_of）', 'status (as_of)') + '</span></div>';
+  T16.forEach(function (g) {
+    h += '<div class="t16grp">' + L2(g.gz, g.ge) + '</div>';
+    g.rows.forEach(function (r) {
+      h += '<details class="t16d"><summary>'
+         + '<span class="t16n"><b>' + L2(r.n, r.ne) + '</b><i>' + L2(r.w, r.we) + '</i>' + (r.go ? '<a class="t16go" data-go="' + r.go + '">' + L2('打开地图格 →', 'open the cell →') + '</a>' : '') + '</span>'
+         + '<span class="t16at">' + L2(r.at, r.ate) + '</span>'
+         + '<span class="t16k"><span class="st-b ' + r.cls + '">' + L2(r.tz, r.te) + '</span></span>'
+         + '<span class="t16st"><span class="st-b ' + r.cls + '">' + L2(r.sz, r.se) + '</span><i>' + AS + '</i></span>'
+         + '</summary>'
+         + '<div class="t16x">' + L2(r.dz, r.de)
+         + '<div class="t16src">' + L2('出处　' + r.srcz, 'Sources　' + r.srce) + '</div></div>'
+         + '</details>';
+    });
+  });
+  h += '</div>';
+  h += '<div class="t7note">' + L2('<b>最后两句话</b>：把 D、E 两组对照着读——同一个问题（黎曼猜想、纳维–斯托克斯、BSD）在 C 组仍标「悬」，在 E 组标「声称」，这不是矛盾：<b>猜想的地位由数学界共同体确认，不由发布速度决定</b>。而普通人要判断一条新闻的分量，先看它落在哪张表的哪一格：落在教材里已有的格，多半是旧结论的新包装；落在表 11 的边界或表 10 的「无界」格，才是真正难过的地方。', '<b>Two closing notes</b>: read groups D and E together — the same problem (RH, Navier–Stokes, BSD) is “open” in group C and “claimed” in group E. That is not a contradiction: <b>a conjecture’s status is settled by the mathematical community, not by release speed</b>. To judge a headline, first find its cell: if it lands in an existing textbook cell, it is usually an old result repackaged; if it lands on a boundary in table 11 or an unbounded cell in table 10, that is where the real wall is.') + '</div>';
+  h += '</div>';
+  h = '<div class="tscroll">' + h + '</div>';
+  t16El.innerHTML = h;
+  t16El.querySelectorAll('.t16go').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      jumpTo(a.getAttribute('data-go'));
+    });
+  });
+}
+buildT16();
 
 /* 阶的五个抽象图示：点 → 结构 → 箭头 → 交换图 → 结构空间
    每行内容不同，但"在第几阶"这件事是同一种形状。 */

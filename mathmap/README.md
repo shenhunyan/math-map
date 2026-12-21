@@ -7,7 +7,7 @@ import mathmap
 
 mathmap.cells()    # 24 个课程格：学段 / 分支 / 前置 / 知识点清单
 mathmap.defs()     # 202 条定义：定义 / 关键结论 / 教材出处
-mathmap.tables()   # 十五张表的行列语义，以及每张表回答什么问题
+mathmap.tables()   # 十六张表的行列语义，以及每张表回答什么问题
 ```
 
 需要 DataFrame 时：
