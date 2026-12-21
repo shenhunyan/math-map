@@ -13,8 +13,8 @@ type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.17"
-date-released: "2026-12-20"
+version: "1.18"
+date-released: "2026-12-21"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"
 url: "https://github.com/shenhunyan/math-map"
