@@ -6,11 +6,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>数学地图 — 数学先修关系图</title>
-<meta name="description" content="24 个课程格、124 个知识点、171 个目录格。每一格都有教材级定义、章节出处，和一个可以拖动的图。">
+<title>数学地图 — 一部交互式数学地图集 · Math Map</title>
+<meta name="description" content="An interactive atlas of mathematics: find where a concept, theorem or open problem belongs — what it depends on, what it unlocks, and where knowledge ends. 24 course cells, 171 catalogue cells, 202 definitions, 16 tables. Offline, bilingual, open data.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Math Map — a prerequisite graph of mathematics">
-<meta property="og:description" content="171 cells, four stages, six strands. Every cell carries a textbook-level definition, a chapter citation, and a visual you can drag.">
+<meta property="og:title" content="Math Map — an interactive atlas of mathematics">
+<meta property="og:description" content="Find where a mathematical idea belongs — what it depends on, what it unlocks, and where human knowledge ends. Offline, bilingual, open data.">
 <meta property="og:image" content="https://shenhunyan.github.io/math-map/assets/og.png">
 <meta property="og:url" content="https://shenhunyan.github.io/math-map/">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,43 +25,65 @@
     font-size:16px;line-height:1.75}
   .wrap{max-width:860px;margin:0 auto;padding:56px 22px 80px;position:relative}
 
-  h1{font-size:34px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
-  .tagline{font-size:17px;color:var(--muted);margin:0 0 6px}
-  .meta{font-size:13px;color:#a89c84;letter-spacing:.04em;margin:0}
+  h1{font-size:34px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+  .tagline{font-size:18px;color:var(--ink);margin:0 0 6px}
+  .tagline b{font-weight:600}
+  .meta{font-size:13px;color:#8a8578;margin:6px 0 0}
 
-  .lede{margin:26px 0 0;font-size:16.5px;line-height:1.85;max-width:640px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+  .cta a{display:inline-block;text-decoration:none;font-size:15px;padding:10px 20px;border-radius:8px;
+    border:1px solid var(--ink);color:var(--ink);transition:background .15s,color .15s,border-color .15s}
+  .cta a.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cta a.main:hover{background:#33302a}
+  .cta a:not(.main):hover{border-color:var(--accent);color:var(--accent)}
+
+  .lede{margin:22px 0 0;font-size:16.5px;line-height:1.85;max-width:660px;color:#33302a}
   .lede b{font-weight:600}
   .lede .hl{color:var(--accent)}
 
+  .shot{display:block;margin:30px 0 0}
+  .shot img{width:100%;max-width:680px;height:auto;display:block;
+    border:1px solid var(--line);border-radius:10px;background:#fff}
+  .shotcap{font-size:12.5px;color:#8a8578;margin:10px 0 0}
+
   h2{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
     color:var(--muted);margin:52px 0 4px}
-  .h2note{font-size:13px;color:#a89c84;margin:0 0 16px}
+  .h2note{font-size:13px;color:#8a8578;margin:0 0 16px}
 
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{display:block;background:var(--card);border:1px solid var(--line);
-    border-radius:10px;padding:22px 24px;text-decoration:none;color:inherit;
-    transition:border-color .15s, box-shadow .15s, transform .15s}
-  .card:hover{border-color:#cfc7b6;box-shadow:0 4px 16px rgba(0,0,0,.05);transform:translateY(-1px)}
-  .card h3{font-size:18px;font-weight:600;margin:0 0 2px}
-  .card .cn{font-size:13px;color:#a89c84;margin:0 0 10px;letter-spacing:.02em}
-  .card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 12px}
-  .card .num{font-size:12.5px;color:var(--accent);letter-spacing:.02em}
+  .qs{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .q{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .q .qq{font-size:15.5px;line-height:1.7}
+  .q .qq i{font-style:italic;color:var(--ink)}
+  .q .qa{font-size:13px;color:var(--muted);line-height:1.7;grid-column:1}
+  .q .ql{font-size:13px;white-space:nowrap;grid-row:1;grid-column:2}
+  .q .ql a{color:var(--accent);text-decoration:none}
+  .q .ql a:hover{text-decoration:underline}
 
-  .langnote{font-size:13.5px;line-height:1.8;color:#a89c84;margin:20px 0 0;max-width:640px}
-  .shot{display:block;margin:30px 0 0}
-  .shot img{width:100%;max-width:640px;height:auto;display:block;
-    border:1px solid var(--line);border-radius:10px;background:#fff}
-  .shotcap{font-size:12.5px;color:#a89c84;margin:10px 0 0}
+  .tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 0}
+  .tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:14px 15px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  .tool:hover{border-color:#cfc7b6;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .tool h3{font-size:14.5px;font-weight:600;margin:0 0 2px}
+  .tool .cn{font-size:11.5px;color:#a89c84;margin:0 0 8px}
+  .tool p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 8px}
+  .tool .num{font-size:11.5px;color:var(--accent)}
 
-  .why{margin:56px 0 0;padding:24px 26px;background:#fbf7ef;
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 0}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:14px 15px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:#cfc7b6;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .card b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  .card span{display:block;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+  .why{margin:52px 0 0;padding:22px 24px;background:#fbf7ef;
     border:1px solid #ece5d6;border-radius:10px}
   .why h3{font-size:15px;font-weight:600;margin:0 0 10px}
   .why p{margin:0 0 12px;font-size:14.5px;line-height:1.8;color:#4a453a}
   .why p:last-child{margin-bottom:0}
   .why em{font-style:normal;color:var(--accent);font-weight:600}
 
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
-    font-size:13px;color:#a89c84;line-height:1.9}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:#8a8578;line-height:1.9}
   footer a{color:var(--accent);text-decoration:none}
   footer a:hover{text-decoration:underline}
   .lic{display:inline-block;font-size:12px;padding:1px 8px;border-radius:3px;
@@ -77,13 +99,20 @@
   .zh,.en{display:none}
   html.lang-zh .zh{display:inline}
   html.lang-en .en{display:inline}
-  html.lang-en .card .cn{display:none}
+  html.lang-en .card .cn,html.lang-en .tool .cn{display:none}
+  html.lang-zh .card .zh,html.lang-zh .card b .zh,html.lang-en .card .en,html.lang-en .card b .en{display:block}
+  html.lang-zh .cta .zh,html.lang-zh .cta .en,html.lang-en .cta .zh,html.lang-en .cta .en{display:inline}
+  html.lang-en .card .zh,html.lang-en .cta .zh{display:none}
+  html.lang-zh .card .en,html.lang-zh .cta .en{display:none}
 
   @media (max-width:680px){
     .wrap{padding:34px 16px 60px}
     h1{font-size:27px}
-    .grid{grid-template-columns:1fr}
+    .tagline{font-size:16px}
+    .tools,.cards{grid-template-columns:1fr}
     .lede{font-size:15.5px}
+    .q{grid-template-columns:1fr}
+    .q .ql{grid-row:auto;grid-column:1}
     .langsw{position:static;margin:0 0 18px;justify-content:flex-end;margin-left:auto;width:max-content}
   }
 
@@ -109,80 +138,131 @@
 
   <h1>Math Map</h1>
   <p class="tagline">
-    <span class="zh">一张按先修关系排出来的数学地图——从数数到概型。</span>
-    <span class="en">A prerequisite graph of mathematics — from counting to schemes.</span>
+    <span class="zh"><b>一部交互式数学地图集。</b></span>
+    <span class="en"><b>An interactive atlas of mathematics.</b></span>
   </p>
   <p class="meta">
-    <span class="zh">24 个课程格 · 124 个知识点 · 171 个目录格</span>
-    <span class="en">24 COURSE CELLS · 124 KNOWLEDGE POINTS · 171 CATALOGUE CELLS</span>
+    <span class="zh">24 个课程格 · 124 个知识点 · 171 个目录格 · 202 条定义 · 16 张表 · 38 条成果定位</span>
+    <span class="en">24 COURSE CELLS · 124 KNOWLEDGE POINTS · 171 CATALOGUE CELLS · 202 DEFINITIONS · 16 TABLES · 38 RESULTS PLACED</span>
   </p>
 
+  <div class="cta">
+    <a class="main" href="math-map.html"><span class="zh">打开地图 →</span><span class="en">Open the map →</span></a>
+    <a href="https://github.com/shenhunyan/math-map/releases/latest"><span class="zh">下载离线单文件</span><span class="en">Download offline copy</span></a>
+    <a href="https://github.com/shenhunyan/math-map#use-the-data"><span class="zh">用数据（Python / JSON）</span><span class="en">Use the data (Python / JSON)</span></a>
+  </div>
+
   <p class="lede">
-    <span class="zh">现在的数学资源大多按年级、按字母、按主题排。这张图按<span class="hl">依赖关系</span>排：什么必须在什么之前，什么可以跳过。</span>
-    <span class="en">Most math resources are organised as lists — by grade, by alphabet, by topic.
-    This one is organised by <span class="hl">dependency</span>: what must come before what,
-    and what can be skipped.</span>
+    <span class="zh">找到任何一个数学概念、定理或猜想在整个体系中的位置——它<span class="hl">依赖什么</span>、<span class="hl">解开了什么</span>、以及<span class="hl">知识在哪里到头</span>。现在的数学资源大多按年级、字母或主题排成清单；这张图按关系排：先修、特例、统一、边界。</span>
+    <span class="en">Find where a mathematical idea belongs — <span class="hl">what it depends on</span>, <span class="hl">what it unlocks</span>, and <span class="hl">where human knowledge ends</span>. Most math resources are lists by grade, alphabet or topic; this one is organised by relationship: prerequisite, special case, unification, boundary.</span>
   </p>
 
   <a class="shot" href="math-map.html">
     <img src="assets/map.png" alt="The map: 171 cells across four stages and six strands, 166 of them with a live visual">
   </a>
   <p class="shotcap">
-    <span class="zh">171 格，四个学段，六条主线。其中 166 格点开是可以拖着动的图。</span>
-    <span class="en">171 cells, four stages, six strands. 166 of them open into a visual you can drag.</span>
+    <span class="zh">171 格，四个学段，六条主线。其中 166 格点开是可以拖着动的图；每一格都有教材级定义、章节出处和三层解释。</span>
+    <span class="en">171 cells across four stages and six strands. 166 open into a visual you can drag; every cell carries a textbook-level definition, a chapter citation and a three-layer explanation.</span>
   </p>
 
-  <h2><span class="zh">四个模块</span><span class="en">Four modules</span></h2>
+  <h2><span class="zh">它回答的三个问题</span><span class="en">Three questions it answers</span></h2>
   <p class="h2note">
-    <span class="zh">全部是单文件 HTML。不构建、不联网、不追踪，离线能开。</span>
-    <span class="en">All single-file HTML. No build, no CDN, no tracking. Works offline.</span>
+    <span class="zh">先在表 16 里定位一条成果，再到课程地图里看它落在哪一格。</span>
+    <span class="en">Place a result in table 16, then see which cell it lands in on the course map.</span>
+  </p>
+  <div class="qs">
+    <div class="q">
+      <div class="qq">
+        <span class="zh"><i>黎曼猜想在整个数学里处在什么位置、算哪一档？</i></span>
+        <span class="en"><i>Where does the Riemann hypothesis sit, and how is it classed?</i></span>
+      </div>
+      <div class="ql"><a href="math-map.html#t16"><span class="zh">表 16 成果定位 →</span><span class="en">Table 16 →</span></a></div>
+      <div class="qa">
+        <span class="zh">38 条定理与猜想，每条给出落点、地位、截至 2026-12-21 的状态、七个坐标、出处与链接；2026 年 AI 结果单独标明核验等级。</span>
+        <span class="en">38 theorems and conjectures, each with where it lands, its tier, its status as of 2026-12-21, seven coordinates, sources and links; 2026 AI results carry their verification level.</span>
+      </div>
+    </div>
+    <div class="q">
+      <div class="qq">
+        <span class="zh"><i>微积分到底靠什么撑着？</i></span>
+        <span class="en"><i>What does calculus actually stand on?</i></span>
+      </div>
+      <div class="ql"><a href="math-map.html#cur"><span class="zh">课程地图 →</span><span class="en">Course map →</span></a></div>
+      <div class="qa">
+        <span class="zh">24 个课程格与先修箭头（例如极限、函数与实数都在导数与积分之前）。点开任一格：教材级定义、关键结论、能力与限制、章节级出处。</span>
+        <span class="en">24 course cells with prerequisite arrows (limits, functions and real numbers come before derivatives and integrals). Click a cell for a textbook-level definition, a key result, scope and limits, and chapter-level sources.</span>
+      </div>
+    </div>
+    <div class="q">
+      <div class="qq">
+        <span class="zh"><i>一个式子能变成多少种等价形态？</i></span>
+        <span class="en"><i>How many equivalent forms can one expression take?</i></span>
+      </div>
+      <div class="ql"><a href="variations.html"><span class="zh">变式图谱 →</span><span class="en">Variations →</span></a></div>
+      <div class="qa">
+        <span class="zh">13 个等价算子作用于 209 个母式，得到 1998 个具体形态，外加算子链与错法；闭包性由 <code>verify_closure.js</code> 校验。</span>
+        <span class="en">13 equivalence operators on 209 seed forms give 1,998 concrete forms, plus operator chains and error patterns; the closure properties are checked by <code>verify_closure.js</code>.</span>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="zh">不再是「五个并列入口」</span><span class="en">Why it is not just another list</span></h2>
+  <p class="h2note">
+    <span class="zh">主入口只有一个：打开地图。三个工具作为同一张地图的支撑，放在第二层。</span>
+    <span class="en">One main entrance: open the map. Three tools support the same map and sit one level down.</span>
   </p>
 
-  <div class="grid">
-    <a class="card" href="math-map.html">
-      <h3><span class="zh">数学地图</span><span class="en">Math Map</span></h3>
-      <p class="cn">Math Map</p>
-      <p>
-        <span class="zh">一屏看完整个版图。十六个视图：课程序、结构序、算子序、几何序、群论序、物理序、全表对照（含表 9 判位账本）、数系，加上表 2、表 5、表 6、表 16 成果定位，以及表 7·8·15 骨架三表、表 10 资源、表 11·12 边界与定位、表 13·14 方法与猜。171 格里 166 格点开是能动的图。</span>
-        <span class="en">The whole territory in one view. Sixteen views: course order, structure, operators, geometry, groups, physics, all tables (with the table 9 placement ledger), number systems, plus tables 2, 5, 6, 16 (placing results), and the grouped tabs 7·8·15 (frame), 10 (resources), 11·12 (boundaries), 13·14 (methods and guesses). 166 of the 171 open into a visual you can drag.</span>
-      </p>
-      <span class="num"><span class="zh">24 格 · 124 知识点 · 171 格</span><span class="en">24 cells · 124 points · 171 cells</span></span>
-    </a>
-
-    <a class="card" href="variations.html">
+  <div class="tools">
+    <a class="tool" href="variations.html">
       <h3><span class="zh">变式图谱</span><span class="en">Variations</span></h3>
       <p class="cn">Variations</p>
       <p>
-        <span class="zh">一个式子的所有等价变形，对复合封闭。13 个等价算子作用在 209 个母式上，外加 66 条算子链、82 种算子错法和 81 条非算子症状，供诊断用。</span>
-        <span class="en">Every algebraic transformation, closed under composition. Thirteen equivalence operators applied to 209 seed forms — plus 66 operator chains, 82 operator error patterns and 81 non-operator symptoms for diagnosis.</span>
+        <span class="zh">等价变形闭包成目录，供诊断用。</span>
+        <span class="en">Equivalent transformations, closed under composition, for diagnosis.</span>
       </p>
-      <span class="num"><span class="zh">1998 个具体形态</span><span class="en">1998 concrete variants</span></span>
+      <span class="num"><span class="zh">1998 个形态</span><span class="en">1,998 variants</span></span>
     </a>
-
-    <a class="card" href="fitting-lab.html">
+    <a class="tool" href="fitting-lab.html">
       <h3><span class="zh">拟合实验室</span><span class="en">Fitting Lab</span></h3>
       <p class="cn">Fitting Lab</p>
       <p>
-        <span class="zh">手画一条曲线，反解出所有能描述它的数学语言——圆锥曲线、极坐标、贝塞尔、NURBS、傅里叶、切比雪夫、样条、RBF、符号回归——按简约度排，不只看拟合。</span>
-        <span class="en">Draw a curve by hand. Get back every mathematical language that can describe it — conic, polar, Bézier, NURBS, Fourier, Chebyshev, spline, RBF, symbolic regression — ranked by parsimony, not just fit.</span>
+        <span class="zh">手画一条曲线，反解描述它的表达族，按误差 × 简约度排。</span>
+        <span class="en">Draw a curve; get back the families that describe it, ranked by error × parsimony.</span>
       </p>
-      <span class="num"><span class="zh">35 个表达族 · 按 误差 × 简约度 排序</span><span class="en">35 families · ranked by error × parsimony</span></span>
+      <span class="num"><span class="zh">35 个表达族</span><span class="en">35 families</span></span>
     </a>
-
-    <a class="card" href="diagnose.html">
+    <a class="tool" href="diagnose.html">
       <h3><span class="zh">诊断</span><span class="en">Diagnose</span></h3>
       <p class="cn">Diagnose</p>
       <p>
-        <span class="zh">十二道题，定位你到底卡在哪一格。会 B 而 B 依赖 A，就一定会 A——两条推断规则把 2²⁴ 种可能压成十几道题。</span>
-        <span class="en">Twelve questions to locate which cell you are actually stuck in. If you can do B and B requires A, then you can do A — two inference rules collapse 2<sup>24</sup> possibilities into a handful of questions.</span>
+        <span class="zh">十二道题，定位你真正卡在哪一格。</span>
+        <span class="en">Twelve questions locate the cell you are actually stuck in.</span>
       </p>
       <span class="num"><span class="zh">124 题 · 约 12 问</span><span class="en">124 items · ~12 questions</span></span>
     </a>
   </div>
 
-  <p class="langnote">
-    <span class="zh">四个工具页目前都是中文。英文版正在做，先做 24 个核心课程格：结构、连边、定义都不动，只换语言，术语以 Stewart、Strang、Axler、Rudin、Durrett 为准，不按中文字面直译。</span>
-    <span class="en">The four tools are written in Chinese. An English edition of the 24 core cells is in progress: same structure, same edges, same definitions, translated against Stewart, Strang, Axler, Rudin and Durrett rather than against a translated glossary.</span>
+  <div class="cards">
+    <a class="card" href="https://github.com/shenhunyan/math-map#use-the-data">
+      <b><span class="zh">数据（CC BY 4.0）</span><span class="en">Data (CC BY 4.0)</span></b>
+      <span class="zh">202 条定义、24 个课程格、38 条成果定位以 JSON 开放，可用 Python 读取，离线、可商用、只需署名。</span>
+      <span class="en">202 definitions, 24 course cells and 38 placed results as JSON, readable from Python — offline, commercial use allowed, attribution only.</span>
+    </a>
+    <a class="card" href="https://github.com/shenhunyan/math-map/blob/main/CONTRIBUTING.md">
+      <b><span class="zh">贡献：纠一条先修边</span><span class="en">Contribute: fix a prerequisite edge</span></b>
+      <span class="zh">加一格只需编辑一个 JSON 对象、写一段定义；发现先修连边有误，直接开 Issue——那是最有价值的纠错。</span>
+      <span class="en">Adding a cell means editing one JSON object and writing one definition; a wrong edge is best reported as an issue.</span>
+    </a>
+    <a class="card" href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md">
+      <b><span class="zh">版本与引用</span><span class="en">Versions &amp; citation</span></b>
+      <span class="zh">概念 DOI 10.5281/zenodo.24246636 永远指向最新版；逐版变更与各版 DOI 见更新日志。</span>
+      <span class="en">Concept DOI 10.5281/zenodo.24246636 always resolves to the newest version; per-version changes and DOIs are in the changelog.</span>
+    </a>
+  </div>
+
+  <p class="langnote" style="font-size:13.5px;line-height:1.8;color:#8a8578;margin:20px 0 0;max-width:660px">
+    <span class="zh">全站双语（中文 / English），站内切换并记住选择。十六个视图的英文模式已逐屏扫描，无可见中文残留；术语以 Stewart、Strang、Axler、Rudin、Durrett 为准，不按中文字面直译。</span>
+    <span class="en">The whole site is bilingual, switched in place and remembered. All sixteen views were scanned in English mode with no Chinese left visible; terms follow Stewart, Strang, Axler, Rudin and Durrett rather than a literal glossary.</span>
   </p>
 
   <div class="why">
@@ -195,26 +275,33 @@
       <span class="zh"><em>画不出来的，就不画。</em>数论在这张表里是故意缺席的。类群和 étale 上同调没有图形。硬塞进「次数 × 维数」的格子是不诚实的，所以图里直接说明，而不是拿空格充数。</span>
       <span class="en"><em>It refuses to draw what cannot be drawn.</em> Number theory is deliberately absent as a matrix. Class groups and étale cohomology have no picture. Forcing them into a grid of "degree × dimension" would be dishonest, so the map says so instead of padding cells.</span>
     </p>
+    <p>
+      <span class="zh"><em>三类信息分开写。</em>页面同时含数学公认事实、本图提出的分类（如「结构阶数 k」「封装层数」「地位五档」，标有「本图分类」徽章）、以及帮助理解的直观解释。前两类不混读。</span>
+      <span class="en"><em>Three kinds of statement, kept apart.</em> The page carries standard mathematics, classifications proposed by this map (marked "map classification"), and intuitive explanations. The first two are not the same kind of claim.</span>
+    </p>
   </div>
 
   <footer>
-    <span class="lic">Code: MIT</span><span class="lic">Content: CC BY-SA 4.0</span><br>
-    <span class="zh">作者 shenhunyan（神魂魇）</span><span class="en">by shenhunyan（神魂魇）</span><br>
+    <span class="lic">Code: AGPL-3.0-or-later</span><span class="lic">Content: CC BY-SA 4.0</span><span class="lic">Data: CC BY 4.0</span><br>
+    <span class="zh">作者 shenhunyan（神魂魇）</span><span class="en">by shenhunyan</span><br>
     <span class="zh">源码与问题：</span><span class="en">Source and issues: </span><a href="https://github.com/shenhunyan/math-map">github.com/shenhunyan/math-map</a><br>
     <span class="zh">引用：</span><span class="en">Citable: </span><a href="https://doi.org/10.5281/zenodo.24246636">DOI 10.5281/zenodo.24246636</a><br>
     <span class="zh">本科高年级与研究生阶段是最大的缺口。欢迎补——见 CONTRIBUTING.md。</span>
     <span class="en">Upper-division and graduate mathematics is the biggest gap. Contributions welcome — see CONTRIBUTING.md.</span>
     <hr style="border:0;border-top:1px solid #e4e0d6;margin:16px 0 10px">
-    <span style="color:#8a7f68">© 2026 神魂魇（shenhunyan）· 代码 <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · 内容 <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · 数据 CC BY 4.0<br>
+    <span class="zh" style="color:#8a7f68">© 2026 神魂魇（shenhunyan）· 代码 <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · 内容 <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · 数据 CC BY 4.0<br>
     可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。<br>
     项目主页 github.com/shenhunyan/math-map</span>
+    <span class="en" style="color:#8a7f68">© 2026 shenhunyan · code <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · content <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · data CC BY 4.0<br>
+    Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.<br>
+    Project home: github.com/shenhunyan/math-map</span>
   </footer>
 
 </div>
 <script>
 (function(){
   var KEY = 'math-map-lang';
-  var TITLE = { zh:'数学地图 — 数学先修关系图', en:'Math Map — a prerequisite graph of mathematics' };
+  var TITLE = { zh:'数学地图 — 一部交互式数学地图集', en:'Math Map — an interactive atlas of mathematics' };
   var btns = document.querySelectorAll('[data-lang-btn]');
 
   function apply(lang){

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.15"
-description = "A prerequisite map of mathematics: 24 course cells, 191 definitions, 14 tables."
+version = "1.21"
+description = "An interactive atlas of mathematics as data: 24 course cells, 202 definitions, 16 tables, 38 placed results."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "AGPL-3.0-or-later" }
 authors = [{ name = "shenhunyan" }]
-keywords = ["mathematics", "education", "knowledge-graph"]
+keywords = ["mathematics", "education", "knowledge-graph", "learning-path", "open-data"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",

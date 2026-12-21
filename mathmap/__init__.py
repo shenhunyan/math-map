@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-__version__ = "1.20"
+__version__ = "1.21"
 __all__ = ["cells", "defs", "tables", "results", "frame", "cell", "definition", "result"]
 
 _D = Path(__file__).parent / "data"

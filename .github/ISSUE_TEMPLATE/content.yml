@@ -1,0 +1,43 @@
+name: Content error or missing cell
+description: A definition, source, table entry or placement is wrong, or a cell is missing.
+title: ""
+labels: ["content"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - Definition or key result needs correction
+        - Source (book or chapter) is wrong or too vague
+        - Table 16 placement, tier or status needs fixing
+        - Missing cell (upper-division / graduate mathematics)
+        - Typography, link or bilingual text
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: "Cell name, table number, or file."
+      placeholder: "Table 16 · Hodge conjecture"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: "If you can, paste the JSON object or the corrected sentence."
+  - type: markdown
+    attributes:
+      value: |
+        Definitions follow the standard textbook phrasing, not an analogy.
+        Classifications marked "map classification" are this project's reading —
+        disagreeing with them is a valid issue too.

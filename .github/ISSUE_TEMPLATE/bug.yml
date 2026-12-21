@@ -1,0 +1,21 @@
+name: Bug or suggestion
+description: Something does not work, or you want to suggest a change.
+title: ""
+labels: ["triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / what would you like
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Where
+      description: "Browser and version, screen width, language, version of the map."
+      placeholder: "Chrome 130 · desktop · EN · v1.21"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (for bugs)

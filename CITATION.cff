@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Math Map: a knowledge map from counting to the octonions"
+title: "Math Map: an interactive atlas of mathematics"
 abstract: >-
   A single-file, dependency-free map of mathematics from primary school to
   undergraduate level: 171 catalogue cells (166 drawn), 202 definitions, and sixteen
@@ -19,11 +19,11 @@ type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.20"
+version: "1.21"
 date-released: "2026-12-21"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"
-url: "https://github.com/shenhunyan/math-map"
+url: "https://shenhunyan.github.io/math-map/"
 doi: "10.5281/zenodo.24246636"
 identifiers:
   - type: doi

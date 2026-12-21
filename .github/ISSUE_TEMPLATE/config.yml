@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/shenhunyan/math-map/blob/main/CONTRIBUTING.md
+    about: How to add a cell, fix an edge, or translate — and what is out of scope.
+  - name: The map itself
+    url: https://shenhunyan.github.io/math-map/
+    about: Open it and read the "how to read" panel before filing content issues.

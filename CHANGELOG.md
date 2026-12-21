@@ -30,6 +30,7 @@
 | v1.18 | 25478503 | 10.5281/zenodo.25478503 |
 | v1.19 | 25487551 | 10.5281/zenodo.25487551 |
 | v1.20 | 25494549 | 10.5281/zenodo.25494549 |
+| v1.21 | 待发布 | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -37,6 +38,19 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.21 · 2026-12-21 重新定位与入口整顿（不加新表、不删内容）
+按 `docs/工作计划_2026-12-21.md` 的第一步执行，先把「别人怎么看这个项目」修好：
+- **定位**：从「prerequisite graph」改为 **An interactive atlas of mathematics / 一部交互式数学地图集**——找任何一个数学概念、定理或猜想在整个体系中的位置（依赖什么、解开什么、边界在哪）。先修关系回到「地图的一种关系」的位置。
+- **首页重写**（`index.html`）：一个主入口「打开地图 →」+ 离线下载 + 数据三按钮；首屏改为「三个问题」并直达 `math-map.html#t16` / `#cur` / `variations.html`；原来的四个并列模块改为「一个地图 + 三个支撑工具」，数据/贡献/版本三张卡片上移到首页；**删掉过期说明**（「四个工具页目前都是中文，英文版正在做」——实际已完成双语）；修掉 footer 的 `Code: MIT` 与 AGPL-3.0 冲突（现为 AGPL-3.0-or-later + CC BY-SA 4.0 + CC BY 4.0）；英文模式可见中文清零（卡片与页脚改双语）。
+- **README 重写**（英为主、中文紧随）：一句话定位 → 截图 → 三个问题 → 为什么不是又一个清单 → 内容 → 三类信息分开写 → 用数据（Python / JSON 表）→ 获取与运行 → 贡献（加 ⭐ 与 Issue 引导）→ 引用（概念 DOI 单一来源）→ 许可；**v1.5–v1.20 的逐版长日志从 README 移除**（改指向 `CHANGELOG.md`）；版本号、下载与构建示例统一到 1.21（原来停在 1.19）。
+- **视图深链**：`setView()` 写 `location.hash`（`#t16` / `#cur` / `#t7w` …），加载与 `hashchange` 时按 hash 切视图；首页「三个问题」因此可直达。
+- **纠错入口**：定义弹窗底部加链接「这一格有错？去开 Issue →」，预填 `content.yml` 模板与格名；不打扰正文。
+- **英文残留修复**：表 16 关系按钮（`rmName` 取英文名）与出处链接标签（Clay Millennium Problems / arXiv audit / alpo.ge archive）在英文模式归零；38 行逐行展开实测可见中文 0。
+- **信任文件**：新增 `CODE_OF_CONDUCT.md`、`SECURITY.md`、`.github/ISSUE_TEMPLATE/{edge,content,bug}.yml + config.yml`、`.github/PULL_REQUEST_TEMPLATE.md`；`CONTRIBUTING.md` 重写（去掉「英文版正在做」「maintainer 手动同步」等过期说明，写清 `data/*.json → sync_defs.py → sync` 工作流与 4 类贡献）。
+- **元信息**：`math-map.html` 与 `index.html` 补 `description / og:* / twitter:card`；`CITATION.cff` 标题改「an interactive atlas of mathematics」、版本 1.21；`pyproject.toml` 1.21 + 新描述；`tools_cfg.json` 1.21。
+- 未动：16 视图 / 16 表 / 202 定义 / 171 格 / 38 条成果 不变。
+- 验证：`sync_defs.py --check` 202/202、`verify_closure.js` 通过、`mathmap` 1.21 导入 24/202/16/38；首页中英 1280/390 无横向溢出、英文可见汉字 0；`#t16` / `#cur` 深链打开对应视图；弹窗纠错链接中英文正确；表 16 英文逐行展开可见中文 0。
 
 ### v1.20 · 2026-12-21 内容与信息架构整顿（不加新表、不删内容）
 按外部审阅意见逐条修改（P0 严谨性 → P1 信息架构 → P2 解释体系 → P3 数据与扩充准备）：

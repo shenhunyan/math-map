@@ -1,0 +1,36 @@
+name: Wrong prerequisite edge
+description: A cell lists a prerequisite that should not be there, or misses one that should.
+title: "Edge: <from> → <to>"
+labels: ["edge", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prerequisite edges are the core claim of the map. An edge is right if a
+        student cannot learn the target cell without the source cell.
+  - type: input
+    id: edge
+    attributes:
+      label: The edge
+      description: "In the form `source → target` (cell ids or names)."
+      placeholder: "j_sys → j_func"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is wrong with it
+      description: "Reversed? Missing? Should it be a soft prerequisite instead?"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "A textbook, a syllabus, or a concrete example of a student who can learn the target without the source."
+      placeholder: "人教版七年级下册 §8 — systems of linear equations come before linear functions."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "v1.21"
