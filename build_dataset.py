@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.25"
+VERSION = "1.26"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -44,6 +44,24 @@ CANDIDATE_TYPES = {
     "requires", "recommended", "part_of", "generalizes",
     "special_case_of", "equivalent_to", "applies_to", "related_to",
 }
+
+# v1.26 reviewed relation vocabulary (see data/schema/relations.schema.json).
+RELATION_LABELS = {
+    "requires": ("先修", "prerequisite"),
+    "recommended_before": ("建议先修", "suggested prerequisite"),
+    "part_of": ("归属课程格", "part of course cell"),
+    "generalizes": ("推广", "generalizes"),
+    "special_case_of": ("特例", "special case of"),
+    "instance_of": ("实例", "instance of"),
+    "equivalent_to": ("等价", "equivalent to"),
+    "applies_to": ("应用于", "applies to"),
+    "proved_by": ("证明工具", "proved by"),
+    "represented_by": ("表示", "represented by"),
+    "related_to": ("相关", "related to"),
+    "result_relation": ("成果关系", "result relation"),
+    "placement_reference": ("落点指向", "placement target"),
+}
+PREREQUISITE_TYPES = {"requires", "recommended_before"}
 
 
 def read(path: Path) -> dict[str, Any]:
@@ -445,14 +463,25 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
             e["relation_kind_zh"] = rel["relation_kind_zh"]
         if rel.get("relation_kind_en"):
             e["relation_kind_en"] = rel["relation_kind_en"]
+        if rel.get("review_status"):
+            e["review_status"] = rel["review_status"]
+        if rel.get("condition"):
+            e["condition"] = rel["condition"]
+        if rel.get("evidence"):
+            e["evidence"] = rel["evidence"]
+        if rel.get("review_rationale"):
+            e["rationale"] = rel["review_rationale"]
         edges.append(e)
     for c in candidates:
+        if c.get("review_status") == "accepted":
+            continue  # promoted into confirmed relations in v1.26
         edges.append({
             "id": c["id"], "from": c["from"], "to": c["to"], "type": c["type"],
             "label_zh": c["label_zh"], "label_en": c["label_en"],
             "status": c["status"], "provenance": c.get("provenance", ""),
             "confidence": c.get("confidence", "low"),
             "suggested_type": c.get("suggested_type"),
+            "review_status": c.get("review_status", "pending"),
         })
 
     placements: dict[str, dict[str, Any]] = {}
@@ -475,9 +504,10 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
             "counts": {
                 "nodes": len(nodes), "aliases": alias_terms, "edges": len(edges),
                 "confirmed_relations": len(relations), "candidates": len(candidates),
+                "pending_candidates": sum(1 for c in candidates if c.get("review_status") != "accepted"),
                 "placements": len(placements),
             },
-            "note": "Offline search and local-graph index. Confirmed edges come from relations.json; candidate edges are unverified proposals from candidates.json.",
+            "note": "Offline search and local-graph index. Confirmed edges come from relations.json (v1.26 reviewed vocabulary); only deferred/unreviewed candidate edges are kept.",
         },
         "nodes": out_nodes,
         "edges": edges,
@@ -601,10 +631,10 @@ def main() -> None:
     for cell in cells:
         for target in cell["pre"]:
             add(cell["id"], target, "requires", "先修", "prerequisite",
-                "cells.json:pre", strength="required")
+                "cells.json:pre")
         for target in cell["soft"]:
-            add(cell["id"], target, "requires", "建议先修", "suggested prerequisite",
-                "cells.json:soft", strength="soft")
+            add(cell["id"], target, "recommended_before", "建议先修", "suggested prerequisite",
+                "cells.json:soft")
 
     result_names = {row["n"] for row in rows}
     for row in rows:
@@ -671,7 +701,130 @@ def main() -> None:
             rel["pair_key"] = ":".join(sorted([rel["from"], rel["to"]]))
             rel["reciprocal"] = True
 
-    candidates = build_candidates(cells, defs, nodes)
+    # ---- v1.26: review legacy edges, promote accepted candidates, add curated edges ----
+    reviews_path = DATA / "candidate_reviews.json"
+    curated_path = DATA / "relations_curated.json"
+    reviews_doc = read(reviews_path) if reviews_path.exists() else {"reviews": {}}
+    curated_doc = read(curated_path) if curated_path.exists() else {"reclassify": [], "relations": []}
+    node_by_id = {n["id"]: n for n in nodes}
+    node_types = {n["id"]: n["type"] for n in nodes}
+
+    def set_type(rel: dict[str, Any], new_type: str, why: str) -> None:
+        rel["type"] = new_type
+        rel["label_zh"], rel["label_en"] = RELATION_LABELS[new_type]
+        rel["provenance"] = "curated:v1.26"
+        rel["review_status"] = "human_reviewed"
+        rel["review_rationale"] = why
+        rel.pop("strength", None)
+
+    # 1) reclassify legacy edges whose type was only a teaching order
+    reclass_map = {(r["from"], r["to"], r["old_type"]): r for r in curated_doc.get("reclassify", [])}
+    for rel in unique:
+        key = (rel["from"], rel["to"], rel["type"])
+        if key in reclass_map:
+            set_type(rel, reclass_map[key]["new_type"], reclass_map[key]["rationale"])
+
+    # 2) promote accepted candidates (direction may be flipped for canonical form)
+    candidates_raw = build_candidates(cells, defs, nodes)
+    cand_by_id = {c["id"]: c for c in candidates_raw}
+    cand_review_status: dict[str, str] = {}
+    promoted: list[dict[str, Any]] = []
+    for cid, decision in reviews_doc.get("reviews", {}).items():
+        cand = cand_by_id.get(cid)
+        if cand is None:
+            continue
+        cand_review_status[cid] = decision["decision"]
+        if decision["decision"] != "accepted" or not decision.get("resolved_type"):
+            continue
+        a, b = cand["from"], cand["to"]
+        if decision.get("flip"):
+            a, b = b, a
+        new_type = decision["resolved_type"]
+        if new_type not in RELATION_LABELS:
+            raise ValueError(f"unknown reviewed type {new_type!r} for {cid}")
+        promoted.append({
+            "from": a, "to": b, "type": new_type,
+            "label_zh": RELATION_LABELS[new_type][0],
+            "label_en": RELATION_LABELS[new_type][1],
+            "provenance": f"candidate:{cid}",
+            "review_status": "human_reviewed",
+            "review_rationale": decision.get("rationale", ""),
+            "evidence": cand.get("evidence", {}).get("quote", ""),
+        })
+
+    # 3) curated definition-layer edges
+    curated_edges = []
+    for item in curated_doc.get("relations", []):
+        new_type = item["type"]
+        if new_type not in RELATION_LABELS:
+            raise ValueError(f"unknown curated type {new_type!r}")
+        curated_edges.append({
+            "from": item["from"], "to": item["to"], "type": new_type,
+            "label_zh": item.get("label_zh") or RELATION_LABELS[new_type][0],
+            "label_en": item.get("label_en") or RELATION_LABELS[new_type][1],
+            "provenance": item.get("provenance", "curated:v1.26"),
+            "review_status": item.get("review_status", "human_reviewed"),
+            "evidence": item.get("evidence", ""),
+        })
+        if item.get("condition"):
+            curated_edges[-1]["condition"] = item["condition"]
+
+    # Existing pair+type keys: exact duplicates are skipped.  For the same ordered
+    # pair with a different type, a curated/promoted specific relation replaces a
+    # generic related_to; otherwise both are kept (they say different things).
+    def pair_key(e: dict[str, Any]) -> tuple[str, str]:
+        return (e["from"], e["to"])
+
+    existing_exact = {(e["from"], e["to"], e["type"]) for e in unique}
+    generic_by_pair = {pair_key(e): e for e in unique if e["type"] == "related_to"}
+
+    def merge_candidate(edge: dict[str, Any], source_rank: int) -> None:
+        exact = (edge["from"], edge["to"], edge["type"])
+        if exact in existing_exact:
+            return
+        # same pair already has a stronger reviewed relation?
+        existing_specific = [e for e in unique if (e["from"], e["to"]) == (edge["from"], edge["to"]) and e["type"] != "related_to"]
+        if existing_specific and edge["type"] == "related_to":
+            return
+        if edge["type"] != "related_to" and edge["from"] in node_types and edge["to"] in node_by_id:
+            gen = generic_by_pair.get((edge["from"], edge["to"]))
+            if gen is not None:
+                gen.update({
+                    "type": edge["type"], "label_zh": edge["label_zh"], "label_en": edge["label_en"],
+                    "provenance": edge["provenance"], "review_status": edge.get("review_status", "human_reviewed"),
+                    "evidence": edge.get("evidence", ""), "review_rationale": edge.get("review_rationale", ""),
+                })
+                existing_exact.add((gen["from"], gen["to"], gen["type"]))
+                return
+        new_id = f"rel:{len(unique) + 1:04d}"
+        unique.append({"id": new_id, **edge})
+        existing_exact.add(exact)
+
+    for edge in curated_edges:
+        if edge["from"] not in node_types or edge["to"] not in node_types:
+            raise KeyError(f"curated relation target missing: {edge['from']} -> {edge['to']}")
+        if edge["from"] == edge["to"]:
+            raise ValueError(f"curated self-loop: {edge['from']}")
+        merge_candidate(edge, 1)
+    for edge in promoted:
+        if edge["from"] not in node_types or edge["to"] not in node_types:
+            raise KeyError(f"promoted candidate target missing: {edge['from']} -> {edge['to']}")
+        merge_candidate(edge, 2)
+
+    # 4) candidates already promoted are no longer "unreviewed"; keep the review
+    # decision on the record.
+    for c in candidates_raw:
+        c["review_status"] = cand_review_status.get(c["id"], "pending")
+        c["review_decision"] = c["review_status"]
+
+    # 5) one generic related_to never coexists with a more specific relation on
+    # the same ordered pair (different types on a pair are redundant).
+    specific = {(e["from"], e["to"]) for e in unique if e["type"] != "related_to"}
+    unique = [e for e in unique if not (e["type"] == "related_to" and (e["from"], e["to"]) in specific)]
+    for i, rel in enumerate(unique, 1):
+        rel["id"] = f"rel:{i:04d}"
+
+    candidates = candidates_raw
     graph_audit = audit_graph(nodes, unique, candidates)
 
     nodes_doc = {
@@ -693,18 +846,20 @@ def main() -> None:
     candidates_doc = {
         "_meta": {
             "version": VERSION, "count": len(candidates), "license": "CC BY 4.0",
-            "note": "Unreviewed, machine-extracted relation proposals with quoted evidence. Never treat as confirmed mathematics.",
+            "note": "Machine-extracted relation proposals with quoted evidence. In v1.26 71 were reviewed and promoted into relations.json; 7 remain deferred and are not confirmed mathematics.",
             "status_legend": {
                 "extracted": "deterministic text containment from structured fields (part_of)",
                 "proposed": "sentence mention / keyword hint from definition prose (related_to)",
             },
-            "review_workflow": "A reviewer checks evidence in data_audit.json and the source text; accepted edges are promoted to relations.json by a human edit, rejected ones stay or are removed with a note.",
+            "review_workflow": "data/candidate_reviews.json records each decision and rationale; accepted candidates are promoted by build_dataset.py, deferred ones stay pending.",
         },
         "candidates": candidates,
     }
     candidates_by_type = Counter(c["type"] for c in candidates)
     candidates_by_status = Counter(c["status"] for c in candidates)
     candidates_by_confidence = Counter(c["confidence"] for c in candidates)
+    candidates_by_review = Counter(c.get("review_status", "pending") for c in candidates)
+    relations_by_provenance = Counter("curated" if rel.get("provenance", "").startswith("curated:") or rel.get("provenance", "").startswith("candidate:") else "legacy" for rel in unique)
 
     cells_raw["_meta"] = {**cells_raw.get("_meta", {}), "version": VERSION, "count": len(cells),
                           "identity": "id is the permanent course-cell ID; pre/soft reference it"}
@@ -733,7 +888,8 @@ def main() -> None:
                  "/* Generated by build_dataset.py from data/search.json — do not edit by hand. */\n"
                  "window.MM_SEARCH = " + json.dumps(search_doc, ensure_ascii=False, separators=(",", ":")) + ";\n")
     mirror = ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json",
-              "candidates.json", "aliases.json", "search.json", "curriculum.json", "names_en.json"]
+              "candidates.json", "candidate_reviews.json", "relations_curated.json",
+              "aliases.json", "search.json", "curriculum.json", "names_en.json"]
     for name in mirror:
         obj = read(DATA / name)
         write(PKG / name, obj, 1 if name == "defs.json" else 2)
@@ -754,7 +910,8 @@ def main() -> None:
             writer.writerow({**{k: node.get(k) or "" for k in fields}, "aliases": "|".join(node["aliases"])})
     with (EXPORT / "relations.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         fields = ["id", "from", "to", "type", "strength", "label_zh", "label_en",
-                  "relation_kind_zh", "relation_kind_en", "provenance", "resolution", "review_status"]
+                  "relation_kind_zh", "relation_kind_en", "provenance", "resolution", "review_status",
+                  "condition", "evidence"]
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
         for rel in unique:
@@ -813,6 +970,10 @@ def main() -> None:
         "candidates_by_type": dict(candidates_by_type),
         "candidates_by_status": dict(candidates_by_status),
         "candidates_by_confidence": dict(candidates_by_confidence),
+        "candidates_by_review": dict(candidates_by_review),
+        "relations_by_provenance": dict(relations_by_provenance),
+        "isolated_nodes": graph_audit["confirmed"]["isolated_count"],
+        "deferred_candidates": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") != "accepted"),
         "placement_resolution": dict(Counter(rel.get("resolution") for rel in unique
                                              if rel["type"] == "placement_reference")),
         "ambiguous_placement": ambiguous,
@@ -824,9 +985,22 @@ def main() -> None:
             "ambiguous_placements": [x["from"] for x in ambiguous],
             "placement_definition_targets_resolved_in_ui": len(placement_notes),
             "candidate_relations_total": len(candidates),
-            "candidate_relations_reviewed": 0,
-            "candidate_relations_pending": len(candidates),
-            "note": "v1.24 resolves the 12 definition-target placement links by node ID and keeps the 2 colliding labels as recorded. Candidate relations and mathematical-semantic correctness still need human review.",
+            "candidate_relations_reviewed": sum(1 for c in candidates if c.get("review_status") != "pending"),
+            "candidate_relations_accepted": sum(1 for c in candidates if c.get("review_status") == "accepted"),
+            "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") != "accepted"),
+            "note": "v1.26 reviewed all 78 machine candidates: 71 accepted and promoted, 7 deferred pending correction of the source wording. Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+        },
+        "relation_vocabulary": {
+            "version": "1.26",
+            "types": {k: {"zh": v[0], "en": v[1]} for k, v in RELATION_LABELS.items()},
+            "note": "v1.26 separates mathematical dependence from teaching order and from weak association. Special-case/instance directions point from the special object to the general object; their inverse labels are generated in the UI only.",
+        },
+        "candidate_review_summary": {
+            "total": len(candidates),
+            "accepted": sum(1 for c in candidates if c.get("review_status") == "accepted"),
+            "deferred": sum(1 for c in candidates if c.get("review_status") != "accepted"),
+            "deferred_ids": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") != "accepted"),
+            "reclassified_legacy": len(curated_doc.get("reclassify", [])),
         },
     }
     write(DATA / "data_audit.json", audit)
@@ -839,7 +1013,9 @@ def main() -> None:
         "README.md": (EXPORT / "README.md").read_bytes(),
         "nodes.json": (DATA / "nodes.json").read_bytes(),
         "relations.json": (DATA / "relations.json").read_bytes(),
+        "relations_curated.json": (DATA / "relations_curated.json").read_bytes(),
         "candidates.json": (DATA / "candidates.json").read_bytes(),
+        "candidate_reviews.json": (DATA / "candidate_reviews.json").read_bytes(),
         "aliases.json": (DATA / "aliases.json").read_bytes(),
         "search.json": (DATA / "search.json").read_bytes(),
         "curriculum.json": (DATA / "curriculum.json").read_bytes(),

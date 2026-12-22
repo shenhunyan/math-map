@@ -3,7 +3,7 @@
     "source": "math-map.html",
     "count": 24,
     "note": "只读镜像，改这里不会自动改变页面。见 CONTRIBUTING.md",
-    "version": "1.25",
+    "version": "1.26",
     "id_scheme": "course-cell IDs are stable node IDs; pre/soft reference them",
     "identity": "id is the permanent course-cell ID; pre/soft reference it"
   },
@@ -46,10 +46,10 @@
       "id": "s_area",
       "stage": "小学",
       "name": "周长与面积",
-      "pre": [
+      "pre": [],
+      "soft": [
         "s_frac"
       ],
-      "soft": [],
       "items": [
         "长方形与正方形",
         "三角形与平行四边形",
@@ -138,10 +138,11 @@
       "stage": "初中",
       "name": "一元二次方程",
       "pre": [
-        "s_letter",
+        "s_letter"
+      ],
+      "soft": [
         "j_real"
       ],
-      "soft": [],
       "items": [
         "因式分解法",
         "配方法",
@@ -211,10 +212,10 @@
       "id": "j_prob",
       "stage": "初中",
       "name": "频率与概率",
-      "pre": [
+      "pre": [],
+      "soft": [
         "s_stat"
       ],
-      "soft": [],
       "items": [
         "随机事件",
         "频率估计概率",
@@ -250,10 +251,10 @@
       "id": "g_seq",
       "stage": "高中",
       "name": "数列",
-      "pre": [
+      "pre": [],
+      "soft": [
         "j_func"
       ],
-      "soft": [],
       "items": [
         "等差与等比数列",
         "通项与求和",
@@ -346,8 +347,7 @@
       "stage": "本科",
       "name": "实数完备与数系结构",
       "pre": [
-        "j_real",
-        "g_cplx"
+        "j_real"
       ],
       "soft": [],
       "items": [

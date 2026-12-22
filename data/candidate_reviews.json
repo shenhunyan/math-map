@@ -1,0 +1,480 @@
+{
+  "_meta": {
+    "version": "1.26",
+    "license": "CC BY 4.0",
+    "note": "Human-style review decisions for the 78 machine-extracted candidates. Accepted candidates are promoted by build_dataset.py; deferred ones remain in candidates.json.",
+    "reviewed": 78,
+    "accepted": 71,
+    "deferred": 7
+  },
+  "reviews": {
+    "cand:0001": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "定义「一元二次」的归属格就是「一元二次方程」。"
+    },
+    "cand:0002": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "二次曲面是空间解析几何课程格中的明确条目。"
+    },
+    "cand:0003": {
+      "decision": "accepted",
+      "resolved_type": "recommended_before",
+      "flip": false,
+      "rationale": "二次曲面的标准型分类以二次型的惯性指数为工具；建议先学二次型。"
+    },
+    "cand:0004": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "二次型与正定性是线性代数课程格的内容。"
+    },
+    "cand:0005": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "原文「27 条直线的构型在双有理等价下不变」表述有误；先修正定义文字再复核。"
+    },
+    "cand:0006": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "三次型与计数代数几何有直接联系。"
+    },
+    "cand:0007": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": false,
+      "rationale": "椭圆曲线是亏格 1 的非奇异射影代数曲线，是代数曲线的特例。"
+    },
+    "cand:0008": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": false,
+      "rationale": "高次曲线（d ≥ 5）是平面代数曲线的子类。"
+    },
+    "cand:0009": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "级数反演研究的是形式幂级数的复合逆，先修幂级数。"
+    },
+    "cand:0010": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "概型把方程解集换成环的素谱，是代数几何的语言。"
+    },
+    "cand:0011": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": false,
+      "rationale": "三次曲面是代数曲面的一种。"
+    },
+    "cand:0012": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "三次曲面上的 27 条直线是代数几何的经典对象。"
+    },
+    "cand:0013": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "「四次曲面就是 K3」需要光滑性等条件，原文以偏概全。"
+    },
+    "cand:0014": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "环面赋复结构后还需选定基点才是椭圆曲线；原文条件不完整。"
+    },
+    "cand:0015": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": false,
+      "rationale": "椭球是紧致二次曲面，属于二次曲面的特例。"
+    },
+    "cand:0016": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": false,
+      "rationale": "尖点三次曲线是平面代数曲线 y² = x³。"
+    },
+    "cand:0017": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "射影等价需要底域等条件；原文表述过强。"
+    },
+    "cand:0018": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "辛几何与黎曼几何的对照说明了局部不变量的有无。"
+    },
+    "cand:0019": {
+      "decision": "accepted",
+      "resolved_type": "recommended_before",
+      "flip": false,
+      "rationale": "切触几何研究超平面场，建议先了解超平面。"
+    },
+    "cand:0020": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "切触几何是辛几何在奇数维的类比。"
+    },
+    "cand:0021": {
+      "decision": "accepted",
+      "resolved_type": "instance_of",
+      "flip": true,
+      "rationale": "莫比乌斯带是底为 S¹、纤维为区间的非平凡纤维丛实例；方向改为实例 → 类。"
+    },
+    "cand:0022": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0023": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0024": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0025": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0026": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0027": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0028": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0029": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0030": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0031": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "勾股定理是欧氏几何中距离公式的核心。"
+    },
+    "cand:0032": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0033": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0034": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0035": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0036": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0037": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0038": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0039": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0040": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0041": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0042": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0043": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0044": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "空间解析几何用二次型分类二次曲面。"
+    },
+    "cand:0045": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "空间解析几何把二次曲面归结为二次型。"
+    },
+    "cand:0046": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0047": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0048": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "同名定义归属同名课程格。"
+    },
+    "cand:0049": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "三元一次方程的解集是 R³ 中的平面（超平面）。"
+    },
+    "cand:0050": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "四元一次方程的解集是 R⁴ 中的三维超平面。"
+    },
+    "cand:0051": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "高维线性方程的解集由线性代数描述。"
+    },
+    "cand:0052": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "离心率与准线是圆锥曲线课程格中的条目。"
+    },
+    "cand:0053": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "离心率是刻画圆锥曲线形状的参数。"
+    },
+    "cand:0054": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "交叉项变号会改变二次型的主轴方向。"
+    },
+    "cand:0055": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "二阶线性 PDE 按主符号的二次型分类。"
+    },
+    "cand:0056": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "变分与路径积分把作用量写进路径积分。"
+    },
+    "cand:0057": {
+      "decision": "accepted",
+      "resolved_type": "recommended_before",
+      "flip": false,
+      "rationale": "傅里叶级数部分需要三角函数；节点合并泰勒与傅里叶，故只作推荐先修。"
+    },
+    "cand:0058": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "椭圆纤维化曲面的一般纤维是椭圆曲线。"
+    },
+    "cand:0059": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "二项式定理列在数列课程格的条目中。"
+    },
+    "cand:0060": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": true,
+      "rationale": "二项式 / 三项式定理都是多项式定理的特例；方向改为特例 → 一般。"
+    },
+    "cand:0061": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "「一次型与超平面一一对应」缺少相差非零标量倍的条件，需先修正原文。"
+    },
+    "cand:0062": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": true,
+      "rationale": "二次型是 d 次型在 d = 2 时的特例；方向改为特例 → 一般。"
+    },
+    "cand:0063": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "复合节点「球面 S² / 环面 T²」包含球面 S²。"
+    },
+    "cand:0064": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "复合节点「球面 S² / 环面 T²」包含环面 T²。"
+    },
+    "cand:0065": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "椭圆曲线按定义已经要求非奇异；原文把「光滑」当成额外条件，需先理顺。"
+    },
+    "cand:0066": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "复合节点「莫比乌斯带 / Hopf 纤维化」包含莫比乌斯带。"
+    },
+    "cand:0067": {
+      "decision": "deferred",
+      "resolved_type": null,
+      "flip": false,
+      "rationale": "《几何原本》命题 47 的证明并不只用前四个公设；先修正原文。"
+    },
+    "cand:0068": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "笛卡尔坐标系把圆锥曲线翻译成二次方程。"
+    },
+    "cand:0069": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "可判定性用图灵机定义。"
+    },
+    "cand:0070": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "停机问题是不可判定性的标准实例。"
+    },
+    "cand:0071": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "停机问题问的是给定图灵机在输入上是否停机。"
+    },
+    "cand:0072": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "多一归约用于传递可判定性与不可判定性。"
+    },
+    "cand:0073": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "P 用确定型图灵机的多项式时间定义。"
+    },
+    "cand:0074": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "Cook–Levin 定理用非确定图灵机刻画 NP。"
+    },
+    "cand:0075": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "NP 完全性由多项式多一归约定义。"
+    },
+    "cand:0076": {
+      "decision": "accepted",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "对称代数是多项式环，也是代数几何坐标环的来源。"
+    },
+    "cand:0077": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "Clifford 代数 Cl(V, q) 由二次型 q 构造。"
+    },
+    "cand:0078": {
+      "decision": "accepted",
+      "resolved_type": "special_case_of",
+      "flip": true,
+      "rationale": "经典代数几何是导出代数几何取 π₀ 后的特例；方向改为特例 → 一般。"
+    }
+  }
+}

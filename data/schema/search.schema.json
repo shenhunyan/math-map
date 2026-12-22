@@ -36,7 +36,30 @@
             "edges",
             "confirmed_relations",
             "candidates"
-          ]
+          ],
+          "properties": {
+            "nodes": {
+              "type": "integer"
+            },
+            "edges": {
+              "type": "integer"
+            },
+            "confirmed_relations": {
+              "type": "integer"
+            },
+            "candidates": {
+              "type": "integer"
+            },
+            "pending_candidates": {
+              "type": "integer"
+            },
+            "placements": {
+              "type": "integer"
+            },
+            "aliases": {
+              "type": "integer"
+            }
+          }
         },
         "note": {
           "type": "string"
@@ -171,6 +194,27 @@
           },
           "provenance": {
             "type": "string"
+          },
+          "review_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "reviewed_decision": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

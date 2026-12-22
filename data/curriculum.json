@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.25",
+    "version": "1.26",
     "note": "课程格在课程地图中的学段 / 分支坐标；顺序与 math-map.html 的 CUR 一致，用于学习路径排序与分支依赖统计。"
   },
   "cells": [

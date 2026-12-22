@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.25</title>
+<title>数学地图 · v1.26</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -720,9 +720,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.25 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.26 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 484 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.25 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.26 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 484 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -816,7 +816,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.25 · 2026-12-22</span><span class="en">Version v1.25 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.26 · 2026-12-22</span><span class="en">Version v1.26 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -2799,7 +2799,7 @@ const CUR = {
         { n: '天平', d: 'balance', eq: '2x + 1 = 5', live: '天平在摆——两边同时改变同样的量，仍然平衡' },
         { n: '鸡兔同笼 · 两种解法', d: 'eqChicken', eq: 'x + y = 35，2x + 4y = 94', live: '左边纯算术「假设法」，右边方程组消元——两边的数字一步步对齐，答案一模一样' }
       ] },
-    { id: 's_area', pre: ['s_frac'], t: '周长与面积', draw: 'area', eq: 'S = ab　S = πr²', live: '六个单位方格逐个点亮；右边扇形一点点铺满圆',
+    { id: 's_area', pre: [], soft: ['s_frac'], t: '周长与面积', draw: 'area', eq: 'S = ab　S = πr²', live: '六个单位方格逐个点亮；右边扇形一点点铺满圆',
       items: ['长方形与正方形', '三角形与平行四边形', '圆的周长与面积', '组合图形', '单位换算'],
       note: '面积不是公式，是「铺满它需要多少个单位小方格」。公式只是数方格数得快的方法。' },
     { id: 's_prop', pre: ['s_letter', 's_coord'], t: '找规律与正比例', draw: 'pattern', eq: 'y = kx', live: '点沿直线逐个出现，直线跟着延伸',
@@ -2828,7 +2828,7 @@ const CUR = {
         { n: '连分数逼近', d: 'irrConverge', eq: '√2 = [1; 2,2,2,…]', live: '1/1、3/2、7/5、17/12… 一串分数越贴越近，误差指数级缩小' },
         { n: '数轴上的 √2', d: 'sqrt2', eq: '√2 = 1.4142…', live: '直角三角形在转，斜边端点始终落在 √2 的位置' }
       ] },
-    { id: 'j_quad', pre: ['s_letter', 'j_real'], t: '一元二次方程', draw: 'quad', eq: 'ax² + bx + c = 0', live: '抛物线整条往上抬，两个交点并成一个、再消失——Δ 由正变负',
+    { id: 'j_quad', pre: ['s_letter'], soft: ['j_real'], t: '一元二次方程', draw: 'quad', eq: 'ax² + bx + c = 0', live: '抛物线整条往上抬，两个交点并成一个、再消失——Δ 由正变负',
       items: ['因式分解法', '配方法', '求根公式', '判别式 Δ = b²−4ac', '韦达定理'],
       note: '方程的解就是曲线与 x 轴的交点。交点消失的那一刻，实根就变成了复根。' },
     { id: 'j_pyth', pre: ['s_area'], t: '勾股定理', eq: 'a² + b² = c²', live: '四种呈现方式，同一件事',
@@ -2846,7 +2846,7 @@ const CUR = {
     { id: 'j_sys', pre: ['s_letter'], t: '二元一次方程组', draw: 'twolines', eq: 'a₁x+b₁y = c₁', live: '第二条直线在转：从相交一点，转到平行——解没了',
       items: ['代入消元', '加减消元', '解 = 两直线交点', '无解与无穷多解', '实际应用'],
       note: '「无解」不是算错了，是两条平行线。方程组的结构决定解的有无——这是线代的开端。' },
-    { id: 'j_prob', pre: ['s_stat'], t: '频率与概率', draw: 'dice', eq: 'P(A) = m/n', live: '十一根柱子逐根长起来，中间那根最高',
+    { id: 'j_prob', pre: [], soft: ['s_stat'], t: '频率与概率', draw: 'dice', eq: 'P(A) = m/n', live: '十一根柱子逐根长起来，中间那根最高',
       items: ['随机事件', '频率估计概率', '等可能概型', '树状图与列表法', '简单事件的概率计算'],
       note: '抛很多次，频率会稳定在概率附近。这个「稳定」要到本科才被严格证明（大数定律）。' }
   ],
@@ -2854,7 +2854,7 @@ const CUR = {
     { id: 'g_cplx', pre: ['j_quad', 's_coord'], soft: ['g_trig'], t: '复数与复平面', draw: 'cplx', eq: 'z = a + bi', live: '向量绕原点转圈——乘一个 e^{iθ} 就是旋转',
       items: ['虚数单位 i² = −1', '复数的几何意义', '复数的四则运算', '模与共轭', '复数的三角形式'],
       note: '复数不是「假想」的东西，它是平面上的一个点。加上 i²=−1 的代价是：从此不能比大小。' },
-    { id: 'g_seq', pre: ['j_func'], t: '数列', eq: 'aₙ 与差分', live: '三种结构，一眼分清',
+    { id: 'g_seq', pre: [], soft: ['j_func'], t: '数列', eq: 'aₙ 与差分', live: '三种结构，一眼分清',
       items: ['等差与等比数列', '通项与求和', '差分层级', '数学归纳法', '二项式定理'],
       note: '等差看一阶差，等比看相邻比，多项式看几阶差成为常数。数列的分类其实就这一句话。',
       variants: [
@@ -2885,7 +2885,7 @@ const CUR = {
       note: '期望不是「最可能的值」，是「长期平均」。这两件事经常被混淆。' }
   ],
   '本科': [
-    { id: 'b_real', pre: ['j_real', 'g_cplx'], t: '实数完备与数系结构', draw: 'nested', eq: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ', live: '五个号一层层往外长出来',
+    { id: 'b_real', pre: ['j_real'], t: '实数完备与数系结构', draw: 'nested', eq: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ', live: '五个号一层层往外长出来',
       items: ['实数完备性（确界原理）', '戴德金分割 / 柯西序列', '复数域与代数闭包', '基数和可数性', '有序域与序的丧失'],
       note: '每一次扩张都付出代价：ℚ→ℝ 失去可数性，ℝ→ℂ 失去序。这条「代价」线是整张地图的暗轴。' },
     { id: 'b_linsys', pre: ['j_sys', 'g_mat'], t: '线性方程组解的结构', draw: 'linsys', eq: 'Ax = b', live: '三个平面在空间里转，始终交于同一个点',
@@ -3896,15 +3896,24 @@ function renderPre(cell) {
   const me = (cell && cell.id) ? CUR_IDX[cell.id] : null;
   if (!me) { wrap.style.display = 'none'; return; }
   const nm = function (id) { return CUR_IDX[id] ? CUR_IDX[id].t : id; };
-  const pres = (me.pre || []).map(nm);
-  const softs = (me.soft || []).map(nm);
-  const unlock = [];
-  Object.keys(CUR_IDX).forEach(function (k) {
-    if ((CUR_IDX[k].pre || []).indexOf(me.id) >= 0) unlock.push(CUR_IDX[k].t);
-  });
-  let h = '<b>先修</b>' + (pres.length ? pres.join(' · ') : '无，这是整张图的起点');
-  if (softs.length) h += '<br><b>建议</b>' + softs.join(' · ') + '（不强制，缺了会吃力）';
-  h += '<br><b>解锁</b>' + (unlock.length ? unlock.join(' · ') : '无，这是目前的终点');
+  const en = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
+  let pres = (me.pre || []).map(nm);
+  let softs = (me.soft || []).map(nm);
+  let unlock = [];
+  if (typeof KM !== 'undefined' && KM.byId && KM.S && KM.S.edges) {
+    const E = KM.S.edges.filter(function (e) { return e.status === 'confirmed'; });
+    pres = E.filter(function (e) { return e.from === me.id && e.type === 'requires' && CUR_IDX[e.to]; }).map(function (e) { return nm(e.to); });
+    softs = E.filter(function (e) { return e.from === me.id && e.type === 'recommended_before' && CUR_IDX[e.to]; }).map(function (e) { return nm(e.to); });
+    unlock = E.filter(function (e) { return e.to === me.id && e.type === 'requires' && CUR_IDX[e.from]; }).map(function (e) { return nm(e.from); });
+  } else if (me.id === 'b_real') { /* legacy fallback */ }
+  if (en) {
+    pres = pres.map(function (x) { const k = Object.keys(CUR_IDX).find(function (i) { return CUR_IDX[i].t === x; }); return k && typeof MM_NAME === 'function' ? MM_NAME(k, x) : x; });
+    softs = softs.map(function (x) { const k = Object.keys(CUR_IDX).find(function (i) { return CUR_IDX[i].t === x; }); return k && typeof MM_NAME === 'function' ? MM_NAME(k, x) : x; });
+    unlock = unlock.map(function (x) { const k = Object.keys(CUR_IDX).find(function (i) { return CUR_IDX[i].t === x; }); return k && typeof MM_NAME === 'function' ? MM_NAME(k, x) : x; });
+  }
+  let h = (en ? '<b>Prerequisites</b>' : '<b>先修</b>') + (pres.length ? pres.join(' · ') : (en ? 'none — this is the start' : '无，这是整张图的起点'));
+  if (softs.length) h += '<br>' + (en ? '<b>Helpful first</b>' : '<b>建议</b>') + softs.join(' · ') + (en ? ' (not required)' : '（不强制，缺了会吃力）');
+  h += '<br>' + (en ? '<b>Unlocks</b>' : '<b>解锁</b>') + (unlock.length ? unlock.join(' · ') : (en ? 'none yet — this is a leaf' : '无，这是目前的终点'));
   box.innerHTML = h;
   wrap.style.display = 'block';
 }
@@ -3933,7 +3942,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.25\n' : '\n\n所在格：' + nm + '\n版本：v1.25\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.26\n' : '\n\n所在格：' + nm + '\n版本：v1.26\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -8798,15 +8807,35 @@ const KM = (function () {
     var m = { generalizes: t('推广', 'generalises'), special_case_of: t('特例', 'special case'), equivalent_to: t('等价', 'equivalent'), applies_to: t('应用', 'applies to'), related_to: t('相关', 'related'), requires: t('先修', 'prerequisite'), part_of: t('归属', 'part of') };
     return m[kind] || kind;
   }
-  function edgeLabel(e) {
-    var base = isEn() ? (e.label_en || e.type) : (e.label_zh || e.type);
-    if (e.type === 'requires' && e.strength === 'required') base = t('必修先修', 'required prerequisite');
-    if (e.type === 'requires' && e.strength === 'soft') base = t('建议先修', 'suggested prerequisite');
-    if (e.type === 'part_of') base = t('归属课程格', 'part of course cell');
-    if (e.type === 'related_to') base = t('正文提及', 'mentioned in text');
-    if (e.type === 'placement_reference') base = t('落点指向', 'placement target');
-    if ((e.type === 'related_to' || e.type === 'part_of') && e.suggested_type) base += t('（提示：', ' (hint: ') + suggestLabel(e.suggested_type) + t('）', ')');
-    return base;
+  var EDGE_ZH = {
+    requires: '先修', recommended_before: '建议先修', part_of: '归属课程格',
+    generalizes: '推广', special_case_of: '特例', instance_of: '实例',
+    equivalent_to: '等价', applies_to: '应用于', proved_by: '证明工具',
+    represented_by: '表示', related_to: '相关', result_relation: '成果关系',
+    placement_reference: '落点指向'
+  };
+  var EDGE_EN = {
+    requires: 'prerequisite', recommended_before: 'suggested prerequisite', part_of: 'part of course cell',
+    generalizes: 'generalizes', special_case_of: 'special case of', instance_of: 'instance of',
+    equivalent_to: 'equivalent to', applies_to: 'applies to', proved_by: 'proved by',
+    represented_by: 'represented by', related_to: 'related to', result_relation: 'result relation',
+    placement_reference: 'placement target'
+  };
+  function edgeLabel(e, reverse) {
+    var zh = EDGE_ZH[e.type] || e.label_zh || e.type;
+    var en = EDGE_EN[e.type] || e.label_en || e.type;
+    if (reverse) {
+      if (e.type === 'special_case_of') { zh = '推广'; en = 'generalises'; }
+      else if (e.type === 'instance_of') { zh = '实例'; en = 'has instance'; }
+      else if (e.type === 'part_of') { zh = '包含定义'; en = 'has part'; }
+      else if (e.type === 'requires') { zh = '后续'; en = 'required by'; }
+      else if (e.type === 'recommended_before') { zh = '建议先于'; en = 'suggested before'; }
+      else if (e.type === 'represented_by') { zh = '被表示'; en = 'represents'; }
+      else if (e.type === 'applies_to') { zh = '应用到此'; en = 'applied to'; }
+      else if (e.type === 'proved_by') { zh = '用于证明'; en = 'proves'; }
+      else if (e.type === 'equivalent_to') { zh = '等价'; en = 'equivalent'; }
+    }
+    return isEn() ? en : zh;
   }
   function confLabel(c) { return c === 'high' ? t('高', 'high') : c === 'medium' ? t('中', 'medium') : t('低', 'low'); }
 
@@ -9011,8 +9040,12 @@ const KM = (function () {
     var inc = edgesOf(n.id);
     var confirmed = inc.filter(function (e) { return e.status === 'confirmed'; });
     var cands = inc.filter(function (e) { return e.status !== 'confirmed'; });
-    function reqOut(soft) { return confirmed.filter(function (e) { return e.type === 'requires' && e.from === n.id && (e.strength === 'soft') === !!soft; }).map(function (e) { return e.to; }); }
-    function reqIn(soft) { return confirmed.filter(function (e) { return e.type === 'requires' && e.to === n.id && (e.strength === 'soft') === !!soft; }).map(function (e) { return e.from; }); }
+    function reqOut(soft) { return confirmed.filter(function (e) { return e.from === n.id && (soft ? e.type === 'recommended_before' : e.type === 'requires'); }).map(function (e) { return e.to; }); }
+    function reqIn(soft) { return confirmed.filter(function (e) { return e.to === n.id && (soft ? e.type === 'recommended_before' : e.type === 'requires'); }).map(function (e) { return e.from; }); }
+    function reqLabel(soft, fromThis) {
+      if (soft) return fromThis ? t('建议先修', 'suggested') : t('被建议先修', 'suggested before');
+      return fromThis ? t('先修', 'prerequisite') : t('后续', 'unlocks');
+    }
     var loc = n.type === 'cell' ? (isEn() ? n.sub_en : n.sub_zh) : n.type === 'definition' ? (isEn() ? (n.sub_en || '') : (n.sub_zh || '')) : subLabel(n);
     var headHtml = '<div class="km-head"><div class="km-ident"><span class="km-type t-' + n.type + '">' + typeLabel(n.type) + '</span><code class="km-id">' + esc(n.id) + '</code>' + (loc ? '<span class="km-loc">' + esc(loc) + '</span>' : '') + '</div><div class="km-acts"><button type="button" class="km-btn" data-km="graph">' + t('关系图', 'Graph') + '</button><button type="button" class="km-btn" data-km="path">' + t('学习路径', 'Learning path') + '</button></div></div>';
     var headBox = document.getElementById('mKnowHead');
@@ -9032,6 +9065,21 @@ const KM = (function () {
     }
 
     var blocks = [];
+    function relGroup(title, types, reverse, tag) {
+      var list = confirmed.filter(function (e) {
+        if (types.indexOf(e.type) < 0) return false;
+        return reverse ? e.to === n.id : e.from === n.id;
+      });
+      if (!list.length) return;
+      var seen = {}, out = [];
+      list.forEach(function (e) {
+        var other = e.from === n.id ? e.to : e.from;
+        if (!byId[other] || seen[other]) return;
+        seen[other] = 1;
+        out.push(rowBtn(other, '', tag));
+      });
+      if (out.length) blocks.push(section(title, out.join('')));
+    }
     if (n.type === 'cell') {
       var pr = reqOut(false), so = reqOut(true), nx = reqIn(false), ns = reqIn(true);
       if (pr.length) blocks.push(section(t('在此之前（必修先修）', 'Before this (required)'), pr.map(function (id) { return rowBtn(id); }).join('')));
@@ -9046,11 +9094,31 @@ const KM = (function () {
       }
       if (!pr.length && !so.length && !nx.length && !ns.length && !covered.length) blocks.push('<div class="km-empty">' + t('目前还没有已确认的课程依赖；可点右上角「关系图」查看候选关系。', 'No confirmed course dependency yet; open the graph to see candidate relations.') + '</div>');
     } else if (n.type === 'definition') {
-      var homes = cands.filter(function (e) { return e.type === 'part_of' && e.from === n.id && byId[e.to] && byId[e.to].type === 'cell'; });
-      if (homes.length) blocks.push(section(t('所在课程格（自动提取 · 待复核）', 'Taught in (extracted · pending review)'), homes.map(function (e) { return rowBtn(e.to, disp(byId[e.to]), t('归属', 'part of') + ' · ' + t('待复核', 'pending')); }).join('')));
+      relGroup(t('前置知识（先修）', 'Prerequisites'), ['requires'], false, t('先修', 'prerequisite'));
+      relGroup(t('建议先修', 'Helpful before'), ['recommended_before'], false, t('建议先修', 'suggested'));
+      relGroup(t('被后续概念需要', 'Required by'), ['requires'], true, t('后续', 'depends on this'));
+      relGroup(t('特殊情形 / 特例', 'Special cases'), ['special_case_of'], true, t('特例', 'special case'));
+      relGroup(t('所推广的上位概念', 'Generalises'), ['special_case_of'], false, t('推广', 'generalises'));
+      relGroup(t('进一步推广', 'Generalises to'), ['generalizes'], false, t('推广', 'generalises'));
+      relGroup(t('由它推广出', 'Generalised from'), ['generalizes'], true, t('特例', 'special case'));
+      relGroup(t('实例', 'Instances'), ['instance_of'], true, t('实例', 'instance'));
+      relGroup(t('属于', 'Instance of'), ['instance_of'], false, t('上位概念', 'class'));
+      relGroup(t('等价表述', 'Equivalent to'), ['equivalent_to'], false, t('等价', 'equivalent'));
+      relGroup(t('表示方式', 'Represented by'), ['represented_by'], false, t('表示', 'represented by'));
+      relGroup(t('被表示', 'Represents'), ['represented_by'], true, t('被表示', 'represents'));
+      relGroup(t('应用方向', 'Applies to'), ['applies_to'], false, t('应用', 'applies to'));
+      relGroup(t('应用到此概念', 'Applied to it'), ['applies_to'], true, t('应用', 'applies here'));
+      relGroup(t('证明工具', 'Proved by'), ['proved_by'], false, t('证明', 'proved by'));
+      relGroup(t('用于证明', 'Used to prove'), ['proved_by'], true, t('证明工具', 'proves'));
+      relGroup(t('所在课程格', 'Taught in'), ['part_of'], false, t('归属', 'part of'));
+      relGroup(t('包含的定义', 'Definitions inside it'), ['part_of'], true, t('定义', 'definition'));
+      relGroup(t('相关概念', 'Related concepts'), ['related_to'], false, t('相关', 'related'));
+      relGroup(t('被相关（单向提及它的概念）', 'Mentioned by'), ['related_to'], true, t('相关', 'related'));
+      relGroup(t('建议先学它', 'Suggested before'), ['recommended_before'], true, t('建议先修', 'suggested'));
+      var homes = confirmed.filter(function (e) { return e.type === 'part_of' && e.from === n.id && byId[e.to] && byId[e.to].type === 'cell'; });
       var lands = confirmed.filter(function (e) { return e.type === 'placement_reference' && e.to === n.id && byId[e.from] && byId[e.from].type === 'result'; });
       if (lands.length) blocks.push(section(t('落点指向这里的结果', 'Results that land here'), lands.map(function (e) { return rowBtn(e.from, disp(byId[e.from]), t('成果', 'result')); }).join('')));
-      if (!homes.length && !lands.length) blocks.push('<div class="km-empty">' + t('还没有已确认的课程格归属或落点；下面是机器从正文提取的候选关系，仅供核查。', 'No confirmed course-cell home or placement yet; below are machine-extracted candidates for review only.') + '</div>');
+      if (!homes.length && !lands.length && !confirmed.some(function (e) { return (e.from === n.id || e.to === n.id) && e.type !== 'part_of'; })) blocks.push('<div class="km-empty">' + t('还没有已确认的关系；下面是机器从正文提取的候选关系，仅供核查。', 'No confirmed relations yet; below are machine-extracted candidates for review only.') + '</div>');
     } else {
       var place = S.placements && S.placements[n.id];
       if (place && byId[place.target]) {
@@ -9084,7 +9152,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('这些边由名称包含或正文提及自动生成，只作为核查线索：不进入先修闭包，也不当作数学事实。', 'These edges come from name containment or text mentions. They are review leads only: never used in prerequisite closure and not mathematical facts.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.26 已审核全部候选：71 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项，仍只作为核查线索，不进入先修闭包。', 'v1.26 reviewed all candidates: 71 were promoted to confirmed relations; the 7 below are deferred leads and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;
@@ -9122,7 +9190,7 @@ const KM = (function () {
     if (n.type === 'cell') return { homes: [id], via: 'cell' };
     if (n.type === 'definition') {
       var hs = [];
-      S.edges.forEach(function (e) { if (e.type === 'part_of' && e.status !== 'confirmed' && e.from === id && cellSet[e.to] && hs.indexOf(e.to) < 0) hs.push(e.to); });
+      S.edges.forEach(function (e) { if (e.type === 'part_of' && e.from === id && cellSet[e.to] && hs.indexOf(e.to) < 0) hs.push(e.to); });
       hs.sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
       return { homes: hs, via: hs.length ? 'candidate:part_of' : null };
     }
@@ -9136,9 +9204,9 @@ const KM = (function () {
   }
   var reqMap = {}, softMap = {};
   S.edges.forEach(function (e) {
-    if (e.status !== 'confirmed' || e.type !== 'requires' || !cellSet[e.from] || !cellSet[e.to]) return;
-    if (e.strength === 'soft') { (softMap[e.from] = softMap[e.from] || []).push(e.to); }
-    else { (reqMap[e.from] = reqMap[e.from] || []).push(e.to); }
+    if (e.status !== 'confirmed' || !cellSet[e.from] || !cellSet[e.to]) return;
+    if (e.type === 'requires') { (reqMap[e.from] = reqMap[e.from] || []).push(e.to); }
+    else if (e.type === 'recommended_before') { (softMap[e.from] = softMap[e.from] || []).push(e.to); }
   });
   function ancestors(start, map) {
     var out = {}, stack = (map[start] || []).slice();
@@ -9407,7 +9475,7 @@ const KM = (function () {
   }
 
   /* ---------- 局部关系图（原生 Canvas 2D） ---------- */
-  var G = { open: false, center: null, depth: 2, req: true, res: true, cand: true, hover: null, nodes: [], edges: [], pos: {}, truncated: false };
+  var G = { open: false, center: null, depth: 2, req: true, res: true, core: true, cand: true, hover: null, nodes: [], edges: [], pos: {}, truncated: false };
 
   function ensureGraphDom() {
     if (document.getElementById('gOvl')) return;
@@ -9418,6 +9486,7 @@ const KM = (function () {
       + '<div class="km-gctrls"><label><span id="gLdepth"></span> <select id="gDepth"><option value="1">1</option><option value="2">2</option></select></label>'
       + '<label class="km-chk"><input type="checkbox" id="gReq" checked> <span id="gLreq"></span></label>'
       + '<label class="km-chk"><input type="checkbox" id="gRes" checked> <span id="gLres"></span></label>'
+      + '<label class="km-chk"><input type="checkbox" id="gCore" checked> <span id="gLcore"></span></label>'
       + '<label class="km-chk"><input type="checkbox" id="gCand" checked> <span id="gLcand"></span></label>'
       + '<span class="km-gtip" id="gTip"></span></div>'
       + '<div class="km-gbody"><div id="gCvWrap" class="km-gcvwrap"><canvas id="gCv"></canvas></div><aside class="km-gside" id="gSide"></aside></div>'
@@ -9426,7 +9495,7 @@ const KM = (function () {
     d.querySelector('#gClose').addEventListener('click', closeGraph);
     d.querySelector('#gBack').addEventListener('click', closeGraph);
     d.addEventListener('click', function (ev) { if (ev.target === d) closeGraph(); });
-    ['gReq', 'gRes', 'gCand', 'gDepth'].forEach(function (id) { d.querySelector('#' + id).addEventListener('change', graphControls); });
+    ['gReq', 'gRes', 'gCore', 'gCand', 'gDepth'].forEach(function (id) { d.querySelector('#' + id).addEventListener('change', graphControls); });
     window.addEventListener('resize', function () { if (G.open) drawGraph(); });
   }
   function syncGraphChrome() {
@@ -9434,15 +9503,21 @@ const KM = (function () {
     d.querySelector('#gTitle2').textContent = t('局部关系图', 'Local relation graph');
     d.querySelector('#gBack').textContent = t('返回原来的数学表格', 'Back to the map');
     d.querySelector('#gLdepth').textContent = t('关系深度', 'Depth');
-    d.querySelector('#gLreq').textContent = t('先修 / 后续（已确认）', 'Prerequisites (confirmed)');
+    d.querySelector('#gLcore').textContent = t('特例 / 归属 / 推广 / 相关（已确认）', 'Special case, part-of, generalisation, related (confirmed)');
+    d.querySelector('#gLreq').textContent = t('前置 / 归属 / 推广（已确认）', 'Prerequisites, membership, generalisation (confirmed)');
     d.querySelector('#gLres').textContent = t('成果 / 落点（已确认）', 'Results (confirmed)');
-    d.querySelector('#gLcand').textContent = t('候选关系（待复核）', 'Candidates (pending review)');
+    d.querySelector('#gLcand').textContent = t('暂缓候选（待复核）', 'Deferred candidates (pending review)');
     d.querySelector('#gTip').textContent = t('点击任意节点切换中心；悬停看关系标签', 'Click a node to recentre; hover to read edge labels');
-    d.querySelector('#gLeg').innerHTML = '<span><i style="background:#2b4f81"></i>' + t('先修', 'prerequisite') + '</span><span><i style="background:#b3541e"></i>' + t('成果关系 / 落点', 'results') + '</span><span><i style="background:#3f6b4a"></i>' + t('候选归属', 'candidate part-of') + '</span><span><i style="background:#8a7f68"></i>' + t('候选提及', 'candidate mention') + '</span><span><i class="dash"></i>' + t('虚线 = 建议 / 候选', 'dashed = suggested / candidate') + '</span><span><b class="o">' + t('格', 'C') + '</b>' + t('课程格', 'cell') + '</span><span><b class="o" style="color:#8a6a3a">' + t('定', 'D') + '</b>' + t('定义', 'definition') + '</span><span><b class="o" style="color:#b3541e">' + t('果', 'R') + '</b>' + t('成果', 'result') + '</span>';
+    d.querySelector('#gLeg').innerHTML = '<span><i style="background:#2b4f81"></i>' + t('先修 / 建议先修', 'prerequisite / suggested') + '</span><span><i style="background:#3f6b4a"></i>' + t('特例 / 归属 / 推广', 'special case / part-of / generalises') + '</span><span><i style="background:#8a7f68"></i>' + t('相关 / 表示 / 等价', 'related / represented / equivalent') + '</span><span><i style="background:#b3541e"></i>' + t('成果关系 / 落点', 'results') + '</span><span><i class="dash"></i>' + t('虚线 = 建议 / 暂缓候选', 'dashed = suggested / deferred') + '</span><span><b class="o">' + t('格', 'C') + '</b>' + t('课程格', 'cell') + '</span><span><b class="o" style="color:#8a6a3a">' + t('定', 'D') + '</b>' + t('定义', 'definition') + '</span><span><b class="o" style="color:#b3541e">' + t('果', 'R') + '</b>' + t('成果', 'result') + '</span>';
   }
-  function edgeCat(e) { if (e.status === 'confirmed') return e.type === 'requires' ? 'req' : 'res'; return 'cand'; }
+  function edgeCat(e) {
+    if (e.status !== 'confirmed') return 'cand';
+    if (e.type === 'requires' || e.type === 'recommended_before') return 'req';
+    if (e.type === 'result_relation' || e.type === 'placement_reference') return 'res';
+    return 'core';
+  }
   function graphData(centerId, depth, filters) {
-    var allowed = function (e) { return !!filters[edgeCat(e)]; };
+    var allowed = function (e) { var c = edgeCat(e); return c === 'core' ? (filters.core !== false) : !!filters[c]; };
     var inc = {};
     S.edges.forEach(function (e) { if (!allowed(e)) return; (inc[e.from] = inc[e.from] || []).push(e); (inc[e.to] = inc[e.to] || []).push(e); });
     var nodes = [centerId], seen = {}, frontier = [centerId], depthOf = {};
@@ -9452,8 +9527,8 @@ const KM = (function () {
       var next = [], cands = [];
       frontier.forEach(function (cur) {
         var list = (inc[cur] || []).slice().sort(function (a, b) {
-          var pa = edgeCat(a) === 'req' ? 0 : edgeCat(a) === 'res' ? 1 : 2;
-          var pb = edgeCat(b) === 'req' ? 0 : edgeCat(b) === 'res' ? 1 : 2;
+          var pri = function (e) { var c = edgeCat(e); return c === 'req' ? 0 : c === 'res' ? 1 : 2; };
+          var pa = pri(a), pb = pri(b);
           if (pa !== pb) return pa - pb;
           var oa = byId[a.from === cur ? a.to : a.from], ob = byId[b.from === cur ? b.to : b.from];
           return (typeOrder[oa.type] - typeOrder[ob.type]) || oa.name_zh.localeCompare(ob.name_zh);
@@ -9475,6 +9550,7 @@ const KM = (function () {
     syncGraphChrome();
     ov.classList.add('on');
     document.getElementById('gReq').checked = G.req;
+    document.getElementById('gCore').checked = G.core;
     document.getElementById('gRes').checked = G.res;
     document.getElementById('gCand').checked = G.cand;
     document.getElementById('gDepth').value = String(G.depth);
@@ -9489,13 +9565,14 @@ const KM = (function () {
   function graphControls() {
     G.req = document.getElementById('gReq').checked;
     G.res = document.getElementById('gRes').checked;
+    G.core = document.getElementById('gCore').checked;
     G.cand = document.getElementById('gCand').checked;
     G.depth = +document.getElementById('gDepth').value;
     drawGraph();
   }
   function drawGraph() {
     if (!G.open) return;
-    var data = graphData(G.center, G.depth, { req: G.req, res: G.res, cand: G.cand });
+    var data = graphData(G.center, G.depth, { req: G.req, res: G.res, core: G.core, cand: G.cand });
     G.nodes = data.nodes; G.edges = data.edges; G.truncated = data.truncated;
     var wrap = document.getElementById('gCvWrap'), cv = document.getElementById('gCv');
     var W = Math.max(300, wrap.clientWidth || 640), H = Math.max(300, wrap.clientHeight || 440);
@@ -9526,8 +9603,8 @@ const KM = (function () {
       var a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
       var hot = !!(G.hover && (e.from === G.hover || e.to === G.hover));
       var cat = edgeCat(e);
-      var color = cat === 'req' ? '#2b4f81' : cat === 'res' ? '#b3541e' : (e.type === 'part_of' ? '#3f6b4a' : '#8a7f68');
-      var dash = e.status === 'confirmed' ? (e.type === 'requires' && e.strength === 'soft' ? [5, 4] : []) : [3, 4];
+      var color = cat === 'req' ? '#2b4f81' : cat === 'res' ? '#b3541e' : (e.type === 'part_of' || e.type === 'special_case_of' || e.type === 'instance_of' || e.type === 'generalizes' ? '#3f6b4a' : '#8a7f68');
+      var dash = e.status !== 'confirmed' ? [3, 4] : (e.type === 'recommended_before' ? [5, 4] : []);
       var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
       var off = (e.from < e.to ? 1 : -1) * Math.min(11, len * 0.07);
       var mx = (a.x + b.x) / 2 - dy / len * off, my = (a.y + b.y) / 2 + dx / len * off;

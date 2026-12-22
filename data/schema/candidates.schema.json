@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://shenhunyan.github.io/math-map/data/schema/candidates.schema.json",
   "title": "Math Map candidate relations",
-  "description": "Unreviewed machine-extracted relation proposals with quoted evidence. Never treat as confirmed mathematics.",
+  "description": "Machine-extracted relation proposals with quoted evidence and v1.26 review status. Accepted items were promoted into relations.json; deferred items remain unconfirmed leads.",
   "type": "object",
   "required": [
     "_meta",
@@ -37,6 +37,9 @@
           "type": "object"
         },
         "review_workflow": {
+          "type": "string"
+        },
+        "reviewed_by": {
           "type": "string"
         }
       }
@@ -114,6 +117,7 @@
             "enum": [
               "pending",
               "accepted",
+              "deferred",
               "rejected"
             ]
           },
@@ -143,6 +147,18 @@
               "location",
               "quote"
             ]
+          },
+          "review_decision": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "deferred",
+              "rejected",
+              "pending"
+            ]
+          },
+          "rationale": {
+            "type": "string"
           }
         }
       }

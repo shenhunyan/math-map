@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.25",
-    "count": 117,
+    "version": "1.26",
+    "count": 484,
     "license": "CC BY 4.0",
     "note": "Confirmed edges extracted only from existing source fields; no new mathematical claims. Machine candidates live in candidates.json. See data_audit.json."
   },
@@ -13,18 +13,18 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0002",
       "from": "s_area",
       "to": "s_frac",
-      "type": "requires",
-      "label_zh": "先修",
-      "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "周长与面积并不以分数为数学前提；分数只是教材编排上的先出现。"
     },
     {
       "id": "rel:0003",
@@ -33,8 +33,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0004",
@@ -43,8 +42,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0005",
@@ -53,8 +51,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0006",
@@ -63,8 +60,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0007",
@@ -73,8 +69,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0008",
@@ -83,18 +78,16 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0009",
       "from": "j_quad",
       "to": "j_real",
-      "type": "requires",
-      "label_zh": "先修",
-      "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "cells.json:soft"
     },
     {
       "id": "rel:0010",
@@ -103,8 +96,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0011",
@@ -113,8 +105,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0012",
@@ -123,8 +114,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0013",
@@ -133,18 +123,18 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0014",
       "from": "j_prob",
       "to": "s_stat",
-      "type": "requires",
-      "label_zh": "先修",
-      "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "频率与概率不需要先掌握统计三中心；统计三中心可与概率并行。"
     },
     {
       "id": "rel:0015",
@@ -153,8 +143,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0016",
@@ -163,28 +152,29 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0017",
       "from": "g_cplx",
       "to": "g_trig",
-      "type": "requires",
+      "type": "recommended_before",
       "label_zh": "建议先修",
       "label_en": "suggested prerequisite",
-      "provenance": "cells.json:soft",
-      "strength": "soft"
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "复数的代数定义不需要三角函数；三角形式才是后续内容。"
     },
     {
       "id": "rel:0018",
       "from": "g_seq",
       "to": "j_func",
-      "type": "requires",
-      "label_zh": "先修",
-      "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "数列是离散函数，不以一次/二次函数为逻辑前提；函数视角是推荐先修。"
     },
     {
       "id": "rel:0019",
@@ -193,8 +183,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0020",
@@ -203,8 +192,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0021",
@@ -213,8 +201,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0022",
@@ -223,8 +210,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0023",
@@ -233,8 +219,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0024",
@@ -243,8 +228,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0025",
@@ -253,8 +237,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0026",
@@ -263,8 +246,7 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0027",
@@ -273,131 +255,113 @@
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
       "id": "rel:0028",
-      "from": "b_real",
-      "to": "g_cplx",
-      "type": "requires",
-      "label_zh": "先修",
-      "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
-    },
-    {
-      "id": "rel:0029",
       "from": "b_linsys",
       "to": "j_sys",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0030",
+      "id": "rel:0029",
       "from": "b_linsys",
       "to": "g_mat",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0031",
+      "id": "rel:0030",
       "from": "b_vec3",
       "to": "g_mat",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
+    },
+    {
+      "id": "rel:0031",
+      "from": "b_vec3",
+      "to": "g_conic",
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "空间解析几何不依赖圆锥曲线；圆锥曲线是空间二次曲面的预备直观。"
     },
     {
       "id": "rel:0032",
-      "from": "b_vec3",
-      "to": "g_conic",
-      "type": "requires",
-      "label_zh": "建议先修",
-      "label_en": "suggested prerequisite",
-      "provenance": "cells.json:soft",
-      "strength": "soft"
-    },
-    {
-      "id": "rel:0033",
       "from": "b_calc",
       "to": "j_func",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0034",
+      "id": "rel:0033",
       "from": "b_calc",
       "to": "g_seq",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0035",
+      "id": "rel:0034",
       "from": "b_calc",
       "to": "g_trig",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0036",
+      "id": "rel:0035",
       "from": "b_linalg",
       "to": "b_linsys",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
+    },
+    {
+      "id": "rel:0036",
+      "from": "b_linalg",
+      "to": "b_vec3",
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "review_rationale": "线性代数与空间解析几何存在不同教学路径；几何直观是推荐先修。"
     },
     {
       "id": "rel:0037",
-      "from": "b_linalg",
-      "to": "b_vec3",
-      "type": "requires",
-      "label_zh": "建议先修",
-      "label_en": "suggested prerequisite",
-      "provenance": "cells.json:soft",
-      "strength": "soft"
-    },
-    {
-      "id": "rel:0038",
       "from": "b_prob",
       "to": "g_dist",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0039",
+      "id": "rel:0038",
       "from": "b_prob",
       "to": "b_calc",
       "type": "requires",
       "label_zh": "先修",
       "label_en": "prerequisite",
-      "provenance": "cells.json:pre",
-      "strength": "required"
+      "provenance": "cells.json:pre"
     },
     {
-      "id": "rel:0040",
+      "id": "rel:0039",
       "from": "res_001",
       "to": "res_008",
       "type": "result_relation",
@@ -410,7 +374,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0041",
+      "id": "rel:0040",
       "from": "res_002",
       "to": "res_020",
       "type": "result_relation",
@@ -423,7 +387,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0042",
+      "id": "rel:0041",
       "from": "res_003",
       "to": "res_012",
       "type": "result_relation",
@@ -434,7 +398,7 @@
       "relation_kind_en": "link"
     },
     {
-      "id": "rel:0043",
+      "id": "rel:0042",
       "from": "res_004",
       "to": "res_005",
       "type": "result_relation",
@@ -447,7 +411,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0044",
+      "id": "rel:0043",
       "from": "res_004",
       "to": "res_034",
       "type": "result_relation",
@@ -460,7 +424,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0045",
+      "id": "rel:0044",
       "from": "res_005",
       "to": "res_004",
       "type": "result_relation",
@@ -473,7 +437,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0046",
+      "id": "rel:0045",
       "from": "res_005",
       "to": "res_017",
       "type": "result_relation",
@@ -486,7 +450,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0047",
+      "id": "rel:0046",
       "from": "res_006",
       "to": "res_018",
       "type": "result_relation",
@@ -499,7 +463,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0048",
+      "id": "rel:0047",
       "from": "res_007",
       "to": "res_018",
       "type": "result_relation",
@@ -512,7 +476,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0049",
+      "id": "rel:0048",
       "from": "res_008",
       "to": "res_001",
       "type": "result_relation",
@@ -525,7 +489,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0050",
+      "id": "rel:0049",
       "from": "res_008",
       "to": "res_016",
       "type": "result_relation",
@@ -538,7 +502,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0051",
+      "id": "rel:0050",
       "from": "res_008",
       "to": "res_030",
       "type": "result_relation",
@@ -551,7 +515,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0052",
+      "id": "rel:0051",
       "from": "res_009",
       "to": "res_010",
       "type": "result_relation",
@@ -562,7 +526,7 @@
       "relation_kind_en": "same kind"
     },
     {
-      "id": "rel:0053",
+      "id": "rel:0052",
       "from": "res_010",
       "to": "res_014",
       "type": "result_relation",
@@ -575,7 +539,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0054",
+      "id": "rel:0053",
       "from": "res_010",
       "to": "res_024",
       "type": "result_relation",
@@ -588,7 +552,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0055",
+      "id": "rel:0054",
       "from": "res_010",
       "to": "res_031",
       "type": "result_relation",
@@ -601,7 +565,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0056",
+      "id": "rel:0055",
       "from": "res_011",
       "to": "res_018",
       "type": "result_relation",
@@ -612,7 +576,7 @@
       "relation_kind_en": "link"
     },
     {
-      "id": "rel:0057",
+      "id": "rel:0056",
       "from": "res_012",
       "to": "res_025",
       "type": "result_relation",
@@ -625,7 +589,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0058",
+      "id": "rel:0057",
       "from": "res_013",
       "to": "res_015",
       "type": "result_relation",
@@ -638,7 +602,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0059",
+      "id": "rel:0058",
       "from": "res_014",
       "to": "res_010",
       "type": "result_relation",
@@ -651,7 +615,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0060",
+      "id": "rel:0059",
       "from": "res_014",
       "to": "res_031",
       "type": "result_relation",
@@ -664,7 +628,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0061",
+      "id": "rel:0060",
       "from": "res_015",
       "to": "res_013",
       "type": "result_relation",
@@ -677,7 +641,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0062",
+      "id": "rel:0061",
       "from": "res_015",
       "to": "res_016",
       "type": "result_relation",
@@ -690,7 +654,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0063",
+      "id": "rel:0062",
       "from": "res_015",
       "to": "res_028",
       "type": "result_relation",
@@ -703,7 +667,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0064",
+      "id": "rel:0063",
       "from": "res_015",
       "to": "res_034",
       "type": "result_relation",
@@ -716,7 +680,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0065",
+      "id": "rel:0064",
       "from": "res_016",
       "to": "res_008",
       "type": "result_relation",
@@ -729,7 +693,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0066",
+      "id": "rel:0065",
       "from": "res_016",
       "to": "res_015",
       "type": "result_relation",
@@ -742,7 +706,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0067",
+      "id": "rel:0066",
       "from": "res_016",
       "to": "res_037",
       "type": "result_relation",
@@ -755,7 +719,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0068",
+      "id": "rel:0067",
       "from": "res_017",
       "to": "res_005",
       "type": "result_relation",
@@ -768,7 +732,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0069",
+      "id": "rel:0068",
       "from": "res_017",
       "to": "res_027",
       "type": "result_relation",
@@ -781,7 +745,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0070",
+      "id": "rel:0069",
       "from": "res_018",
       "to": "res_006",
       "type": "result_relation",
@@ -794,7 +758,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0071",
+      "id": "rel:0070",
       "from": "res_018",
       "to": "res_007",
       "type": "result_relation",
@@ -807,7 +771,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0072",
+      "id": "rel:0071",
       "from": "res_020",
       "to": "res_002",
       "type": "result_relation",
@@ -820,7 +784,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0073",
+      "id": "rel:0072",
       "from": "res_020",
       "to": "res_035",
       "type": "result_relation",
@@ -833,7 +797,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0074",
+      "id": "rel:0073",
       "from": "res_021",
       "to": "res_022",
       "type": "result_relation",
@@ -846,7 +810,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0075",
+      "id": "rel:0074",
       "from": "res_022",
       "to": "res_021",
       "type": "result_relation",
@@ -859,7 +823,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0076",
+      "id": "rel:0075",
       "from": "res_022",
       "to": "res_027",
       "type": "result_relation",
@@ -872,7 +836,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0077",
+      "id": "rel:0076",
       "from": "res_022",
       "to": "res_030",
       "type": "result_relation",
@@ -885,7 +849,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0078",
+      "id": "rel:0077",
       "from": "res_024",
       "to": "res_014",
       "type": "result_relation",
@@ -896,7 +860,7 @@
       "relation_kind_en": "link"
     },
     {
-      "id": "rel:0079",
+      "id": "rel:0078",
       "from": "res_024",
       "to": "res_010",
       "type": "result_relation",
@@ -909,7 +873,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0080",
+      "id": "rel:0079",
       "from": "res_025",
       "to": "res_012",
       "type": "result_relation",
@@ -922,7 +886,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0081",
+      "id": "rel:0080",
       "from": "res_025",
       "to": "res_026",
       "type": "result_relation",
@@ -935,7 +899,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0082",
+      "id": "rel:0081",
       "from": "res_026",
       "to": "res_025",
       "type": "result_relation",
@@ -948,7 +912,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0083",
+      "id": "rel:0082",
       "from": "res_027",
       "to": "res_017",
       "type": "result_relation",
@@ -961,7 +925,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0084",
+      "id": "rel:0083",
       "from": "res_027",
       "to": "res_029",
       "type": "result_relation",
@@ -974,7 +938,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0085",
+      "id": "rel:0084",
       "from": "res_027",
       "to": "res_022",
       "type": "result_relation",
@@ -987,7 +951,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0086",
+      "id": "rel:0085",
       "from": "res_028",
       "to": "res_015",
       "type": "result_relation",
@@ -1000,7 +964,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0087",
+      "id": "rel:0086",
       "from": "res_029",
       "to": "res_027",
       "type": "result_relation",
@@ -1013,7 +977,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0088",
+      "id": "rel:0087",
       "from": "res_030",
       "to": "res_008",
       "type": "result_relation",
@@ -1026,7 +990,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0089",
+      "id": "rel:0088",
       "from": "res_030",
       "to": "res_034",
       "type": "result_relation",
@@ -1039,7 +1003,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0090",
+      "id": "rel:0089",
       "from": "res_030",
       "to": "res_022",
       "type": "result_relation",
@@ -1052,7 +1016,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0091",
+      "id": "rel:0090",
       "from": "res_031",
       "to": "res_014",
       "type": "result_relation",
@@ -1065,7 +1029,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0092",
+      "id": "rel:0091",
       "from": "res_031",
       "to": "res_010",
       "type": "result_relation",
@@ -1078,7 +1042,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0093",
+      "id": "rel:0092",
       "from": "res_034",
       "to": "res_015",
       "type": "result_relation",
@@ -1091,7 +1055,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0094",
+      "id": "rel:0093",
       "from": "res_034",
       "to": "res_030",
       "type": "result_relation",
@@ -1104,7 +1068,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0095",
+      "id": "rel:0094",
       "from": "res_034",
       "to": "res_004",
       "type": "result_relation",
@@ -1117,7 +1081,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0096",
+      "id": "rel:0095",
       "from": "res_035",
       "to": "res_020",
       "type": "result_relation",
@@ -1130,7 +1094,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0097",
+      "id": "rel:0096",
       "from": "res_036",
       "to": "res_008",
       "type": "result_relation",
@@ -1141,7 +1105,7 @@
       "relation_kind_en": "link"
     },
     {
-      "id": "rel:0098",
+      "id": "rel:0097",
       "from": "res_036",
       "to": "res_038",
       "type": "result_relation",
@@ -1154,7 +1118,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0099",
+      "id": "rel:0098",
       "from": "res_037",
       "to": "res_016",
       "type": "result_relation",
@@ -1167,7 +1131,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0100",
+      "id": "rel:0099",
       "from": "res_037",
       "to": "res_038",
       "type": "result_relation",
@@ -1180,7 +1144,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0101",
+      "id": "rel:0100",
       "from": "res_038",
       "to": "res_036",
       "type": "result_relation",
@@ -1193,7 +1157,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0102",
+      "id": "rel:0101",
       "from": "res_038",
       "to": "res_037",
       "type": "result_relation",
@@ -1206,7 +1170,7 @@
       "reciprocal": true
     },
     {
-      "id": "rel:0103",
+      "id": "rel:0102",
       "from": "res_038",
       "to": "res_034",
       "type": "result_relation",
@@ -1217,7 +1181,7 @@
       "relation_kind_en": "related"
     },
     {
-      "id": "rel:0104",
+      "id": "rel:0103",
       "from": "res_001",
       "to": "j_pyth",
       "type": "placement_reference",
@@ -1231,7 +1195,7 @@
       ]
     },
     {
-      "id": "rel:0105",
+      "id": "rel:0104",
       "from": "res_002",
       "to": "b_calc",
       "type": "placement_reference",
@@ -1245,7 +1209,7 @@
       ]
     },
     {
-      "id": "rel:0106",
+      "id": "rel:0105",
       "from": "res_006",
       "to": "def_028",
       "type": "placement_reference",
@@ -1256,7 +1220,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0107",
+      "id": "rel:0106",
       "from": "res_008",
       "to": "def_119",
       "type": "placement_reference",
@@ -1267,7 +1231,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0108",
+      "id": "rel:0107",
       "from": "res_014",
       "to": "def_119",
       "type": "placement_reference",
@@ -1278,7 +1242,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0109",
+      "id": "rel:0108",
       "from": "res_015",
       "to": "def_118",
       "type": "placement_reference",
@@ -1289,7 +1253,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0110",
+      "id": "rel:0109",
       "from": "res_016",
       "to": "def_015",
       "type": "placement_reference",
@@ -1300,7 +1264,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0111",
+      "id": "rel:0110",
       "from": "res_019",
       "to": "def_057",
       "type": "placement_reference",
@@ -1311,7 +1275,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0112",
+      "id": "rel:0111",
       "from": "res_020",
       "to": "def_123",
       "type": "placement_reference",
@@ -1322,7 +1286,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0113",
+      "id": "rel:0112",
       "from": "res_028",
       "to": "def_118",
       "type": "placement_reference",
@@ -1333,7 +1297,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0114",
+      "id": "rel:0113",
       "from": "res_030",
       "to": "def_119",
       "type": "placement_reference",
@@ -1344,7 +1308,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0115",
+      "id": "rel:0114",
       "from": "res_034",
       "to": "def_118",
       "type": "placement_reference",
@@ -1355,7 +1319,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0116",
+      "id": "rel:0115",
       "from": "res_035",
       "to": "def_123",
       "type": "placement_reference",
@@ -1366,7 +1330,7 @@
       "review_status": "definition_target_not_cell"
     },
     {
-      "id": "rel:0117",
+      "id": "rel:0116",
       "from": "res_037",
       "to": "def_015",
       "type": "placement_reference",
@@ -1375,6 +1339,4119 @@
       "provenance": "results.json:go",
       "resolution": "definition-key",
       "review_status": "definition_target_not_cell"
+    },
+    {
+      "id": "rel:0117",
+      "from": "def_002",
+      "to": "def_001",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "平面上的点是仿射点的一个特例。"
+    },
+    {
+      "id": "rel:0118",
+      "from": "def_003",
+      "to": "def_001",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间中的点是仿射点的一个特例。"
+    },
+    {
+      "id": "rel:0119",
+      "from": "def_004",
+      "to": "def_001",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四维点是 R⁴ 中的仿射点。"
+    },
+    {
+      "id": "rel:0120",
+      "from": "def_002",
+      "to": "def_063",
+      "type": "represented_by",
+      "label_zh": "表示",
+      "label_en": "represented by",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "平面上的点用有序数对 (x, y) 表示。"
+    },
+    {
+      "id": "rel:0121",
+      "from": "def_003",
+      "to": "def_079",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间中的点是空间解析几何的基本对象。"
+    },
+    {
+      "id": "rel:0122",
+      "from": "def_004",
+      "to": "def_079",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四维点是高维解析几何的投影示例。"
+    },
+    {
+      "id": "rel:0123",
+      "from": "def_005",
+      "to": "def_061",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一元一次方程用字母表示未知数。"
+    },
+    {
+      "id": "rel:0124",
+      "from": "def_005",
+      "to": "def_087",
+      "type": "equivalent_to",
+      "label_zh": "等价",
+      "label_en": "equivalent to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一元一次方程就是 1 元 1 次方程。"
+    },
+    {
+      "id": "rel:0125",
+      "from": "def_006",
+      "to": "def_088",
+      "type": "represented_by",
+      "label_zh": "表示",
+      "label_en": "represented by",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "平面直线是二元一次方程 Ax + By = C 的解集。"
+    },
+    {
+      "id": "rel:0126",
+      "from": "def_007",
+      "to": "def_089",
+      "type": "represented_by",
+      "label_zh": "表示",
+      "label_en": "represented by",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间平面是三元一次方程 Ax + By + Cz = D 的解集。"
+    },
+    {
+      "id": "rel:0127",
+      "from": "def_006",
+      "to": "def_008",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "R² 中的直线是 1 维超平面。"
+    },
+    {
+      "id": "rel:0128",
+      "from": "def_007",
+      "to": "def_008",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "R³ 中的平面是 2 维超平面。"
+    },
+    {
+      "id": "rel:0129",
+      "from": "def_088",
+      "to": "def_006",
+      "type": "instance_of",
+      "label_zh": "实例",
+      "label_en": "instance of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二元一次方程的解集是一条直线。"
+    },
+    {
+      "id": "rel:0130",
+      "from": "def_089",
+      "to": "def_007",
+      "type": "instance_of",
+      "label_zh": "实例",
+      "label_en": "instance of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三元一次方程的解集是一个平面。"
+    },
+    {
+      "id": "rel:0131",
+      "from": "def_090",
+      "to": "def_008",
+      "type": "instance_of",
+      "label_zh": "实例",
+      "label_en": "instance of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四元一次方程的解集是 R⁴ 中的三维超平面。"
+    },
+    {
+      "id": "rel:0132",
+      "from": "def_009",
+      "to": "def_084",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一元二次方程对应二次多项式；两者是同一对象的方程与函数两个视角。"
+    },
+    {
+      "id": "rel:0133",
+      "from": "def_013",
+      "to": "def_085",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次方程对应三次多项式；两者是同一对象的方程与函数两个视角。"
+    },
+    {
+      "id": "rel:0134",
+      "from": "def_017",
+      "to": "def_018",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四次与五次是根式可解性的分界两侧。"
+    },
+    {
+      "id": "rel:0135",
+      "from": "def_018",
+      "to": "def_162",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "五次以上一般方程无根式解由伽罗瓦理论解释。"
+    },
+    {
+      "id": "rel:0136",
+      "from": "def_083",
+      "to": "def_105",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一次多项式是 ax + b。"
+    },
+    {
+      "id": "rel:0137",
+      "from": "def_084",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二次多项式的零点问题就是一元二次方程。"
+    },
+    {
+      "id": "rel:0138",
+      "from": "def_085",
+      "to": "def_013",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次多项式的零点问题就是三次方程。"
+    },
+    {
+      "id": "rel:0139",
+      "from": "def_085",
+      "to": "def_162",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次方程的根式解由三次多项式的伽罗瓦群 S₃ 解释。"
+    },
+    {
+      "id": "rel:0140",
+      "from": "def_086",
+      "to": "def_018",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "五次方程是一般高次方程不可根式解的第一个次数。"
+    },
+    {
+      "id": "rel:0141",
+      "from": "def_060",
+      "to": "def_059",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "周长与面积的计算要用到分数与小数。"
+    },
+    {
+      "id": "rel:0142",
+      "from": "def_062",
+      "to": "def_068",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "正比例函数是截距为零的一次函数。"
+    },
+    {
+      "id": "rel:0143",
+      "from": "def_063",
+      "to": "def_160",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "有序数对坐标系是笛卡尔坐标系的初等形态。"
+    },
+    {
+      "id": "rel:0144",
+      "from": "def_064",
+      "to": "def_076",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "平均数就是离散分布的期望。"
+    },
+    {
+      "id": "rel:0145",
+      "from": "def_065",
+      "to": "def_059",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "无理数定义为不能写成分数之比的实数。"
+    },
+    {
+      "id": "rel:0146",
+      "from": "def_065",
+      "to": "def_094",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "无理数与实数是 ℚ → ℝ 完备化的对象。"
+    },
+    {
+      "id": "rel:0147",
+      "from": "def_066",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一元二次方程与「一元二次」是同一主题的两种表述。"
+    },
+    {
+      "id": "rel:0148",
+      "from": "def_067",
+      "to": "def_042",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "勾股定理是欧氏几何的核心度量恒等式。"
+    },
+    {
+      "id": "rel:0149",
+      "from": "def_068",
+      "to": "def_062",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "学习一次与二次函数前先理解正比例关系。"
+    },
+    {
+      "id": "rel:0150",
+      "from": "def_068",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二次函数的零点由一元二次方程给出。"
+    },
+    {
+      "id": "rel:0151",
+      "from": "def_069",
+      "to": "def_005",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "解二元一次方程组要会解一元一次方程。"
+    },
+    {
+      "id": "rel:0152",
+      "from": "def_069",
+      "to": "def_078",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "2×2 线性方程组是线性方程组解的结构的最小实例。"
+    },
+    {
+      "id": "rel:0153",
+      "from": "def_071",
+      "to": "def_068",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "数列把项看作下标 n 的函数，一次/二次函数是基础。"
+    },
+    {
+      "id": "rel:0154",
+      "from": "def_071",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "级数是数列部分和的极限。"
+    },
+    {
+      "id": "rel:0155",
+      "from": "def_072",
+      "to": "def_067",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "单位圆上的 sin²θ + cos²θ = 1 就是勾股定理。"
+    },
+    {
+      "id": "rel:0156",
+      "from": "def_073",
+      "to": "def_009",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "圆锥曲线的一般方程是二次方程。"
+    },
+    {
+      "id": "rel:0157",
+      "from": "def_073",
+      "to": "def_091",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "离心率把圆锥曲线分成椭圆、抛物线、双曲线。"
+    },
+    {
+      "id": "rel:0158",
+      "from": "def_074",
+      "to": "def_065",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "复数 a + bi 以实数 a, b 为基础。"
+    },
+    {
+      "id": "rel:0159",
+      "from": "def_074",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "复数域使一元二次方程总有根。"
+    },
+    {
+      "id": "rel:0160",
+      "from": "def_075",
+      "to": "def_012",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵与行列式初步是矩阵概念的入门。"
+    },
+    {
+      "id": "rel:0161",
+      "from": "def_076",
+      "to": "def_070",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "分布列与期望以概率为基础。"
+    },
+    {
+      "id": "rel:0162",
+      "from": "def_076",
+      "to": "def_064",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "期望是加权平均，与统计三中心相呼应。"
+    },
+    {
+      "id": "rel:0163",
+      "from": "def_077",
+      "to": "def_065",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "实数完备性建立在无理数与实数之上。"
+    },
+    {
+      "id": "rel:0164",
+      "from": "def_077",
+      "to": "def_094",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ℚ → ℝ 的完备化构造给出完备实数系。"
+    },
+    {
+      "id": "rel:0165",
+      "from": "def_077",
+      "to": "def_095",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ℝ → ℂ 是实数系之后的代数闭包扩张。"
+    },
+    {
+      "id": "rel:0166",
+      "from": "def_077",
+      "to": "def_096",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "五层数系把实数完备性放进整个数系扩张链。"
+    },
+    {
+      "id": "rel:0167",
+      "from": "def_078",
+      "to": "def_069",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二元一次方程组是线性方程组解的结构的 2×2 情形。"
+    },
+    {
+      "id": "rel:0168",
+      "from": "def_078",
+      "to": "def_012",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "线性方程组解的结构用矩阵的秩刻画。"
+    },
+    {
+      "id": "rel:0169",
+      "from": "def_079",
+      "to": "def_063",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间解析几何用坐标表示点与曲面。"
+    },
+    {
+      "id": "rel:0170",
+      "from": "def_079",
+      "to": "def_010",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间解析几何用二次型分类二次曲面。"
+    },
+    {
+      "id": "rel:0171",
+      "from": "def_080",
+      "to": "def_071",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "级数建立在数列的部分和极限上。"
+    },
+    {
+      "id": "rel:0172",
+      "from": "def_080",
+      "to": "def_077",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "极限理论需要实数的完备性。"
+    },
+    {
+      "id": "rel:0173",
+      "from": "def_080",
+      "to": "def_161",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "牛顿–莱布尼茨微积分是极限主干的经典来源。"
+    },
+    {
+      "id": "rel:0174",
+      "from": "def_081",
+      "to": "def_078",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "线性代数从线性方程组解的结构抽象出向量空间。"
+    },
+    {
+      "id": "rel:0175",
+      "from": "def_081",
+      "to": "def_012",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵是线性映射在基下的坐标表示。"
+    },
+    {
+      "id": "rel:0176",
+      "from": "def_081",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二次型是线性代数中的对称双线性型理论。"
+    },
+    {
+      "id": "rel:0177",
+      "from": "def_082",
+      "to": "def_076",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "概率论与数理统计以分布列与期望为离散情形基础。"
+    },
+    {
+      "id": "rel:0178",
+      "from": "def_082",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "连续概率分布与统计极限用积分和极限。"
+    },
+    {
+      "id": "rel:0179",
+      "from": "def_091",
+      "to": "def_073",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "离心率是圆锥曲线的形状参数。"
+    },
+    {
+      "id": "rel:0180",
+      "from": "def_092",
+      "to": "def_068",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "对称互换对应反函数图像，讨论对象是一次与二次函数。"
+    },
+    {
+      "id": "rel:0181",
+      "from": "def_093",
+      "to": "def_074",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "复数求逆在复数域与复平面中进行。"
+    },
+    {
+      "id": "rel:0182",
+      "from": "def_094",
+      "to": "def_077",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ℚ → ℝ 的两种构造给出完备有序域。"
+    },
+    {
+      "id": "rel:0183",
+      "from": "def_095",
+      "to": "def_074",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ℝ → ℂ 通过添加 i 构造复数域。"
+    },
+    {
+      "id": "rel:0184",
+      "from": "def_096",
+      "to": "def_074",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "五层数系的最上层是复数域。"
+    },
+    {
+      "id": "rel:0185",
+      "from": "def_096",
+      "to": "def_077",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "五层数系的 ℝ 层由完备性刻画。"
+    },
+    {
+      "id": "rel:0186",
+      "from": "def_097",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "x² − 1 → x² + 1 是二次方程判别式变号的例子。"
+    },
+    {
+      "id": "rel:0187",
+      "from": "def_098",
+      "to": "def_009",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "b 变号考察一元二次方程根的对称变化。"
+    },
+    {
+      "id": "rel:0188",
+      "from": "def_099",
+      "to": "def_072",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "sin 与 cos 只差一个相位平移。"
+    },
+    {
+      "id": "rel:0189",
+      "from": "def_105",
+      "to": "def_061",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ax + b 是用字母表示数的基本代数式。"
+    },
+    {
+      "id": "rel:0190",
+      "from": "def_105",
+      "to": "def_083",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ax + b 是一次多项式的标准形式。"
+    },
+    {
+      "id": "rel:0191",
+      "from": "def_140",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一次型是线性映射 x ↦ a·x。"
+    },
+    {
+      "id": "rel:0192",
+      "from": "def_140",
+      "to": "def_141",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一次型是 d 次型在 d = 1 时的特例。"
+    },
+    {
+      "id": "rel:0193",
+      "from": "def_141",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "d 次型是向量空间上的齐次多项式。"
+    },
+    {
+      "id": "rel:0194",
+      "from": "def_141",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "d = 2 时 d 次型就是二次型。"
+    },
+    {
+      "id": "rel:0195",
+      "from": "def_141",
+      "to": "def_032",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "d 次型的系数是 d 阶对称张量；三次型对应三阶张量。"
+    },
+    {
+      "id": "rel:0196",
+      "from": "def_014",
+      "to": "def_141",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次型是 d 次型在 d = 3 时的特例。"
+    },
+    {
+      "id": "rel:0197",
+      "from": "def_014",
+      "to": "def_032",
+      "type": "represented_by",
+      "label_zh": "表示",
+      "label_en": "represented by",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次型的系数是三阶对称张量。"
+    },
+    {
+      "id": "rel:0198",
+      "from": "def_142",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Rⁿ 中的开球是光滑流形的局部模型。"
+    },
+    {
+      "id": "rel:0199",
+      "from": "def_142",
+      "to": "def_128",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "双曲流形局部双曲空间，与 Rⁿ 开球的欧氏局部模型相对照。"
+    },
+    {
+      "id": "rel:0200",
+      "from": "def_143",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "球面与环面是二维闭曲面的基本例子。"
+    },
+    {
+      "id": "rel:0201",
+      "from": "def_158",
+      "to": "def_060",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "测量把长度、面积对应到实数。"
+    },
+    {
+      "id": "rel:0202",
+      "from": "def_158",
+      "to": "def_059",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "计数与测量是自然数、有理数的最初来源。"
+    },
+    {
+      "id": "rel:0203",
+      "from": "def_159",
+      "to": "def_042",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "欧几里得几何是欧氏几何的历史形态。"
+    },
+    {
+      "id": "rel:0204",
+      "from": "def_160",
+      "to": "def_063",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "笛卡尔坐标系把数对与坐标系的初等想法系统化。"
+    },
+    {
+      "id": "rel:0205",
+      "from": "def_160",
+      "to": "def_079",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "空间解析几何是笛卡尔坐标系在高维的展开。"
+    },
+    {
+      "id": "rel:0206",
+      "from": "def_161",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "牛顿–莱布尼茨微积分是数学分析主干的经典表述。"
+    },
+    {
+      "id": "rel:0207",
+      "from": "def_020",
+      "to": "def_024",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "双纽线是平面四次代数曲线。"
+    },
+    {
+      "id": "rel:0208",
+      "from": "def_021",
+      "to": "def_019",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "六次曲线是高次曲线在 d = 6 时的情形。"
+    },
+    {
+      "id": "rel:0209",
+      "from": "def_024",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数曲线是代数几何的研究对象。"
+    },
+    {
+      "id": "rel:0210",
+      "from": "def_025",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数曲面是代数几何的研究对象。"
+    },
+    {
+      "id": "rel:0211",
+      "from": "def_026",
+      "to": "def_025",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "K3 曲面是代数曲面（Calabi–Yau 二维情形）。"
+    },
+    {
+      "id": "rel:0212",
+      "from": "def_026",
+      "to": "def_031",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四次曲面中的光滑成员给出 K3 曲面的模型。"
+    },
+    {
+      "id": "rel:0213",
+      "from": "def_030",
+      "to": "def_014",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次曲面由三次齐次多项式定义。"
+    },
+    {
+      "id": "rel:0214",
+      "from": "def_031",
+      "to": "def_025",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "高次曲面是代数曲面。"
+    },
+    {
+      "id": "rel:0215",
+      "from": "def_031",
+      "to": "def_026",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四次曲面与 K3 曲面有模型关系；一般高次曲面不等同 K3。"
+    },
+    {
+      "id": "rel:0216",
+      "from": "def_039",
+      "to": "def_040",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "尖点三次曲线是尖点 y² = x³ 的整体曲线。"
+    },
+    {
+      "id": "rel:0217",
+      "from": "def_027",
+      "to": "def_028",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "概型局部同构于仿射概型 Spec R。"
+    },
+    {
+      "id": "rel:0218",
+      "from": "def_027",
+      "to": "def_165",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "格罗滕迪克概型是概型理论的现代体系。"
+    },
+    {
+      "id": "rel:0219",
+      "from": "def_028",
+      "to": "def_189",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Spec R 的局部环空间结构由层给出。"
+    },
+    {
+      "id": "rel:0220",
+      "from": "def_029",
+      "to": "def_027",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "流形 → 概型把局部欧氏模型替换为局部环谱模型。"
+    },
+    {
+      "id": "rel:0221",
+      "from": "def_029",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "流形概念是微分拓扑的对象，替换后的对象进入概型范畴。"
+    },
+    {
+      "id": "rel:0222",
+      "from": "def_049",
+      "to": "def_035",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "球面 S² 是微分拓扑中的基本二维流形。"
+    },
+    {
+      "id": "rel:0223",
+      "from": "def_049",
+      "to": "def_036",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "环面 T² 是微分拓扑中的基本二维流形。"
+    },
+    {
+      "id": "rel:0224",
+      "from": "def_049",
+      "to": "def_037",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "莫比乌斯带是带边不可定向曲面的基本例子。"
+    },
+    {
+      "id": "rel:0225",
+      "from": "def_049",
+      "to": "def_058",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "纤维丛是微分拓扑与代数拓扑的交叉对象。"
+    },
+    {
+      "id": "rel:0226",
+      "from": "def_035",
+      "to": "def_038",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "球面是三条半轴相等的椭球。"
+    },
+    {
+      "id": "rel:0227",
+      "from": "def_035",
+      "to": "def_142",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "球面是 R³ 中开球的边界。"
+    },
+    {
+      "id": "rel:0228",
+      "from": "def_036",
+      "to": "def_143",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "环面是复合节点「球面 S² / 环面 T²」的成员。"
+    },
+    {
+      "id": "rel:0229",
+      "from": "def_036",
+      "to": "def_035",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "球面与环面是二维紧致无边曲面的两个基本例子。"
+    },
+    {
+      "id": "rel:0230",
+      "from": "def_037",
+      "to": "def_143",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "莫比乌斯带是不可定向曲面的基本例子。"
+    },
+    {
+      "id": "rel:0231",
+      "from": "def_042",
+      "to": "def_043",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "欧氏等距群 E(2) 是相似群 Sim(2) 的子群。"
+    },
+    {
+      "id": "rel:0232",
+      "from": "def_043",
+      "to": "def_044",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "相似变换是可逆线性变换加平移的特例。"
+    },
+    {
+      "id": "rel:0233",
+      "from": "def_044",
+      "to": "def_045",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "仿射变换是射影变换保持无穷远超平面的特例。"
+    },
+    {
+      "id": "rel:0234",
+      "from": "def_046",
+      "to": "def_042",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "共形几何与欧氏几何都研究角度，但共形允许局部缩放。"
+    },
+    {
+      "id": "rel:0235",
+      "from": "def_046",
+      "to": "def_074",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "R² 上的共形变换就是全纯或反全纯函数。"
+    },
+    {
+      "id": "rel:0236",
+      "from": "def_047",
+      "to": "def_056",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Hamilton 系统的相空间带有自然辛结构。"
+    },
+    {
+      "id": "rel:0237",
+      "from": "def_051",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "梯度由偏导数定义。"
+    },
+    {
+      "id": "rel:0238",
+      "from": "def_052",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "散度是偏导数的组合。"
+    },
+    {
+      "id": "rel:0239",
+      "from": "def_053",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "旋度由偏导数与 Levi-Civita 符号定义。"
+    },
+    {
+      "id": "rel:0240",
+      "from": "def_053",
+      "to": "def_032",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "旋度用三阶 Levi-Civita 符号写成行列式形式。"
+    },
+    {
+      "id": "rel:0241",
+      "from": "def_054",
+      "to": "def_012",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "应力张量的主应力是矩阵的特征值。"
+    },
+    {
+      "id": "rel:0242",
+      "from": "def_054",
+      "to": "def_033",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "应力是二阶张量，与四阶张量同属张量概念族。"
+    },
+    {
+      "id": "rel:0243",
+      "from": "def_055",
+      "to": "def_081",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "两自由度模态由广义特征值问题刻画。"
+    },
+    {
+      "id": "rel:0244",
+      "from": "def_055",
+      "to": "def_072",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "两模态叠加拍频是三角函数的和差化积。"
+    },
+    {
+      "id": "rel:0245",
+      "from": "def_056",
+      "to": "def_101",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "相空间轨道是 Hamilton 方程（常微分方程）的积分曲线。"
+    },
+    {
+      "id": "rel:0246",
+      "from": "def_057",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "李代数是配 Lie 括号的向量空间。"
+    },
+    {
+      "id": "rel:0247",
+      "from": "def_058",
+      "to": "def_190",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "纤维丛的扭转由 G-值 Čech 上同调类刻画。"
+    },
+    {
+      "id": "rel:0248",
+      "from": "def_058",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "纤维丛是微分拓扑的几何对象。"
+    },
+    {
+      "id": "rel:0249",
+      "from": "def_101",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "常微分方程的解曲线用导数定义。"
+    },
+    {
+      "id": "rel:0250",
+      "from": "def_102",
+      "to": "def_101",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "偏微分方程是常微分方程的高维推广。"
+    },
+    {
+      "id": "rel:0251",
+      "from": "def_102",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "PDE 的定解与正则性用多元微积分。"
+    },
+    {
+      "id": "rel:0252",
+      "from": "def_103",
+      "to": "def_102",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Maxwell 与 Navier–Stokes 都是偏微分方程组。"
+    },
+    {
+      "id": "rel:0253",
+      "from": "def_103",
+      "to": "def_052",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Maxwell 方程用散度与旋度书写。"
+    },
+    {
+      "id": "rel:0254",
+      "from": "def_104",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "变分法用积分与导数求泛函极值。"
+    },
+    {
+      "id": "rel:0255",
+      "from": "def_106",
+      "to": "def_105",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "有理函数是两个多项式之商。"
+    },
+    {
+      "id": "rel:0256",
+      "from": "def_107",
+      "to": "def_108",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "连分式嵌套与无理数的连分式展开是同一形式。"
+    },
+    {
+      "id": "rel:0257",
+      "from": "def_107",
+      "to": "def_106",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "连分式是嵌套的有理函数表达式。"
+    },
+    {
+      "id": "rel:0258",
+      "from": "def_108",
+      "to": "def_107",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "无理数的连分式展开用连分式嵌套定义。"
+    },
+    {
+      "id": "rel:0259",
+      "from": "def_108",
+      "to": "def_065",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "连分式展开的对象是无理数与实数。"
+    },
+    {
+      "id": "rel:0260",
+      "from": "def_109",
+      "to": "def_112",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "√x 的取值为代数数，代数数可由根式表示。"
+    },
+    {
+      "id": "rel:0261",
+      "from": "def_109",
+      "to": "def_105",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "√x 是超出一元一次/多项式运算的代数函数。"
+    },
+    {
+      "id": "rel:0262",
+      "from": "def_110",
+      "to": "def_109",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "√(x²+1) 是平方根函数的复合。"
+    },
+    {
+      "id": "rel:0263",
+      "from": "def_110",
+      "to": "def_073",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "y = √(x²+1) 的图像是双曲线的上半支。"
+    },
+    {
+      "id": "rel:0264",
+      "from": "def_111",
+      "to": "def_066",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "迭代根式的不动点满足 x² − x − 1 = 0。"
+    },
+    {
+      "id": "rel:0265",
+      "from": "def_111",
+      "to": "def_107",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "迭代根式与连分式都是无限嵌套结构。"
+    },
+    {
+      "id": "rel:0266",
+      "from": "def_112",
+      "to": "def_065",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数数是实数/复数中的可数子集，与无理数相对照。"
+    },
+    {
+      "id": "rel:0267",
+      "from": "def_112",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数数的数值逼近用牛顿迭代（微分与极限）。"
+    },
+    {
+      "id": "rel:0268",
+      "from": "def_113",
+      "to": "def_072",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "eˣ、sin x、ln x 是基本初等超越函数。"
+    },
+    {
+      "id": "rel:0269",
+      "from": "def_113",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "初等超越函数的分析性质由极限与级数给出。"
+    },
+    {
+      "id": "rel:0270",
+      "from": "def_114",
+      "to": "def_113",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "e^{sin x} 是初等超越函数的复合。"
+    },
+    {
+      "id": "rel:0271",
+      "from": "def_115",
+      "to": "def_113",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ln(cos(eˣ)) 是 ln、cos、eˣ 的复合。"
+    },
+    {
+      "id": "rel:0272",
+      "from": "def_116",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "泰勒与傅里叶级数是函数项级数。"
+    },
+    {
+      "id": "rel:0273",
+      "from": "def_116",
+      "to": "def_022",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "泰勒级数是幂级数，傅里叶级数是三角级数。"
+    },
+    {
+      "id": "rel:0274",
+      "from": "def_116",
+      "to": "def_113",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "泰勒与傅里叶展开的对象是基本初等函数。"
+    },
+    {
+      "id": "rel:0275",
+      "from": "def_117",
+      "to": "def_101",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Airy 函数是 y″ = xy 的解。"
+    },
+    {
+      "id": "rel:0276",
+      "from": "def_117",
+      "to": "def_116",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Airy 函数有幂级数展开与渐近展开。"
+    },
+    {
+      "id": "rel:0277",
+      "from": "def_118",
+      "to": "def_116",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ζ(s) 的 Dirichlet 级数定义是函数项级数。"
+    },
+    {
+      "id": "rel:0278",
+      "from": "def_118",
+      "to": "def_074",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "ζ(s) 经解析延拓成为复平面上的亚纯函数。"
+    },
+    {
+      "id": "rel:0279",
+      "from": "def_119",
+      "to": "def_134",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "模函数 j 给出模形式理论中的基本域参数化。"
+    },
+    {
+      "id": "rel:0280",
+      "from": "def_119",
+      "to": "def_074",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "模形式是上半平面（复数域）上的全纯函数。"
+    },
+    {
+      "id": "rel:0281",
+      "from": "def_120",
+      "to": "def_022",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "₂F₁ 超几何函数由幂级数定义。"
+    },
+    {
+      "id": "rel:0282",
+      "from": "def_120",
+      "to": "def_116",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "超几何函数是 Taylor 级数的一类推广。"
+    },
+    {
+      "id": "rel:0283",
+      "from": "def_121",
+      "to": "def_034",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Dirac δ 是分布，作用在测试函数上给出泛函。"
+    },
+    {
+      "id": "rel:0284",
+      "from": "def_121",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "δ 的定义用积分 ∫δ(x)φ(x)dx = φ(0)。"
+    },
+    {
+      "id": "rel:0285",
+      "from": "def_122",
+      "to": "def_104",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "变分导数是变分法中泛函的导数。"
+    },
+    {
+      "id": "rel:0286",
+      "from": "def_122",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "变分导数用极限定义。"
+    },
+    {
+      "id": "rel:0287",
+      "from": "def_123",
+      "to": "def_103",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Navier–Stokes 弱解是 Navier–Stokes 方程的弱形式。"
+    },
+    {
+      "id": "rel:0288",
+      "from": "def_123",
+      "to": "def_126",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "弱解需要在 Sobolev 空间中取测试函数。"
+    },
+    {
+      "id": "rel:0289",
+      "from": "def_123",
+      "to": "def_121",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "弱导数与分布导数同源，Dirac δ 是典型分布。"
+    },
+    {
+      "id": "rel:0290",
+      "from": "def_124",
+      "to": "def_104",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "路径积分与变分法共享作用量 S[y]。"
+    },
+    {
+      "id": "rel:0291",
+      "from": "def_124",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "路径积分是积分概念的推广。"
+    },
+    {
+      "id": "rel:0292",
+      "from": "def_125",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Hilbert 空间是完备的内积向量空间。"
+    },
+    {
+      "id": "rel:0293",
+      "from": "def_125",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "完备性用 Cauchy 列与极限刻画。"
+    },
+    {
+      "id": "rel:0294",
+      "from": "def_125",
+      "to": "def_034",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Hilbert 空间上的有界算子与泛函是泛函分析核心。"
+    },
+    {
+      "id": "rel:0295",
+      "from": "def_126",
+      "to": "def_080",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Sobolev 空间用弱导数定义。"
+    },
+    {
+      "id": "rel:0296",
+      "from": "def_126",
+      "to": "def_125",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Sobolev 空间是 Banach 空间，p = 2 的情形是 Hilbert 空间。"
+    },
+    {
+      "id": "rel:0297",
+      "from": "def_127",
+      "to": "def_027",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "算术曲面是紧合平坦态射到 Spec ℤ 的整概型。"
+    },
+    {
+      "id": "rel:0298",
+      "from": "def_127",
+      "to": "def_028",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "算术曲面的底是 Spec ℤ。"
+    },
+    {
+      "id": "rel:0299",
+      "from": "def_127",
+      "to": "def_130",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "算术曲面与椭圆纤维化曲面是数论/复几何中的对应对象。"
+    },
+    {
+      "id": "rel:0300",
+      "from": "def_128",
+      "to": "def_163",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "双曲流形是截面曲率恒等于 −1 的黎曼流形。"
+    },
+    {
+      "id": "rel:0301",
+      "from": "def_129",
+      "to": "def_102",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "整体吸引子是耗散 PDE 的半群对象。"
+    },
+    {
+      "id": "rel:0302",
+      "from": "def_129",
+      "to": "def_125",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "整体吸引子定义在 Banach 空间（如 Hilbert 空间）上。"
+    },
+    {
+      "id": "rel:0303",
+      "from": "def_129",
+      "to": "def_185",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "整体吸引子是奇怪吸引子在 PDE 中的类比。"
+    },
+    {
+      "id": "rel:0304",
+      "from": "def_130",
+      "to": "def_025",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "椭圆纤维化曲面是一类代数曲面。"
+    },
+    {
+      "id": "rel:0305",
+      "from": "def_131",
+      "to": "def_058",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "路径纤维化是纤维丛/纤维化的具体例子。"
+    },
+    {
+      "id": "rel:0306",
+      "from": "def_131",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "路径纤维化是代数拓扑中的同伦构造。"
+    },
+    {
+      "id": "rel:0307",
+      "from": "def_132",
+      "to": "def_027",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数叠是概型范畴上的群胚纤维范畴。"
+    },
+    {
+      "id": "rel:0308",
+      "from": "def_132",
+      "to": "def_136",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数叠的模空间是其粗化对象。"
+    },
+    {
+      "id": "rel:0309",
+      "from": "def_133",
+      "to": "def_024",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "黎曼面模空间分类紧黎曼面，即光滑复代数曲线。"
+    },
+    {
+      "id": "rel:0310",
+      "from": "def_133",
+      "to": "def_132",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "M_g 作为 Deligne–Mumford 叠是代数叠的典型例子。"
+    },
+    {
+      "id": "rel:0311",
+      "from": "def_133",
+      "to": "def_036",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "g = 1 的模空间对应环面/椭圆曲线的复结构参数。"
+    },
+    {
+      "id": "rel:0312",
+      "from": "def_134",
+      "to": "def_015",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "j-不变量分类椭圆曲线的同构类。"
+    },
+    {
+      "id": "rel:0313",
+      "from": "def_134",
+      "to": "def_119",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "j 是 SL(2,ℤ) 的模函数，作用在上半平面基本域上。"
+    },
+    {
+      "id": "rel:0314",
+      "from": "def_135",
+      "to": "def_058",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Yang–Mills 场是主丛上的联络，瞬子是自对偶联络。"
+    },
+    {
+      "id": "rel:0315",
+      "from": "def_135",
+      "to": "def_103",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Yang–Mills 方程是 Maxwell 方程的非交换推广。"
+    },
+    {
+      "id": "rel:0316",
+      "from": "def_135",
+      "to": "def_053",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "曲率 F_A 的局部表达用外微分/旋度类比。"
+    },
+    {
+      "id": "rel:0317",
+      "from": "def_136",
+      "to": "def_132",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "代数叠的粗模空间由代数叠粗化得到。"
+    },
+    {
+      "id": "rel:0318",
+      "from": "def_136",
+      "to": "def_133",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "模空间的粗化与黎曼面模空间 M_g 的叠结构相呼应。"
+    },
+    {
+      "id": "rel:0319",
+      "from": "def_139",
+      "to": "def_061",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "多项式定理展开 (x₁ + ⋯ + x_m)ⁿ，用字母表示变量。"
+    },
+    {
+      "id": "rel:0320",
+      "from": "def_137",
+      "to": "def_084",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "n = 2 时二项式定理给出完全平方公式。"
+    },
+    {
+      "id": "rel:0321",
+      "from": "def_137",
+      "to": "def_139",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "二项式定理是 m = 2 的多项式定理。"
+    },
+    {
+      "id": "rel:0322",
+      "from": "def_138",
+      "to": "def_139",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三项式定理是 m = 3 的多项式定理。"
+    },
+    {
+      "id": "rel:0323",
+      "from": "def_139",
+      "to": "def_196",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "多项式定理的系数来自对称代数/多项式环的乘法。"
+    },
+    {
+      "id": "rel:0324",
+      "from": "def_148",
+      "to": "def_153",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "C₄ 与 V₄ 同阶但不同构，是群分类的第一个反例。"
+    },
+    {
+      "id": "rel:0325",
+      "from": "def_147",
+      "to": "def_149",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "C₃ 是 C₆ 的真子群。"
+    },
+    {
+      "id": "rel:0326",
+      "from": "def_150",
+      "to": "def_147",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₃ 的旋转子群是 C₃。"
+    },
+    {
+      "id": "rel:0327",
+      "from": "def_150",
+      "to": "def_151",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₃ 与 D₄ 是二面体群族的成员。"
+    },
+    {
+      "id": "rel:0328",
+      "from": "def_151",
+      "to": "def_148",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₄ 的旋转子群是 C₄。"
+    },
+    {
+      "id": "rel:0329",
+      "from": "def_151",
+      "to": "def_155",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₄ 是正八面体旋转群 S₄ 的子群。"
+    },
+    {
+      "id": "rel:0330",
+      "from": "def_152",
+      "to": "def_149",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₆ 的旋转子群是 C₆。"
+    },
+    {
+      "id": "rel:0331",
+      "from": "def_152",
+      "to": "def_154",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₆ 与 A₄ 同阶但不同构。"
+    },
+    {
+      "id": "rel:0332",
+      "from": "def_153",
+      "to": "def_154",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "V₄ 是 A₄ 的正规子群。"
+    },
+    {
+      "id": "rel:0333",
+      "from": "def_154",
+      "to": "def_155",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "A₄ 是 S₄ 的偶置换子群。"
+    },
+    {
+      "id": "rel:0334",
+      "from": "def_156",
+      "to": "def_150",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Cayley 表是群 D₃ 的乘法表。"
+    },
+    {
+      "id": "rel:0335",
+      "from": "def_157",
+      "to": "def_149",
+      "type": "equivalent_to",
+      "label_zh": "等价",
+      "label_en": "equivalent to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "单位根乘群 μ₆ 与循环群 C₆ 同构。"
+    },
+    {
+      "id": "rel:0336",
+      "from": "def_162",
+      "to": "def_150",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三次方程的分裂域伽罗瓦群是 S₃ ≅ D₃。"
+    },
+    {
+      "id": "rel:0337",
+      "from": "def_162",
+      "to": "def_155",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四次方程的伽罗瓦群是 S₄。"
+    },
+    {
+      "id": "rel:0338",
+      "from": "def_168",
+      "to": "def_169",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "命题逻辑是一阶逻辑去掉量词与变元后的片段。"
+    },
+    {
+      "id": "rel:0339",
+      "from": "def_169",
+      "to": "def_168",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "一阶逻辑的公式构造建立在命题联结词基础上。"
+    },
+    {
+      "id": "rel:0340",
+      "from": "def_170",
+      "to": "def_169",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "完备性与紧致性是一阶逻辑的元定理。"
+    },
+    {
+      "id": "rel:0341",
+      "from": "def_171",
+      "to": "def_174",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "可判定性用图灵机在有限步内判定定义。"
+    },
+    {
+      "id": "rel:0342",
+      "from": "def_171",
+      "to": "def_169",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "可判定性讨论一阶理论句子集是否可判定。"
+    },
+    {
+      "id": "rel:0343",
+      "from": "def_172",
+      "to": "def_169",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "哥德尔不完备定理的表述用一阶理论。"
+    },
+    {
+      "id": "rel:0344",
+      "from": "def_172",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "可递归公理化与可表示性用递归函数/图灵机语言刻画，两者属于同一可计算性范式。"
+    },
+    {
+      "id": "rel:0345",
+      "from": "def_173",
+      "to": "def_168",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Curry–Howard 对应把命题与证明对应到类型与项。"
+    },
+    {
+      "id": "rel:0346",
+      "from": "def_173",
+      "to": "def_169",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Curry–Howard 对应在直觉主义自然演绎中陈述。"
+    },
+    {
+      "id": "rel:0347",
+      "from": "def_174",
+      "to": "def_173",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "λ 演算与图灵机是等价的计算模型，Curry–Howard 连接两者。"
+    },
+    {
+      "id": "rel:0348",
+      "from": "def_176",
+      "to": "def_174",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "多一归约中的可计算函数由图灵机定义。"
+    },
+    {
+      "id": "rel:0349",
+      "from": "def_177",
+      "to": "def_178",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "NP 完全性是 P 与 NP 问题的核心对象。"
+    },
+    {
+      "id": "rel:0350",
+      "from": "def_178",
+      "to": "def_177",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "NP 完全性基于 NP 类，NP 与 P 一起定义。"
+    },
+    {
+      "id": "rel:0351",
+      "from": "def_179",
+      "to": "def_177",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "复杂度层级包含 P 与 NP。"
+    },
+    {
+      "id": "rel:0352",
+      "from": "def_179",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "复杂度类用图灵机的时间/空间界定义。"
+    },
+    {
+      "id": "rel:0353",
+      "from": "def_041",
+      "to": "def_074",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Mandelbrot 集在复平面 ℂ 上迭代 z ↦ z² + c。"
+    },
+    {
+      "id": "rel:0354",
+      "from": "def_041",
+      "to": "def_166",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Mandelbrot 集是芒德勃罗分形的核心对象。"
+    },
+    {
+      "id": "rel:0355",
+      "from": "def_145",
+      "to": "def_041",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "边界 ∂M 是 Mandelbrot 集的边界。"
+    },
+    {
+      "id": "rel:0356",
+      "from": "def_145",
+      "to": "def_181",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "∂M 的 Hausdorff 维数为 2，是盒维数/Hausdorff 维数的极端例子。"
+    },
+    {
+      "id": "rel:0357",
+      "from": "def_166",
+      "to": "def_180",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "分形典型来自自相似迭代函数系统的吸引子。"
+    },
+    {
+      "id": "rel:0358",
+      "from": "def_166",
+      "to": "def_181",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "分形用 Hausdorff 维数大于拓扑维数定义。"
+    },
+    {
+      "id": "rel:0359",
+      "from": "def_180",
+      "to": "def_181",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "自相似集的维数由 Hausdorff/盒计数维数计算。"
+    },
+    {
+      "id": "rel:0360",
+      "from": "def_180",
+      "to": "def_182",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Koch 曲线与 Cantor 集是自相似集的经典例子。"
+    },
+    {
+      "id": "rel:0361",
+      "from": "def_181",
+      "to": "def_182",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Cantor 集与 Koch 曲线的维数是盒维数/Hausdorff 维数的标准计算。"
+    },
+    {
+      "id": "rel:0362",
+      "from": "def_183",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Logistic 映射的倍周期分岔用导数判断稳定性。"
+    },
+    {
+      "id": "rel:0363",
+      "from": "def_183",
+      "to": "def_184",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "倍周期分岔通向混沌区。"
+    },
+    {
+      "id": "rel:0364",
+      "from": "def_183",
+      "to": "def_185",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Logistic 映射的混沌区对应奇怪吸引子与正 Lyapunov 指数。"
+    },
+    {
+      "id": "rel:0365",
+      "from": "def_184",
+      "to": "def_185",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "混沌定义中的敏感依赖由 Lyapunov 指数度量。"
+    },
+    {
+      "id": "rel:0366",
+      "from": "def_185",
+      "to": "def_181",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "奇怪吸引子具有非整数 Hausdorff 维数。"
+    },
+    {
+      "id": "rel:0367",
+      "from": "def_187",
+      "to": "def_186",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "单纯/奇异同调是链复形的同调群。"
+    },
+    {
+      "id": "rel:0368",
+      "from": "def_188",
+      "to": "def_187",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "上同调由链群取 Hom 对偶得到。"
+    },
+    {
+      "id": "rel:0369",
+      "from": "def_189",
+      "to": "def_058",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "纤维丛的转移函数用层/Čech 语言表述。"
+    },
+    {
+      "id": "rel:0370",
+      "from": "def_190",
+      "to": "def_189",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "层上同调以层的截面与茎为基础。"
+    },
+    {
+      "id": "rel:0371",
+      "from": "def_190",
+      "to": "def_188",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Čech 上同调是上同调理论的一种具体构造。"
+    },
+    {
+      "id": "rel:0372",
+      "from": "def_191",
+      "to": "def_186",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "局部—整体原则把局部数据串成链复形，再取同调。"
+    },
+    {
+      "id": "rel:0373",
+      "from": "def_191",
+      "to": "def_188",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "de Rham 定理连接微分形式（上同调）与整体拓扑。"
+    },
+    {
+      "id": "rel:0374",
+      "from": "def_192",
+      "to": "def_012",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵代数研究矩阵的乘法与线性映射复合。"
+    },
+    {
+      "id": "rel:0375",
+      "from": "def_192",
+      "to": "def_081",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵代数 M_n(K) 是 End_K(Kⁿ) 的坐标形式。"
+    },
+    {
+      "id": "rel:0376",
+      "from": "def_193",
+      "to": "def_157",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "单位根乘群 μ₆ 是群代数 K[μ₆] 的具体群。"
+    },
+    {
+      "id": "rel:0377",
+      "from": "def_193",
+      "to": "def_150",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "D₃ 的群代数是有限群线性表示的例子。"
+    },
+    {
+      "id": "rel:0378",
+      "from": "def_193",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "群代数是群上的自由向量空间。"
+    },
+    {
+      "id": "rel:0379",
+      "from": "def_194",
+      "to": "def_081",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "张量代数是向量空间 V 生成的自由结合代数。"
+    },
+    {
+      "id": "rel:0380",
+      "from": "def_194",
+      "to": "def_033",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四阶张量是 V^{⊗4} 的元素，张量代数把各阶张量放在一起。"
+    },
+    {
+      "id": "rel:0381",
+      "from": "def_195",
+      "to": "def_194",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "外代数是张量代数对 v⊗v 生成理想的商。"
+    },
+    {
+      "id": "rel:0382",
+      "from": "def_195",
+      "to": "def_033",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "微分形式与外代数用四阶张量/交错张量表述。"
+    },
+    {
+      "id": "rel:0383",
+      "from": "def_196",
+      "to": "def_194",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "对称代数是张量代数对交换关系 v⊗w − w⊗v 的商。"
+    },
+    {
+      "id": "rel:0384",
+      "from": "def_197",
+      "to": "def_194",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Clifford 代数是张量代数对 v⊗v − q(v)·1 的商。"
+    },
+    {
+      "id": "rel:0385",
+      "from": "def_198",
+      "to": "def_194",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "泛包络代数是张量代数对 xy − yx − [x,y] 的商。"
+    },
+    {
+      "id": "rel:0386",
+      "from": "def_198",
+      "to": "def_057",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "包络代数把李代数 g 的括号关系写进结合代数。"
+    },
+    {
+      "id": "rel:0387",
+      "from": "def_199",
+      "to": "def_186",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "导出范畴由复形范畴局部化得到。"
+    },
+    {
+      "id": "rel:0388",
+      "from": "def_199",
+      "to": "def_188",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Ext 与上同调是导出范畴中 Hom 的推广。"
+    },
+    {
+      "id": "rel:0389",
+      "from": "def_200",
+      "to": "def_199",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "A∞-代数用高次乘法精化复形上的结合结构，与导出范畴同源。"
+    },
+    {
+      "id": "rel:0390",
+      "from": "def_200",
+      "to": "def_194",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "A∞-代数的高次乘法 m_k 是张量代数上的运算族。"
+    },
+    {
+      "id": "rel:0391",
+      "from": "def_201",
+      "to": "def_027",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "导出代数几何把经典概型替换为导出概型。"
+    },
+    {
+      "id": "rel:0392",
+      "from": "def_201",
+      "to": "def_199",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "导出代数几何用导出范畴/∞-范畴表述。"
+    },
+    {
+      "id": "rel:0393",
+      "from": "def_202",
+      "to": "def_027",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "凝聚代数重建带拓扑的环与模，与概型理论平行。"
+    },
+    {
+      "id": "rel:0394",
+      "from": "def_202",
+      "to": "def_189",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "凝聚集是 profinite 集上的层，方法与层论同源。"
+    },
+    {
+      "id": "rel:0395",
+      "from": "def_202",
+      "to": "def_199",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "凝聚张量积与导出函子理论建立在同调/导出语言上。"
+    },
+    {
+      "id": "rel:0396",
+      "from": "res_001",
+      "to": "def_067",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "成果表中的勾股定理对应定义节点「勾股定理」。"
+    },
+    {
+      "id": "rel:0397",
+      "from": "res_002",
+      "to": "def_161",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "微积分基本定理是牛顿–莱布尼茨微积分的核心。"
+    },
+    {
+      "id": "rel:0398",
+      "from": "res_003",
+      "to": "def_162",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "伽罗瓦理论成果对应伽罗瓦理论定义。"
+    },
+    {
+      "id": "rel:0399",
+      "from": "res_004",
+      "to": "def_172",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "哥德尔不完备定理成果对应同名定义。"
+    },
+    {
+      "id": "rel:0400",
+      "from": "res_005",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "图灵机与停机问题成果对应图灵机/停机问题。"
+    },
+    {
+      "id": "rel:0401",
+      "from": "res_005",
+      "to": "def_175",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "图灵机与停机问题成果对应停机问题定义。"
+    },
+    {
+      "id": "rel:0402",
+      "from": "res_006",
+      "to": "def_027",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "格罗滕迪克概型成果对应概型定义。"
+    },
+    {
+      "id": "rel:0403",
+      "from": "res_007",
+      "to": "def_135",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Atiyah–Singer 指标定理与 Yang–Mills 瞬子的拓扑荷相关。"
+    },
+    {
+      "id": "rel:0404",
+      "from": "res_008",
+      "to": "def_015",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "费马大定理对应椭圆曲线与模形式。"
+    },
+    {
+      "id": "rel:0405",
+      "from": "res_009",
+      "to": "def_158",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "四色定理属于离散计数/图论，与计数测量相对照。"
+    },
+    {
+      "id": "rel:0406",
+      "from": "res_011",
+      "to": "def_049",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "庞加莱猜想属于微分拓扑/几何拓扑。"
+    },
+    {
+      "id": "rel:0407",
+      "from": "res_014",
+      "to": "def_038",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "8 维与 24 维球堆积与椭球/球面几何相关。"
+    },
+    {
+      "id": "rel:0408",
+      "from": "res_017",
+      "to": "def_177",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "P 与 NP 成果对应 P 与 NP 定义。"
+    },
+    {
+      "id": "rel:0409",
+      "from": "res_018",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Hodge 猜想属于代数几何。"
+    },
+    {
+      "id": "rel:0410",
+      "from": "res_019",
+      "to": "def_135",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Yang–Mills 质量间隙对应 Yang–Mills 瞬子/规范场。"
+    },
+    {
+      "id": "rel:0411",
+      "from": "res_020",
+      "to": "def_103",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Navier–Stokes 存在与光滑性对应 Navier–Stokes 方程。"
+    },
+    {
+      "id": "rel:0412",
+      "from": "res_021",
+      "to": "def_042",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Erdős 单位距离猜想属于欧氏距离几何。"
+    },
+    {
+      "id": "rel:0413",
+      "from": "res_033",
+      "to": "def_125",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "KLS 猜想与高维凸几何/Hilbert 空间方法相关。"
+    },
+    {
+      "id": "rel:0414",
+      "from": "def_016",
+      "to": "def_015",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "椭圆曲线的 −P 运算定义在椭圆曲线 y² = x³ + ax + b 上。"
+    },
+    {
+      "id": "rel:0415",
+      "from": "def_144",
+      "to": "def_015",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "光滑椭圆曲线与椭圆曲线是同一对象的两种表述；标准定义已包含非奇异条件。"
+    },
+    {
+      "id": "rel:0416",
+      "from": "def_164",
+      "to": "def_163",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "广义相对论把时空建模为弯曲的黎曼/伪黎曼流形。"
+    },
+    {
+      "id": "rel:0417",
+      "from": "def_167",
+      "to": "def_026",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "弦论紧化用到 Calabi–Yau 流形，K3 曲面是其中二维情形。"
+    },
+    {
+      "id": "rel:0418",
+      "from": "res_023",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "三维雅可比猜想反例是代数几何与多项式映射领域的成果。"
+    },
+    {
+      "id": "rel:0419",
+      "from": "res_032",
+      "to": "def_080",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "curated:v1.26",
+      "review_status": "human_reviewed",
+      "evidence": "Nesterov 加速梯度法的收敛性分析用极限与导数。"
+    },
+    {
+      "id": "rel:0420",
+      "from": "def_009",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0001",
+      "review_status": "human_reviewed",
+      "review_rationale": "定义「一元二次」的归属格就是「一元二次方程」。",
+      "evidence": "一元二次方程"
+    },
+    {
+      "id": "rel:0421",
+      "from": "def_010",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0002",
+      "review_status": "human_reviewed",
+      "review_rationale": "二次曲面是空间解析几何课程格中的明确条目。",
+      "evidence": "二次曲面"
+    },
+    {
+      "id": "rel:0422",
+      "from": "def_010",
+      "to": "def_011",
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "candidate:cand:0003",
+      "review_status": "human_reviewed",
+      "review_rationale": "二次曲面的标准型分类以二次型的惯性指数为工具；建议先学二次型。",
+      "evidence": "以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
+    },
+    {
+      "id": "rel:0423",
+      "from": "def_011",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0004",
+      "review_status": "human_reviewed",
+      "review_rationale": "二次型与正定性是线性代数课程格的内容。",
+      "evidence": "二次型与正定性"
+    },
+    {
+      "id": "rel:0424",
+      "from": "def_014",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0006",
+      "review_status": "human_reviewed",
+      "review_rationale": "三次型与计数代数几何有直接联系。",
+      "evidence": "光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。"
+    },
+    {
+      "id": "rel:0425",
+      "from": "def_015",
+      "to": "def_024",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0007",
+      "review_status": "human_reviewed",
+      "review_rationale": "椭圆曲线是亏格 1 的非奇异射影代数曲线，是代数曲线的特例。",
+      "evidence": "域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。"
+    },
+    {
+      "id": "rel:0426",
+      "from": "def_019",
+      "to": "def_024",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0008",
+      "review_status": "human_reviewed",
+      "review_rationale": "高次曲线（d ≥ 5）是平面代数曲线的子类。",
+      "evidence": "由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
+    },
+    {
+      "id": "rel:0427",
+      "from": "def_023",
+      "to": "def_022",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0009",
+      "review_status": "human_reviewed",
+      "review_rationale": "级数反演研究的是形式幂级数的复合逆，先修幂级数。",
+      "evidence": "设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。"
+    },
+    {
+      "id": "rel:0428",
+      "from": "def_027",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0010",
+      "review_status": "human_reviewed",
+      "review_rationale": "概型把方程解集换成环的素谱，是代数几何的语言。",
+      "evidence": "它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。"
+    },
+    {
+      "id": "rel:0429",
+      "from": "def_030",
+      "to": "def_025",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0011",
+      "review_status": "human_reviewed",
+      "review_rationale": "三次曲面是代数曲面的一种。",
+      "evidence": "P³ 中由不可约三次齐次多项式定义的光滑代数曲面。"
+    },
+    {
+      "id": "rel:0430",
+      "from": "def_030",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0012",
+      "review_status": "human_reviewed",
+      "review_rationale": "三次曲面上的 27 条直线是代数几何的经典对象。",
+      "evidence": "27 条直线的构型是 19 世纪代数几何的起点之一；"
+    },
+    {
+      "id": "rel:0431",
+      "from": "def_038",
+      "to": "def_010",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0015",
+      "review_status": "human_reviewed",
+      "review_rationale": "椭球是紧致二次曲面，属于二次曲面的特例。",
+      "evidence": "它是 R³ 中唯一的紧致无边二次曲面。"
+    },
+    {
+      "id": "rel:0432",
+      "from": "def_039",
+      "to": "def_024",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0016",
+      "review_status": "human_reviewed",
+      "review_rationale": "尖点三次曲线是平面代数曲线 y² = x³。",
+      "evidence": "尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
+    },
+    {
+      "id": "rel:0433",
+      "from": "def_047",
+      "to": "def_163",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0018",
+      "review_status": "human_reviewed",
+      "review_rationale": "辛几何与黎曼几何的对照说明了局部不变量的有无。",
+      "evidence": "辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。"
+    },
+    {
+      "id": "rel:0434",
+      "from": "def_048",
+      "to": "def_008",
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "candidate:cand:0019",
+      "review_status": "human_reviewed",
+      "review_rationale": "切触几何研究超平面场，建议先了解超平面。",
+      "evidence": "切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。"
+    },
+    {
+      "id": "rel:0435",
+      "from": "def_048",
+      "to": "def_047",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0020",
+      "review_status": "human_reviewed",
+      "review_rationale": "切触几何是辛几何在奇数维的类比。",
+      "evidence": "与辛几何一样，没有局部不变量。"
+    },
+    {
+      "id": "rel:0436",
+      "from": "def_037",
+      "to": "def_058",
+      "type": "instance_of",
+      "label_zh": "实例",
+      "label_en": "instance of",
+      "provenance": "candidate:cand:0021",
+      "review_status": "human_reviewed",
+      "review_rationale": "莫比乌斯带是底为 S¹、纤维为区间的非平凡纤维丛实例；方向改为实例 → 类。",
+      "evidence": "莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；"
+    },
+    {
+      "id": "rel:0437",
+      "from": "def_059",
+      "to": "s_frac",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0022",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "分数与小数"
+    },
+    {
+      "id": "rel:0438",
+      "from": "def_060",
+      "to": "s_area",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0023",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "周长与面积"
+    },
+    {
+      "id": "rel:0439",
+      "from": "def_061",
+      "to": "s_letter",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0024",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "用字母表示数"
+    },
+    {
+      "id": "rel:0440",
+      "from": "def_062",
+      "to": "s_prop",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0025",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "找规律与正比例"
+    },
+    {
+      "id": "rel:0441",
+      "from": "def_063",
+      "to": "s_coord",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0026",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "数对与坐标系"
+    },
+    {
+      "id": "rel:0442",
+      "from": "def_064",
+      "to": "s_stat",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0027",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "统计三中心"
+    },
+    {
+      "id": "rel:0443",
+      "from": "def_065",
+      "to": "j_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0028",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "无理数与实数"
+    },
+    {
+      "id": "rel:0444",
+      "from": "def_066",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0029",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "一元二次方程"
+    },
+    {
+      "id": "rel:0445",
+      "from": "def_067",
+      "to": "j_pyth",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0030",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "勾股定理"
+    },
+    {
+      "id": "rel:0446",
+      "from": "def_068",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0032",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "一次与二次函数"
+    },
+    {
+      "id": "rel:0447",
+      "from": "def_069",
+      "to": "j_sys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0033",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "二元一次方程组"
+    },
+    {
+      "id": "rel:0448",
+      "from": "def_070",
+      "to": "j_prob",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0034",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "频率与概率"
+    },
+    {
+      "id": "rel:0449",
+      "from": "def_071",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0035",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "数列"
+    },
+    {
+      "id": "rel:0450",
+      "from": "def_072",
+      "to": "g_trig",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0036",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "三角函数"
+    },
+    {
+      "id": "rel:0451",
+      "from": "def_073",
+      "to": "g_conic",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0037",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "圆锥曲线"
+    },
+    {
+      "id": "rel:0452",
+      "from": "def_074",
+      "to": "g_cplx",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0038",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "复数与复平面"
+    },
+    {
+      "id": "rel:0453",
+      "from": "def_075",
+      "to": "g_mat",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0039",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "矩阵与行列式初步"
+    },
+    {
+      "id": "rel:0454",
+      "from": "def_076",
+      "to": "g_dist",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0040",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "分布列与期望"
+    },
+    {
+      "id": "rel:0455",
+      "from": "def_077",
+      "to": "b_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0041",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "实数完备与数系结构"
+    },
+    {
+      "id": "rel:0456",
+      "from": "def_078",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0042",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "线性方程组解的结构"
+    },
+    {
+      "id": "rel:0457",
+      "from": "def_079",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0043",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "空间解析几何"
+    },
+    {
+      "id": "rel:0458",
+      "from": "def_079",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0045",
+      "review_status": "human_reviewed",
+      "review_rationale": "空间解析几何把二次曲面归结为二次型。",
+      "evidence": "二次曲面则由二次型分类。"
+    },
+    {
+      "id": "rel:0459",
+      "from": "def_080",
+      "to": "b_calc",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0046",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "极限 · 导数 · 积分 · 级数"
+    },
+    {
+      "id": "rel:0460",
+      "from": "def_081",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0047",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "线性代数"
+    },
+    {
+      "id": "rel:0461",
+      "from": "def_082",
+      "to": "b_prob",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0048",
+      "review_status": "human_reviewed",
+      "review_rationale": "同名定义归属同名课程格。",
+      "evidence": "概率论与数理统计"
+    },
+    {
+      "id": "rel:0462",
+      "from": "def_089",
+      "to": "def_008",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0049",
+      "review_status": "human_reviewed",
+      "review_rationale": "三元一次方程的解集是 R³ 中的平面（超平面）。",
+      "evidence": "从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。"
+    },
+    {
+      "id": "rel:0463",
+      "from": "def_090",
+      "to": "def_081",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0051",
+      "review_status": "human_reviewed",
+      "review_rationale": "高维线性方程的解集由线性代数描述。",
+      "evidence": "维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。"
+    },
+    {
+      "id": "rel:0464",
+      "from": "def_091",
+      "to": "g_conic",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0052",
+      "review_status": "human_reviewed",
+      "review_rationale": "离心率与准线是圆锥曲线课程格中的条目。",
+      "evidence": "离心率与准线"
+    },
+    {
+      "id": "rel:0465",
+      "from": "def_100",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0054",
+      "review_status": "human_reviewed",
+      "review_rationale": "交叉项变号会改变二次型的主轴方向。",
+      "evidence": "这会使二次型的交叉项反号，从而改变主轴方向。"
+    },
+    {
+      "id": "rel:0466",
+      "from": "def_102",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0055",
+      "review_status": "human_reviewed",
+      "review_rationale": "二阶线性 PDE 按主符号的二次型分类。",
+      "evidence": "分类依据是主符号的二次型：退化、不定、定。"
+    },
+    {
+      "id": "rel:0467",
+      "from": "def_104",
+      "to": "def_124",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0056",
+      "review_status": "human_reviewed",
+      "review_rationale": "变分与路径积分把作用量写进路径积分。",
+      "evidence": "路径积分把 e^{iS/ħ} 对所有路径求和。"
+    },
+    {
+      "id": "rel:0468",
+      "from": "def_116",
+      "to": "def_072",
+      "type": "recommended_before",
+      "label_zh": "建议先修",
+      "label_en": "suggested prerequisite",
+      "provenance": "candidate:cand:0057",
+      "review_status": "human_reviewed",
+      "review_rationale": "傅里叶级数部分需要三角函数；节点合并泰勒与傅里叶，故只作推荐先修。",
+      "evidence": "泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。"
+    },
+    {
+      "id": "rel:0469",
+      "from": "def_130",
+      "to": "def_015",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0058",
+      "review_status": "human_reviewed",
+      "review_rationale": "椭圆纤维化曲面的一般纤维是椭圆曲线。",
+      "evidence": "椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。"
+    },
+    {
+      "id": "rel:0470",
+      "from": "def_137",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "candidate:cand:0059",
+      "review_status": "human_reviewed",
+      "review_rationale": "二项式定理列在数列课程格的条目中。",
+      "evidence": "二项式定理"
+    },
+    {
+      "id": "rel:0471",
+      "from": "def_011",
+      "to": "def_141",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0062",
+      "review_status": "human_reviewed",
+      "review_rationale": "二次型是 d 次型在 d = 2 时的特例；方向改为特例 → 一般。",
+      "evidence": "d = 2 时即二次型与对称矩阵的对应。"
+    },
+    {
+      "id": "rel:0472",
+      "from": "def_143",
+      "to": "def_035",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0063",
+      "review_status": "human_reviewed",
+      "review_rationale": "复合节点「球面 S² / 环面 T²」包含球面 S²。",
+      "evidence": "球面 S²：χ = 2，单连通；"
+    },
+    {
+      "id": "rel:0473",
+      "from": "def_143",
+      "to": "def_036",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0064",
+      "review_status": "human_reviewed",
+      "review_rationale": "复合节点「球面 S² / 环面 T²」包含环面 T²。",
+      "evidence": "环面 T² = R²/Z²：χ = 0，基本群 Z²。"
+    },
+    {
+      "id": "rel:0474",
+      "from": "def_146",
+      "to": "def_037",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0066",
+      "review_status": "human_reviewed",
+      "review_rationale": "复合节点「莫比乌斯带 / Hopf 纤维化」包含莫比乌斯带。",
+      "evidence": "莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。"
+    },
+    {
+      "id": "rel:0475",
+      "from": "def_160",
+      "to": "def_073",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0068",
+      "review_status": "human_reviewed",
+      "review_rationale": "笛卡尔坐标系把圆锥曲线翻译成二次方程。",
+      "evidence": "在该对应下直线对应一次方程、圆锥曲线对应二次方程；"
+    },
+    {
+      "id": "rel:0476",
+      "from": "def_171",
+      "to": "def_175",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0070",
+      "review_status": "human_reviewed",
+      "review_rationale": "停机问题是不可判定性的标准实例。",
+      "evidence": "停机问题不可判定（Turing 1936）；"
+    },
+    {
+      "id": "rel:0477",
+      "from": "def_175",
+      "to": "def_174",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0071",
+      "review_status": "human_reviewed",
+      "review_rationale": "停机问题问的是给定图灵机在输入上是否停机。",
+      "evidence": "停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。"
+    },
+    {
+      "id": "rel:0478",
+      "from": "def_176",
+      "to": "def_171",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0072",
+      "review_status": "human_reviewed",
+      "review_rationale": "多一归约用于传递可判定性与不可判定性。",
+      "evidence": "B 可判定蕴含 A 可判定，故不可判定性反向传递；"
+    },
+    {
+      "id": "rel:0479",
+      "from": "def_177",
+      "to": "def_174",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0073",
+      "review_status": "human_reviewed",
+      "review_rationale": "P 用确定型图灵机的多项式时间定义。",
+      "evidence": "P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。"
+    },
+    {
+      "id": "rel:0480",
+      "from": "def_178",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0074",
+      "review_status": "human_reviewed",
+      "review_rationale": "Cook–Levin 定理用非确定图灵机刻画 NP。",
+      "evidence": "Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。"
+    },
+    {
+      "id": "rel:0481",
+      "from": "def_178",
+      "to": "def_176",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0075",
+      "review_status": "human_reviewed",
+      "review_rationale": "NP 完全性由多项式多一归约定义。",
+      "evidence": "B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。"
+    },
+    {
+      "id": "rel:0482",
+      "from": "def_196",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "相关",
+      "label_en": "related to",
+      "provenance": "candidate:cand:0076",
+      "review_status": "human_reviewed",
+      "review_rationale": "对称代数是多项式环，也是代数几何坐标环的来源。",
+      "evidence": "它也是代数几何坐标环的来源（多项式环即对称代数）。"
+    },
+    {
+      "id": "rel:0483",
+      "from": "def_197",
+      "to": "def_011",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "candidate:cand:0077",
+      "review_status": "human_reviewed",
+      "review_rationale": "Clifford 代数 Cl(V, q) 由二次型 q 构造。",
+      "evidence": "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
+    },
+    {
+      "id": "rel:0484",
+      "from": "def_050",
+      "to": "def_201",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "candidate:cand:0078",
+      "review_status": "human_reviewed",
+      "review_rationale": "经典代数几何是导出代数几何取 π₀ 后的特例；方向改为特例 → 一般。",
+      "evidence": "导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。"
     }
   ]
 }

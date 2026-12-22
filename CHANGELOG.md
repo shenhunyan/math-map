@@ -34,6 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
+| v1.25 / v1.26 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -41,6 +42,20 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.26 · 2026-12-22 关系网络复核与补全（484 条已确认关系 · 0 孤立节点）
+
+按 v1.26 计划，把 v1.24 的 117 条已确认关系 + 78 条机器候选升级成经过复核、分类型、可追溯的知识图谱：
+
+- **候选审核**：`data/candidate_reviews.json` 记录 78 条逐条裁定——**71 条转正**（52 条保持原类型/方向；19 条按语义改型，其中 `special_case_of` 8 条、`requires` 7 条、`recommended_before` 3 条、`instance_of` 1 条；其中 4 条同时反转方向以符合「特例 → 一般」/「实例 → 上位」约定）、**7 条暂缓**（`cand:0005/0013/0014/0017/0061/0065/0067`，均因原文需先加条件或修正表述，例如「一次型与超平面一一对应」缺「相差非零标量倍」、「《几何原本》命题 47 只用前四个公设」表述有误）。
+- **旧先修改判**：7 条原 `requires` 中，6 条只反映教材编排顺序者改为 `recommended_before`（周长与面积←分数；频率与概率←统计三中心；数列←函数；一元二次←无理数；空间解析几何←圆锥曲线；线性代数←空间解析几何），1 条并列话题改为 `related_to`（实数完备性 ← 复数）；`cells.json` 的 `pre/soft` 同步为 31 / 7。
+- **定义层补入精选关系**：`data/relations_curated.json`（308 条带证据句的精选关系）覆盖 202 个定义与 38 个成果：`requires`、`recommended_before`、`special_case_of`、`instance_of`、`equivalent_to`、`represented_by`、`related_to`、`part_of`（29 条同名/文本归属由候选转正）。
+- **关系词表 11 类**：`requires`、`recommended_before`、`part_of`、`generalizes`、`special_case_of`、`instance_of`、`equivalent_to`、`applies_to`、`proved_by`、`represented_by`、`related_to`（再加 `result_relation` / `placement_reference` 两种原有类型）；方向约定：先修从被依赖者指向前提，`special_case_of` 从特例指向一般。所有精选/审核边带 `review_status: human_reviewed`、证据句与可选条件。
+- **数据层**：`build_dataset.py` 增加 `VERSION = "1.26"`；合并逻辑做三件事——重分类旧边、按审核结果转正候选（同一对节点若已有更具体关系则用具体关系替换泛化 `related_to`；`related_to` 与具体关系不在同一对并存）、为所有新边补 `evidence`/`review_status`，重编号 `rel:0001..0484`；`search.json` 只保留未转正的候选（7 条 deferred）；`data_audit.json` 增加 `candidates_by_review`、`relations_by_provenance`、`isolated_nodes`、`deferred_candidates`、`relation_vocabulary`、`candidate_review_summary`；`candidate_reviews.json`、`relations_curated.json` 镜像进 `mathmap/data/` 与导出包。
+- **图指标**：264 节点 / 484 边 / 单一连通分量 / 孤立 0（此前 199）；`requires` 126 条、`recommended_before` 10 条、`special_case_of` 29、`part_of` 29、`instance_of` 4、`equivalent_to` 2、`represented_by` 4、`related_to` 202、`result_relation` 64、`placement_reference` 14。任意一对有序节点至多一条关系。
+- **前端**：`math-map.html` 知识面板按类型分组（先修、建议先修、被后续需要、特例、推广、实例、等价、表示、应用、证明、所在课程格、相关及各自反向）；局部关系图新增「特例 / 归属 / 推广 / 相关（已确认）」分类（`core`）与对应图例；学习路径与闭包只认 `requires`（建议层 `recommended_before` 不进必修闭包）；`homesOf()` 使用已确认的 `part_of`，不再显示「待复核」；候选折叠区改为「v1.26 已审核 71 条，余 7 条暂缓」。英文标签同步（`special case of` / `generalises` / `suggested prerequisite` 等）。
+- **契约与文档**：`relations.schema.json`、`candidates.schema.json`、`search.schema.json` 升至 v1.26 词表；新增 `docs/AUDIT_v1.26.md`；README/CHANGELOG 更新；`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、`data/*.json` 的 `_meta.version` 同步 1.26。
+- **验证**：`python -m unittest discover -s tests` 32 项通过；`sync_defs.py --check` 202/202；`node verify_closure.js` PASS；全部 159 个演示 × 4 时间点 × 5 视口 × 滑块极值 **0 异常 / 0 空白**；英文画布 CJK 残留 0；无头 Chrome 面板/中英文标签验收通过；`python build_single.py 1.26` 生成 `数学地图_v1.26.html`（2079 KB）。
 
 ### v1.25 · 2026-12-22 全量演示审计（数学 · 绘图 · 双语画布）
 

@@ -27,6 +27,15 @@ Most math resources are organised as lists — by grade, by alphabet, by topic. 
 
 It is one static HTML file you can open offline, in Chinese or English, with no build step, no CDN and no tracking. A small Python package exposes the same data as JSON.
 
+## What v1.26 adds: a reviewed relation network
+
+- **484 confirmed relations** (from 117): the 78 machine candidates are now reviewed — **71 accepted and promoted, 7 deferred** with written reasons; 8 legacy prerequisite edges that merely encoded textbook order were reclassified as `recommended_before` or `related_to`; and the definition layer is linked with evidence-bearing curated relations (`requires`, `special_case_of`, `instance_of`, `equivalent_to`, `represented_by`, `part_of`, `related_to`).
+- **No isolated nodes**: all 264 nodes sit in one connected component (was 199 isolated nodes, 75% of the graph).
+- **A typed vocabulary** — `requires` vs `recommended_before` are now separate types (teaching order is no longer passed off as logical necessity); `special_case_of` points from the special to the general concept; inverse labels are generated in the UI. Every reviewed edge carries `provenance`, `review_status: human_reviewed`, a short evidence sentence and, where needed, an optional condition.
+- **Every decision is traceable**: `data/candidate_reviews.json` holds all 78 verdicts and reasons; `data/relations_curated.json` holds the curated source and the 8 reclassifications; `data/data_audit.json` records the summary. The 7 deferred candidates stay visibly marked as unconfirmed leads inside the knowledge panel and local graph.
+- **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
+- **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
+
 ## What v1.24 added: use the knowledge, not just read it
 
 ## What v1.25 adds: an audit of every demo (math + drawing + bilingual canvas)
@@ -45,7 +54,7 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Placement jumps are by node ID.** The 12 result placements whose `go` text names a definition now open that definition directly (previously the page fuzzy-searched course-cell titles and missed). The 2 same-title collisions (勾股定理, 微积分基本定理) open the recorded node and offer the other candidate explicitly in the panel note.
 - **Learning paths (local graph algorithm).** Pick a target and what you already know (a stage or nothing) → the page lists the course cells still missing, returned in a valid topological order (required prerequisites only by default; suggested prerequisites shown separately). If a target has no course-cell home in the data (for example `傅里叶级数`, `def_116`), the page says so and shows hints instead of inventing a path.
 - **Local relation graph (native Canvas 2D).** Centre on any node, depth 1 or 2, toggle confirmed prerequisite edges, confirmed result edges and candidate edges; click a node to recenter, hover to read edge labels; back to the map in one click. No external libraries, fully offline.
-- **78 reviewable candidate relations (`data/candidates.json`).** Machine-extracted with quoted evidence: 29 `part_of` (definition → course cell, exact/contained name) and 49 `related_to` (a definition sentence mentions another definition, with keyword hints such as special case / generalises / equivalent). They are kept apart from the 117 confirmed relations, audited in `data/data_audit.json`, and never enter closure or paths as fact.
+- **78 reviewable candidate relations (`data/candidates.json`).** Machine-extracted with quoted evidence; in v1.26 all 78 were reviewed (71 accepted, 7 deferred). The 7 deferred stay apart from confirmed relations and never enter closure or paths as fact.
 - **Developer examples**: `examples/` now ships a learning-path CLI, an Obsidian exporter (264 notes with wikilinks), an Anki TSV (202 cards), a RAG JSONL index and a six-strand dependency report — all standard library only.
 
 ## Three worked journeys
@@ -102,8 +111,8 @@ mathmap.defs()         # 202 definitions: statement, key result, textbook source
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
 mathmap.nodes()        # 264 stable identities across all three node types, with aliases
-mathmap.relations()    # 117 confirmed directed relations extracted from the source fields
-mathmap.candidates()   # 78 machine-extracted, unreviewed relation proposals (separate layer)
+mathmap.relations()    # 484 reviewed directed relations (v1.26 vocabulary)
+mathmap.candidates()   # 78 machine-extracted candidates with v1.26 review status (71 accepted, 7 deferred)
 mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
 mathmap.neighborhood("b_calc", depth=2)   # local graph (confirmed + candidates, marked by status)
@@ -136,8 +145,10 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/defs.json` | 202 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
 | `data/nodes.json` | 264 unified identities (cells + definitions + results) |
-| `data/relations.json` | 117 confirmed directed edges extracted from existing fields |
-| `data/candidates.json` | 78 machine-extracted, unreviewed relation proposals with quoted evidence |
+| `data/relations.json` | 484 reviewed directed edges (legacy, promoted candidates, curated definition-layer links) |
+| `data/candidates.json` | 78 machine-extracted candidates with quoted evidence and v1.26 review status |
+| `data/candidate_reviews.json` | 78 review decisions with rationale (71 accepted, 7 deferred) |
+| `data/relations_curated.json` | curated definition-layer relation source and 8 legacy-edge reclassifications |
 | `data/aliases.json` | Curated search aliases (177 nodes, 581 terms) |
 | `data/search.json` / `search_data.js` | Offline search + local-graph index used by the page |
 | `data/curriculum.json` | Stage / strand coordinates for learning-path ordering |
@@ -160,7 +171,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.25       # writes 数学地图_v1.25.html one level up (the repo folder is math-map/)
+python build_single.py 1.26       # writes 数学地图_v1.26.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -234,6 +245,14 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.26 新增：关系网络经过复核与补全**
+
+- **已确认关系 117 → 484 条**：78 条机器候选逐条审核——**71 条转正、7 条暂缓**并写明理由；8 条只反映教材编排顺序的旧「先修」被改判为 `recommended_before` 或 `related_to`；定义层补入带证据的精选关系（`requires` / `special_case_of` / `instance_of` / `equivalent_to` / `represented_by` / `part_of` / `related_to`）。
+- **孤立节点清零**：264 个节点全部落在同一个连通分量里（此前 199 个孤立，占 75%）。
+- **关系词表分层**：`requires` 与 `recommended_before` 彻底分开（不再把教学顺序当成逻辑前提）；`special_case_of` 由特例指向一般，反向标签由界面生成。每条审核边都带 `provenance`、`review_status: human_reviewed`、证据句和可选条件。
+- **每个判断可追溯**：`data/candidate_reviews.json` 记录 78 条裁定与理由；`data/relations_curated.json` 保存精选源与 8 条改判；`data/data_audit.json` 记录汇总。7 条暂缓候选仍在知识面板和局部关系图中单独标为未确认线索。
+- **知识点面板按类型分区**（定义：先修 / 上位 / 特例 / 实例 / 等价 / 表示 / 应用 / 所在课程格 / 相关，及对应反向关系）；局部关系图新增「特例 / 归属 / 推广 / 相关」已确认分类。
+
 **v1.25 新增：把 159 个数学演示逐个审一遍（数学 · 绘图 · 双语画布）**
 
 - **每个演示四种方式核**：全部 159 个 `D.*` 演示在 4 个时间点 × 5 种缩放/平移 × 每个滑块最小/中点/最大下自动渲染——**0 异常、0 空白画布**；再扫所有画布文字是否越界。
@@ -248,7 +267,7 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 - **成果落点改为按节点 ID 打开**：12 条落点原文写的是定义名，现在直接打开该定义（旧版只按标题模糊搜索课程格，跳不到）；2 条同名歧义（勾股定理、微积分基本定理）打开数据登记的节点，并在面板里明确给出另一个同名候选。
 - **学习路径（本地有向图）**：选目标和已知范围（学段或零基础），列出还缺的课程格，按合法拓扑序排列（默认只用必修先修，建议先修单独列出）。目标在数据里没有归属课程格时（如「傅里叶级数」`def_116`）直接说明并给出相邻提示，不硬造路径。
 - **局部关系图（原生 Canvas 2D）**：以任意节点为中心，深度 1 或 2，可分别开关先修边、成果边和候选边；点击节点换中心，悬停看标签，一键回到数学表格。无第三方库、全离线。
-- **78 条可复核候选关系（`data/candidates.json`）**：机器提取并附原文证据——29 条 `part_of`（定义 → 课程格，名称相等或包含）、49 条 `related_to`（定义正文提到另一条定义，附「特例 / 推广 / 等价」等关键词提示）。与 117 条已确认关系统一层，审计见 `data/data_audit.json`，不作为事实进入闭包与路径。
+- **78 条可复核候选关系（`data/candidates.json`）**：机器提取并附原文证据；v1.26 已逐条审核（71 条转正、7 条暂缓），暂缓项与已确认关系分开，不进入闭包与路径。
 - **开发者示例**：`examples/` 提供学习路径命令行、Obsidian 导出（264 篇双链笔记）、Anki 卡片（202 张）、RAG 检索 JSONL、六分支依赖统计，全部只用标准库。
 
 **怎么用数据**

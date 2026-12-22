@@ -8,8 +8,8 @@ browser. Data is licensed CC BY 4.0; see LICENSE-CONTENT and LICENSES.md.
     tables()           16 table definitions
     results()          38 placed results (table 16)
     nodes()            264 unified identity records
-    relations()        117 confirmed directed relations extracted from the source data
-    candidates()       78 machine-extracted, unreviewed relation proposals
+    relations()        484 reviewed directed relations (v1.26 vocabulary)
+    candidates()       78 machine-extracted candidates with v1.26 review status (71 accepted, 7 deferred)
     aliases()          curated search aliases (synonyms, acronyms, symbols)
     export(format)     write a self-contained JSON, CSV or GraphML dataset
 
@@ -18,6 +18,8 @@ v1.24 query layer (ID-aware, bilingual, symbol-tolerant):
     search(query)                       unified ranked search over the offline index
     prerequisites(node_id)              direct required prerequisites
     successors(node_id)                 nodes that directly require the given node
+    recommended(node_id)                direct suggested-before prerequisites
+    neighbours_by_type(node_id, type)   confirmed in/out neighbours of one relation type
     neighborhood(node_id, depth=1)      local confirmed + candidate graph around a node
     learning_path(target, known=None)   ordered course cells needed for a target
 
@@ -35,11 +37,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.25"
+__version__ = "1.26"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
-    "prerequisites", "successors", "neighborhood", "learning_path", "export",
+    "prerequisites", "successors", "recommended", "neighbours_by_type",
+    "neighborhood", "learning_path", "export",
 ]
 
 _D = Path(__file__).parent / "data"
@@ -121,12 +124,12 @@ def nodes() -> list[dict]:
 
 
 def relations() -> list[dict]:
-    """117 confirmed directed edges extracted from the source data (CC BY 4.0)."""
+    """Reviewed directed relations (v1.26 vocabulary; CC BY 4.0)."""
     return _load("relations.json")["relations"]
 
 
 def candidates() -> list[dict]:
-    """78 machine-extracted, unreviewed relation candidates (see candidates.json)."""
+    """78 machine-extracted relation candidates with their v1.26 review status."""
     return _load("candidates.json")["candidates"]
 
 
@@ -282,10 +285,10 @@ def _adjacency(*types: str, strength: str | None = None) -> dict[str, list[str]]
 def prerequisites(node_id: str, recursive: bool = False) -> list[str]:
     """Permanent IDs of direct (or transitive) required prerequisites.
 
-    Soft prerequisites are not included. The return order is deterministic
-    (breadth-first, deduplicated).
+    Soft prerequisites (recommended_before) are not included. The return order is
+    deterministic (breadth-first, deduplicated).
     """
-    graph = _adjacency("requires", strength="required")
+    graph = _adjacency("requires")
     start = node_id
     found: list[str] = []
     seen = {start}
@@ -303,8 +306,26 @@ def prerequisites(node_id: str, recursive: bool = False) -> list[str]:
 
 
 def successors(node_id: str) -> list[str]:
-    """Direct results whose prerequisite graph requires the given node."""
+    """Nodes that directly require the given node."""
     return sorted(key for key, values in _adjacency("requires").items() if node_id in values)
+
+
+def recommended(node_id: str) -> list[str]:
+    """Direct recommended-before prerequisites (not required for a learning path)."""
+    return _adjacency("recommended_before").get(node_id, [])
+
+
+def neighbours_by_type(node_id: str, rel_type: str, direction: str = "out") -> list[str]:
+    """Confirmed neighbours of one relation type (inner graph inspection)."""
+    out: list[str] = []
+    for rel in relations():
+        if rel["type"] != rel_type:
+            continue
+        if direction in ("out", "both") and rel["from"] == node_id and rel["to"] not in out:
+            out.append(rel["to"])
+        if direction in ("in", "both") and rel["to"] == node_id and rel["from"] not in out:
+            out.append(rel["from"])
+    return out
 
 
 def _resolve_node_id(ref: str) -> str | None:
@@ -446,13 +467,13 @@ def _home_cells(node_id: str) -> tuple[list[str], str | None]:
     if node["type"] == "definition":
         homes: list[str] = []
         for edge in edges:
-            if (edge.get("status") == "confirmed" or edge.get("status") == "extracted") \
+            if edge.get("status") == "confirmed" \
                     and edge["type"] == "part_of" and edge["from"] == node_id \
                     and by_id[edge["to"]]["type"] == "cell":
                 if edge["to"] not in homes:
                     homes.append(edge["to"])
         homes.sort(key=lambda cid: _curriculum()[1].get(cid, 10 ** 6))
-        return homes, ("candidate:part_of" if homes else None)
+        return homes, ("confirmed:part_of" if homes else None)
     if node["type"] == "result":
         place = placements.get(node_id)
         if not place:
@@ -462,7 +483,7 @@ def _home_cells(node_id: str) -> tuple[list[str], str | None]:
             return [target], "placement_reference"
         if by_id[target]["type"] == "definition":
             homes, _ = _home_cells(target)
-            return homes, ("placement_reference>definition>candidate:part_of" if homes else None)
+            return homes, ("placement_reference>definition>confirmed:part_of" if homes else None)
     return [], None
 
 
@@ -524,7 +545,9 @@ def learning_path(target: str, known: Any = None,
     node references (cell IDs, names). Stage names mean "everything up to and
     including this stage".
 
-    Only required prerequisite edges are used unless ``include_soft=True``.
+    Only confirmed ``requires`` edges are used unless ``include_soft=True``;
+    ``recommended_before`` edges are the suggested layer and are reported in
+    ``suggested`` when not requested.
     The order is a valid topological order (prerequisites first); ties are
     broken by the curriculum order (stage, strand).
     """
@@ -559,18 +582,18 @@ def learning_path(target: str, known: Any = None,
             + ", ".join(home))
 
     known_set = _known_cells(known, warnings)
-    # required / soft prerequisite maps (cell -> prerequisite cells)
+    # required / suggested prerequisite maps (cell -> prerequisite cells)
     req: dict[str, set[str]] = {}
     soft: dict[str, set[str]] = {}
     for edge in _edge_pairs():
-        if edge["type"] != "requires":
+        if edge["type"] not in ("requires", "recommended_before"):
             continue
         target_is_cell = edge["from"] in cur_by_id and edge["to"] in cur_by_id
         if not target_is_cell:
             continue
-        if edge.get("strength") == "required":
+        if edge["type"] == "requires":
             req.setdefault(edge["from"], set()).add(edge["to"])
-        elif edge.get("strength") == "soft":
+        else:
             soft.setdefault(edge["from"], set()).add(edge["to"])
 
     def ancestors(start: str, graph: Mapping[str, set[str]]) -> set[str]:
