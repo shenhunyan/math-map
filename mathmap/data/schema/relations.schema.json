@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/relations.schema.json",
+  "title": "Math Map relations",
+  "description": "Edges extracted from existing cells, results and placement fields. No new mathematical claims are added here.",
+  "type": "object",
+  "required": ["_meta", "relations"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {
+      "type": "object",
+      "required": ["version", "count", "license", "note"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "count": {"type": "integer", "minimum": 1},
+        "license": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "relations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "type", "label_zh", "label_en", "provenance"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "from": {"type": "string", "minLength": 1},
+          "to": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "enum": ["requires", "result_relation", "placement_reference"]},
+          "strength": {"type": "string", "enum": ["required", "soft"]},
+          "label_zh": {"type": "string", "minLength": 1},
+          "label_en": {"type": "string", "minLength": 1},
+          "relation_kind_zh": {"type": "string"},
+          "relation_kind_en": {"type": "string"},
+          "pair_key": {"type": "string"},
+          "reciprocal": {"type": "boolean"},
+          "resolution": {"type": "string"},
+          "review_status": {"type": "string", "enum": ["legacy_title_resolution", "ambiguous_label"]},
+          "alternate_candidates": {"type": "array", "items": {"type": "string"}},
+          "provenance": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

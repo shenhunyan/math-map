@@ -1,7 +1,10 @@
 {
   "_meta": {
     "as_of": "2026-12-21",
-    "note": "表 16 成果定位数据。groups 每项：gz/ge 组名，rows 每行：n/ne 名称，w/we 谁何时，at/ate 落点，tz/te 地位，sz/se 状态，cls 颜色，go 深链格名，dz/de 陈述与地位，srcz/srce 出处，urls 链接，rel 关系，dom/und/tool/prf/hist/imp 六坐标（zh/en）。"
+    "note": "表 16 成果定位数据。groups 每项：gz/ge 组名，rows 每行：n/ne 名称，w/we 谁何时，at/ate 落点，tz/te 地位，sz/se 状态，cls 颜色，go 深链格名，dz/de 陈述与地位，srcz/srce 出处，urls 链接，rel 关系，dom/und/tool/prf/hist/imp 六坐标（zh/en）。",
+    "version": "1.23",
+    "count": 38,
+    "identity": "n is the legacy route; id is the permanent node ID (see ids.json)"
   },
   "groups": [
     {
@@ -56,7 +59,8 @@
               "ke": "generalised: no solution for n>2"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_001"
         },
         {
           "n": "微积分基本定理",
@@ -111,7 +115,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_002"
         },
         {
           "n": "伽罗瓦理论",
@@ -160,7 +165,8 @@
               "ke": "link: classifying symmetry groups"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_003"
         },
         {
           "n": "哥德尔不完备定理",
@@ -214,7 +220,8 @@
               "ke": "warning: a formal system cannot prove its own consistency"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_004"
         },
         {
           "n": "图灵机与停机问题",
@@ -268,7 +275,8 @@
               "ke": "link: resources vs decidability"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_005"
         },
         {
           "n": "格罗滕迪克概型",
@@ -318,7 +326,8 @@
               "ke": "link: varieties and cohomology"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_006"
         },
         {
           "n": "阿蒂亚–辛格指标定理",
@@ -372,7 +381,8 @@
               "u": "https://en.wikipedia.org/wiki/Atiyah%E2%80%93Singer_index_theorem",
               "t": "Wikipedia"
             }
-          ]
+          ],
+          "id": "res_007"
         }
       ]
     },
@@ -443,7 +453,8 @@
               "u": "https://doi.org/10.2307/2118559",
               "t": "Wiles 1995, Ann. of Math."
             }
-          ]
+          ],
+          "id": "res_008"
         },
         {
           "n": "四色定理",
@@ -497,7 +508,8 @@
               "u": "https://doi.org/10.2307/2372732",
               "t": "Appel–Haken 1977, Illinois J. Math."
             }
-          ]
+          ],
+          "id": "res_009"
         },
         {
           "n": "开普勒球堆积猜想与 Flyspeck",
@@ -556,7 +568,8 @@
               "ke": "link: dimension 5"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_010"
         },
         {
           "n": "庞加莱猜想",
@@ -610,7 +623,8 @@
               "u": "https://arxiv.org/abs/math/0211159",
               "t": "Perelman 2002"
             }
-          ]
+          ],
+          "id": "res_011"
         },
         {
           "n": "有限单群分类",
@@ -659,7 +673,8 @@
               "ke": "link: a core group-theory problem"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_012"
         },
         {
           "n": "孪生素数有界间隔",
@@ -708,7 +723,8 @@
               "ke": "link: prime distribution"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_013"
         },
         {
           "n": "8 维与 24 维球堆积",
@@ -763,7 +779,8 @@
               "ke": "link: dimension 5"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_014"
         }
       ]
     },
@@ -839,7 +856,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_015"
         },
         {
           "n": "BSD 猜想",
@@ -904,7 +922,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_016"
         },
         {
           "n": "P 与 NP",
@@ -963,7 +982,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_017"
         },
         {
           "n": "Hodge 猜想",
@@ -1022,7 +1042,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_018"
         },
         {
           "n": "Yang–Mills 质量间隙",
@@ -1071,7 +1092,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_019"
         },
         {
           "n": "Navier–Stokes 存在与光滑性",
@@ -1131,7 +1153,8 @@
               "u": "https://www.claymath.org/millennium-problems/",
               "t": "Clay 千禧题"
             }
-          ]
+          ],
+          "id": "res_020"
         }
       ]
     },
@@ -1186,7 +1209,8 @@
               "ke": "same year, same field"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_021"
         },
         {
           "n": "AlphaProof Nexus：9 道 Erdős 问题 + 44 条 OEIS 猜想",
@@ -1250,7 +1274,8 @@
               "u": "https://arxiv.org/abs/2605.22763",
               "t": "arXiv:2605.22763"
             }
-          ]
+          ],
+          "id": "res_022"
         },
         {
           "n": "三维雅可比猜想反例（连带 Dixmier / Poisson 猜想）",
@@ -1293,7 +1318,8 @@
             "en": "disproves an 87-year-old conjecture and the Dixmier and Poisson conjectures; the formula can be checked term by term"
           },
           "rel": [],
-          "urls": []
+          "urls": [],
+          "id": "res_023"
         },
         {
           "n": "十项进展 · 高维球堆积上界",
@@ -1352,7 +1378,8 @@
               "u": "https://arxiv.org/abs/2608.14673",
               "t": "arXiv:2608.14673（审计）"
             }
-          ]
+          ],
+          "id": "res_024"
         },
         {
           "n": "十项进展 · 非 sofic 群的存在性",
@@ -1406,7 +1433,8 @@
               "ke": "link: groups to von Neumann algebras"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_025"
         },
         {
           "n": "十项进展 · Connes 刚性猜想反例",
@@ -1455,7 +1483,8 @@
               "ke": "link: same batch"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_026"
         },
         {
           "n": "十项进展 · 算术电路下界与其余六项",
@@ -1519,7 +1548,8 @@
               "u": "https://github.com/openai/ten-proofs",
               "t": "openai/ten-proofs"
             }
-          ]
+          ],
+          "id": "res_027"
         },
         {
           "n": "黎曼 ζ 临界线零点占比 41.6% → 67.2%",
@@ -1569,7 +1599,8 @@
               "ke": "progress: proportion of zeros"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_028"
         },
         {
           "n": "矩阵乘法指数 ω < 2.371177",
@@ -1623,7 +1654,8 @@
               "u": "https://arxiv.org/abs/2608.16884",
               "t": "arXiv:2608.16884"
             }
-          ]
+          ],
+          "id": "res_029"
         },
         {
           "n": "费马大定理完整 Lean 形式化",
@@ -1688,7 +1720,8 @@
               "u": "https://github.com/anthropics/fermats-last-theorem",
               "t": "anthropics/fermats-last-theorem"
             }
-          ]
+          ],
+          "id": "res_030"
         },
         {
           "n": "五维最密双格平移球堆积的分类",
@@ -1747,7 +1780,8 @@
               "u": "https://arxiv.org/abs/2610.00479",
               "t": "arXiv:2610.00479"
             }
-          ]
+          ],
+          "id": "res_031"
         },
         {
           "n": "Nesterov 加速梯度法的点收敛",
@@ -1795,7 +1829,8 @@
               "u": "https://arxiv.org/abs/2510.23513",
               "t": "arXiv:2510.23513"
             }
-          ]
+          ],
+          "id": "res_032"
         },
         {
           "n": "KLS 猜想",
@@ -1838,7 +1873,8 @@
             "en": "the Cheeger constant of convex bodies has a dimension-free bound; AI heavily involved, humans wrote the proof"
           },
           "rel": [],
-          "urls": []
+          "urls": [],
+          "id": "res_033"
         }
       ]
     },
@@ -1909,7 +1945,8 @@
               "u": "https://alpo.ge/",
               "t": "alpo.ge 归档"
             }
-          ]
+          ],
+          "id": "res_034"
         },
         {
           "n": "Navier–Stokes 存在与光滑性（AI 声称）",
@@ -1959,7 +1996,8 @@
               "ke": "concerns the Millennium Problem"
             }
           ],
-          "urls": []
+          "urls": [],
+          "id": "res_035"
         },
         {
           "n": "比尔猜想（与费马大定理的一个新证明）",
@@ -2018,7 +2056,8 @@
               "u": "https://github.com/openai/math",
               "t": "openai/math"
             }
-          ]
+          ],
+          "id": "res_036"
         },
         {
           "n": "BSD 秩猜想（AI 声称）",
@@ -2078,7 +2117,8 @@
               "u": "https://github.com/openai/math",
               "t": "openai/math"
             }
-          ]
+          ],
+          "id": "res_037"
         },
         {
           "n": "批量手稿：722 篇 / 372 个成果族",
@@ -2142,7 +2182,8 @@
               "u": "https://github.com/openai/math",
               "t": "openai/math"
             }
-          ]
+          ],
+          "id": "res_038"
         }
       ]
     }

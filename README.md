@@ -80,21 +80,43 @@ mathmap.cells()        # 24 course cells: stage, strand, prerequisites, item lis
 mathmap.defs()         # 202 definitions: statement, key result, textbook source, layers
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
+mathmap.nodes()        # 264 stable identities across all three node types
+mathmap.relations()    # 117 directed relations extracted from the source fields
+mathmap.search("傅里叶") # name, English name and alias lookup
+mathmap.prerequisites("b_calc", recursive=True)
+mathmap.export("graphml") # json / csv / graphml; optional directory path
 mathmap.frame("cells") # optional pandas DataFrame
 ```
+
+Download the self-contained data bundle from [`data/export/math-map-data.zip`](data/export/math-map-data.zip) (JSON + CSV + GraphML + schemas). The full file list and identity convention are in [`data/README.md`](data/README.md).
+
+Permanent IDs are stored in [`data/ids.json`](data/ids.json): course cells keep their short IDs (`s_frac`), definitions are `def_001`–`def_202`, results are `res_001`–`res_038`. Legacy display names and all `#c/` `#d/` `#r/` links still work.
 
 ```bash
 pip install "git+https://github.com/shenhunyan/math-map.git"
 ```
+
+The Python package ships the same `cells`, `defs`, `results`, `nodes` and `relations` JSON files. Rebuild the derived data layer and run the supported checks with:
+
+```bash
+python build_dataset.py
+python -m unittest discover -s tests -v
+node verify_closure.js
+```
+
+Data is CC BY 4.0: use it freely, including commercially, with attribution.
 
 | File | Contents |
 |---|---|
 | `data/cells.json` | 24 course cells, prerequisites, knowledge points |
 | `data/defs.json` | 202 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
+| `data/nodes.json` | 264 unified identities (cells + definitions + results) |
+| `data/relations.json` | 117 directed edges extracted from existing fields |
+| `data/ids.json` | Permanent ID registry; never renumber existing nodes |
+| `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
+| `data/export/math-map-data.zip` | Nodes, relations, CSV, GraphML, schemas and manifest |
 | `mathmap/data/tables.json` | axes and question of each of the sixteen tables |
-
-Data is CC BY 4.0: use it freely, including commercially, with attribution.
 
 ## Get a copy
 
@@ -109,7 +131,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.22     # writes 数学地图_v1.22.html one level up (the repo folder is math-map/)
+python build_single.py 1.23     # writes 数学地图_v1.23.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -122,6 +144,15 @@ You do not need to read 410,000 characters of JavaScript to contribute: adding a
 
 If the map saves you time, a ⭐ helps others find it; if something is wrong, open an issue — that is how the next correction happens.
 
+## Verify locally
+
+```bash
+python build_dataset.py
+python -m unittest discover -s tests -v
+node verify_closure.js
+python sync_defs.py --check
+```
+
 ## Citation
 
 ```bibtex
@@ -130,7 +161,7 @@ If the map saves you time, a ⭐ helps others find it; if something is wrong, op
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.22},
+  version   = {1.23},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -179,15 +210,13 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 ```python
 import mathmap
 mathmap.cells(); mathmap.defs(); mathmap.tables(); mathmap.results()
+mathmap.nodes(); mathmap.relations(); mathmap.search("傅里叶")
+mathmap.prerequisites("b_calc", recursive=True)
 ```
 
-```bash
-pip install "git+https://github.com/shenhunyan/math-map.git"
-```
+数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-数据（`data/*.json`）为 CC BY 4.0，可自由使用（含商用），只需署名。
-
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.22` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.23` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 

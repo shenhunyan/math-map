@@ -32,6 +32,7 @@
 | v1.20 | 25494549 | 10.5281/zenodo.25494549 |
 | v1.21 | 25495851 | 10.5281/zenodo.25495851 |
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
+| v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -39,6 +40,18 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.23 · 2026-12-22 稳定知识身份 + 独立关系层 + 数据规范与自动检查（不加新表、不删内容）
+
+按 2026-12-22 接续的八项数据基线工作执行；不改页面布局，不改数学分类，不生成未经确认的关系：
+
+- **永久知识身份**：新增 `data/ids.json` 登记 264 个节点（24 课程格原地保留短 id，202 定义 `def_001`–`def_202`，38 成果 `res_001`–`res_038`）；`cells.json`、`defs.json`、`results.json` 每条记录增加 `id`，原来的名字键和展示字段不动。`build_dataset.py` 追加新节点时只分配下一个空闲编号，不重排已有 id。
+- **独立关系层**：新增 `data/relations.json`，117 条有向边从现有字段逐条抽取——39 条先修（36 必修 + 3 建议）、64 条成果关系（已标双向对）、14 条落点指向。每条带 `id / from / to / type / label_zh / label_en / provenance`，没有新增数学断言。
+- **审计**：`data/data_audit.json` 保留基线计数、两处同名落点歧义（勾股定理、微积分基本定理）和十二条指向定义而旧 `jumpTo()` 只搜索课程格的落点。
+- **数据规范**：`data/schema/` 增加 6 份 JSON Schema 2020-12 契约（课程格、定义、成果、表、节点、关系）。
+- **开放导出**：`data/export/` 提供 `nodes.csv`、`relations.csv`、`relations.graphml` 和自包含数据包 `math-map-data.zip`（带 SHA-256 manifest 和 README）；`mathmap` 包新增 `nodes()` / `relations()` / `get()` / `search()` / `prerequisites()` / `successors()` / `export()`，旧的 `cells()` / `defs()` / `results()` 形状兼容。
+- **自动检查**：新增 `tests/test_data.py`（22 项标准库 unittest）和 `.github/workflows/data.yml`；检查 ID 唯一、边目标存在、必修图无环、包与源数据一致、导出包有效、页面 `#c/#d/#r` 路由仍在。重建派生文件与测试全部通过后提交。
+- **真实值**：24 课程格、202 定义、16 张表、38 成果、264 节点、117 关系；`sync_defs.py --check` 202/202；`verify_closure.js` 通过；v1.22 的永久链接和浏览器行为未改动。
 
 ### v1.22 · 2026-12-22 知识节点永久链接 + 三条完整体验路径（不加新表、不删内容）
 按 `docs/工作计划_2026-12-21.md` 路线表第二步：

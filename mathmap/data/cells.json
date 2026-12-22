@@ -2,7 +2,10 @@
   "_meta": {
     "source": "math-map.html",
     "count": 24,
-    "note": "只读镜像，改这里不会自动改变页面。见 CONTRIBUTING.md"
+    "note": "只读镜像，改这里不会自动改变页面。见 CONTRIBUTING.md",
+    "version": "1.23",
+    "id_scheme": "course-cell IDs are stable node IDs; pre/soft reference them",
+    "identity": "id is the permanent course-cell ID; pre/soft reference it"
   },
   "cells": [
     {

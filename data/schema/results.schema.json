@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/results.schema.json",
+  "title": "Math Map placed results (table 16)",
+  "type": "object",
+  "required": ["_meta", "groups"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {"type": "object", "required": ["as_of", "note"]},
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gz", "ge", "rows"],
+        "additionalProperties": false,
+        "properties": {
+          "gz": {"type": "string", "minLength": 1},
+          "ge": {"type": "string", "minLength": 1},
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "n", "ne", "w", "we", "at", "ate", "tz", "te", "cls", "sz", "se", "dz", "de", "srcz", "srce", "dom", "und", "tool", "prf", "hist", "imp", "rel", "urls"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^res:.+"},
+                "n": {"type": "string", "minLength": 1},
+                "ne": {"type": "string", "minLength": 1},
+                "w": {"type": "string", "minLength": 1},
+                "we": {"type": "string", "minLength": 1},
+                "at": {"type": "string", "minLength": 1},
+                "ate": {"type": "string", "minLength": 1},
+                "tz": {"type": "string", "minLength": 1},
+                "te": {"type": "string", "minLength": 1},
+                "cls": {"type": "string", "minLength": 1},
+                "sz": {"type": "string", "minLength": 1},
+                "se": {"type": "string", "minLength": 1},
+                "go": {"type": "string", "minLength": 1},
+                "dz": {"type": "string", "minLength": 1},
+                "de": {"type": "string", "minLength": 1},
+                "srcz": {"type": "string", "minLength": 1},
+                "srce": {"type": "string", "minLength": 1},
+                "dom": {"$ref": "#/$defs/locale"},
+                "und": {"$ref": "#/$defs/locale"},
+                "tool": {"$ref": "#/$defs/locale"},
+                "prf": {"$ref": "#/$defs/locale"},
+                "hist": {"$ref": "#/$defs/locale"},
+                "imp": {"$ref": "#/$defs/locale"},
+                "rel": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["r", "kz", "ke"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "r": {"type": "string", "minLength": 1},
+                      "kz": {"type": "string", "minLength": 1},
+                      "ke": {"type": "string", "minLength": 1}
+                    }
+                  }
+                },
+                "urls": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["u", "t"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "u": {"type": "string", "minLength": 1},
+                      "t": {"type": "string", "minLength": 1}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "locale": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": {"type": "string", "minLength": 1},
+        "en": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

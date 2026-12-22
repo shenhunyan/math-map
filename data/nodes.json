@@ -1,0 +1,2386 @@
+{
+  "_meta": {
+    "version": "1.23",
+    "count": 264,
+    "id_scheme": "course cells keep their short stage ID; definitions are def_NNN; results are res_NNN; see data/ids.json",
+    "license": "CC BY 4.0"
+  },
+  "nodes": [
+    {
+      "id": "s_frac",
+      "type": "cell",
+      "name_zh": "分数与小数",
+      "name_en": "Fractions and decimals",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_frac"
+    },
+    {
+      "id": "s_letter",
+      "type": "cell",
+      "name_zh": "用字母表示数",
+      "name_en": "Using letters to represent numbers",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_letter"
+    },
+    {
+      "id": "s_area",
+      "type": "cell",
+      "name_zh": "周长与面积",
+      "name_en": "Perimeter and area",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_area"
+    },
+    {
+      "id": "s_prop",
+      "type": "cell",
+      "name_zh": "找规律与正比例",
+      "name_en": "Patterns and direct proportion",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_prop"
+    },
+    {
+      "id": "s_coord",
+      "type": "cell",
+      "name_zh": "数对与坐标系",
+      "name_en": "Number pairs and coordinate systems",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_coord"
+    },
+    {
+      "id": "s_stat",
+      "type": "cell",
+      "name_zh": "统计三中心",
+      "name_en": "Mean, median and mode",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "s_stat"
+    },
+    {
+      "id": "j_real",
+      "type": "cell",
+      "name_zh": "无理数与实数",
+      "name_en": "Irrational numbers and real numbers",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_real"
+    },
+    {
+      "id": "j_quad",
+      "type": "cell",
+      "name_zh": "一元二次方程",
+      "name_en": "Quadratic equations in one unknown",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_quad"
+    },
+    {
+      "id": "j_pyth",
+      "type": "cell",
+      "name_zh": "勾股定理",
+      "name_en": "The Pythagorean theorem",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_pyth"
+    },
+    {
+      "id": "j_func",
+      "type": "cell",
+      "name_zh": "一次与二次函数",
+      "name_en": "First- and second-degree functions",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_func"
+    },
+    {
+      "id": "j_sys",
+      "type": "cell",
+      "name_zh": "二元一次方程组",
+      "name_en": "Systems of linear equations in two unknowns",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_sys"
+    },
+    {
+      "id": "j_prob",
+      "type": "cell",
+      "name_zh": "频率与概率",
+      "name_en": "Frequency and probability",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "j_prob"
+    },
+    {
+      "id": "g_cplx",
+      "type": "cell",
+      "name_zh": "复数与复平面",
+      "name_en": "Complex numbers and the complex plane",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_cplx"
+    },
+    {
+      "id": "g_seq",
+      "type": "cell",
+      "name_zh": "数列",
+      "name_en": "Number sequences",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_seq"
+    },
+    {
+      "id": "g_conic",
+      "type": "cell",
+      "name_zh": "圆锥曲线",
+      "name_en": "Conic sections",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_conic"
+    },
+    {
+      "id": "g_trig",
+      "type": "cell",
+      "name_zh": "三角函数",
+      "name_en": "Trigonometric functions",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_trig"
+    },
+    {
+      "id": "g_mat",
+      "type": "cell",
+      "name_zh": "矩阵与行列式初步",
+      "name_en": "Matrices and determinants (introductory)",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_mat"
+    },
+    {
+      "id": "g_dist",
+      "type": "cell",
+      "name_zh": "分布列与期望",
+      "name_en": "Distribution tables and expectation",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "g_dist"
+    },
+    {
+      "id": "b_real",
+      "type": "cell",
+      "name_zh": "实数完备与数系结构",
+      "name_en": "Completeness of the real numbers and the structure of number systems",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_real"
+    },
+    {
+      "id": "b_linsys",
+      "type": "cell",
+      "name_zh": "线性方程组解的结构",
+      "name_en": "Structure of the solution set of linear systems",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_linsys"
+    },
+    {
+      "id": "b_vec3",
+      "type": "cell",
+      "name_zh": "空间解析几何",
+      "name_en": "Analytic geometry in space",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_vec3"
+    },
+    {
+      "id": "b_calc",
+      "type": "cell",
+      "name_zh": "极限 · 导数 · 积分 · 级数",
+      "name_en": "Limits, derivatives, integrals and series",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_calc"
+    },
+    {
+      "id": "b_linalg",
+      "type": "cell",
+      "name_zh": "线性代数",
+      "name_en": "Linear algebra",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_linalg"
+    },
+    {
+      "id": "b_prob",
+      "type": "cell",
+      "name_zh": "概率论与数理统计",
+      "name_en": "Probability theory and mathematical statistics",
+      "aliases": [],
+      "source": "data/cells.json",
+      "source_key": "b_prob"
+    },
+    {
+      "id": "def_001",
+      "type": "definition",
+      "name_zh": "定点",
+      "name_en": "The codimension of a point equals the dimension of the ambient space: a point in Rⁿ is an affine subspace of codimension n.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "定点"
+    },
+    {
+      "id": "def_002",
+      "type": "definition",
+      "name_zh": "平面上的点",
+      "name_en": "R² and R are equinumerous as sets (Cantor), but their dimensions differ: dimension is a notion of linear structure, not of cardinality.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "平面上的点"
+    },
+    {
+      "id": "def_003",
+      "type": "definition",
+      "name_zh": "空间中的点",
+      "name_en": "A right-handed and a left-handed system in R³ cannot be transformed into each other by rotation, only by reflection — this is decided by the sign of det.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "空间中的点"
+    },
+    {
+      "id": "def_004",
+      "type": "definition",
+      "name_zh": "四维点",
+      "name_en": "Projection preserves neither distance nor angle, but it preserves which points are connected — the combinatorial structure is invariant under projection.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "四维点"
+    },
+    {
+      "id": "def_005",
+      "type": "definition",
+      "name_zh": "一元一次",
+      "name_en": "For a ≠ 0 the solution is unique; for a = 0 and b ≠ 0 there is no solution; for a = b = 0 the solution set is the whole space — the three cases exhaust all possibilities for rank and consistency.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一元一次"
+    },
+    {
+      "id": "def_006",
+      "type": "definition",
+      "name_zh": "直线",
+      "name_en": "The relative position of two lines (intersecting, parallel, coincident) is determined entirely by the rank of the coefficient matrix, with no case distinction needed.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "直线"
+    },
+    {
+      "id": "def_007",
+      "type": "definition",
+      "name_zh": "平面",
+      "name_en": "The distance from a point to a plane is |Ax₀+By₀+Cz₀+D| / √(A²+B²+C²); two planes are parallel iff their normal vectors are proportional.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "平面"
+    },
+    {
+      "id": "def_008",
+      "type": "definition",
+      "name_zh": "超平面",
+      "name_en": "A hyperplane divides Rⁿ into two half-spaces; the decision boundary of a linear classifier (perceptron, SVM) is a hyperplane, which is the geometric meaning of linear separability.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "超平面"
+    },
+    {
+      "id": "def_009",
+      "type": "definition",
+      "name_zh": "一元二次",
+      "name_en": "Vieta's formulas: x₁ + x₂ = −b/a, x₁x₂ = c/a. The fundamental theorem of algebra guarantees that a polynomial of degree n over C has exactly n roots (counted with multiplicity), so a quadratic equation is always solvable over C.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一元二次"
+    },
+    {
+      "id": "def_010",
+      "type": "definition",
+      "name_zh": "二次曲面",
+      "name_en": "Sylvester's law of inertia: the normal form of a real quadratic form under invertible linear substitution is determined uniquely by the positive and negative inertia indices, so the classification of quadric surfaces is finite and exhaustive.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二次曲面"
+    },
+    {
+      "id": "def_011",
+      "type": "definition",
+      "name_zh": "二次型",
+      "name_en": "Sylvester's law of inertia: the normal form of a real quadratic form under invertible linear substitution is determined uniquely by the positive and negative inertia indices (p, q), with p + q = rank A. Positive definiteness is equivalent to all leading principal minors being positive (Hurwitz criterion).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二次型"
+    },
+    {
+      "id": "def_012",
+      "type": "definition",
+      "name_zh": "矩阵",
+      "name_en": "Invertible ⇔ det A ≠ 0 ⇔ rank n ⇔ the null space contains only the zero vector. Similarity A ↦ P⁻¹AP does not change the characteristic polynomial.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "矩阵"
+    },
+    {
+      "id": "def_013",
+      "type": "definition",
+      "name_zh": "三次方程",
+      "name_en": "Cardano's formula gives a solution by radicals. But the Galois group of the general cubic is S₃, whose derived series contains A₃, so cube roots must appear in the solution — this is the root cause of why the cubic forces complex numbers into view (casus irreducibilis).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三次方程"
+    },
+    {
+      "id": "def_014",
+      "type": "definition",
+      "name_zh": "三次型",
+      "name_en": "A smooth cubic surface contains exactly 27 lines (Cayley–Salmon theorem), and the configuration of these 27 lines is invariant under birational equivalence; this is the starting point of enumerative algebraic geometry.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三次型"
+    },
+    {
+      "id": "def_015",
+      "type": "definition",
+      "name_zh": "椭圆曲线",
+      "name_en": "Mordell–Weil theorem: E(K) is a finitely generated abelian group, E(K) ≅ Z^r ⊕ E(K)_tors. The integer r is called the rank; whether it can be arbitrarily large is still an open problem.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "椭圆曲线"
+    },
+    {
+      "id": "def_016",
+      "type": "definition",
+      "name_zh": "椭圆曲线的 −P",
+      "name_en": "This operation makes E an abelian variety; geometrically, three points are collinear ⇔ P+Q+R = O, which compresses all the group axioms into a single collinearity condition.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "椭圆曲线的 −P"
+    },
+    {
+      "id": "def_017",
+      "type": "definition",
+      "name_zh": "四次方程",
+      "name_en": "The Galois group of the general quartic is S₄, and S₄ is solvable — this is precisely the group-theoretic reason why a solution by radicals exists. Degree five is the boundary: S₅ is not solvable.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "四次方程"
+    },
+    {
+      "id": "def_018",
+      "type": "definition",
+      "name_zh": "五次及以上",
+      "name_en": "Galois criterion: an equation is solvable by radicals ⇔ its Galois group is solvable. Note that the general equation having no universal formula does not mean that every quintic is unsolvable — x⁵ − 2 = 0 is obviously solvable.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "五次及以上"
+    },
+    {
+      "id": "def_019",
+      "type": "definition",
+      "name_zh": "高次曲线",
+      "name_en": "Higher degree allows more singularities, so the genus does not increase monotonically with the degree — this is the central phenomenon of resolution of singularities and of Riemann–Roch theory.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "高次曲线"
+    },
+    {
+      "id": "def_020",
+      "type": "definition",
+      "name_zh": "双纽线",
+      "name_en": "It is the critical member of the Cassini oval family at a = c: for a slightly larger than c there are two separate ovals, for a slightly smaller than c a single oval with a narrow waist. The family undergoes a topological change at the critical point.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "双纽线"
+    },
+    {
+      "id": "def_021",
+      "type": "definition",
+      "name_zh": "六次曲线",
+      "name_en": "A smooth sextic curve has genus 10; the upper bound on the number of allowed singularities comes from the constraint that the genus be non-negative.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "六次曲线"
+    },
+    {
+      "id": "def_022",
+      "type": "definition",
+      "name_zh": "幂级数",
+      "name_en": "Inside the circle of convergence the series may be differentiated and integrated term by term, and its sum is analytic; conversely every analytic function is locally a power series (Taylor expansion) — this is the watershed between complex and real analysis.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "幂级数"
+    },
+    {
+      "id": "def_023",
+      "type": "definition",
+      "name_zh": "级数反演",
+      "name_en": "Lagrange inversion: [xⁿ] g(x) = (1/n)[x^{n−1}] (x/f(x))ⁿ. It is a standard tool for combinatorial enumeration and asymptotic expansion.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "级数反演"
+    },
+    {
+      "id": "def_024",
+      "type": "definition",
+      "name_zh": "代数曲线",
+      "name_en": "Smooth projective algebraic curves and compact Riemann surfaces form the same category; the genus is the only birational invariant, so the birational classification of curves is given entirely by the genus.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数曲线"
+    },
+    {
+      "id": "def_025",
+      "type": "definition",
+      "name_zh": "代数曲面",
+      "name_en": "Enriques–Kodaira classification: complex algebraic surfaces fall into ten classes according to Kodaira dimension; this is the prototype of higher-dimensional birational classification (the Mori program).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数曲面"
+    },
+    {
+      "id": "def_026",
+      "type": "definition",
+      "name_zh": "K3 曲面",
+      "name_en": "The Hodge numbers are fixed as (h⁰⁰, h¹⁰, h¹¹, h²⁰, h²²) = (1, 0, 20, 0, 1); as a Calabi–Yau manifold it is a central object in string compactification.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "K3 曲面"
+    },
+    {
+      "id": "def_027",
+      "type": "definition",
+      "name_zh": "概型",
+      "name_en": "Spec gives a contravariant equivalence: the category of affine schemes ≃ (the category of commutative rings)^op. A scheme is determined by its functor of points Hom(−, X) (Yoneda lemma).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "概型"
+    },
+    {
+      "id": "def_028",
+      "type": "definition",
+      "name_zh": "Spec(R)",
+      "name_en": "Spec gives a contravariant equivalence between the category of rings and the category of affine schemes: a ring homomorphism R → S corresponds to a morphism Spec S → Spec R, so the direction of arrows is reversed here; this is the foundation of scheme theory.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Spec(R)"
+    },
+    {
+      "id": "def_029",
+      "type": "definition",
+      "name_zh": "流形 → 概型",
+      "name_en": "This replacement turns integer solutions into sections of schemes over Z, and Fermat's last theorem thereby becomes a statement about schemes.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "流形 → 概型"
+    },
+    {
+      "id": "def_030",
+      "type": "definition",
+      "name_zh": "三次曲面",
+      "name_en": "The configuration of the 27 lines is one of the starting points of 19th-century algebraic geometry; a smooth cubic surface is rational and birationally equivalent to the blow-up of P² at six points.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三次曲面"
+    },
+    {
+      "id": "def_031",
+      "type": "definition",
+      "name_zh": "高次曲面",
+      "name_en": "For d ≥ 5 a smooth surface is of general type; the quartic surface (d = 4) is special — it is exactly the model of a K3 surface.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "高次曲面"
+    },
+    {
+      "id": "def_032",
+      "type": "definition",
+      "name_zh": "三阶张量",
+      "name_en": "The Levi-Civita symbol ε_{ijk} is a tensor of order three (a tensor density); it writes the cross product and the determinant as one and the same thing: (a×b)_i = ε_{ijk}a_jb_k.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三阶张量"
+    },
+    {
+      "id": "def_033",
+      "type": "definition",
+      "name_zh": "四阶张量",
+      "name_en": "The Riemann curvature tensor R^{i}_{jkl} is a tensor of order four; for n = 4 its number of independent components is 20, obtained from 256 components by the Bianchi identities.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "四阶张量"
+    },
+    {
+      "id": "def_034",
+      "type": "definition",
+      "name_zh": "泛函 / 算子",
+      "name_en": "The four fundamental theorems: Hahn–Banach (extension), open mapping, closed graph, uniform boundedness (Banach–Steinhaus). All of them depend on completeness and all fail in a general metric space.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "泛函 / 算子"
+    },
+    {
+      "id": "def_035",
+      "type": "definition",
+      "name_zh": "球面 S²",
+      "name_en": "Gauss–Bonnet: ∮_S K dA = 2πχ(S²) = 4π. Total curvature is a topological invariant, independent of how the surface is bent.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "球面 S²"
+    },
+    {
+      "id": "def_036",
+      "type": "definition",
+      "name_zh": "环面 T²",
+      "name_en": "The complex structure of the torus is given by the modulus τ taking values in the upper half-plane, and the moduli space is H/SL(2, Z) — the most classical moduli space and the starting point of the theory of modular forms.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "环面 T²"
+    },
+    {
+      "id": "def_037",
+      "type": "definition",
+      "name_zh": "莫比乌斯带",
+      "name_en": "Orientable ⇔ the first Stiefel–Whitney class w₁ = 0. The Möbius band is the smallest example with w₁ ≠ 0; its twist is exactly the transition function taking the nontrivial value in Z₂.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "莫比乌斯带"
+    },
+    {
+      "id": "def_038",
+      "type": "definition",
+      "name_zh": "椭球",
+      "name_en": "Its volume is 4πabc/3. When a, b, c are pairwise distinct, its isometry group is the finite group Z₂×Z₂×Z₂ — continuous symmetry occurs only in the sphere case (a=b=c).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "椭球"
+    },
+    {
+      "id": "def_039",
+      "type": "definition",
+      "name_zh": "尖点三次曲线",
+      "name_en": "The δ-invariant is δ = 1, and the genus formula g = (d−1)(d−2)/2 − Σδ gives g = 0: the singularity lowers the genus of the cubic from 1 to 0.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "尖点三次曲线"
+    },
+    {
+      "id": "def_040",
+      "type": "definition",
+      "name_zh": "尖点 y² = x³",
+      "name_en": "At a cusp the tangent is unique but not smooth: the parametrization t ↦ (t², t³) is a bijection and continuous, but its inverse is not continuous — this is the analytic meaning of a singularity.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "尖点 y² = x³"
+    },
+    {
+      "id": "def_041",
+      "type": "definition",
+      "name_zh": "曼德勃罗集",
+      "name_en": "c ∈ M ⇔ the corresponding Julia set J_c is connected. This correspondence ties parameter space to dynamical system and is the central fact of complex dynamics.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "曼德勃罗集"
+    },
+    {
+      "id": "def_042",
+      "type": "definition",
+      "name_zh": "欧氏几何",
+      "name_en": "Isometries preserve distance, angle and area; conversely, a map preserving distance must be an isometry (Mazur–Ulam theorem). The invariants determine the classification completely.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "欧氏几何"
+    },
+    {
+      "id": "def_043",
+      "type": "definition",
+      "name_zh": "相似几何",
+      "name_en": "A similarity multiplies every length by the same factor k, so absolute length loses meaning while ratios survive — this is the group-theoretic explanation of why similar triangles determine shape only.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "相似几何"
+    },
+    {
+      "id": "def_044",
+      "type": "definition",
+      "name_zh": "仿射几何",
+      "name_en": "In affine geometry any triangle is equivalent to any other triangle, and any ellipse to a circle — enlarging the group coarsens the classification. Areas scale by |det|.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "仿射几何"
+    },
+    {
+      "id": "def_045",
+      "type": "definition",
+      "name_zh": "射影几何",
+      "name_en": "All non-degenerate conics are equivalent to one another under projective transformations; parallel lines meet at a point at infinity, so being parallel is no longer a projective invariant. The cross ratio is the fundamental invariant.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "射影几何"
+    },
+    {
+      "id": "def_046",
+      "type": "definition",
+      "name_zh": "共形几何",
+      "name_en": "A dimension dichotomy: for n = 2 the conformal group is infinite-dimensional, for n ≥ 3 it is finite-dimensional. Two-dimensional conformal field theory is possible precisely because of this infinite-dimensional symmetry.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "共形几何"
+    },
+    {
+      "id": "def_047",
+      "type": "definition",
+      "name_zh": "辛几何",
+      "name_en": "Darboux's theorem: locally every symplectic manifold is equivalent to (R²ⁿ, Σ dqᵢ ∧ dpᵢ). Symplectic geometry has no local invariants — a sharp contrast with Riemannian geometry, where curvature is a local invariant.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "辛几何"
+    },
+    {
+      "id": "def_048",
+      "type": "definition",
+      "name_zh": "切触几何",
+      "name_en": "The contact Darboux theorem: locally every contact structure is equivalent to the standard form dz − Σ yᵢdxᵢ = 0. As in symplectic geometry, there are no local invariants.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "切触几何"
+    },
+    {
+      "id": "def_049",
+      "type": "definition",
+      "name_zh": "微分拓扑",
+      "name_en": "Milnor's exotic 7-spheres (1956) show that there exist manifolds that are homeomorphic but not diffeomorphic — topologically the same, smoothly different; this is the point where differential topology becomes independent of topology. The h-cobordism theorem (Smale) then gives the higher-dimensional classification.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "微分拓扑"
+    },
+    {
+      "id": "def_050",
+      "type": "definition",
+      "name_zh": "代数几何",
+      "name_en": "Three pillars: Nullstellensatz (the dictionary between algebra and geometry), Bézout (degree and intersection counting), Riemann–Roch (genus and divisors).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数几何"
+    },
+    {
+      "id": "def_051",
+      "type": "definition",
+      "name_zh": "梯度 ∇φ",
+      "name_en": "∇φ is everywhere perpendicular to the level surface φ = const. This is the geometric basis of Lagrange multipliers: at a constrained extremum the gradient of the objective must be parallel to the gradient of the constraint.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "梯度 ∇φ"
+    },
+    {
+      "id": "def_052",
+      "type": "definition",
+      "name_zh": "散度 ∇·F",
+      "name_en": "Gauss divergence theorem: ∭_V ∇·F dV = ∬_{∂V} F·n dS. ∇·F = 0 means no sources and no sinks, equivalent to incompressibility.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "散度 ∇·F"
+    },
+    {
+      "id": "def_053",
+      "type": "definition",
+      "name_zh": "旋度 ∇×F",
+      "name_en": "Stokes' theorem: ∬_S (∇×F)·n dS = ∮_{∂S} F·dr. ∇×F = 0 ⇔ locally a gradient field (conservative field).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "旋度 ∇×F"
+    },
+    {
+      "id": "def_054",
+      "type": "definition",
+      "name_zh": "应力张量与莫尔圆",
+      "name_en": "The three invariants I₁ = tr σ, I₂, I₃ = det σ are independent of the coordinate system. Mohr's circle is the graphical method for a two-dimensional stress state: centre (σ₁+σ₂)/2, radius (σ₁−σ₂)/2, and σ₁+σ₂ is identically the trace — this is what invariance under rotation of axes means.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "应力张量与莫尔圆"
+    },
+    {
+      "id": "def_055",
+      "type": "definition",
+      "name_zh": "两自由度模态与拍",
+      "name_en": "When M and K are symmetric positive definite, the ωᵢ² are real and the φᵢ are orthogonal with respect to M — modal decomposition is decoupling by eigenbasis coordinates. When the two modal frequencies are close, their superposition produces beats with envelope frequency |ω₁ − ω₂|/2.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "两自由度模态与拍"
+    },
+    {
+      "id": "def_056",
+      "type": "definition",
+      "name_zh": "相空间轨道",
+      "name_en": "Liouville's theorem: Hamiltonian flow preserves phase volume, so orbits can neither converge nor diverge — this is the dynamical version of incompressibility and the foundation of statistical mechanics.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "相空间轨道"
+    },
+    {
+      "id": "def_057",
+      "type": "definition",
+      "name_zh": "李代数与指数映射",
+      "name_en": "Baker–Campbell–Hausdorff formula: exp X · exp Y = exp(X + Y + ½[X,Y] + ⋯). The non-commutativity of the group is encoded entirely by the bracket (that is, by the correction of first order).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "李代数与指数映射"
+    },
+    {
+      "id": "def_058",
+      "type": "definition",
+      "name_zh": "纤维丛与扭转",
+      "name_en": "The Möbius band is a nontrivial bundle with base S¹, fibre an interval and structure group Z₂; its nontriviality is exactly w₁ ≠ 0, and it is the topological reason why one full twist returns to the starting point only after two turns.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "纤维丛与扭转"
+    },
+    {
+      "id": "def_059",
+      "type": "definition",
+      "name_zh": "分数与小数",
+      "name_en": "Rational ⇔ finite decimal or infinite repeating decimal. This criterion exposes the necessity of extending the number system: the gap occupied by the infinite non-repeating decimals is exactly where the irrational numbers sit.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "分数与小数"
+    },
+    {
+      "id": "def_060",
+      "type": "definition",
+      "name_zh": "周长与面积",
+      "name_en": "Isoperimetric inequality: for fixed perimeter the circle has the largest area, L² ≥ 4πS, with equality only for the circle. This shows that the only universal constraint between perimeter and area is an inequality, not an equation.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "周长与面积"
+    },
+    {
+      "id": "def_061",
+      "type": "definition",
+      "name_zh": "用字母表示数",
+      "name_en": "Once letters stand for numbers, algorithm and result separate: ax + b is a program, and only substituting a, b, x gives a number. This is the dividing line between algebra and arithmetic.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "用字母表示数"
+    },
+    {
+      "id": "def_062",
+      "type": "definition",
+      "name_zh": "找规律与正比例",
+      "name_en": "Direct proportion is the special case of a linear function with zero intercept; once an intercept is allowed, y = kx + b no longer preserves ratios and preserves only difference quotients — this is the difference between linear and proportional.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "找规律与正比例"
+    },
+    {
+      "id": "def_063",
+      "type": "definition",
+      "name_zh": "数对与坐标系",
+      "name_en": "Coordinates translate geometry into equations; this is the entire premise of analytic geometry. Descartes' core contribution is not drawing figures but this translation rule.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "数对与坐标系"
+    },
+    {
+      "id": "def_064",
+      "type": "definition",
+      "name_zh": "统计三中心",
+      "name_en": "Σ(xᵢ − x̄) = 0: the deviations sum to zero, a property unique to the mean, satisfied by neither the median nor the mode. The mean is sensitive to outliers (it is not a robust statistic), while the median is robust.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "统计三中心"
+    },
+    {
+      "id": "def_065",
+      "type": "definition",
+      "name_zh": "无理数与实数",
+      "name_en": "The reals = rationals + irrationals, and the irrationals are uncountable (Cantor's diagonal argument) while the rationals are countable. In terms of quantity, almost all real numbers are irrational.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "无理数与实数"
+    },
+    {
+      "id": "def_066",
+      "type": "definition",
+      "name_zh": "一元二次方程",
+      "name_en": "The discriminant Δ = b² − 4ac decides the number of real roots; Vieta's formulas x₁ + x₂ = −b/a, x₁x₂ = c/a connect the solutions directly with the coefficients and are the tool for all later symmetric polynomial problems.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一元二次方程"
+    },
+    {
+      "id": "def_067",
+      "type": "definition",
+      "name_zh": "勾股定理",
+      "name_en": "The converse holds: a² + b² = c² ⇒ right angle. It sits at the core of Euclidean geometry because the coordinate distance formula comes from it — on a sphere or in hyperbolic space the same relation involves cosh or cos. Requiring integer sides opens a different problem: Pythagorean triples (also the starting point of Fermat’s Last Theorem).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "勾股定理"
+    },
+    {
+      "id": "def_068",
+      "type": "definition",
+      "name_zh": "一次与二次函数",
+      "name_en": "The three forms of a quadratic function (general, vertex, intercept) each expose different information: the general form shows the coefficients, the vertex form the extremum, the intercept form the zeros. One object, three coordinate systems.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一次与二次函数"
+    },
+    {
+      "id": "def_069",
+      "type": "definition",
+      "name_zh": "二元一次方程组",
+      "name_en": "The number of solutions is decided by the rank of the coefficient matrix and the rank of the augmented matrix: equal ranks equal to the number of unknowns gives a unique solution, equal but smaller gives infinitely many, unequal gives none. This criterion is exactly the same for n unknowns.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二元一次方程组"
+    },
+    {
+      "id": "def_070",
+      "type": "definition",
+      "name_zh": "频率与概率",
+      "name_en": "Law of large numbers (Bernoulli): as n → ∞ the frequency converges in probability to p. This theorem is the only basis for saying that probability can be measured.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "频率与概率"
+    },
+    {
+      "id": "def_071",
+      "type": "definition",
+      "name_zh": "数列",
+      "name_en": "Sₙ is a quadratic function of n with zero constant term ⇔ {aₙ} is arithmetic; aₙ = Sₙ − Sₙ₋₁ is the basic bridge between a sequence and its sum. The general solution of the first-order linear recurrence aₙ₊₁ = paₙ + q is determined by the fixed point q/(1−p).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "数列"
+    },
+    {
+      "id": "def_072",
+      "type": "definition",
+      "name_zh": "三角函数",
+      "name_en": "The addition formula sin(α ± β) = sin α cos β ± cos α sin β is the source of all trigonometric identities: setting β = α gives the double-angle formula, dividing gives the tan form, adding and subtracting gives sum-to-product.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三角函数"
+    },
+    {
+      "id": "def_073",
+      "type": "definition",
+      "name_zh": "圆锥曲线",
+      "name_en": "In the projective plane all non-degenerate conics are equivalent to one another — they are the same object seen in different affine slices. This is the exact meaning of the statement that circles, ellipses, parabolas and hyperbolas belong to one family.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "圆锥曲线"
+    },
+    {
+      "id": "def_074",
+      "type": "definition",
+      "name_zh": "复数与复平面",
+      "name_en": "Fundamental theorem of algebra: every polynomial of degree n over C has exactly n roots (counted with multiplicity), so C is algebraically closed while R is not. The price is that no total order compatible with the field structure can be defined on C.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "复数与复平面"
+    },
+    {
+      "id": "def_075",
+      "type": "definition",
+      "name_zh": "矩阵与行列式初步",
+      "name_en": "det(AB) = det A · det B shows that the determinant is a homomorphism from multiplication to multiplication; invertible ⇔ det ≠ 0. The 2×2 determinant ad − bc is exactly the area of a parallelogram.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "矩阵与行列式初步"
+    },
+    {
+      "id": "def_076",
+      "type": "definition",
+      "name_zh": "分布列与期望",
+      "name_en": "Linearity of expectation E[X + Y] = EX + EY holds unconditionally (independence is not needed), whereas Var(X + Y) = Var X + Var Y requires uncorrelatedness. This distinction is the most frequently misused point in probability theory.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "分布列与期望"
+    },
+    {
+      "id": "def_077",
+      "type": "definition",
+      "name_zh": "实数完备与数系结构",
+      "name_en": "Equivalent characterizations of completeness: the least upper bound principle, the monotone bounded theorem, nested closed intervals, Bolzano–Weierstrass, convergence of Cauchy sequences — all are equivalent. R is the unique complete ordered field (up to isomorphism).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "实数完备与数系结构"
+    },
+    {
+      "id": "def_078",
+      "type": "definition",
+      "name_zh": "线性方程组解的结构",
+      "name_en": "Rank–Nullity: dim ker A + rank A = n. Consistency criterion: rank A = rank [A|b]. Together these two statements describe the structure of the solution set completely, with no further case distinction.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "线性方程组解的结构"
+    },
+    {
+      "id": "def_079",
+      "type": "definition",
+      "name_zh": "空间解析几何",
+      "name_en": "Normal vectors and direction vectors are the entry point of every computation: point-plane distance, line-plane angle, plane-plane angle all reduce to vector projection and angle. Quadric surfaces are then classified by quadratic forms.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "空间解析几何"
+    },
+    {
+      "id": "def_080",
+      "type": "definition",
+      "name_zh": "极限 · 导数 · 积分 · 级数",
+      "name_en": "Fundamental theorem of calculus: if f is continuous, then F(x) = ∫ₐˣ f is differentiable and F′ = f — differentiation and integration are inverse operations. This single statement merges the tangent problem and the area problem into one theorem.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "极限 · 导数 · 积分 · 级数"
+    },
+    {
+      "id": "def_081",
+      "type": "definition",
+      "name_zh": "线性代数",
+      "name_en": "Spectral theorem: a real symmetric matrix can be orthogonally diagonalized, A = QΛQᵀ, and all its eigenvalues are real. The Jordan normal form gives the complete classification in the non-diagonalizable case. SVD factors an arbitrary matrix as rotation–scaling–rotation.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "线性代数"
+    },
+    {
+      "id": "def_082",
+      "type": "definition",
+      "name_zh": "概率论与数理统计",
+      "name_en": "Central limit theorem: for independent identically distributed variables with finite variance, (S̄ₙ − μ)/(σ/√n) converges in distribution to N(0,1). This theorem is the answer to why the normal distribution is everywhere, and the basis of all interval estimation and hypothesis testing.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "概率论与数理统计"
+    },
+    {
+      "id": "def_083",
+      "type": "definition",
+      "name_zh": "一次",
+      "name_en": "Degree one is the starting point of solvability: every linear equation has a unique solution, and the solution can be written with the four operations.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一次"
+    },
+    {
+      "id": "def_084",
+      "type": "definition",
+      "name_zh": "二次",
+      "name_en": "Degree two is where the notion of discriminant is born: the number of solutions is decided by the sign of Δ, and this pattern continues in higher degree as the discriminant being a polynomial in the coefficients.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二次"
+    },
+    {
+      "id": "def_085",
+      "type": "definition",
+      "name_zh": "三次",
+      "name_en": "The cubic is the boundary at which complex numbers become unavoidable: casus irreducibilis shows that in the case of three real roots the solution by radicals must still contain imaginary numbers.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三次"
+    },
+    {
+      "id": "def_086",
+      "type": "definition",
+      "name_zh": "五次",
+      "name_en": "Abel–Ruffini: the general equation of degree n ≥ 5 has no solution by radicals. Individual quintics may still be solvable, and the criterion is the solvability of their Galois group.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "五次"
+    },
+    {
+      "id": "def_087",
+      "type": "definition",
+      "name_zh": "1 元 1 次",
+      "name_en": "These three cases correspond exactly to the comparison of the rank of the coefficient matrix with the rank of the augmented matrix; this is the smallest model for the classification of linear systems.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "1 元 1 次"
+    },
+    {
+      "id": "def_088",
+      "type": "definition",
+      "name_zh": "2 元 1 次",
+      "name_en": "The dimension of the solution set = the number of unknowns − the number of independent equations. This rule holds for every n and every degree (the dimension of an algebraic variety).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "2 元 1 次"
+    },
+    {
+      "id": "def_089",
+      "type": "definition",
+      "name_zh": "3 元 1 次",
+      "name_en": "From 1 unknown to n unknowns, the solution set of a first-degree equation rises from a point to an (n−1)-dimensional hyperplane — adding one unknown raises the dimension of the solution set by exactly one.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "3 元 1 次"
+    },
+    {
+      "id": "def_090",
+      "type": "definition",
+      "name_zh": "4 元 1 次",
+      "name_en": "Beyond dimension 3 the solution set no longer has an intuitive picture, yet it is still described completely by linear algebra — this is precisely the value of the coordinate method.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "4 元 1 次"
+    },
+    {
+      "id": "def_091",
+      "type": "definition",
+      "name_zh": "离心率",
+      "name_en": "e is the only shape parameter of the family of conic sections (the other parameter is merely scale). One number varying continuously strings four different curves into a single orbit.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "离心率"
+    },
+    {
+      "id": "def_092",
+      "type": "definition",
+      "name_zh": "对称互换",
+      "name_en": "A function is invertible ⇔ it is strictly monotone (on an interval). After the interchange the domain and the range are interchanged as well, and this is where mistakes with inverse functions most often occur.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "对称互换"
+    },
+    {
+      "id": "def_093",
+      "type": "definition",
+      "name_zh": "复数求逆",
+      "name_en": "z ↦ 1/z is a special case of a Möbius transformation; it maps generalized circles (circles and lines) again to generalized circles. It is the basic building block of conformal mappings in complex analysis.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "复数求逆"
+    },
+    {
+      "id": "def_094",
+      "type": "definition",
+      "name_zh": "ℚ → ℝ",
+      "name_en": "The price is uncountability: ℚ is countable, ℝ is not. At the same time something appears in ℝ that is absent from ℚ — the irrational numbers, and they are the overwhelming majority.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ℚ → ℝ"
+    },
+    {
+      "id": "def_095",
+      "type": "definition",
+      "name_zh": "ℝ → ℂ",
+      "name_en": "The price is the loss of order: no total order on ℂ is compatible with the field operations (otherwise −1 < 0 would contradict i² = −1). The gain is the fundamental theorem of algebra.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ℝ → ℂ"
+    },
+    {
+      "id": "def_096",
+      "type": "definition",
+      "name_zh": "五层数系",
+      "name_en": "ℕ has no additive inverse → ℤ; ℤ has no division → ℚ; ℚ is not complete → ℝ; ℝ is not algebraically closed → ℂ. To extend beyond ℂ (to the quaternions) the price is the loss of commutativity of multiplication.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "五层数系"
+    },
+    {
+      "id": "def_097",
+      "type": "definition",
+      "name_zh": "x²−1 → x²+1",
+      "name_en": "The disappearance of the real roots does not mean there is no solution — the solutions have moved to the complex plane and become ±i. This step is where complex numbers are forced onto the scene.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "x²−1 → x²+1"
+    },
+    {
+      "id": "def_098",
+      "type": "definition",
+      "name_zh": "b 变号",
+      "name_en": "b → −b corresponds to reflecting the graph in the y-axis. One sign change in a coefficient appears in the solutions as a single overall symmetry — this is the direct reading of Vieta's formulas.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "b 变号"
+    },
+    {
+      "id": "def_099",
+      "type": "definition",
+      "name_zh": "sin 与 cos",
+      "name_en": "Every sinusoidal function can be written uniformly as A sin(ωx + φ); the statement that sin and cos are two curves is therefore an illusion produced by the choice of coordinates.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "sin 与 cos"
+    },
+    {
+      "id": "def_100",
+      "type": "definition",
+      "name_zh": "交叉项变号",
+      "name_en": "Whether a cross term is present is a question of how well the coordinates are chosen, not a property of the curve itself: every quadratic form can be freed of its cross term by a rotation (principal axis theorem).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "交叉项变号"
+    },
+    {
+      "id": "def_101",
+      "type": "definition",
+      "name_zh": "ODE 解曲线",
+      "name_en": "Uniqueness is only local: y′ = y² starting from y(0)=1 blows up at x=1 — the solution reaches infinity in finite time.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ODE 解曲线"
+    },
+    {
+      "id": "def_102",
+      "type": "definition",
+      "name_zh": "PDE 热 · 波 · 拉普拉斯",
+      "name_en": "The three classes have entirely different properties: the heat equation smooths instantly (irreversible), the wave equation propagates along characteristics (reversible), and the Laplace equation has no time, its solution being determined uniquely by the boundary.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "PDE 热 · 波 · 拉普拉斯"
+    },
+    {
+      "id": "def_103",
+      "type": "definition",
+      "name_zh": "Maxwell · Navier–Stokes",
+      "name_en": "Maxwell is linear and solvable; Navier–Stokes is nonlinear, and the existence and smoothness of solutions in three dimensions remain a Millennium Problem.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Maxwell · Navier–Stokes"
+    },
+    {
+      "id": "def_104",
+      "type": "definition",
+      "name_zh": "变分 · 路径积分",
+      "name_en": "The Euler–Lagrange equation is the chain rule in its variational form; as ħ → 0 the phase oscillates violently, the contributions cancel one another, and only the classical path survives — this is the correspondence principle.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "变分 · 路径积分"
+    },
+    {
+      "id": "def_105",
+      "type": "definition",
+      "name_zh": "ax + b",
+      "name_en": null,
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ax + b"
+    },
+    {
+      "id": "def_106",
+      "type": "definition",
+      "name_zh": "有理函数 P/Q",
+      "name_en": "The integral of a rational function can always be expressed in elementary functions (partial fraction decomposition); this is the fundamental difference between it and irrational functions.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "有理函数 P/Q"
+    },
+    {
+      "id": "def_107",
+      "type": "definition",
+      "name_zh": "连分式嵌套",
+      "name_en": null,
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "连分式嵌套"
+    },
+    {
+      "id": "def_108",
+      "type": "definition",
+      "name_zh": "无理数的连分式",
+      "name_en": "The continued fraction of a quadratic irrational is necessarily periodic, and conversely (Lagrange) — this is the first example of periodicity in number theory.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "无理数的连分式"
+    },
+    {
+      "id": "def_109",
+      "type": "definition",
+      "name_zh": "√x",
+      "name_en": null,
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "√x"
+    },
+    {
+      "id": "def_110",
+      "type": "definition",
+      "name_zh": "√(x²+1)",
+      "name_en": "This function is the integrand in ∫dx/√(x²+1) = arsinh x — algebraic functions and elementary transcendental functions join up here.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "√(x²+1)"
+    },
+    {
+      "id": "def_111",
+      "type": "definition",
+      "name_zh": "迭代根式 √(1+√x)",
+      "name_en": "The infinite iterated radical is the fixed point of the equation x = √(1+x), and that equation is precisely x² − x − 1 = 0.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "迭代根式 √(1+√x)"
+    },
+    {
+      "id": "def_112",
+      "type": "definition",
+      "name_zh": "代数数的收敛",
+      "name_en": "Algebraic numbers are countable, transcendental numbers are not — so almost all numbers are roots of no equation.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数数的收敛"
+    },
+    {
+      "id": "def_113",
+      "type": "definition",
+      "name_zh": "eˣ · sin x · ln x",
+      "name_en": "The three are linked by Euler's formula e^{ix} = cos x + i sin x — the exponential and the trigonometric functions are originally two projections of one and the same function on the complex plane.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "eˣ · sin x · ln x"
+    },
+    {
+      "id": "def_114",
+      "type": "definition",
+      "name_zh": "e^{sin x}",
+      "name_en": null,
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "e^{sin x}"
+    },
+    {
+      "id": "def_115",
+      "type": "definition",
+      "name_zh": "ln(cos(eˣ))",
+      "name_en": "This is the smallest example of a composite in which the frequency changes itself — and also the form most prone to error in numerical integration.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ln(cos(eˣ))"
+    },
+    {
+      "id": "def_116",
+      "type": "definition",
+      "name_zh": "泰勒 · 傅里叶级数",
+      "name_en": "Taylor demands analyticity, Fourier only integrability — so Fourier series apply to far more functions, but their convergence is more delicate (Gibbs phenomenon).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "泰勒 · 傅里叶级数"
+    },
+    {
+      "id": "def_117",
+      "type": "definition",
+      "name_zh": "Ai(x)　Airy",
+      "name_en": "It is the standard model of the turning point problem: on one and the same curve, oscillation on one side and decay on the other, with a smooth transition in between. The WKB approximation of quantum mechanics fails here.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Ai(x)　Airy"
+    },
+    {
+      "id": "def_118",
+      "type": "definition",
+      "name_zh": "ζ(s)　Riemann",
+      "name_en": "The Euler product ζ(s) = ∏(1−p^{−s})^{−1} encodes the primes in a single complex function — this is the starting point of analytic number theory. The Riemann hypothesis states that all nontrivial zeros lie on Re s = 1/2.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "ζ(s)　Riemann"
+    },
+    {
+      "id": "def_119",
+      "type": "definition",
+      "name_zh": "模形式的基本域",
+      "name_en": "The fundamental domain is a single brick: the whole upper half-plane is tiled by it under modular transformations. Studying modular forms therefore requires studying only this small piece — an extreme case of the local determining the global.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "模形式的基本域"
+    },
+    {
+      "id": "def_120",
+      "type": "definition",
+      "name_zh": "₂F₁ 超几何",
+      "name_en": "Almost all elementary and special functions are special cases of the hypergeometric function — it is the unifying framework of the special function layer.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "₂F₁ 超几何"
+    },
+    {
+      "id": "def_121",
+      "type": "definition",
+      "name_zh": "Dirac δ",
+      "name_en": "The derivative of δ is a dipole and the integral of δ is a step — the calculus of distributions gives a rigorous definition to such physical objects as point charges and instantaneous impulses.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Dirac δ"
+    },
+    {
+      "id": "def_122",
+      "type": "definition",
+      "name_zh": "变分导数 δF/δy",
+      "name_en": "δF/δy = 0 is the Euler–Lagrange equation — everything in the calculus of variations comes from this one equation.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "变分导数 δF/δy"
+    },
+    {
+      "id": "def_123",
+      "type": "definition",
+      "name_zh": "Navier–Stokes 弱解",
+      "name_en": "Existence of weak solutions (Leray 1934) is settled, but whether solutions in three dimensions are smooth and unique is still open — one of the Millennium Problems.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Navier–Stokes 弱解"
+    },
+    {
+      "id": "def_124",
+      "type": "definition",
+      "name_zh": "路径积分",
+      "name_en": "As ħ → 0 the phase oscillates violently and the non-extremal paths cancel one another, leaving only the classical path — this is the origin of the principle of least action.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "路径积分"
+    },
+    {
+      "id": "def_125",
+      "type": "definition",
+      "name_zh": "Hilbert 空间",
+      "name_en": "All infinite-dimensional separable Hilbert spaces are isometrically isomorphic to one another; the closed unit ball is compact if and only if the space is finite-dimensional (Riesz's theorem), so in the infinite-dimensional case compactness must be replaced by weak compactness.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Hilbert 空间"
+    },
+    {
+      "id": "def_126",
+      "type": "definition",
+      "name_zh": "Sobolev 流形",
+      "name_en": "Sobolev embedding theorem: if k > n/p, then W^{k,p}(Ω) embeds continuously in C⁰(Ω); the larger k − n/p, the smoother the target space, and this is the basis for the regularization of weak solutions.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Sobolev 流形"
+    },
+    {
+      "id": "def_127",
+      "type": "definition",
+      "name_zh": "算术曲面",
+      "name_en": "If X → Spec ℤ has a section, its image gives infinitely many integral points; conversely, the existence of integral points can be read as the existence of a section over some open set — this is the basic translation that geometrizes Diophantine problems.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "算术曲面"
+    },
+    {
+      "id": "def_128",
+      "type": "definition",
+      "name_zh": "双曲紧流形",
+      "name_en": "Mostow rigidity: a complete finite-volume hyperbolic manifold of dimension n ≥ 3 is determined uniquely by its fundamental group — homotopy equivalence implies isometry — so its moduli space is discrete.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "双曲紧流形"
+    },
+    {
+      "id": "def_129",
+      "type": "definition",
+      "name_zh": "PDE 的整体吸引子",
+      "name_en": "If the semigroup has a bounded absorbing set and is asymptotically compact, then the global attractor exists and is invariant; for equations such as the two-dimensional Navier–Stokes both the Hausdorff and the fractal dimension of 𝒜 are finite.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "PDE 的整体吸引子"
+    },
+    {
+      "id": "def_130",
+      "type": "definition",
+      "name_zh": "椭圆纤维化曲面",
+      "name_en": "The Kodaira formula K_X = π*(K_B + Δ) writes the canonical class of the surface as the sum of the contribution of the base curve and that of the degenerate fibres; this is the entry point to the Enriques–Kodaira classification.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "椭圆纤维化曲面"
+    },
+    {
+      "id": "def_131",
+      "type": "definition",
+      "name_zh": "路径纤维化 ΩM",
+      "name_en": "The long exact homotopy sequence of the fibration gives π_n(ΩM) ≅ π_{n+1}(M); for n = 0 this gives π₀(ΩM) ≅ π₁(M), that is, the fundamental group is the set of connected components of the loop space.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "路径纤维化 ΩM"
+    },
+    {
+      "id": "def_132",
+      "type": "definition",
+      "name_zh": "代数叠（Artin stack）",
+      "name_en": "Artin's theorem: a moduli functor satisfying Schlessinger's deformation conditions is represented by an Artin stack; when the cover is taken étale the stack is called a Deligne–Mumford stack.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数叠（Artin stack）"
+    },
+    {
+      "id": "def_133",
+      "type": "definition",
+      "name_zh": "黎曼面模空间 M_g",
+      "name_en": "Teichmüller space T_g is contractible and the modular subgroup Γ_g acts on it, with M_g = T_g/Γ_g; hence M_g is an orbifold and not a manifold.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "黎曼面模空间 M_g"
+    },
+    {
+      "id": "def_134",
+      "type": "definition",
+      "name_zh": "椭圆曲线的 j-线",
+      "name_en": "j induces a biholomorphism ℍ/SL(2,ℤ) ≅ ℂ, with j(i) = 1728 and j(ρ) = 0, corresponding respectively to the two curves whose automorphism groups are ℤ/4 and ℤ/6.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "椭圆曲线的 j-线"
+    },
+    {
+      "id": "def_135",
+      "type": "definition",
+      "name_zh": "Yang–Mills 瞬子",
+      "name_en": "The ADHM construction identifies the moduli space of SU(2) k-instantons with the solutions of a system of matrix equations modulo the action of U(k); this moduli space is smooth of dimension 8k − 3.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Yang–Mills 瞬子"
+    },
+    {
+      "id": "def_136",
+      "type": "definition",
+      "name_zh": "代数叠的模空间",
+      "name_en": "Coarsening is not an isomorphism invariant of stacks: a nontrivial μ_n-gerbe has the same coarse moduli space as its base scheme, so the coarse space cannot recover the stack, and two different stacks may share one coarse space.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "代数叠的模空间"
+    },
+    {
+      "id": "def_137",
+      "type": "definition",
+      "name_zh": "二项式定理",
+      "name_en": "Pascal's identity C(n,k) = C(n−1,k) + C(n−1,k−1) follows by comparing coefficients in (1+x)ⁿ = (1+x)(1+x)^{n−1}.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二项式定理"
+    },
+    {
+      "id": "def_138",
+      "type": "definition",
+      "name_zh": "三项式定理",
+      "name_en": "The coefficient n!/(i!j!k!) equals the number of ways of splitting n distinct elements into three groups of sizes i, j, k; setting x = y = z = 1 gives 3ⁿ as the sum of all coefficients.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "三项式定理"
+    },
+    {
+      "id": "def_139",
+      "type": "definition",
+      "name_zh": "多项式定理",
+      "name_en": "Setting all x_j = 1 gives Σ n!/(i₁!⋯i_m!) = mⁿ; m = 2 and m = 3 give back the binomial and trinomial theorems, which are therefore special cases.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "多项式定理"
+    },
+    {
+      "id": "def_140",
+      "type": "definition",
+      "name_zh": "一次型",
+      "name_en": "The level sets f = c of a linear form are a family of mutually parallel hyperplanes; on an affine space the graph of a linear function is a hyperplane whose gradient equals the constant vector a everywhere.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一次型"
+    },
+    {
+      "id": "def_141",
+      "type": "definition",
+      "name_zh": "d 次型",
+      "name_en": "When 0 < d < char k, the space of forms of degree d and the space of symmetric tensors of order d are isomorphic by polarization, both of dimension C(n+d−1, d); for d = 2 this is the correspondence between quadratic forms and symmetric matrices.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "d 次型"
+    },
+    {
+      "id": "def_142",
+      "type": "definition",
+      "name_zh": "Rⁿ · 开球",
+      "name_en": "All open balls are diffeomorphic to one another, yet they differ from the sphere Sⁿ: Sⁿ is not contractible, and the difference lies in the boundary.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Rⁿ · 开球"
+    },
+    {
+      "id": "def_143",
+      "type": "definition",
+      "name_zh": "球面 S² / 环面 T²",
+      "name_en": "Classification of closed surfaces: every such surface is homeomorphic to the sphere of some genus g (orientable) or to the connected sum of k projective planes (non-orientable). The sphere is g=0 and the torus is g=1.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "球面 S² / 环面 T²"
+    },
+    {
+      "id": "def_144",
+      "type": "definition",
+      "name_zh": "光滑椭圆曲线",
+      "name_en": "As a real manifold it is always a torus, but as a complex manifold there are infinitely many of them — the modulus τ distinguishes them. This is one topology with different complex structures.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "光滑椭圆曲线"
+    },
+    {
+      "id": "def_145",
+      "type": "definition",
+      "name_zh": "曼德勃罗集边界",
+      "name_en": "The dimension of ∂M equals 2, and M itself is also 2-dimensional — the boundary is as large as the interior. This is the most extreme example of a fractal boundary.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "曼德勃罗集边界"
+    },
+    {
+      "id": "def_146",
+      "type": "definition",
+      "name_zh": "莫比乌斯带 / Hopf 纤维化",
+      "name_en": "Both are locally trivial but globally nontrivial: the twist of the Möbius band is w₁ ≠ 0, and the nontriviality of the Hopf fibration is measured by π₃(S²) = Z.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "莫比乌斯带 / Hopf 纤维化"
+    },
+    {
+      "id": "def_147",
+      "type": "definition",
+      "name_zh": "循环群 C₃",
+      "name_en": "Lagrange's theorem: the order of a subgroup divides the order of the group. Since 3 is prime, C₃ has no proper subgroup.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "循环群 C₃"
+    },
+    {
+      "id": "def_148",
+      "type": "definition",
+      "name_zh": "循环群 C₄",
+      "name_en": "C₄ and V₄ both have order 4 but are not isomorphic: C₄ has an element of order 4, whereas every non-identity element of V₄ has order 2. Same order, different isomorphism type — this is the first counterexample.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "循环群 C₄"
+    },
+    {
+      "id": "def_149",
+      "type": "definition",
+      "name_zh": "循环群 C₆",
+      "name_en": "The group-theoretic form of the Chinese remainder theorem: C_m × C_n ≅ C_{mn} if and only if gcd(m,n)=1.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "循环群 C₆"
+    },
+    {
+      "id": "def_150",
+      "type": "definition",
+      "name_zh": "二面体群 D₃",
+      "name_en": "D₃ ≅ S₃ is the smallest non-abelian group. Its 3 reflections all have order 2, and the product of two reflections is a rotation — flipping twice equals rotating once.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二面体群 D₃"
+    },
+    {
+      "id": "def_151",
+      "type": "definition",
+      "name_zh": "二面体群 D₄",
+      "name_en": "D₄ and the quaternion group Q₈ are both non-abelian of order 8 but are not isomorphic: D₄ has 5 elements of order 2, Q₈ only 1.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二面体群 D₄"
+    },
+    {
+      "id": "def_152",
+      "type": "definition",
+      "name_zh": "二面体群 D₆",
+      "name_en": "D₆ and A₄ both have order 12 but are not isomorphic: D₆ has a normal subgroup C₆ of order 2, A₄ has none.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "二面体群 D₆"
+    },
+    {
+      "id": "def_153",
+      "type": "definition",
+      "name_zh": "Klein 四元群 V₄",
+      "name_en": "V₄ is the smallest non-cyclic group. It is a normal subgroup of A₄ and is also part of a Sylow 2-subgroup of S₄.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Klein 四元群 V₄"
+    },
+    {
+      "id": "def_154",
+      "type": "definition",
+      "name_zh": "正四面体群 A₄",
+      "name_en": "A₄ is the key to the smallest counterexample among non-abelian simple groups: it has the normal subgroup V₄ and so is not simple. The smallest non-abelian simple group is A₅ (of order 60).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "正四面体群 A₄"
+    },
+    {
+      "id": "def_155",
+      "type": "definition",
+      "name_zh": "立方体旋转群 S₄",
+      "name_en": "Why 24: the cube has 6 faces; choose one to face up (6 ways), then rotate about the vertical axis (4 ways), 6×4 = 24.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "立方体旋转群 S₄"
+    },
+    {
+      "id": "def_156",
+      "type": "definition",
+      "name_zh": "D₃ 的 Cayley 表",
+      "name_en": "The group table is symmetric ⇔ the group is abelian. The table of D₃ is not symmetric, and this is the direct evidence that it is non-abelian.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "D₃ 的 Cayley 表"
+    },
+    {
+      "id": "def_157",
+      "type": "definition",
+      "name_zh": "单位根乘群 μ₆",
+      "name_en": "The same C₆ has two descriptions: written multiplicatively it is the group of roots of unity, written geometrically it is rotations. The core of abstract group theory is exactly this — regardless of what the elements are, look only at the structure of the operation.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "单位根乘群 μ₆"
+    },
+    {
+      "id": "def_158",
+      "type": "definition",
+      "name_zh": "计数与测量",
+      "name_en": "Book V of Euclid's Elements treats measurement through commensurable and incommensurable magnitudes; only with the Dedekind cut in the 19th century was measurement made rigorous as the completeness of the real number system.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "计数与测量"
+    },
+    {
+      "id": "def_159",
+      "type": "definition",
+      "name_zh": "欧几里得几何",
+      "name_en": "Proposition 47 of Book I of the Elements gives the Pythagorean theorem, and its proof uses only the first four postulates; the independence of the fifth postulate was established only in the 19th century, through the models of Lobachevsky and Bolyai.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "欧几里得几何"
+    },
+    {
+      "id": "def_160",
+      "type": "definition",
+      "name_zh": "笛卡尔坐标系",
+      "name_en": "Under this correspondence a line corresponds to a first-degree equation and a conic section to a second-degree equation; algebraic operations and geometric constructions are dual to each other, and the whole method of analytic geometry rests on this one isomorphism.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "笛卡尔坐标系"
+    },
+    {
+      "id": "def_161",
+      "type": "definition",
+      "name_zh": "牛顿–莱布尼茨微积分",
+      "name_en": "Fundamental theorem of calculus: if f is continuous on [a,b], then F(x) = ∫_a^x f is differentiable with F′ = f, hence ∫_a^b f = F(b) − F(a).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "牛顿–莱布尼茨微积分"
+    },
+    {
+      "id": "def_162",
+      "type": "definition",
+      "name_zh": "伽罗瓦理论",
+      "name_en": "Galois correspondence: intermediate fields E and subgroups H of Gal(L/K) correspond one-to-one in reverse order, and E/K is normal if and only if H is normal; f is solvable by radicals if and only if Gal(f) is solvable.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "伽罗瓦理论"
+    },
+    {
+      "id": "def_163",
+      "type": "definition",
+      "name_zh": "黎曼几何",
+      "name_en": "The Riemann curvature tensor vanishes identically at a point if and only if the metric is isometric to the Euclidean metric on a neighbourhood of that point; a complete space of constant sectional curvature K is of one of only three kinds — Euclidean, spherical, hyperbolic.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "黎曼几何"
+    },
+    {
+      "id": "def_164",
+      "type": "definition",
+      "name_zh": "广义相对论",
+      "name_en": "The spherically symmetric solution of the vacuum field equation R_{μν} = 0 is unique, namely the Schwarzschild solution (Birkhoff's theorem); r = 2M is a coordinate singularity, and the curvature invariants are finite there.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "广义相对论"
+    },
+    {
+      "id": "def_165",
+      "type": "definition",
+      "name_zh": "格罗滕迪克概型",
+      "name_en": "In the category of schemes fibre products and base change always exist, and the geometric properties of morphisms (flat, smooth, proper) are preserved under base change, which makes it possible to treat a family of parameters uniformly.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "格罗滕迪克概型"
+    },
+    {
+      "id": "def_166",
+      "type": "definition",
+      "name_zh": "芒德勃罗分形",
+      "name_en": "If a self-similar set satisfies the open set condition, its Hausdorff dimension equals the similarity dimension s, and 0 < H^s(K) < ∞; the boundary of the Mandelbrot set has dimension 2.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "芒德勃罗分形"
+    },
+    {
+      "id": "def_167",
+      "type": "definition",
+      "name_zh": "弦论与几何",
+      "name_en": "The Hodge numbers (h^{1,1}, h^{2,1}) of a Calabi–Yau threefold determine the low-energy particle spectrum; mirror symmetry asserts that two families with interchanged Hodge numbers give the same theory.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "弦论与几何"
+    },
+    {
+      "id": "def_168",
+      "type": "definition",
+      "name_zh": "命题逻辑",
+      "name_en": "Both the soundness theorem and the completeness theorem hold for propositional logic: Γ ⊢ φ if and only if Γ ⊨ φ, and the set of tautologies can be decided by truth tables in finitely many steps.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "命题逻辑"
+    },
+    {
+      "id": "def_169",
+      "type": "definition",
+      "name_zh": "一阶逻辑与量词",
+      "name_en": "Soundness theorem: if Γ ⊢ φ then Γ ⊨ φ — a formal proof never derives a false conclusion from true premises.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "一阶逻辑与量词"
+    },
+    {
+      "id": "def_170",
+      "type": "definition",
+      "name_zh": "完备性与紧致性",
+      "name_en": "Compactness theorem: a first-order theory has a model if and only if each of its finite subsets has a model, so 'finite domain' cannot be axiomatized by a set of first-order sentences.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "完备性与紧致性"
+    },
+    {
+      "id": "def_171",
+      "type": "definition",
+      "name_zh": "可判定性",
+      "name_en": "The halting problem is undecidable (Turing 1936); Church–Turing theorem: the set of valid formulas of first-order logic is recursively enumerable but undecidable, so Hilbert's Entscheidungsproblem has no solution.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "可判定性"
+    },
+    {
+      "id": "def_172",
+      "type": "definition",
+      "name_zh": "哥德尔不完备定理",
+      "name_en": "First incompleteness theorem: any recursively axiomatizable, consistent theory that interprets Q contains a sentence that is neither provable nor refutable; second: Con(T) is unprovable in T.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "哥德尔不完备定理"
+    },
+    {
+      "id": "def_173",
+      "type": "definition",
+      "name_zh": "Curry–Howard 对应",
+      "name_en": "Curry–Howard isomorphism: proofs of natural deduction correspond one-to-one with terms of the simply typed λ calculus, and β reduction corresponds to proof simplification, so type checking is proof checking.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Curry–Howard 对应"
+    },
+    {
+      "id": "def_174",
+      "type": "definition",
+      "name_zh": "图灵机",
+      "name_en": "Universal Turing machines exist: one machine can simulate any Turing machine — the theorem form of &#x27;programs are data&#x27;.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "图灵机"
+    },
+    {
+      "id": "def_175",
+      "type": "definition",
+      "name_zh": "停机问题",
+      "name_en": "The halting problem is undecidable: K is r.e. but not recursive (Turing 1936).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "停机问题"
+    },
+    {
+      "id": "def_176",
+      "type": "definition",
+      "name_zh": "多一归约",
+      "name_en": "If A ≤m B and B is decidable, then A is decidable; completeness compresses the difficulty of a whole class onto a single instance.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "多一归约"
+    },
+    {
+      "id": "def_177",
+      "type": "definition",
+      "name_zh": "P 与 NP",
+      "name_en": "Whether P equals NP remains open; any NP-complete problem falling into P implies P = NP.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "P 与 NP"
+    },
+    {
+      "id": "def_178",
+      "type": "definition",
+      "name_zh": "NP 完全性",
+      "name_en": "SAT is NP-complete: every NP problem reduces to SAT in polynomial time (Cook 1971, Levin 1973).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "NP 完全性"
+    },
+    {
+      "id": "def_179",
+      "type": "definition",
+      "name_zh": "复杂度层级与空间",
+      "name_en": "P ⊆ NP ⊆ PSPACE ⊆ EXP, and NPSPACE = PSPACE (Savitch&#x27;s theorem).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "复杂度层级与空间"
+    },
+    {
+      "id": "def_180",
+      "type": "definition",
+      "name_zh": "自相似与迭代函数系统（IFS）",
+      "name_en": "If the open set condition holds, the dimension s of the attractor is uniquely determined by Σc_i^s=1, and then dim_H K=dim_B K=s.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "自相似与迭代函数系统（IFS）"
+    },
+    {
+      "id": "def_181",
+      "type": "definition",
+      "name_zh": "Hausdorff 维数与盒计数维数",
+      "name_en": "Always dim_H E ≤ dim_B E, while the reverse generally fails; dim_H is countably stable, dim_H(⋃E_i)=sup dim_H E_i, whereas box dimension lacks this property.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Hausdorff 维数与盒计数维数"
+    },
+    {
+      "id": "def_182",
+      "type": "definition",
+      "name_zh": "Koch 曲线与 Cantor 集",
+      "name_en": "dim_H(Cantor set)=log2/log3≈0.6309 and dim_H(Koch curve)=log4/log3≈1.2619, both non-integer.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Koch 曲线与 Cantor 集"
+    },
+    {
+      "id": "def_183",
+      "type": "definition",
+      "name_zh": "Logistic 映射与倍周期分岔",
+      "name_en": "The ratio of successive bifurcation intervals (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609… (Feigenbaum constant), independent of the specific map.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Logistic 映射与倍周期分岔"
+    },
+    {
+      "id": "def_184",
+      "type": "definition",
+      "name_zh": "混沌的定义（对初值敏感依赖）",
+      "name_en": "Banks et al. (1992) proved that topological transitivity together with dense periodic points already implies sensitive dependence, so condition (1) is redundant in Devaney&#x27;s definition.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "混沌的定义（对初值敏感依赖）"
+    },
+    {
+      "id": "def_185",
+      "type": "definition",
+      "name_zh": "奇怪吸引子与 Lyapunov 指数",
+      "name_en": "The Lorenz system at σ=10, ρ=28, β=8/3 has λ₁≈0.906&gt;0 and Kaplan–Yorke dimension D_KY=2+λ₁/|λ₃|≈2.06.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "奇怪吸引子与 Lyapunov 指数"
+    },
+    {
+      "id": "def_186",
+      "type": "definition",
+      "name_zh": "复形与链群",
+      "name_en": "A short exact sequence 0 → A → B → C → 0 induces a long exact sequence … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → … (the zig-zag lemma).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "复形与链群"
+    },
+    {
+      "id": "def_187",
+      "type": "definition",
+      "name_zh": "单纯同调与奇异同调",
+      "name_en": "Homology is a homotopy invariant: if f ≃ g: X → Y then f∗ = g∗: Hₙ(X) → Hₙ(Y), so homotopy equivalent spaces have isomorphic homology.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "单纯同调与奇异同调"
+    },
+    {
+      "id": "def_188",
+      "type": "definition",
+      "name_zh": "上同调与 cup product",
+      "name_en": "The cup product is graded commutative: α ⌣ β = (−1)^{pq} β ⌣ α (coefficients in a commutative ring), so H*(X; R) is a graded commutative ring.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "上同调与 cup product"
+    },
+    {
+      "id": "def_189",
+      "type": "definition",
+      "name_zh": "层与茎",
+      "name_en": "A morphism of sheaves is an isomorphism if and only if it induces an isomorphism on every stalk — sheaf information can be checked point by point.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "层与茎"
+    },
+    {
+      "id": "def_190",
+      "type": "definition",
+      "name_zh": "Čech 上同调与层上同调",
+      "name_en": "Leray&#x27;s theorem: if every finite intersection of sets in the cover 𝒰 is F-acyclic, then Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Čech 上同调与层上同调"
+    },
+    {
+      "id": "def_191",
+      "type": "definition",
+      "name_zh": "同调与「局部—整体」原则",
+      "name_en": "de Rham theorem: H^p_dR(M) ≅ Hᵖ(M; ℝ) — the closed forms computed in local coordinates give exactly the global topology.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "同调与「局部—整体」原则"
+    },
+    {
+      "id": "def_192",
+      "type": "definition",
+      "name_zh": "矩阵代数",
+      "name_en": "m×n matrices correspond one-to-one with linear maps Kⁿ → Kᵐ; a square matrix is invertible iff det ≠ 0. For n ≥ 2 multiplication is not commutative (AB ≠ BA in general) but stays associative.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "矩阵代数"
+    },
+    {
+      "id": "def_193",
+      "type": "definition",
+      "name_zh": "群代数",
+      "name_en": "K-linear representations of G correspond to left K[G]-modules. Maschke: if ∣G∣ is invertible in K (e.g. char K = 0) then K[G] is semisimple and every finite-dimensional representation is completely reducible.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "群代数"
+    },
+    {
+      "id": "def_194",
+      "type": "definition",
+      "name_zh": "张量代数",
+      "name_en": "T(V) is the free associative algebra generated by V; a k-fold multilinear map V^k → W is the same thing as a linear map V^{⊗k} → W, so tensor powers are the universal language for multilinear maps.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "张量代数"
+    },
+    {
+      "id": "def_195",
+      "type": "definition",
+      "name_zh": "外代数",
+      "name_en": "Λ^n(V) ≅ K, and det is the top exterior power; dually Λ(T*M) is the algebra of differential forms on M, with d a derivation preserving Λ-degree.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "外代数"
+    },
+    {
+      "id": "def_196",
+      "type": "definition",
+      "name_zh": "对称代数",
+      "name_en": "S^k(V) is dual to homogeneous degree-k polynomials on V; polynomial rings, hence coordinate rings of algebraic geometry, are symmetric algebras.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "对称代数"
+    },
+    {
+      "id": "def_197",
+      "type": "definition",
+      "name_zh": "Clifford 代数",
+      "name_en": "For non-degenerate q, Cl(V, q) ≅ Λ(V) as vector spaces (Chevalley). The quaternions are ℍ = Cl(ℝ², −(x²+y²)); the complexification of Cl(ℝ³, x²+y²+z²) is M₂(ℂ), with the Pauli matrices as generators.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "Clifford 代数"
+    },
+    {
+      "id": "def_198",
+      "type": "definition",
+      "name_zh": "包络代数",
+      "name_en": "Poincaré–Birkhoff–Witt: for a basis x₁<…<x_n of g the monomials x₁^{i₁}…x_n^{i_n} form a basis of U(g), so g → U(g) is injective; U(g) moves the representation theory of Lie algebras into associative algebras.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "包络代数"
+    },
+    {
+      "id": "def_199",
+      "type": "definition",
+      "name_zh": "导出范畴",
+      "name_en": "D(A) is triangulated; Ext^n_A(M, N) ≅ Hom_{D(A)}(M, N[n]) and likewise for Tor, so derived functors become Hom in D(A) and homotopy equivalences become isomorphisms.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "导出范畴"
+    },
+    {
+      "id": "def_200",
+      "type": "definition",
+      "name_zh": "A∞-代数",
+      "name_en": "Kadeishvili: H*(A) inherits an A∞-structure; H*(m₂) is an associative algebra and the higher m_k refine it. dg algebras are the special case m_{k≥3} = 0.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "A∞-代数"
+    },
+    {
+      "id": "def_201",
+      "type": "definition",
+      "name_zh": "导出代数几何",
+      "name_en": "It rebuilds deformation theory and intersection theory over any base and in any characteristic (especially char p); classical algebraic geometry is the shadow obtained by taking π₀ (0-truncation).",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "导出代数几何"
+    },
+    {
+      "id": "def_202",
+      "type": "definition",
+      "name_zh": "凝聚代数",
+      "name_en": "The category of condensed abelian groups is abelian with a compact projective generator R[S], so derived functors make sense; solid modules are its completion, and the gap between discrete and usual topology on ℝ no longer collapses in the condensed world.",
+      "aliases": [],
+      "source": "data/defs.json",
+      "source_key": "凝聚代数"
+    },
+    {
+      "id": "res_001",
+      "type": "result",
+      "name_zh": "勾股定理",
+      "name_en": "Pythagorean theorem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "勾股定理"
+    },
+    {
+      "id": "res_002",
+      "type": "result",
+      "name_zh": "微积分基本定理",
+      "name_en": "Fundamental theorem of calculus",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "微积分基本定理"
+    },
+    {
+      "id": "res_003",
+      "type": "result",
+      "name_zh": "伽罗瓦理论",
+      "name_en": "Galois theory",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "伽罗瓦理论"
+    },
+    {
+      "id": "res_004",
+      "type": "result",
+      "name_zh": "哥德尔不完备定理",
+      "name_en": "Gödel’s incompleteness theorems",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "哥德尔不完备定理"
+    },
+    {
+      "id": "res_005",
+      "type": "result",
+      "name_zh": "图灵机与停机问题",
+      "name_en": "Turing machines and the halting problem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "图灵机与停机问题"
+    },
+    {
+      "id": "res_006",
+      "type": "result",
+      "name_zh": "格罗滕迪克概型",
+      "name_en": "Grothendieck schemes",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "格罗滕迪克概型"
+    },
+    {
+      "id": "res_007",
+      "type": "result",
+      "name_zh": "阿蒂亚–辛格指标定理",
+      "name_en": "Atiyah–Singer index theorem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "阿蒂亚–辛格指标定理"
+    },
+    {
+      "id": "res_008",
+      "type": "result",
+      "name_zh": "费马大定理",
+      "name_en": "Fermat’s Last Theorem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "费马大定理"
+    },
+    {
+      "id": "res_009",
+      "type": "result",
+      "name_zh": "四色定理",
+      "name_en": "Four colour theorem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "四色定理"
+    },
+    {
+      "id": "res_010",
+      "type": "result",
+      "name_zh": "开普勒球堆积猜想与 Flyspeck",
+      "name_en": "Kepler conjecture and Flyspeck",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "开普勒球堆积猜想与 Flyspeck"
+    },
+    {
+      "id": "res_011",
+      "type": "result",
+      "name_zh": "庞加莱猜想",
+      "name_en": "Poincaré conjecture",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "庞加莱猜想"
+    },
+    {
+      "id": "res_012",
+      "type": "result",
+      "name_zh": "有限单群分类",
+      "name_en": "Classification of finite simple groups",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "有限单群分类"
+    },
+    {
+      "id": "res_013",
+      "type": "result",
+      "name_zh": "孪生素数有界间隔",
+      "name_en": "Bounded gaps between primes",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "孪生素数有界间隔"
+    },
+    {
+      "id": "res_014",
+      "type": "result",
+      "name_zh": "8 维与 24 维球堆积",
+      "name_en": "Sphere packing in dimensions 8 and 24",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "8 维与 24 维球堆积"
+    },
+    {
+      "id": "res_015",
+      "type": "result",
+      "name_zh": "黎曼猜想",
+      "name_en": "Riemann hypothesis",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "黎曼猜想"
+    },
+    {
+      "id": "res_016",
+      "type": "result",
+      "name_zh": "BSD 猜想",
+      "name_en": "Birch and Swinnerton-Dyer conjecture",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "BSD 猜想"
+    },
+    {
+      "id": "res_017",
+      "type": "result",
+      "name_zh": "P 与 NP",
+      "name_en": "P versus NP",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "P 与 NP"
+    },
+    {
+      "id": "res_018",
+      "type": "result",
+      "name_zh": "Hodge 猜想",
+      "name_en": "Hodge conjecture",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Hodge 猜想"
+    },
+    {
+      "id": "res_019",
+      "type": "result",
+      "name_zh": "Yang–Mills 质量间隙",
+      "name_en": "Yang–Mills existence and mass gap",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Yang–Mills 质量间隙"
+    },
+    {
+      "id": "res_020",
+      "type": "result",
+      "name_zh": "Navier–Stokes 存在与光滑性",
+      "name_en": "Navier–Stokes existence and smoothness",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Navier–Stokes 存在与光滑性"
+    },
+    {
+      "id": "res_021",
+      "type": "result",
+      "name_zh": "Erdős 单位距离猜想被否证",
+      "name_en": "Erdős unit-distance conjecture disproved",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Erdős 单位距离猜想被否证"
+    },
+    {
+      "id": "res_022",
+      "type": "result",
+      "name_zh": "AlphaProof Nexus：9 道 Erdős 问题 + 44 条 OEIS 猜想",
+      "name_en": "AlphaProof Nexus: 9 Erdős problems + 44 OEIS conjectures",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "AlphaProof Nexus：9 道 Erdős 问题 + 44 条 OEIS 猜想"
+    },
+    {
+      "id": "res_023",
+      "type": "result",
+      "name_zh": "三维雅可比猜想反例（连带 Dixmier / Poisson 猜想）",
+      "name_en": "Jacobian conjecture counterexample in dimension 3 (and Dixmier / Poisson)",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "三维雅可比猜想反例（连带 Dixmier / Poisson 猜想）"
+    },
+    {
+      "id": "res_024",
+      "type": "result",
+      "name_zh": "十项进展 · 高维球堆积上界",
+      "name_en": "Ten advances · high-dimensional sphere packing bounds",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "十项进展 · 高维球堆积上界"
+    },
+    {
+      "id": "res_025",
+      "type": "result",
+      "name_zh": "十项进展 · 非 sofic 群的存在性",
+      "name_en": "Ten advances · existence of non-sofic groups",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "十项进展 · 非 sofic 群的存在性"
+    },
+    {
+      "id": "res_026",
+      "type": "result",
+      "name_zh": "十项进展 · Connes 刚性猜想反例",
+      "name_en": "Ten advances · counterexample to Connes rigidity",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "十项进展 · Connes 刚性猜想反例"
+    },
+    {
+      "id": "res_027",
+      "type": "result",
+      "name_zh": "十项进展 · 算术电路下界与其余六项",
+      "name_en": "Ten advances · arithmetic circuit lower bounds and the other six",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "十项进展 · 算术电路下界与其余六项"
+    },
+    {
+      "id": "res_028",
+      "type": "result",
+      "name_zh": "黎曼 ζ 临界线零点占比 41.6% → 67.2%",
+      "name_en": "Zeros of ζ on the critical line: 41.6% → 67.2%",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "黎曼 ζ 临界线零点占比 41.6% → 67.2%"
+    },
+    {
+      "id": "res_029",
+      "type": "result",
+      "name_zh": "矩阵乘法指数 ω < 2.371177",
+      "name_en": "Matrix multiplication exponent ω < 2.371177",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "矩阵乘法指数 ω < 2.371177"
+    },
+    {
+      "id": "res_030",
+      "type": "result",
+      "name_zh": "费马大定理完整 Lean 形式化",
+      "name_en": "Complete Lean formalisation of Fermat’s Last Theorem",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "费马大定理完整 Lean 形式化"
+    },
+    {
+      "id": "res_031",
+      "type": "result",
+      "name_zh": "五维最密双格平移球堆积的分类",
+      "name_en": "Classification of the densest double-lattice packings in 5D",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "五维最密双格平移球堆积的分类"
+    },
+    {
+      "id": "res_032",
+      "type": "result",
+      "name_zh": "Nesterov 加速梯度法的点收敛",
+      "name_en": "Point convergence of Nesterov accelerated gradient",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Nesterov 加速梯度法的点收敛"
+    },
+    {
+      "id": "res_033",
+      "type": "result",
+      "name_zh": "KLS 猜想",
+      "name_en": "KLS conjecture",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "KLS 猜想"
+    },
+    {
+      "id": "res_034",
+      "type": "result",
+      "name_zh": "黎曼猜想与广义黎曼猜想的 Lean 归档",
+      "name_en": "Riemann and generalised Riemann hypothesis: Lean archive",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "黎曼猜想与广义黎曼猜想的 Lean 归档"
+    },
+    {
+      "id": "res_035",
+      "type": "result",
+      "name_zh": "Navier–Stokes 存在与光滑性（AI 声称）",
+      "name_en": "Navier–Stokes existence and smoothness (AI claim)",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "Navier–Stokes 存在与光滑性（AI 声称）"
+    },
+    {
+      "id": "res_036",
+      "type": "result",
+      "name_zh": "比尔猜想（与费马大定理的一个新证明）",
+      "name_en": "Beal conjecture (and a new proof of FLT)",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "比尔猜想（与费马大定理的一个新证明）"
+    },
+    {
+      "id": "res_037",
+      "type": "result",
+      "name_zh": "BSD 秩猜想（AI 声称）",
+      "name_en": "BSD rank conjecture (AI claim)",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "BSD 秩猜想（AI 声称）"
+    },
+    {
+      "id": "res_038",
+      "type": "result",
+      "name_zh": "批量手稿：722 篇 / 372 个成果族",
+      "name_en": "Bulk manuscripts: 722 papers / 372 result families",
+      "aliases": [],
+      "source": "data/results.json",
+      "source_key": "批量手稿：722 篇 / 372 个成果族"
+    }
+  ]
+}

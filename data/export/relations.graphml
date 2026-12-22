@@ -1,0 +1,1651 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:graphml xmlns:ns0="http://graphml.graphdrawing.org/xmlns">
+  <ns0:key id="name_zh" for="node" attr.name="name_zh" attr.type="string" />
+  <ns0:key id="node_type" for="node" attr.name="type" attr.type="string" />
+  <ns0:key id="edge_type" for="edge" attr.name="type" attr.type="string" />
+  <ns0:key id="label_zh" for="edge" attr.name="label_zh" attr.type="string" />
+  <ns0:key id="provenance" for="edge" attr.name="provenance" attr.type="string" />
+  <ns0:graph edgedefault="directed">
+    <ns0:node id="s_frac">
+      <ns0:data key="name_zh">分数与小数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="s_letter">
+      <ns0:data key="name_zh">用字母表示数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="s_area">
+      <ns0:data key="name_zh">周长与面积</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="s_prop">
+      <ns0:data key="name_zh">找规律与正比例</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="s_coord">
+      <ns0:data key="name_zh">数对与坐标系</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="s_stat">
+      <ns0:data key="name_zh">统计三中心</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_real">
+      <ns0:data key="name_zh">无理数与实数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_quad">
+      <ns0:data key="name_zh">一元二次方程</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_pyth">
+      <ns0:data key="name_zh">勾股定理</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_func">
+      <ns0:data key="name_zh">一次与二次函数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_sys">
+      <ns0:data key="name_zh">二元一次方程组</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="j_prob">
+      <ns0:data key="name_zh">频率与概率</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_cplx">
+      <ns0:data key="name_zh">复数与复平面</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_seq">
+      <ns0:data key="name_zh">数列</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_conic">
+      <ns0:data key="name_zh">圆锥曲线</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_trig">
+      <ns0:data key="name_zh">三角函数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_mat">
+      <ns0:data key="name_zh">矩阵与行列式初步</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="g_dist">
+      <ns0:data key="name_zh">分布列与期望</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_real">
+      <ns0:data key="name_zh">实数完备与数系结构</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_linsys">
+      <ns0:data key="name_zh">线性方程组解的结构</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_vec3">
+      <ns0:data key="name_zh">空间解析几何</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_calc">
+      <ns0:data key="name_zh">极限 · 导数 · 积分 · 级数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_linalg">
+      <ns0:data key="name_zh">线性代数</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="b_prob">
+      <ns0:data key="name_zh">概率论与数理统计</ns0:data>
+      <ns0:data key="node_type">cell</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_001">
+      <ns0:data key="name_zh">定点</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_002">
+      <ns0:data key="name_zh">平面上的点</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_003">
+      <ns0:data key="name_zh">空间中的点</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_004">
+      <ns0:data key="name_zh">四维点</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_005">
+      <ns0:data key="name_zh">一元一次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_006">
+      <ns0:data key="name_zh">直线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_007">
+      <ns0:data key="name_zh">平面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_008">
+      <ns0:data key="name_zh">超平面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_009">
+      <ns0:data key="name_zh">一元二次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_010">
+      <ns0:data key="name_zh">二次曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_011">
+      <ns0:data key="name_zh">二次型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_012">
+      <ns0:data key="name_zh">矩阵</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_013">
+      <ns0:data key="name_zh">三次方程</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_014">
+      <ns0:data key="name_zh">三次型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_015">
+      <ns0:data key="name_zh">椭圆曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_016">
+      <ns0:data key="name_zh">椭圆曲线的 −P</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_017">
+      <ns0:data key="name_zh">四次方程</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_018">
+      <ns0:data key="name_zh">五次及以上</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_019">
+      <ns0:data key="name_zh">高次曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_020">
+      <ns0:data key="name_zh">双纽线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_021">
+      <ns0:data key="name_zh">六次曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_022">
+      <ns0:data key="name_zh">幂级数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_023">
+      <ns0:data key="name_zh">级数反演</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_024">
+      <ns0:data key="name_zh">代数曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_025">
+      <ns0:data key="name_zh">代数曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_026">
+      <ns0:data key="name_zh">K3 曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_027">
+      <ns0:data key="name_zh">概型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_028">
+      <ns0:data key="name_zh">Spec(R)</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_029">
+      <ns0:data key="name_zh">流形 → 概型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_030">
+      <ns0:data key="name_zh">三次曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_031">
+      <ns0:data key="name_zh">高次曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_032">
+      <ns0:data key="name_zh">三阶张量</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_033">
+      <ns0:data key="name_zh">四阶张量</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_034">
+      <ns0:data key="name_zh">泛函 / 算子</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_035">
+      <ns0:data key="name_zh">球面 S²</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_036">
+      <ns0:data key="name_zh">环面 T²</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_037">
+      <ns0:data key="name_zh">莫比乌斯带</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_038">
+      <ns0:data key="name_zh">椭球</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_039">
+      <ns0:data key="name_zh">尖点三次曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_040">
+      <ns0:data key="name_zh">尖点 y² = x³</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_041">
+      <ns0:data key="name_zh">曼德勃罗集</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_042">
+      <ns0:data key="name_zh">欧氏几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_043">
+      <ns0:data key="name_zh">相似几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_044">
+      <ns0:data key="name_zh">仿射几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_045">
+      <ns0:data key="name_zh">射影几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_046">
+      <ns0:data key="name_zh">共形几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_047">
+      <ns0:data key="name_zh">辛几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_048">
+      <ns0:data key="name_zh">切触几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_049">
+      <ns0:data key="name_zh">微分拓扑</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_050">
+      <ns0:data key="name_zh">代数几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_051">
+      <ns0:data key="name_zh">梯度 ∇φ</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_052">
+      <ns0:data key="name_zh">散度 ∇·F</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_053">
+      <ns0:data key="name_zh">旋度 ∇×F</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_054">
+      <ns0:data key="name_zh">应力张量与莫尔圆</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_055">
+      <ns0:data key="name_zh">两自由度模态与拍</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_056">
+      <ns0:data key="name_zh">相空间轨道</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_057">
+      <ns0:data key="name_zh">李代数与指数映射</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_058">
+      <ns0:data key="name_zh">纤维丛与扭转</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_059">
+      <ns0:data key="name_zh">分数与小数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_060">
+      <ns0:data key="name_zh">周长与面积</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_061">
+      <ns0:data key="name_zh">用字母表示数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_062">
+      <ns0:data key="name_zh">找规律与正比例</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_063">
+      <ns0:data key="name_zh">数对与坐标系</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_064">
+      <ns0:data key="name_zh">统计三中心</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_065">
+      <ns0:data key="name_zh">无理数与实数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_066">
+      <ns0:data key="name_zh">一元二次方程</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_067">
+      <ns0:data key="name_zh">勾股定理</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_068">
+      <ns0:data key="name_zh">一次与二次函数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_069">
+      <ns0:data key="name_zh">二元一次方程组</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_070">
+      <ns0:data key="name_zh">频率与概率</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_071">
+      <ns0:data key="name_zh">数列</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_072">
+      <ns0:data key="name_zh">三角函数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_073">
+      <ns0:data key="name_zh">圆锥曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_074">
+      <ns0:data key="name_zh">复数与复平面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_075">
+      <ns0:data key="name_zh">矩阵与行列式初步</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_076">
+      <ns0:data key="name_zh">分布列与期望</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_077">
+      <ns0:data key="name_zh">实数完备与数系结构</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_078">
+      <ns0:data key="name_zh">线性方程组解的结构</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_079">
+      <ns0:data key="name_zh">空间解析几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_080">
+      <ns0:data key="name_zh">极限 · 导数 · 积分 · 级数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_081">
+      <ns0:data key="name_zh">线性代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_082">
+      <ns0:data key="name_zh">概率论与数理统计</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_083">
+      <ns0:data key="name_zh">一次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_084">
+      <ns0:data key="name_zh">二次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_085">
+      <ns0:data key="name_zh">三次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_086">
+      <ns0:data key="name_zh">五次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_087">
+      <ns0:data key="name_zh">1 元 1 次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_088">
+      <ns0:data key="name_zh">2 元 1 次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_089">
+      <ns0:data key="name_zh">3 元 1 次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_090">
+      <ns0:data key="name_zh">4 元 1 次</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_091">
+      <ns0:data key="name_zh">离心率</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_092">
+      <ns0:data key="name_zh">对称互换</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_093">
+      <ns0:data key="name_zh">复数求逆</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_094">
+      <ns0:data key="name_zh">ℚ → ℝ</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_095">
+      <ns0:data key="name_zh">ℝ → ℂ</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_096">
+      <ns0:data key="name_zh">五层数系</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_097">
+      <ns0:data key="name_zh">x²−1 → x²+1</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_098">
+      <ns0:data key="name_zh">b 变号</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_099">
+      <ns0:data key="name_zh">sin 与 cos</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_100">
+      <ns0:data key="name_zh">交叉项变号</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_101">
+      <ns0:data key="name_zh">ODE 解曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_102">
+      <ns0:data key="name_zh">PDE 热 · 波 · 拉普拉斯</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_103">
+      <ns0:data key="name_zh">Maxwell · Navier–Stokes</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_104">
+      <ns0:data key="name_zh">变分 · 路径积分</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_105">
+      <ns0:data key="name_zh">ax + b</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_106">
+      <ns0:data key="name_zh">有理函数 P/Q</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_107">
+      <ns0:data key="name_zh">连分式嵌套</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_108">
+      <ns0:data key="name_zh">无理数的连分式</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_109">
+      <ns0:data key="name_zh">√x</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_110">
+      <ns0:data key="name_zh">√(x²+1)</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_111">
+      <ns0:data key="name_zh">迭代根式 √(1+√x)</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_112">
+      <ns0:data key="name_zh">代数数的收敛</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_113">
+      <ns0:data key="name_zh">eˣ · sin x · ln x</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_114">
+      <ns0:data key="name_zh">e^{sin x}</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_115">
+      <ns0:data key="name_zh">ln(cos(eˣ))</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_116">
+      <ns0:data key="name_zh">泰勒 · 傅里叶级数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_117">
+      <ns0:data key="name_zh">Ai(x)　Airy</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_118">
+      <ns0:data key="name_zh">ζ(s)　Riemann</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_119">
+      <ns0:data key="name_zh">模形式的基本域</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_120">
+      <ns0:data key="name_zh">₂F₁ 超几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_121">
+      <ns0:data key="name_zh">Dirac δ</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_122">
+      <ns0:data key="name_zh">变分导数 δF/δy</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_123">
+      <ns0:data key="name_zh">Navier–Stokes 弱解</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_124">
+      <ns0:data key="name_zh">路径积分</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_125">
+      <ns0:data key="name_zh">Hilbert 空间</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_126">
+      <ns0:data key="name_zh">Sobolev 流形</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_127">
+      <ns0:data key="name_zh">算术曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_128">
+      <ns0:data key="name_zh">双曲紧流形</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_129">
+      <ns0:data key="name_zh">PDE 的整体吸引子</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_130">
+      <ns0:data key="name_zh">椭圆纤维化曲面</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_131">
+      <ns0:data key="name_zh">路径纤维化 ΩM</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_132">
+      <ns0:data key="name_zh">代数叠（Artin stack）</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_133">
+      <ns0:data key="name_zh">黎曼面模空间 M_g</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_134">
+      <ns0:data key="name_zh">椭圆曲线的 j-线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_135">
+      <ns0:data key="name_zh">Yang–Mills 瞬子</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_136">
+      <ns0:data key="name_zh">代数叠的模空间</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_137">
+      <ns0:data key="name_zh">二项式定理</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_138">
+      <ns0:data key="name_zh">三项式定理</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_139">
+      <ns0:data key="name_zh">多项式定理</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_140">
+      <ns0:data key="name_zh">一次型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_141">
+      <ns0:data key="name_zh">d 次型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_142">
+      <ns0:data key="name_zh">Rⁿ · 开球</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_143">
+      <ns0:data key="name_zh">球面 S² / 环面 T²</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_144">
+      <ns0:data key="name_zh">光滑椭圆曲线</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_145">
+      <ns0:data key="name_zh">曼德勃罗集边界</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_146">
+      <ns0:data key="name_zh">莫比乌斯带 / Hopf 纤维化</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_147">
+      <ns0:data key="name_zh">循环群 C₃</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_148">
+      <ns0:data key="name_zh">循环群 C₄</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_149">
+      <ns0:data key="name_zh">循环群 C₆</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_150">
+      <ns0:data key="name_zh">二面体群 D₃</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_151">
+      <ns0:data key="name_zh">二面体群 D₄</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_152">
+      <ns0:data key="name_zh">二面体群 D₆</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_153">
+      <ns0:data key="name_zh">Klein 四元群 V₄</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_154">
+      <ns0:data key="name_zh">正四面体群 A₄</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_155">
+      <ns0:data key="name_zh">立方体旋转群 S₄</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_156">
+      <ns0:data key="name_zh">D₃ 的 Cayley 表</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_157">
+      <ns0:data key="name_zh">单位根乘群 μ₆</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_158">
+      <ns0:data key="name_zh">计数与测量</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_159">
+      <ns0:data key="name_zh">欧几里得几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_160">
+      <ns0:data key="name_zh">笛卡尔坐标系</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_161">
+      <ns0:data key="name_zh">牛顿–莱布尼茨微积分</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_162">
+      <ns0:data key="name_zh">伽罗瓦理论</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_163">
+      <ns0:data key="name_zh">黎曼几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_164">
+      <ns0:data key="name_zh">广义相对论</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_165">
+      <ns0:data key="name_zh">格罗滕迪克概型</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_166">
+      <ns0:data key="name_zh">芒德勃罗分形</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_167">
+      <ns0:data key="name_zh">弦论与几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_168">
+      <ns0:data key="name_zh">命题逻辑</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_169">
+      <ns0:data key="name_zh">一阶逻辑与量词</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_170">
+      <ns0:data key="name_zh">完备性与紧致性</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_171">
+      <ns0:data key="name_zh">可判定性</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_172">
+      <ns0:data key="name_zh">哥德尔不完备定理</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_173">
+      <ns0:data key="name_zh">Curry–Howard 对应</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_174">
+      <ns0:data key="name_zh">图灵机</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_175">
+      <ns0:data key="name_zh">停机问题</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_176">
+      <ns0:data key="name_zh">多一归约</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_177">
+      <ns0:data key="name_zh">P 与 NP</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_178">
+      <ns0:data key="name_zh">NP 完全性</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_179">
+      <ns0:data key="name_zh">复杂度层级与空间</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_180">
+      <ns0:data key="name_zh">自相似与迭代函数系统（IFS）</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_181">
+      <ns0:data key="name_zh">Hausdorff 维数与盒计数维数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_182">
+      <ns0:data key="name_zh">Koch 曲线与 Cantor 集</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_183">
+      <ns0:data key="name_zh">Logistic 映射与倍周期分岔</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_184">
+      <ns0:data key="name_zh">混沌的定义（对初值敏感依赖）</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_185">
+      <ns0:data key="name_zh">奇怪吸引子与 Lyapunov 指数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_186">
+      <ns0:data key="name_zh">复形与链群</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_187">
+      <ns0:data key="name_zh">单纯同调与奇异同调</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_188">
+      <ns0:data key="name_zh">上同调与 cup product</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_189">
+      <ns0:data key="name_zh">层与茎</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_190">
+      <ns0:data key="name_zh">Čech 上同调与层上同调</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_191">
+      <ns0:data key="name_zh">同调与「局部—整体」原则</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_192">
+      <ns0:data key="name_zh">矩阵代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_193">
+      <ns0:data key="name_zh">群代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_194">
+      <ns0:data key="name_zh">张量代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_195">
+      <ns0:data key="name_zh">外代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_196">
+      <ns0:data key="name_zh">对称代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_197">
+      <ns0:data key="name_zh">Clifford 代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_198">
+      <ns0:data key="name_zh">包络代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_199">
+      <ns0:data key="name_zh">导出范畴</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_200">
+      <ns0:data key="name_zh">A∞-代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_201">
+      <ns0:data key="name_zh">导出代数几何</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="def_202">
+      <ns0:data key="name_zh">凝聚代数</ns0:data>
+      <ns0:data key="node_type">definition</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_001">
+      <ns0:data key="name_zh">勾股定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_002">
+      <ns0:data key="name_zh">微积分基本定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_003">
+      <ns0:data key="name_zh">伽罗瓦理论</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_004">
+      <ns0:data key="name_zh">哥德尔不完备定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_005">
+      <ns0:data key="name_zh">图灵机与停机问题</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_006">
+      <ns0:data key="name_zh">格罗滕迪克概型</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_007">
+      <ns0:data key="name_zh">阿蒂亚–辛格指标定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_008">
+      <ns0:data key="name_zh">费马大定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_009">
+      <ns0:data key="name_zh">四色定理</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_010">
+      <ns0:data key="name_zh">开普勒球堆积猜想与 Flyspeck</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_011">
+      <ns0:data key="name_zh">庞加莱猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_012">
+      <ns0:data key="name_zh">有限单群分类</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_013">
+      <ns0:data key="name_zh">孪生素数有界间隔</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_014">
+      <ns0:data key="name_zh">8 维与 24 维球堆积</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_015">
+      <ns0:data key="name_zh">黎曼猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_016">
+      <ns0:data key="name_zh">BSD 猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_017">
+      <ns0:data key="name_zh">P 与 NP</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_018">
+      <ns0:data key="name_zh">Hodge 猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_019">
+      <ns0:data key="name_zh">Yang–Mills 质量间隙</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_020">
+      <ns0:data key="name_zh">Navier–Stokes 存在与光滑性</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_021">
+      <ns0:data key="name_zh">Erdős 单位距离猜想被否证</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_022">
+      <ns0:data key="name_zh">AlphaProof Nexus：9 道 Erdős 问题 + 44 条 OEIS 猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_023">
+      <ns0:data key="name_zh">三维雅可比猜想反例（连带 Dixmier / Poisson 猜想）</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_024">
+      <ns0:data key="name_zh">十项进展 · 高维球堆积上界</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_025">
+      <ns0:data key="name_zh">十项进展 · 非 sofic 群的存在性</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_026">
+      <ns0:data key="name_zh">十项进展 · Connes 刚性猜想反例</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_027">
+      <ns0:data key="name_zh">十项进展 · 算术电路下界与其余六项</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_028">
+      <ns0:data key="name_zh">黎曼 ζ 临界线零点占比 41.6% → 67.2%</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_029">
+      <ns0:data key="name_zh">矩阵乘法指数 ω &lt; 2.371177</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_030">
+      <ns0:data key="name_zh">费马大定理完整 Lean 形式化</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_031">
+      <ns0:data key="name_zh">五维最密双格平移球堆积的分类</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_032">
+      <ns0:data key="name_zh">Nesterov 加速梯度法的点收敛</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_033">
+      <ns0:data key="name_zh">KLS 猜想</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_034">
+      <ns0:data key="name_zh">黎曼猜想与广义黎曼猜想的 Lean 归档</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_035">
+      <ns0:data key="name_zh">Navier–Stokes 存在与光滑性（AI 声称）</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_036">
+      <ns0:data key="name_zh">比尔猜想（与费马大定理的一个新证明）</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_037">
+      <ns0:data key="name_zh">BSD 秩猜想（AI 声称）</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:node id="res_038">
+      <ns0:data key="name_zh">批量手稿：722 篇 / 372 个成果族</ns0:data>
+      <ns0:data key="node_type">result</ns0:data>
+    </ns0:node>
+    <ns0:edge id="rel:0001" source="s_letter" target="s_frac">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0002" source="s_area" target="s_frac">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0003" source="s_prop" target="s_letter">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0004" source="s_prop" target="s_coord">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0005" source="s_coord" target="s_frac">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0006" source="s_stat" target="s_frac">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0007" source="j_real" target="s_frac">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0008" source="j_quad" target="s_letter">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0009" source="j_quad" target="j_real">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0010" source="j_pyth" target="s_area">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0011" source="j_func" target="s_letter">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0012" source="j_func" target="s_coord">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0013" source="j_sys" target="s_letter">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0014" source="j_prob" target="s_stat">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0015" source="g_cplx" target="j_quad">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0016" source="g_cplx" target="s_coord">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0017" source="g_cplx" target="g_trig">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">建议先修</ns0:data>
+      <ns0:data key="provenance">cells.json:soft</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0018" source="g_seq" target="j_func">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0019" source="g_conic" target="j_quad">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0020" source="g_conic" target="j_pyth">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0021" source="g_conic" target="j_func">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0022" source="g_trig" target="s_coord">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0023" source="g_trig" target="j_pyth">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0024" source="g_trig" target="j_func">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0025" source="g_mat" target="j_sys">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0026" source="g_dist" target="j_prob">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0027" source="b_real" target="j_real">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0028" source="b_real" target="g_cplx">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0029" source="b_linsys" target="j_sys">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0030" source="b_linsys" target="g_mat">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0031" source="b_vec3" target="g_mat">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0032" source="b_vec3" target="g_conic">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">建议先修</ns0:data>
+      <ns0:data key="provenance">cells.json:soft</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0033" source="b_calc" target="j_func">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0034" source="b_calc" target="g_seq">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0035" source="b_calc" target="g_trig">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0036" source="b_linalg" target="b_linsys">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0037" source="b_linalg" target="b_vec3">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">建议先修</ns0:data>
+      <ns0:data key="provenance">cells.json:soft</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0038" source="b_prob" target="g_dist">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0039" source="b_prob" target="b_calc">
+      <ns0:data key="edge_type">requires</ns0:data>
+      <ns0:data key="label_zh">先修</ns0:data>
+      <ns0:data key="provenance">cells.json:pre</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0040" source="res_001" target="res_008">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">推广：n&gt;2 时无解</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0041" source="res_002" target="res_020">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：积分与弱解</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0042" source="res_003" target="res_012">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：对称群的分类</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0043" source="res_004" target="res_005">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：编码与对角线</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0044" source="res_004" target="res_034">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">警示：形式系统不能自证相容</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0045" source="res_005" target="res_004">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：同一条对角线</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0046" source="res_005" target="res_017">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：资源 vs 判定</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0047" source="res_006" target="res_018">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：代数簇与上同调</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0048" source="res_007" target="res_018">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：拓扑与代数</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0049" source="res_008" target="res_001">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">特例来源：n=2 有解</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0050" source="res_008" target="res_016">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：椭圆曲线</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0051" source="res_008" target="res_030">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">被形式化：1995 证明</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0052" source="res_009" target="res_010">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">同类：计算机辅助证明</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0053" source="res_010" target="res_014">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：球堆积</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0054" source="res_010" target="res_024">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：上界</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0055" source="res_010" target="res_031">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：维度</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0056" source="res_011" target="res_018">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：拓扑与几何的边界</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0057" source="res_012" target="res_025">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：群论核心问题</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0058" source="res_013" target="res_015">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：素数分布</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0059" source="res_014" target="res_010">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">推广：3 维 → 8, 24 维</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0060" source="res_014" target="res_031">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：维度 5</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0061" source="res_015" target="res_013">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：素数分布</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0062" source="res_015" target="res_016">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：L 函数</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0063" source="res_015" target="res_028">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">进展：零点占比</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0064" source="res_015" target="res_034">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">声称：2026-11</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0065" source="res_016" target="res_008">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：椭圆曲线</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0066" source="res_016" target="res_015">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：L 函数</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0067" source="res_016" target="res_037">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">声称：2026-12-19</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0068" source="res_017" target="res_005">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：可计算 vs 可高效计算</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0069" source="res_017" target="res_027">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：下界</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0070" source="res_018" target="res_006">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：代数几何</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0071" source="res_018" target="res_007">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：拓扑与代数</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0072" source="res_020" target="res_002">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">依赖：分析基础</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0073" source="res_020" target="res_035">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">声称：2026-09-08</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0074" source="res_021" target="res_022">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">同类：2026 AI 数论结果</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0075" source="res_022" target="res_021">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：Erdős 问题</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0076" source="res_022" target="res_027">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：Lean 形式化</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0077" source="res_022" target="res_030">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：机器核验</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0078" source="res_024" target="res_014">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：球堆积</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0079" source="res_024" target="res_010">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：球堆积</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0080" source="res_025" target="res_012">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：群论</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0081" source="res_025" target="res_026">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：群 → 冯·诺依曼代数</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0082" source="res_026" target="res_025">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：同一批结果</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0083" source="res_027" target="res_017">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：复杂度下界</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0084" source="res_027" target="res_029">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：代数算法</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0085" source="res_027" target="res_022">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：Lean 形式化</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0086" source="res_028" target="res_015">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">进展：零点占比</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0087" source="res_029" target="res_027">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：复杂度下界</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0088" source="res_030" target="res_008">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">依赖：1995 年的证明</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0089" source="res_030" target="res_034">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：形式化验证</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0090" source="res_030" target="res_022">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：机器核验</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0091" source="res_031" target="res_014">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：球堆积</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0092" source="res_031" target="res_010">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：球堆积</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0093" source="res_034" target="res_015">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">针对：RH 与 GRH</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0094" source="res_034" target="res_030">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">对比：已核验的形式化</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0095" source="res_034" target="res_004">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">警示：形式系统不能自证相容</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0096" source="res_035" target="res_020">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">针对：千禧题</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0097" source="res_036" target="res_008">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">连接：指数相等时为 FLT 新证明</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0098" source="res_036" target="res_038">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">同类：openai/math 产物</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0099" source="res_037" target="res_016">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">针对：千禧题</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0100" source="res_037" target="res_038">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">同类：openai/math 产物</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0101" source="res_038" target="res_036">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">成员族：Beal</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0102" source="res_038" target="res_037">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">成员族：BSD</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0103" source="res_038" target="res_034">
+      <ns0:data key="edge_type">result_relation</ns0:data>
+      <ns0:data key="label_zh">相关：2026 秋 AI 数学潮</ns0:data>
+      <ns0:data key="provenance">results.json:rel</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0104" source="res_001" target="j_pyth">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0105" source="res_002" target="b_calc">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0106" source="res_006" target="def_028">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0107" source="res_008" target="def_119">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0108" source="res_014" target="def_119">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0109" source="res_015" target="def_118">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0110" source="res_016" target="def_015">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0111" source="res_019" target="def_057">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0112" source="res_020" target="def_123">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0113" source="res_028" target="def_118">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0114" source="res_030" target="def_119">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0115" source="res_034" target="def_118">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0116" source="res_035" target="def_123">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+    <ns0:edge id="rel:0117" source="res_037" target="def_015">
+      <ns0:data key="edge_type">placement_reference</ns0:data>
+      <ns0:data key="label_zh">落点指向</ns0:data>
+      <ns0:data key="provenance">results.json:go</ns0:data>
+    </ns0:edge>
+  </ns0:graph>
+</ns0:graphml>

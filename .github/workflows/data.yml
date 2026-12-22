@@ -1,0 +1,25 @@
+name: data
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Regenerate derived data and fail on drift
+        run: |
+          python build_dataset.py > /dev/null
+          git diff --exit-code -- data mathmap/data
+      - name: Data and integrity checks
+        run: python -m unittest discover -s tests -v
+      - name: Variable-algebra closure check
+        run: node verify_closure.js

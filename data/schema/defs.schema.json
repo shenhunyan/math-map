@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/defs.schema.json",
+  "title": "Math Map definitions",
+  "description": "Definition records keyed by their Chinese display key. id is the stable node identifier.",
+  "type": "object",
+  "required": ["_meta", "defs"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {"type": "object", "required": ["source", "count"]},
+    "defs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "k", "d", "s", "e", "w", "l"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^def:.+"},
+          "k": {"type": "string", "minLength": 1},
+          "d": {"type": "string", "minLength": 1},
+          "t": {"type": "string"},
+          "s": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "e": {"type": "string", "minLength": 1},
+          "w": {"type": "string", "minLength": 1},
+          "l": {"type": "string", "minLength": 1},
+          "st": {"type": "string", "minLength": 1},
+          "as": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

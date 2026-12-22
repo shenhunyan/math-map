@@ -9,3 +9,8 @@ python sync_defs.py --check || {
   echo "  （确实要先提交、暂不同步时：git commit --no-verify）"
   exit 1
 }
+python -m unittest discover -s tests -q || {
+  echo ""
+  echo "  数据/关系/包接口检查失败。先修好再提交。"
+  exit 1
+}

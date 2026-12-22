@@ -36,18 +36,25 @@ That's it. Evidence from an actual syllabus settles it faster than any argument.
 The map currently stops at undergraduate. Differential geometry, algebraic topology,
 commutative algebra, representation theory, measure theory are all thin or missing.
 
-A cell needs five fields:
+A cell needs seven fields in the source data:
 
 | Field | What goes in it | Standard |
 |---|---|---|
+| `id` | unique short ID, stage-prefixed | e.g. `b_calc` (never reuse or rename) |
 | `name` | 中文名 | Use the term from a standard textbook, not a paraphrase |
-| `pre` | ids of prerequisite cells | Ask: *can a student learn this without that?* If yes, don't add the edge |
-| `items` | 4–7 knowledge points, in teaching order | These become diagnostic questions. Each must be testable in one question |
-| `def` | 60–120 字 strict definition | No analogies. No "就像". A definition, not a description |
-| `src` | 2 real textbooks + chapter | Must actually exist at that chapter. Do not guess |
+| `pre` / `soft` | IDs of prerequisite cells | Hard = can B be learned without A? Soft = recommended context |
+| `items` | 4–7 knowledge points, in teaching order | Each must be testable in one diagnostic question |
+| `note` | 说明 | Concrete, not a formula placeholder |
+| `draw` | visual key or `null` | Drawing key from the existing canvas engine |
+| `stage` | 学段 | One of the four existing stages |
+
+A matching strict definition (60–120 字, real sources) is added to `data/defs.json`;
+its three-layer explanation (`e` / `w` / `l`) is required for every definition.
 
 An English name, an English note and the three-layer explanation (`e` / `w` / `l`)
-follow the same entry in `data/defs.json` and `layers_en.js`.
+follow the same entry in `data/defs.json` and `layers_en.js`; after editing source
+JSON, run `python build_dataset.py` so the package's `nodes.json`, `relations.json`
+and exports stay in sync.
 
 ### 3. Correct a definition, a source, or a placement
 
@@ -81,11 +88,21 @@ follow Stewart, Strang, Axler, Rudin and Durrett.
 The page and the JSON are kept in sync by a script — `data/defs.json` is the source
 of truth for definitions and the page receives them through `DEF6`:
 
-1. Edit `data/defs.json` (for a definition), `data/cells.json` (for a course cell) or
-   `data/results.json` (for table 16) — not the HTML
-2. Run `python sync_defs.py` to inject the change into `math-map.html`
-3. For English, update `defs_en.js` / `layers_en.js` (or `data/_new_cells_en.json` for a new cell)
-4. Open a PR with a one-line description of what changed and why
+1. Edit `data/defs.json` (for a definition), `data/cells.json` (for a course cell), or
+   `data/results.json` (for table 16) — not the HTML directly. Leave `data/ids.json`
+   untouched for existing nodes; the build script assigns a new ID to any new definition
+   or result.
+2. Run `python build_dataset.py` to assign permanent IDs, rebuild `nodes.json` /
+   `relations.json` and refresh both the package mirror and CSV/GraphML exports.
+3. Run `python sync_defs.py` to inject definition changes into `math-map.html`.
+4. For English, update `defs_en.js` / `layers_en.js` (or add the English name to
+   `i18n.js` for a new cell).
+5. Run `python -m unittest discover -s tests -v` and `node verify_closure.js`, then
+   commit. The pre-commit hook compares `data/defs.json` with `math-map.html`.
+6. Open a PR with a one-line description of what changed and why.
+
+Definitions are bilingual; keep both languages in sync. Never renumber an existing ID.
+Display names remain the legacy `#d/<display key>` / `#r/<display name>` routes.
 
 If you'd rather not deal with git at all: open an issue with the JSON object pasted in a code block. That works too.
 

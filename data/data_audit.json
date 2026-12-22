@@ -1,0 +1,125 @@
+{
+  "version": "1.23",
+  "as_of": "2026-12-22",
+  "baseline": {
+    "cells": 24,
+    "definitions": 202,
+    "results": 38,
+    "tables": 16,
+    "strong_prerequisite_edges": 36,
+    "soft_prerequisite_edges": 3,
+    "result_relations": 64,
+    "placement_references": 14,
+    "nodes": 264,
+    "relations": 117
+  },
+  "relations_by_type": {
+    "requires": 39,
+    "result_relation": 64,
+    "placement_reference": 14
+  },
+  "placement_resolution": {
+    "cell-name-preferred (same as jumpTo)": 2,
+    "definition-key": 12
+  },
+  "ambiguous_placement": [
+    {
+      "from": "勾股定理",
+      "to": "勾股定理",
+      "candidates": [
+        "def_067",
+        "j_pyth"
+      ]
+    },
+    {
+      "from": "微积分基本定理",
+      "to": "极限 · 导数 · 积分 · 级数",
+      "candidates": [
+        "b_calc",
+        "def_080"
+      ]
+    }
+  ],
+  "placement_definition_targets": [
+    {
+      "from": "格罗滕迪克概型",
+      "to": "Spec(R)",
+      "definition_id": "def_028",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "费马大定理",
+      "to": "模形式的基本域",
+      "definition_id": "def_119",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "8 维与 24 维球堆积",
+      "to": "模形式的基本域",
+      "definition_id": "def_119",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "黎曼猜想",
+      "to": "ζ(s)　Riemann",
+      "definition_id": "def_118",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "BSD 猜想",
+      "to": "椭圆曲线",
+      "definition_id": "def_015",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "Yang–Mills 质量间隙",
+      "to": "李代数与指数映射",
+      "definition_id": "def_057",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "Navier–Stokes 存在与光滑性",
+      "to": "Navier–Stokes 弱解",
+      "definition_id": "def_123",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "黎曼 ζ 临界线零点占比 41.6% → 67.2%",
+      "to": "ζ(s)　Riemann",
+      "definition_id": "def_118",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "费马大定理完整 Lean 形式化",
+      "to": "模形式的基本域",
+      "definition_id": "def_119",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "黎曼猜想与广义黎曼猜想的 Lean 归档",
+      "to": "ζ(s)　Riemann",
+      "definition_id": "def_118",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "Navier–Stokes 存在与光滑性（AI 声称）",
+      "to": "Navier–Stokes 弱解",
+      "definition_id": "def_123",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    },
+    {
+      "from": "BSD 秩猜想（AI 声称）",
+      "to": "椭圆曲线",
+      "definition_id": "def_015",
+      "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles"
+    }
+  ],
+  "unresolved_relation_targets": [],
+  "name_overlap_definitions_results": [
+    "P 与 NP",
+    "伽罗瓦理论",
+    "勾股定理",
+    "哥德尔不完备定理",
+    "格罗滕迪克概型"
+  ]
+}

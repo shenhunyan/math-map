@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/tables.schema.json",
+  "title": "Math Map table metadata",
+  "type": "object",
+  "required": ["_meta", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {"type": "object", "required": ["count"]},
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["no", "name", "axes", "question", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "no": {"type": "integer", "minimum": 1},
+          "name": {"type": "string", "minLength": 1},
+          "axes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "question": {"type": "string", "minLength": 1},
+          "note": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

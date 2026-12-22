@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.22"
-description = "An interactive atlas of mathematics as data: 24 course cells, 202 definitions, 16 tables, 38 placed results."
+version = "1.23"
+description = "An interactive atlas of mathematics as data: 24 course cells, 202 definitions, 16 tables, 38 placed results; 264 nodes and 117 extracted relations."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "AGPL-3.0-or-later" }
@@ -24,4 +24,4 @@ frame = ["pandas>=1.5"]
 packages = ["mathmap"]
 
 [tool.setuptools.package-data]
-mathmap = ["data/*.json"]
+mathmap = ["data/*.json", "data/schema/*.json"]

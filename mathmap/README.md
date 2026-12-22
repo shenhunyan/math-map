@@ -1,42 +1,41 @@
 # mathmap
 
-《数学地图》的数据层。三样东西，互不依赖：
+《数学地图》的数据层。只读 JSON 与 Python 查询接口，不启动浏览器。
 
 ```python
 import mathmap
 
-mathmap.cells()    # 24 个课程格：学段 / 分支 / 前置 / 知识点清单
-mathmap.defs()     # 202 条定义：定义 / 关键结论 / 教材出处 / 分层解释 e·w·l
-mathmap.tables()   # 十六张表的行列语义，以及每张表回答什么问题
-mathmap.results()  # 表 16 成果定位 38 条：落点 / 地位 / 状态 / 七坐标 / 出处
+mathmap.cells()       # 24 个课程格：学段 / 分支 / 前置 / 知识点清单 / 稳定 id
+mathmap.defs()        # 202 条定义：定义 / 关键结论 / 教材出处 / 分层解释 e·w·l
+mathmap.tables()      # 十六张表的行列语义，以及每张表回答什么问题
+mathmap.results()     # 表 16 成果定位 38 条：落点 / 地位 / 状态 / 七坐标 / 出处
+mathmap.nodes()       # 264 条统一知识身份（课程格 + 定义 + 成果）
+mathmap.relations()   # 117 条从现有字段抽取的有向关系
 ```
 
-需要 DataFrame 时：
+## 查询与导出
 
 ```python
-mathmap.frame("cells")     # 需要 pandas
-mathmap.frame("defs")
+mathmap.get("def_001")                       # 用永久 id 取记录
+mathmap.search("Pythagorean")                # 中文名 / 英文名 / id / 别名检索
+mathmap.prerequisites("b_calc", recursive=True) # 先修闭包（不包含软先修）
+mathmap.successors("j_func")                 # 直接依赖它的课程格
+mathmap.export("json")                       # json / csv / graphml 字符串
+mathmap.export("graphml", "out/relations.graphml")
+mathmap.export("csv", "out/mathmap-csv")     # 生成 nodes.csv 与 relations.csv
+mathmap.frame("relations")                   # 需要 pandas
 ```
 
-按名字取一条：
+## 身份与关系
 
-```python
-mathmap.cell("分数与小数")
-mathmap.definition("定点")      # 含 e 一句话 / w 为什么需要 / l 能力与限制
-mathmap.result("勾股定理")      # 表 16 的一条成果
-```
-
-## 这是什么
-
-一张从数数走到八元数的知识地图。171 个目录格（已画 166 格）与 202 条定义，每格一条教材级定义和一处可查的出处；
-前面六张表按**对象**分类（群、环、拓扑空间），后面八张按**结构阶数**、**遗忘方向**、**判位**、**资源**、**四条边界**、**问题定位**、**方法**、**猜法**分类；第十五张「封装代数」把新层包成代数（含 3 条带 `as_of` 的未教材化前沿条目）。
-
-页面在仓库根目录的 `math-map.html`，单文件、离线可用、不需要装任何东西；v1.20 起成果定位数据单独放在 `data/results.json`（页面的 `results_data.js` 由它生成）。
-这个包只是把同一份数据开放出来，方便做统计、做教具、喂给别的程序。
+- 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_202`，成果是 `res_001`–`res_038`。
+- 旧函数 `cells()` / `defs()` / `results()` / `cell()` / `definition()` / `result()` 保持原有返回形状，只是每条记录增加 `id`；原来的名字键与 `#c/ #d/ #r/` 链接不变。
+- `data/relations.json` 只抽取已有的 `pre`、`soft`、`rel`、`go`，没有新增数学断言。`data/data_audit.json` 列出两处同名歧义和十二处指向定义、原界面却只搜课程格的落点。
+- `mathmap.frame("defs")` 的输出列名在 v1.23 明确定义为 `id / name / object / definition / key_result / sources / idea / why / limits / status / as_of`。
 
 ## 数据是只读镜像
 
-改这里不会改变页面。要改内容，改 `math-map.html`，然后重新导出。
+改这里不会改变页面。内容以 `data/*.json` 为准；修改后运行仓库根目录的 `python build_dataset.py` 重新生成派生关系与导出包。CI 会检查数据文件是否与生成结果完全一致。
 
 ## 许可
 

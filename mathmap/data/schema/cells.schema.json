@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/cells.schema.json",
+  "title": "Math Map course cells",
+  "type": "object",
+  "required": ["_meta", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {"type": "object", "required": ["source", "count", "note"]},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "stage", "name", "pre", "soft", "items", "note", "draw"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z]_[a-z0-9]+$"},
+          "stage": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "pre": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "soft": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "items": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "note": {"type": "string", "minLength": 1},
+          "draw": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shenhunyan.github.io/math-map/data/schema/nodes.schema.json",
+  "title": "Math Map nodes",
+  "description": "Unified identity records for course cells, definitions and placed results.",
+  "type": "object",
+  "required": ["_meta", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {
+      "type": "object",
+      "required": ["version", "count", "id_scheme", "license"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "count": {"type": "integer", "minimum": 1},
+        "id_scheme": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name_zh", "name_en", "aliases", "source", "source_key"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "enum": ["cell", "definition", "result"]},
+          "name_zh": {"type": "string", "minLength": 1},
+          "name_en": {"type": ["string", "null"]},
+          "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "source": {"type": "string", "minLength": 1},
+          "source_key": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}
