@@ -27,15 +27,15 @@ Most math resources are organised as lists — by grade, by alphabet, by topic. 
 
 It is one static HTML file you can open offline, in Chinese or English, with no build step, no CDN and no tracking. A small Python package exposes the same data as JSON.
 
-## Three questions it answers
+## Three worked journeys
 
-| You are asking… | Where to look |
-|---|---|
-| *Where does the Riemann hypothesis sit, and how is it classed?* | **Table 16 — placing results**: 38 theorems and conjectures, each with where it lands, its tier, its status as of 2026-12-21, seven coordinates, sources and links. 2026 AI results carry their verification level. |
-| *What does calculus actually stand on?* | **Course map**: 24 cells with prerequisite arrows (for example limits, functions and real numbers before derivatives and integrals). Click a cell for a textbook-level definition, a key theorem, scope and limits, and a chapter-level citation. |
-| *How many equivalent forms can one expression take?* | **Variations**: 13 equivalence operators applied to 209 seed forms give 1,998 concrete forms, plus operator chains and error patterns — a closed catalogue, checked by `verify_closure.js`. |
+Every node has a permanent link (`#c/<cell>`, `#d/<definition>`, `#r/<result>`) — share it, cite it, or jump straight to it.
 
-Two further views are part of the same map: **geometry, groups and physics** as different orders of the same content, and a **fitting lab** that takes a hand-drawn curve and returns the expression families that describe it, ranked by parsimony.
+**1. A headline asks about a theorem.** Open the Riemann hypothesis directly: [math-map.html#r/黎曼猜想](https://shenhunyan.github.io/math-map/math-map.html#r/%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3). The row opens in **Table 16**: where it lands (ζ(s), table 2 · L4 · global), its tier (open), its status as of 2026-12-21, seven coordinates (field, to grasp, tools, to prove, history, impact, relations), sources and links. Follow a relation button to twin prime gaps or BSD; follow “open the cell” to the ζ(s) cell. Every row has a **copy link** button; the definition opens in **three layers** (one sentence → why it was needed → strict definition, key result, scope and limits, chapter-level sources).
+
+**2. A student is stuck before calculus.** Open the cell directly: [math-map.html#c/b_calc](https://shenhunyan.github.io/math-map/math-map.html#c/b_calc). The popup shows the draggable visual, the definition, a key result and its limits, and the prerequisite box: what comes before, what it unlocks. The course map as a whole is 24 cells across four stages and six strands, each asking “can a student learn B without A?”.
+
+**3. A teacher needs every equivalent rewrite of one expression.** [Variations](variations.html): 13 equivalence operators applied to 209 seed forms give 1,998 concrete forms, plus operator chains and error patterns — a closed catalogue checked by `verify_closure.js`; then [Diagnose](diagnose.html) to find which cell a student is actually stuck in, or the [fitting lab](fitting-lab.html) to turn a hand-drawn curve into the expression families that describe it, ranked by error × parsimony.
 
 ## Why not just another list
 
@@ -109,7 +109,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.21     # writes 数学地图_v1.21.html one level up (the repo folder is math-map/)
+python build_single.py 1.22     # writes 数学地图_v1.22.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -130,7 +130,7 @@ If the map saves you time, a ⭐ helps others find it; if something is wrong, op
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.21},
+  version   = {1.22},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -187,7 +187,9 @@ pip install "git+https://github.com/shenhunyan/math-map.git"
 
 数据（`data/*.json`）为 CC BY 4.0，可自由使用（含商用），只需署名。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.21` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.22` 自行构建。
+
+**每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 
 **想一起做** 最缺的是本科高年级以上的内容（微分几何、代数拓扑、交换代数、表示论、测度论）。加一格只需改一个 JSON 对象、写一段定义，再跑 `python sync_defs.py`，见 [CONTRIBUTING.md](CONTRIBUTING.md)。发现先修连边有误，直接开 Issue——那是最有价值的纠错。
 

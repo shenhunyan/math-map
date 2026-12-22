@@ -19,7 +19,7 @@ type: software
 authors:
   - name: "shenhunyan"
     website: "https://github.com/shenhunyan"
-version: "1.21"
+version: "1.22"
 date-released: "2026-12-21"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/shenhunyan/math-map"
@@ -61,7 +61,7 @@ identifiers:
     description: "Version 1.20"
   - type: doi
     value: "10.5281/zenodo.25495851"
-    description: "Version 1.21"
+    description: "Version 1.22"
 keywords:
   - mathematics
   - knowledge graph

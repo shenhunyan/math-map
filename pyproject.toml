@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.21"
+version = "1.22"
 description = "An interactive atlas of mathematics as data: 24 course cells, 202 definitions, 16 tables, 38 placed results."
 readme = "README.md"
 requires-python = ">=3.9"
