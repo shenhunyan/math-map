@@ -2,7 +2,7 @@
   "_meta": {
     "as_of": "2026-12-21",
     "note": "表 16 成果定位数据。groups 每项：gz/ge 组名，rows 每行：n/ne 名称，w/we 谁何时，at/ate 落点，tz/te 地位，sz/se 状态，cls 颜色，go 深链格名，dz/de 陈述与地位，srcz/srce 出处，urls 链接，rel 关系，dom/und/tool/prf/hist/imp 六坐标（zh/en）。",
-    "version": "1.24",
+    "version": "1.24.1",
     "count": 38,
     "identity": "n is the legacy route; id is the permanent node ID (see ids.json)"
   },

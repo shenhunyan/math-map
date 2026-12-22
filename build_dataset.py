@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.24"
+VERSION = "1.24.1"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 

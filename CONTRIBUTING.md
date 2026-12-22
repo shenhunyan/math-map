@@ -71,7 +71,7 @@ can, what it should be instead.
 `data/candidates.json` holds 78 machine-extracted, **unreviewed** proposals
 (29 `part_of` definition → course cell; 49 `related_to` sentence mentions).
 Each has a `review_status: pending`, a confidence level and an `evidence.quote`.
-To accept one:
+To accept one (review queue unchanged since v1.24):
 
 1. Check the quoted sentence in `data/defs.json` (or the cell item for `part_of`).
 2. Add the edge by hand to the confirmed layer: either the structured source

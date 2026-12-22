@@ -29,6 +29,8 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 
 ## What v1.24 adds: use the knowledge, not just read it
 
+*(v1.24.1 fixes two graphics defects: the ODE demo dot now rides the highlighted solution curve instead of an undrawn one, and the quartic / quintic / cubic / quadratic and straight-line plots now extend with the viewport when zoomed out or panned.)*
+
 - **One offline search (`Ctrl K`).** Search by Chinese name, English name, permanent ID, acronym, alias or formula — `RH`, `zeta`, `ζ`, `Fourier`, `傅里叶`, `S_4`, `PSK`, `a²+b²=c²` all resolve. Results are grouped by type (course cells / definitions / results), keyboard-navigable (`↑ ↓ Enter Esc`), and show which layer matched (name / alias / description). Same-named nodes stay distinct: searching `勾股定理` returns the cell, the definition and the result.
 - **Every knowledge node is a navigation hub.** Opening a cell or definition now shows a knowledge panel: required and suggested prerequisites, what it unlocks, results that land on it, its home course cells, related results, and a **separate, clearly-labelled list of machine-extracted candidate relations** (never counted as fact). One click opens the local graph or a learning path.
 - **Placement jumps are by node ID.** The 12 result placements whose `go` text names a definition now open that definition directly (previously the page fuzzy-searched course-cell titles and missed). The 2 same-title collisions (勾股定理, 微积分基本定理) open the recorded node and offer the other candidate explicitly in the panel note.
@@ -149,7 +151,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.24     # writes 数学地图_v1.24.html one level up (the repo folder is math-map/)
+python build_single.py 1.24.1     # writes 数学地图_v1.24.1.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -179,7 +181,7 @@ python sync_defs.py --check
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.24},
+  version   = {1.24.1},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -247,7 +249,7 @@ mathmap.learning_path("b_calc", "初中")      # 学习路径
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.24` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.24.1` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 
