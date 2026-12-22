@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>fit-engine 独立演示 · 手画一条线，看它是什么</title>
+<style>
+  :root{--bg:#faf9f6;--ink:#1c1b19;--muted:#6a6155;--line:#e4e0d6;--accent:#b3541e;--blue:#2b4f81}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cambria Math","STIX Two Math","Iowan Old Style","Songti SC",serif}
+  .page{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:22px;margin:0 0 4px;font-weight:600}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .left{flex:1 1 520px;min-width:300px}
+  .right{flex:1 1 420px;min-width:300px}
+  canvas{background:#fff;border:1px solid var(--line);border-radius:8px;width:100%;height:auto;touch-action:none;cursor:crosshair}
+  button{font-family:inherit;font-size:13px;padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  .hint{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .skip{opacity:.45}
+  code{font-family:inherit;color:var(--accent)}
+  .badge{display:inline-block;padding:1px 7px;border-radius:5px;background:#eef1f7;color:var(--blue);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>fit-engine.js 独立演示</h1>
+  <div class="sub">这个页面只加载 <code>fit-engine.js</code>，不依赖拟合实验室或 MathMap 任何其他文件。</div>
+  <div class="row">
+    <div class="left">
+      <canvas id="cv" width="760" height="520"></canvas>
+      <p class="hint">按住鼠标（或手指）在画布上画一条曲线，松开即拟合。也可以点下面的预设。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button id="bClear">清空</button>
+        <button id="bCircle">画个圆</button>
+        <button id="bPara">画条抛物线</button>
+        <button id="bSnake">画条 S 形</button>
+      </div>
+    </div>
+    <div class="right">
+      <div id="status" class="hint">还没有曲线。</div>
+      <div id="out"></div>
+    </div>
+  </div>
+</div>
+<script src="fit-engine.js"></script>
+<script>
+(function () {
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height, PAD = 40;
+  var raw = [], drawing = false;
+
+  /* 映射：数学坐标 [-1.15,1.15] ↔ 画布 */
+  function toScreen(p) {
+    return { x: PAD + (p.x + 1.15) / 2.3 * (W - 2*PAD),
+             y: H - PAD - (p.y + 1.15) / 2.3 * (H - 2*PAD) };
+  }
+  function toWorld(px, py) {
+    return { x: (px - PAD) / (W - 2*PAD) * 2.3 - 1.15,
+             y: (H - PAD - py) / (H - 2*PAD) * 2.3 - 1.15 };
+  }
+  function evPos(e) {
+    var r = cv.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return toWorld(cx / r.width * W, cy / r.height * H);
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#e8e3d6'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD, H/2); ctx.lineTo(W - PAD, H/2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W/2, PAD); ctx.lineTo(W/2, H - PAD); ctx.stroke();
+    if (!raw.length) return;
+    ctx.beginPath();
+    raw.forEach(function (p, i) {
+      var s = toScreen(p);
+      if (i === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+    });
+    ctx.strokeStyle = '#b3541e'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.stroke();
+  }
+
+  function fitNow() {
+    render();
+    if (raw.length < 4) { document.getElementById('status').textContent = '再画长一点。'; return; }
+    var res, t0 = Date.now();
+    try { res = FitEngine.fit(raw); }
+    catch (err) { document.getElementById('status').textContent = '拟合出错：' + err.message; return; }
+    var ms = Date.now() - t0;
+    var ok = res.filter(function (r) { return !r.skip; });
+    document.getElementById('status').innerHTML =
+      '拟合 <b>' + res.length + '</b> 族，' + ms + ' ms。取前 ' + Math.min(ok.length, 12) + ' 名：';
+    var html = '<table><tr><th>#</th><th>族</th><th>k</th><th>RMSE</th><th>score</th><th>写法</th></tr>';
+    ok.slice(0, 12).forEach(function (r, i) {
+      html += '<tr' + (i === 0 ? ' style="background:#fdf6ee"' : '') + '>' +
+        '<td class="n">' + (i + 1) + '</td>' +
+        '<td>' + r.name + ' <span class="badge">' + (r.group || '') + '</span></td>' +
+        '<td class="n">' + r.k + '</td>' +
+        '<td class="n">' + (r.rmse * 100).toFixed(3) + '%</td>' +
+        '<td class="n">' + (r.scorev || 0).toFixed(4) + '</td>' +
+        '<td><code>' + String(r.expr || '').split('\n')[0].slice(0, 46) + '</code></td></tr>';
+    });
+    html += '</table>';
+    document.getElementById('out').innerHTML = html;
+
+    /* 把最好的那条画到画布上（红色虚线） */
+    var best = ok[0];
+    if (!best) return;
+    var line = FitEngine.polyline(best, 200);
+    if (line && line.length > 1) {
+      ctx.beginPath();
+      line.forEach(function (p, i) {
+        var s = toScreen(p);
+        if (i === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+      });
+      ctx.strokeStyle = 'rgba(43,79,129,.85)'; ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+
+  cv.addEventListener('mousedown', function (e) { drawing = true; raw = [evPos(e)]; });
+  cv.addEventListener('mousemove', function (e) {
+    if (!drawing) return;
+    var p = evPos(e), last = raw[raw.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) > 0.012) { raw.push(p); render(); }
+  });
+  window.addEventListener('mouseup', function () { if (drawing) { drawing = false; fitNow(); } });
+  cv.addEventListener('touchstart', function (e) { e.preventDefault(); drawing = true; raw = [evPos(e)]; }, {passive:false});
+  cv.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    if (!drawing) return;
+    var p = evPos(e), last = raw[raw.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) > 0.012) { raw.push(p); render(); }
+  }, {passive:false});
+  cv.addEventListener('touchend', function () { if (drawing) { drawing = false; fitNow(); } });
+
+  function preset(fn, n) { raw = []; for (var i = 0; i < n; i++) raw.push(fn(i / (n - 1))); fitNow(); }
+  document.getElementById('bClear').onclick = function () { raw = []; render(); document.getElementById('out').innerHTML = ''; document.getElementById('status').textContent = '清空了。'; };
+  document.getElementById('bCircle').onclick = function () { preset(function (t) { return { x: Math.cos(t * 6.283), y: Math.sin(t * 6.283) }; }, 120); };
+  document.getElementById('bPara').onclick = function () { preset(function (t) { var x = -0.9 + 1.8 * t; return { x: x, y: x * x - 0.3 }; }, 90); };
+  document.getElementById('bSnake').onclick = function () { preset(function (t) { return { x: Math.cos(t * 6.283), y: 0.55 * Math.sin(2 * t * 6.283) }; }, 140); };
+
+  render();
+})();
+</script>
+</body>
+</html>
