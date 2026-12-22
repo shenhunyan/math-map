@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.23</title>
+<title>数学地图 · v1.24</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -20,6 +20,7 @@
 <script src="mm_strings.js"></script>
 <script src="layers_en.js"></script>
 <script src="results_data.js"></script>
+<script src="search_data.js"></script>
 <style>
   :root{
     --bg:#faf9f6; --ink:#1c1b19; --muted:#8a8578; --line:#e4e0d6;
@@ -568,6 +569,150 @@
 .diagbox span{font-size:11.5px;color:#8a8072}
 </style><!-- ==DIAG:END== -->
 <style>@media (max-width:620px){body>nav{gap:10px !important;font-size:11px !important;padding:9px 12px !important}}</style>
+
+<style>
+/* ===== v1.24 知识使用层：搜索 / 知识点面板 / 学习路径 / 局部关系图 ===== */
+.km-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;flex:0 0 auto;background:#8a7f68}
+.km-dot.t-cell{background:#2b4f81}.km-dot.t-definition{background:#8a6a3a}.km-dot.t-result{background:#b3541e}
+#sbox{position:relative}
+#sQ{padding-right:46px}
+#sK{position:absolute;right:6px;top:4px;font:inherit;font-size:11.5px;color:#8a7f68;background:#f6f2e8;border:1px solid #e4e0d6;border-radius:6px;padding:2px 6px;line-height:1.3;pointer-events:none}
+#sR{max-width:min(440px,92vw);overflow-y:auto;max-height:min(70vh,460px)}
+.sr{display:flex;flex-direction:column;gap:2px;padding:9px 12px;cursor:pointer;border:0;border-bottom:1px solid #f2ece0;background:none;width:100%;text-align:left;font:inherit}
+.sr:hover,.sr.on{background:#faf7f0}
+.srt{display:flex;align-items:center;gap:6px;min-width:0}
+.srn{font-size:13px;color:#2b2a26;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src{flex:0 0 auto;font-size:11.5px;font-style:normal;color:#b3541e;border:1px solid #e8d3c2;background:#fdf8f4;border-radius:8px;padding:0 6px}
+.srh{flex:0 0 auto;margin-left:auto;font-size:11.5px;color:#8a7f68}
+.srm{font-size:11.5px;color:#7d7566;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srGroup{font-size:11.5px;color:#8a6a3a;background:#fbf7ef;padding:4px 12px;border-bottom:1px solid #f0ece2}
+.srFoot{padding:7px 12px;font-size:11.5px;color:#8a7f68;background:#faf9f6;border-top:1px solid #f0ece2;display:flex;gap:4px 10px;flex-wrap:wrap;line-height:1.6}
+.srFoot b{font-weight:600;color:#6a6155}
+.km-headwrap{margin:10px 0 0;padding:10px 12px;background:#f7f4ec;border:1px solid #ece5d6;border-radius:9px}
+.km-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.km-ident{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.km-type{font-size:11.5px;padding:1px 8px;border-radius:9px;border:1px solid #ddd6c6;background:#fff;color:#6a6155}
+.km-type.t-cell{color:#2b4f81;border-color:#cdd8e8;background:#f2f5fa}
+.km-type.t-definition{color:#8a6a3a;border-color:#e3d5bd;background:#fbf6ea}
+.km-type.t-result{color:#b3541e;border-color:#e8d3c2;background:#fdf8f4}
+.km-id{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:11.5px;color:#6a6155;background:#f2eee4;border-radius:5px;padding:1px 5px}
+.km-loc{font-size:11.5px;color:#6a6155}
+.km-acts{display:flex;gap:6px;flex-wrap:wrap}
+.km-btn{font:inherit;font-size:11.5px;color:#2b4f81;background:#fff;border:1px solid #cdd8e8;border-radius:12px;padding:3px 11px;cursor:pointer;line-height:1.5}
+.km-btn:hover{border-color:#2b4f81}
+.km-notice{margin:10px 0 0;padding:8px 11px;font-size:11.5px;line-height:1.75;color:#4a453a;background:#fdf8f4;border-left:3px solid #b3541e;border-radius:0 6px 6px 0}
+.km-inline{font:inherit;font-size:11.5px;color:#b3541e;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted}
+#mKnow{margin-top:10px}
+.km-sec{margin-top:9px}
+.km-sh{font-size:11.5px;color:#8a7f68;font-weight:600;letter-spacing:.03em;margin-bottom:4px}
+.km-sb{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+.km-row{font:inherit;font-size:11.5px;line-height:1.5;color:#3a3529;background:#fff;border:1px solid #e4e0d6;border-radius:14px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;max-width:100%;text-align:left}
+.km-row:hover{border-color:#b3541e;background:#fdf8f4}
+.km-main{display:inline-flex;align-items:center;min-width:0}
+.km-tag{font-size:11.5px;color:#8a7f68;margin-left:4px}
+.km-row-sm{border-radius:8px;width:100%;justify-content:space-between;padding:4px 9px}
+.km-row-sm .km-main{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km-row-sm .km-tag{flex:0 0 auto;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.km-crow{margin-bottom:5px}
+.km-ev{font-size:11.5px;color:#6a6155;line-height:1.65;padding:2px 4px 0}
+.km-ev code{font-size:11.5px;background:#f2eee4;border-radius:4px;padding:0 4px}
+.km-badge{display:inline-block;font-size:11.5px;border-radius:8px;padding:0 6px;line-height:1.6}
+.km-badge.ok{color:#3f6b4a;background:#eef4ef;border:1px solid #cfe0d2}
+.km-badge.warn{color:#8a6a3a;background:#fbf6ea;border:1px solid #e3d5bd}
+.km-cands{margin-top:10px;border-top:1px dashed #e4e0d6;padding-top:8px}
+.km-cands summary{font-size:11.5px;color:#8a6a3a;cursor:pointer;font-weight:600}
+.km-cands summary b{color:#b3541e}
+.km-candnote{font-size:11.5px;color:#8a7f68;line-height:1.65;margin:5px 0 7px}
+.km-empty{margin-top:8px;font-size:11.5px;color:#8a8578;line-height:1.7}
+.km-arrow{color:#8a7f68;margin-right:3px;font-size:11.5px}
+.km-foot{margin-top:10px;padding-top:8px;border-top:1px dashed #e4e0d6;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.km-copy{font:inherit;font-size:11.5px;color:#2b4f81;background:#f2f5fa;border:1px solid #cdd8e8;border-radius:12px;padding:2px 10px;cursor:pointer}
+.km-idnote{font-size:11.5px;color:#8a7f68;word-break:break-all}
+.km-ovl{position:fixed;inset:0;background:rgba(28,26,22,.46);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:80;overflow-y:auto;backdrop-filter:blur(2px)}
+.km-ovl.on{display:flex}
+.km-sheet{background:#faf9f6;border-radius:14px;box-shadow:0 26px 80px rgba(30,25,15,.3);width:100%;position:relative;padding:20px 22px 18px}
+.km-pclass{max-width:760px;margin:auto 0}
+.km-gsheet{max-width:1080px}
+.km-x{position:absolute;top:9px;right:12px;background:none;border:0;font-size:22px;color:#8a8578;cursor:pointer;padding:2px 8px;border-radius:6px;line-height:1}
+.km-x:hover{background:#f1ede2;color:#1c1b19}
+.km-pclass h3,.km-gtop b{font-size:18px;margin:0 0 4px;color:#1c1b19}
+.km-hint{font-size:11.5px;color:#6a6155;line-height:1.75;margin:0 0 12px;max-width:680px}
+.km-form{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 10px;align-items:center;font-size:11.5px;color:#4a453a}
+.km-form label{color:#6a6155}
+.km-ac{position:relative}
+.km-ac input,.km-form select{width:100%;font:inherit;font-size:12.5px;height:34px;border:1px solid #ddd6c6;border-radius:8px;padding:0 10px;background:#fff;color:#1c1b19;outline:none}
+.km-ac input:focus,.km-form select:focus{border-color:#b3541e}
+.km-form .km-chk,.km-form button{grid-column:1/-1;justify-self:start}
+.km-chk{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#4a453a;cursor:pointer}
+.km-chk input{width:14px;height:14px;accent-color:#b3541e}
+.km-primary{font:inherit;font-size:12px;color:#fff;background:#b3541e;border:1px solid #b3541e;border-radius:8px;padding:6px 16px;cursor:pointer}
+.km-primary:hover{background:#9a4718}
+.km-sug{position:absolute;left:0;right:0;top:36px;background:#fff;border:1px solid #e4dccb;border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.10);z-index:5;display:none;max-height:250px;overflow-y:auto}
+.km-sg{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid #f2ece0;padding:7px 10px;cursor:pointer}
+.km-sg:hover{background:#faf7f0}
+.km-sg b{font-size:12px;color:#2b2a26}
+.km-sg span{font-size:11.5px;color:#7d7566}
+.km-pout{margin-top:12px;border-top:1px dashed #e4e0d6;padding-top:10px}
+.km-pathhead{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;font-size:12.5px;color:#3a3529;margin-bottom:6px}
+.km-count{font-size:11.5px;color:#6a6155}
+.km-count b{color:#b3541e}
+.km-note{font-size:11.5px;color:#7a4a2a;background:#fdf8f4;border-left:3px solid #b3541e;border-radius:0 6px 6px 0;padding:6px 10px;line-height:1.7;margin:6px 0}
+.km-steps{list-style:none;margin:8px 0 6px;padding:0}
+.km-step{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #ece7d8}
+.km-step:last-child{border-bottom:0}
+.km-step.target .km-stepname{color:#b3541e;font-weight:700}
+.km-no{flex:0 0 22px;height:22px;border-radius:50%;background:#f2eee4;color:#6a6155;font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.km-step.target .km-no{background:#b3541e;color:#fff}
+.km-stepmain{min-width:0}
+.km-stepname{font:inherit;font-size:12.5px;color:#2b4f81;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline dotted #c9d4e5}
+.km-stepname:hover{color:#b3541e}
+.km-stepmeta{display:block;font-size:11.5px;color:#8a7f68;line-height:1.55}
+.km-skip{margin-top:8px;font-size:11.5px;color:#6a6155}
+.km-skip summary{cursor:pointer}
+.km-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.km-chip{font:inherit;font-size:11.5px;line-height:1.5;color:#3a3529;background:#fff;border:1px solid #e4e0d6;border-radius:14px;padding:2px 10px;cursor:pointer}
+.km-chip:hover{border-color:#b3541e;background:#fdf8f4}
+.km-chip small{font-size:11.5px;color:#8a7f68}
+.km-pathfoot{margin-top:9px;font-size:11.5px;color:#8a7f68;line-height:1.7}
+.km-quick{margin-top:10px;font-size:11.5px;color:#8a7f68;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.km-pathacts{margin-top:10px}
+.km-gtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:44px;margin-bottom:8px}
+.km-gnow{font-size:11.5px;color:#6a6155}
+.km-gctrls{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:#4a453a;margin-bottom:8px}
+.km-gctrls select{font:inherit;font-size:11.5px;border:1px solid #ddd6c6;border-radius:6px;padding:1px 4px;background:#fff}
+.km-gtip{color:#8a7f68}
+.km-gbody{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:12px;align-items:stretch}
+.km-gcvwrap{background:#fff;border:1px solid #e4e0d6;border-radius:10px;min-height:460px;height:min(60vh,560px);overflow:hidden;position:relative}
+.km-gcvwrap canvas{display:block}
+.km-gside{background:#fff;border:1px solid #e4e0d6;border-radius:10px;padding:10px 11px;overflow-y:auto;max-height:min(60vh,560px)}
+.km-gtitle{margin-bottom:4px}
+.km-gname{font-size:14px;font-weight:600;color:#1c1b19;line-height:1.5}
+.km-gloc{font-size:11.5px;color:#6a6155;line-height:1.65;margin-bottom:6px}
+.km-gacts{margin-bottom:7px}
+.km-gcount{font-size:11.5px;color:#8a7f68;border-top:1px dashed #e4e0d6;padding-top:7px;margin-bottom:5px}
+.km-sideh{font-size:11.5px;color:#8a7f68;font-weight:600;margin:8px 0 3px}
+.km-sideh b{color:#b3541e}
+.km-srow{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;font:inherit;font-size:11.5px;color:#3a3529;background:none;border:0;border-bottom:1px dashed #f0ece2;padding:5px 2px;cursor:pointer}
+.km-srow:hover{background:#faf7f0}
+.km-srow .km-main{font-weight:600}
+.km-srow .km-tag{margin-left:14px;color:#8a7f68}
+.km-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#6a6155;margin-top:9px;line-height:1.6}
+.km-leg span{display:inline-flex;align-items:center;gap:5px}
+.km-leg i{display:inline-block;width:16px;height:2px;border-radius:1px}
+.km-leg i.dash{background:repeating-linear-gradient(90deg,#8a7f68 0 3px,transparent 3px 6px)}
+.km-leg b.o{font-weight:600;font-size:11.5px;color:#2b4f81}
+@media (max-width:700px){
+  .km-gbody{grid-template-columns:1fr}
+  .km-gcvwrap{height:360px;min-height:0}
+  .km-gside{max-height:none}
+  .km-form{grid-template-columns:1fr}
+  .km-sheet{padding:16px 13px 14px}
+}
+@media (max-width:520px){
+  .km-row-sm .km-tag{max-width:46%}
+}
+</style>
+
 </head>
 <body>
 <nav style="display:flex;align-items:center;gap:18px;padding:11px 18px;border-bottom:1px solid #e4e0d6;background:#faf9f6;font-size:12.5px;line-height:1;overflow-x:auto;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC',serif;"><a href="index.html" style="color:#8a7f68;text-decoration:none"><span class="zh">Math Map</span><span class="en">Home</span></a><a href="math-map.html" style="color:#1c1b19;text-decoration:none;font-weight:600;letter-spacing:.02em"><span class="zh">数学地图</span><span class="en">Map</span></a><a href="variations.html" style="color:#8a7f68;text-decoration:none"><span class="zh">变式图谱</span><span class="en">Variations</span></a><a href="fitting-lab.html" style="color:#8a7f68;text-decoration:none"><span class="zh">拟合实验室</span><span class="en">Fitting Lab</span></a><a href="diagnose.html" style="color:#8a7f68;text-decoration:none"><span class="zh">诊断</span><span class="en">Diagnose</span></a><span style="margin-left:auto;display:flex;gap:0;border:1px solid #e4e0d6;border-radius:6px;overflow:hidden;background:#fff"><button type="button" onclick="MM_SWITCH('zh')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">中文</button><button type="button" onclick="MM_SWITCH('en')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">EN</button></span></nav>
@@ -575,9 +720,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.23 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.24 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.23 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.24 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -671,7 +816,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.23 · 2026-12-22</span><span class="en">Version v1.23 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.24 · 2026-12-22</span><span class="en">Version v1.24 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -703,10 +848,12 @@
       <div class="eqvh"><span class="zh">等价变形 · 同一个对象，换写法不算换知识点</span><span class="en">Equivalent rewrites · same object, a different spelling</span></div>
       <div id="mEqv"></div>
     </div>
-    <div class="prebox" id="mPreWrap" style="display:none"><span id="mPreList"></span></div><!-- ==DIAG:START== -->
+    <div class="prebox" id="mPreWrap" style="display:none"><span id="mPreList"></span></div>
+    <div id="mKnowHead" class="km-headwrap" style="display:none"></div>
+    <div id="mKnow" style="display:none"></div><!-- ==DIAG:START== -->
     <div class="diagbox" id="mDiag" style="display:none">
-      <a id="mDiagLink" href="#" target="_blank" rel="noopener">测一测这一格 →</a>
-      <span>看你是卡在这一格，还是卡在它的前置</span>
+      <a id="mDiagLink" href="#" target="_blank" rel="noopener"><span class="zh">测一测这一格 →</span><span class="en">Test this cell →</span></a>
+      <span class="zh">看你是卡在这一格，还是卡在它的前置</span><span class="en">Find out whether you are stuck on this cell or on its prerequisites</span>
     </div>
     <!-- ==DIAG:END== -->
 
@@ -3706,7 +3853,8 @@ function resetView() { VM.z = 1; VM.px = 0; VM.py = 0; SPIN.ax = 0; SPIN.ay = 0;
 
 function addSlider(bar, sp) {
   const row = document.createElement('div'); row.className = 'ctlrow';
-  const lb = document.createElement('label'); lb.textContent = sp.l;
+  const lb = document.createElement('label');
+  lb.textContent = (typeof MM_LANG === 'function' && MM_LANG() === 'en') ? (sp.l_en || (window.KM && KM.enText ? KM.enText(sp.l) : ((window.MM_STR && MM_STR[sp.l]) || sp.l))) : sp.l;
   const inp = document.createElement('input');
   inp.type = 'range'; inp.min = sp.min; inp.max = sp.max;
   inp.step = sp.step; inp.value = sp.v;
@@ -3732,14 +3880,14 @@ function buildCtl(key) {
   bar.innerHTML = ''; CTRLLIVE.length = 0; P = {};
   const spec = CTL[key] || [];
   spec.forEach(function (sp) { addSlider(bar, sp); });
-  addSlider(bar, { k: '_sp', l: '速度', min: 0, max: 3, step: 0.05, v: 1 });
+  addSlider(bar, { k: '_sp', l: '速度', l_en: 'Speed', min: 0, max: 3, step: 0.05, v: 1 });
   if (ROTS[key]) {
     const h = document.createElement('span'); h.className = 'rot';
-    h.textContent = '拖动旋转 · Shift 拖动平移';
+    h.textContent = (typeof MM_LANG === 'function' && MM_LANG() === 'en') ? 'Drag to rotate · hold Shift to pan' : '拖动旋转 · Shift 拖动平移';
     bar.appendChild(h);
   }
   const b = document.createElement('button');
-  b.className = 'rst'; b.textContent = '复位';
+  b.className = 'rst'; b.textContent = (typeof MM_LANG === 'function' && MM_LANG() === 'en') ? 'Reset' : '复位';
   b.addEventListener('click', function () { resetView(); P = {}; });
   bar.appendChild(b);
 }
@@ -3807,16 +3955,16 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.23\n' : '\n\n所在格：' + nm + '\n版本：v1.23\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.24\n' : '\n\n所在格：' + nm + '\n版本：v1.24\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
     if (cp) cp.textContent = en ? 'Copy link' : '复制链接';
   })();
-  /* 地址栏写入节点永久链接：#c/<id> 或 #d/<定义键> */
+  /* 地址栏写入节点永久链接：#c/<id> 或 #d/<def_NNN> */
   try {
-    var nk = cell.id ? ('c/' + cell.id) : ('d/' + (cell.defKey || cell.t || cell.name || ''));
-    if (nk.length > 2) setHashSilent(nodeFrag(nk.split('/')[0], nk.slice(2)));
+    var hk = (typeof KM !== 'undefined' && KM.nodeIdForCell) ? KM.nodeIdForCell(cell) : null;
+    if (hk) setHashSilent(nodeFrag(hk.kind, hk.id));
   } catch (e) {}
   const ul = document.getElementById('mItems');
   ul.innerHTML = '';
@@ -3827,7 +3975,9 @@ function openModal(cell, coord) {
   document.getElementById('mNote').textContent =
     (typeof MM_NOTE === 'function') ? MM_NOTE(cell.id, cell.note || '') : (cell.note || '');
   fillDef(cell);
-  renderPre(cell); /* ==DIAG:CALL== */ if (typeof renderDiagEntry === 'function') renderDiagEntry(cell); /* ==DIAG:CALL-END== */
+  if (typeof KM !== 'undefined' && KM.renderKnowPanel) { KM.renderKnowPanel(cell); }
+  else { renderPre(cell); }
+  /* ==DIAG:CALL== */ if (typeof renderDiagEntry === 'function') renderDiagEntry(cell); /* ==DIAG:CALL-END== */
 
   const chips = document.getElementById('mChips');
   chips.innerHTML = '';
@@ -3835,10 +3985,21 @@ function openModal(cell, coord) {
   const liveEl = document.getElementById('mLive');
 
   function apply(i) {
-    const v = vs[i];
+    const v = Object.assign({ i: i }, vs[i]);
     setMath(eqEl, v.eq || cell.eq || '');
     const lv = v.live || cell.live;
-    liveEl.textContent = lv ? (((typeof MM_LANG === 'function' && MM_LANG() === 'en') ? 'In motion: ' : '正在动的是：') + lv) : '';
+    (function () {
+      var enL = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
+      var extra = v.live_en || (cell.live_en && cell.live_en[v.i || 0]) || '';
+      var out = lv || '';
+      if (enL) {
+        var D = window.MM_STR || {};
+        if (extra) out = extra;
+        else if (lv && D[lv]) out = D[lv];
+        else if (window.KM && KM.enText) out = KM.enText(lv);
+      }
+      liveEl.textContent = lv ? ((enL ? 'In motion: ' : '正在动的是：') + out) : '';
+    })();
     activeCtx = setup(document.getElementById('mCanvas'), MW, MH);
     activeKey = (typeof v.d === 'string') ? v.d : null;
     activeDraw = getDraw(v.d);
@@ -3852,7 +4013,7 @@ function openModal(cell, coord) {
     vs.forEach(function (v, i) {
       const b = document.createElement('button');
       b.className = 'chip' + (i === 0 ? ' on' : '');
-      b.textContent = v.n;
+      b.textContent = (typeof MM_LANG === 'function' && MM_LANG() === 'en' && typeof KM !== 'undefined' && KM.enText) ? KM.enText(v.n) : v.n;
       b.addEventListener('click', function () {
         Array.prototype.forEach.call(chips.children, function (c) { c.classList.remove('on'); });
         b.classList.add('on');
@@ -3868,11 +4029,14 @@ function openModal(cell, coord) {
   if (eqs.length) {
     wrap.style.display = 'block';
     eqvBox.innerHTML = '';
+    const enEq = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
+    const DICT = window.MM_STR || {};
     eqs.forEach(function (e) {
       const r = document.createElement('div');
       r.className = 'eqvr';
-      const c = document.createElement('code'); c.textContent = e[0];
-      const sp = document.createElement('span'); sp.textContent = e[1];
+      const c = document.createElement('code'); c.textContent = enEq ? ((KM && KM.enText) ? KM.enText(e[0]) : e[0]) : e[0];
+      const sp = document.createElement('span');
+      sp.textContent = enEq ? ((KM && KM.enText) ? KM.enText(e[1]) : (DICT[e[1]] || e[1])) : e[1];
       r.appendChild(c); r.appendChild(sp); eqvBox.appendChild(r);
     });
   } else { wrap.style.display = 'none'; }
@@ -4172,25 +4336,7 @@ function copyWithFeedback(btn, text, restoreHtml) {
 }
 function openNode(kind, val) {
   if (!val) return false;
-  if (kind === 'r') { window.__view = 't16'; return showResult(val); }
-  if (kind === 'd') { openDefByKey(val, val); return true; }
-  if (kind === 'c') {
-    var cells = document.querySelectorAll('.cell');
-    for (var i = 0; i < cells.length; i++) {
-      var c = cells[i]._cell;
-      if (c && c.id === val) {
-        var t = cells[i], p = t.parentNode, vid = null;
-        while (p && p !== document.body) { if (p.id && p.id.length <= 3) { vid = p.id; break; } p = p.parentNode; }
-        if (vid && vid !== 'cur') setView(vid);
-        setTimeout(function () {
-          t.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(function () { t.click(); }, 320);
-        }, 60);
-        return true;
-      }
-    }
-    return false;
-  }
+  if (typeof KM !== 'undefined' && KM.openNodeRef) return KM.openNodeRef(kind, val);
   return false;
 }
 /* 打开带 #t16 / #cur 的链接，或前进后退时切换视图 */
@@ -4216,30 +4362,16 @@ window.__view = 'cur';
 
 /* 从全表对照点进来：找到那一格，切到它所在的视图，滚过去并打开 */
 function jumpTo(name) {
-  const key = function (x) { return String(x == null ? '' : x).replace(/\s+/g, ''); };
-  const want = key(name);
-  if (!want) return false;
-  const cells = [].slice.call(document.querySelectorAll('.cell'));
-  let best = null, exact = null;
-  for (let i = 0; i < cells.length; i++) {
-    const t = key(cells[i]._title);
-    if (!t) continue;
-    if (t === want) { exact = cells[i]; break; }
-    if (!best && (t.indexOf(want) === 0 || want.indexOf(t) === 0)) best = cells[i];
+  if (!name) return false;
+  var key = String(name).replace(/\s+/g, '');
+  var cells = [].slice.call(document.querySelectorAll('.cell'));
+  var exact = cells.filter(function (el) { return String(el._title || '').replace(/\s+/g, '') === key; })[0];
+  if (exact && typeof KM !== 'undefined' && exact._cell && exact._cell.id) return KM.openCellById(exact._cell.id);
+  if (typeof KM !== 'undefined') {
+    var n = KM.resolve(name);
+    if (n) return KM.openNodeId(n.id);
   }
-  const target = exact || best;
-  if (!target) return false;
-  let p = target.parentNode, vid = null;
-  while (p && p !== document.body) {
-    if (p.id && p.id.length <= 3) { vid = p.id; break; }
-    p = p.parentNode;
-  }
-  if (vid) setView(vid);
-  setTimeout(function () {
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(function () { target.click(); }, 330);
-  }, 70);
-  return true;
+  return false;
 }
 
 document.querySelectorAll('.tab').forEach(function (btn) {
@@ -6308,108 +6440,94 @@ function buildSearch() {
   if (!nav) return;
   const wrap = document.createElement('div');
   wrap.id = 'sbox';
-  wrap.innerHTML = '<input id="sQ" type="search" placeholder="搜：椭圆 / 积分 / 矩阵 / 黎曼猜想" data-ph-zh="搜：椭圆 / 积分 / 矩阵 / 黎曼猜想" data-ph-en="search: ellipse / integral / matrix / Riemann"><div id="sR"></div>';
+  wrap.innerHTML = '<input id="sQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sR" placeholder="搜：椭圆 / 积分 / 矩阵 / 黎曼猜想" data-ph-zh="搜：椭圆 / 积分 / 矩阵 / 黎曼猜想" data-ph-en="search: ellipse / integral / matrix / Riemann"><span id="sK" aria-hidden="true">Ctrl K</span><div id="sR" role="listbox"></div>';
   nav.appendChild(wrap);
   const q = wrap.querySelector('#sQ'), r = wrap.querySelector('#sR');
-  let idx = null;
-  const RMAP = {};
-  (function () {
-    const R = window.MM_RESULTS;
-    if (R && R.groups) R.groups.forEach(function (g) { g.rows.forEach(function (r) { RMAP[r.n] = r; }); });
-  })();
-  function collect() {
-    idx = [];
-    const en = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
-    [].slice.call(document.querySelectorAll('.cell')).forEach(function (el) {
-      const c = el._cell || {};
-      const t = el._title || c.name || c.t || '';
-      if (!t) return;
-      var tt = t;
-      if (en) {
-        var ms = window.MM_STR || {};
-        tt = (c.id && typeof MM_NAME === 'function') ? MM_NAME(c.id, ms[t] || t) : (ms[t] || t);
-      }
-      idx.push({ kind: 'cell', el: el, c: c, title: tt, extra: t + ' ' + (c.eq || '') + ' ' + (c.items || []).join(' ') + ' ' + (c.note || ''),
-                 sub: (c.eq ? c.eq + '　' : '') + (el._coord || '') });
-    });
-    [].slice.call(document.querySelectorAll('#t16 .t16d')).forEach(function (el) {
-      const n = el.getAttribute('data-rn') || '';
-      if (!n) return;
-      const R0 = RMAP[n] || {};
-      const ats = en ? (R0.ate || R0.at || '') : (R0.at || '');
-      idx.push({ kind: 'result', el: el, title: en ? (R0.ne || n) : n, extra: (R0.at || '') + ' ' + (R0.ate || '') + ' ' + (R0.w || '') + ' ' + (R0.srcz || ''), sub: ats, tag: en ? 'Table 16' : '表 16' });
-    });
-    [].slice.call(document.querySelectorAll('#t15 .k[data-k], #t9ledger .n[data-k]')).forEach(function (el) {
-      const k = el.getAttribute('data-k');
-      if (!k) return;
-      const D = (window.DEF && window.DEF[k]) || {};
-      idx.push({ kind: 'def', el: el, key: k, title: k, extra: (D.k || '') + ' ' + (D.d || '') + ' ' + (D.e || ''), sub: (D.k || ''), tag: '定义' });
-    });
-    /* 只有定义、没有格子的词条也补齐 */
-    if (window.DEF) {
-      const have = {};
-      idx.forEach(function (x) { if (x.kind === 'def') have[x.key] = 1; if (x.kind === 'cell') have[x.title] = 1; });
-      Object.keys(window.DEF).forEach(function (k) {
-        if (have[k]) return;
-        const D = window.DEF[k] || {};
-        idx.push({ kind: 'def', el: null, key: k, title: k, extra: (D.k || '') + ' ' + (D.d || '') + ' ' + (D.e || ''), sub: (D.k || ''), tag: '定义' });
-      });
-    }
+  let cur = null, flat = [], active = -1;
+  const TYPE_GROUP = { cell: '课程格', definition: '定义', result: '成果' };
+  const TYPE_GROUP_EN = { cell: 'Course cells', definition: 'Definitions', result: 'Results' };
+  function T(zh, en) { return (typeof MM_LANG === 'function' && MM_LANG() === 'en') ? en : zh; }
+  function close() { r.style.display = 'none'; cur = null; active = -1; q.setAttribute('aria-expanded', 'false'); }
+  function paint() {
+    if (!cur) return;
+    [].slice.call(r.querySelectorAll('.sr')).forEach(function (el, i) { el.classList.toggle('on', i === active); });
   }
-  function hit(it, s) {
-    const hay = (it.title + ' ' + it.extra).toLowerCase();
-    if (hay.indexOf(s) < 0) return -1;
-    const ti = it.title.toLowerCase();
-    return (ti.indexOf(s) === 0 ? 20 : (ti.indexOf(s) > 0 ? 10 : 0)) + (it.kind === 'cell' ? 4 : it.kind === 'result' ? 3 : 2);
+  function open(id, qv) {
+    close();
+    if (qv != null) q.value = qv;
+    if (typeof KM === 'undefined') return;
+    KM.openNodeId(id);
+    try { q.blur(); } catch (e) {}
   }
-  function render(s) {
-    if (!idx) collect();
-    const hs = idx.map(function (x) { return { x: x, s: hit(x, s) }; })
-                  .filter(function (o) { return o.s > 0; })
-                  .sort(function (p, q2) { return q2.s - p.s; }).slice(0, 10);
-    if (!hs.length) {
-      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。试试「椭圆」「积分」「矩阵」「黎曼猜想」</span><span class="en">No match. Try “ellipse”, “integral”, “matrix”, “Riemann”.</span></div>';
-      r.style.display = 'block'; return;
+  function render() {
+    if (typeof KM === 'undefined') return;
+    cur = q.value.trim();
+    if (!cur) { close(); return; }
+    const res = KM.search(cur, 12);
+    if (!res.length) {
+      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。可试：椭圆 / 积分 / 矩阵 / RH / zeta / Fourier / 中文或英文名、缩写、别名、公式</span><span class="en">No match. Try: ellipse / integral / matrix / RH / zeta / Fourier — names, acronyms, aliases or formulas</span></div><div class="srFoot"><span class="zh">搜索覆盖 264 个节点：24 课程格 · 202 定义 · 38 成果</span><span class="en">Search covers 264 nodes: 24 cells · 202 definitions · 38 results</span></div>';
+      r.style.display = 'block'; q.setAttribute('aria-expanded', 'true'); flat = []; active = -1; return;
     }
-    r.innerHTML = hs.map(function (o) {
-      const x = o.x;
-      if (x.kind === 'cell') {
-        return '<div class="sri"><b>' + x.title + '</b><span>' + x.sub + '</span><em>' + guessDisc(x.title + ' ' + (x.c.items || []).join(' ')) + '</em></div>';
-      }
-      return '<div class="sri"><b>' + x.title + '</b><span>' + (x.sub || '') + '</span><em>' + (x.tag || '') + '</em></div>';
-    }).join('');
+    flat = res; active = 0;
+    let h = '', last = null;
+    var ordered = [];
+    [['cell'], ['definition'], ['result']].forEach(function (ord) { res.forEach(function (x) { if (x.type === ord[0]) ordered.push(x); }); });
+    var counts = {}; res.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
+    flat = ordered;
+    ordered.forEach(function (x, i) {
+      if (x.type !== last) { last = x.type; h += '<div class="srGroup">' + (KM.isEn() ? TYPE_GROUP_EN[x.type] : TYPE_GROUP[x.type]) + ' · <b>' + counts[x.type] + '</b></div>'; }
+      const n = KM.byId[x.id];
+      const sub = (KM.isEn() ? (n.type === 'definition' ? (n.sub_en || '') : KM.subLabel(n)) : (n.type === 'definition' ? (n.sub_zh || '') : KM.subLabel(n)));
+      let how = '';
+      if (x.matched.indexOf('alias') >= 0) how = T('别名命中', 'alias');
+      else if (x.matched.indexOf('extra') >= 0) how = T('说明命中', 'description');
+      h += '<button type="button" class="sr" role="option" data-id="' + KM.esc(x.id) + '"><span class="srt"><i class="km-dot t-' + x.type + '"></i><b class="srn">' + KM.esc(KM.disp(n)) + '</b><em class="src">' + (KM.isEn() ? (n.type === 'cell' ? 'cell' : n.type === 'definition' ? 'definition' : 'result') : (n.type === 'cell' ? '课程格' : n.type === 'definition' ? '定义' : '成果')) + '</em>' + (how ? '<span class="srh">' + how + '</span>' : '') + '</span><span class="srm">' + KM.esc(n.id) + ' · ' + KM.esc(sub || '') + '</span></button>';
+    });
+    h += '<div class="srFoot"><span><b>↑ ↓</b> ' + T('选择', 'select') + '</span><span><b>Enter</b> ' + T('打开', 'open') + '</span><span><b>Esc</b> ' + T('关闭', 'close') + '</span><span><b>Ctrl K</b> ' + T('随时搜索', 'search anywhere') + '</span></div>';
+    r.innerHTML = h;
     r.style.display = 'block';
-    [].slice.call(r.querySelectorAll('.sri')).forEach(function (d, i) {
-      d.addEventListener('click', function () {
-        const o = hs[i].x;
-        r.style.display = 'none'; q.value = o.title;
-        if (o.kind === 'cell') {
-          o.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(function () { o.el.click(); }, 340);
-        } else if (o.kind === 'result') {
-          showResult(o.title);
-        } else {
-          openDefByKey(o.key, o.title);
-        }
-      });
-    });
+    q.setAttribute('aria-expanded', 'true');
+    paint();
   }
+  function choose(i) {
+    if (i < 0 || i >= flat.length) return;
+    const x = flat[i];
+    const n = KM.byId[x.id];
+    open(x.id, KM.disp(n));
+  }
+  q.addEventListener('input', render);
+  q.addEventListener('focus', function () { if (q.value.trim()) render(); });
+  q.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (!flat.length) return; active = (active + 1) % flat.length; paint(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (!flat.length) return; active = (active - 1 + flat.length) % flat.length; paint(); }
+    else if (ev.key === 'Enter') { ev.preventDefault(); choose(active); }
+    else if (ev.key === 'Escape') { ev.stopPropagation(); close(); q.blur(); }
+  });
+  r.addEventListener('click', function (ev) {
+    const b = ev.target.closest ? ev.target.closest('.sr') : null;
+    if (!b) return;
+    const id = b.getAttribute('data-id');
+    if (typeof KM !== 'undefined' && KM.byId[id]) open(id, KM.disp(KM.byId[id]));
+  });
+  document.addEventListener('click', function (ev) { if (!wrap.contains(ev.target)) close(); });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === 'k' || ev.key === 'K')) {
+      ev.preventDefault();
+      try { q.focus(); q.select(); } catch (e) {}
+    }
+  });
+  window.__searchRefresh = function () {
+    const v = q.value;
+    q.setAttribute('placeholder', T('搜：椭圆 / 积分 / 矩阵 / 黎曼猜想', 'search: ellipse / integral / matrix / Riemann'));
+    if (r.style.display === 'block' && v.trim()) { q.value = v; render(); }
+  };
   (function () {
     var _ol = window.MM_ONLANG;
     window.MM_ONLANG = function (l) {
       if (typeof _ol === 'function') _ol(l);
-      if (window.__searchCollect) window.__searchCollect();
+      if (window.__searchRefresh) window.__searchRefresh();
     };
   })();
-  q.addEventListener('input', function () {
-    const s = q.value.trim().toLowerCase();
-    if (!s) { r.style.display = 'none'; return; }
-    render(s);
-  });
-  q.addEventListener('focus', function () { if (!idx) collect(); });
-  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) r.style.display = 'none'; });
-  setTimeout(collect, 0);
-  window.__searchCollect = function () { idx = null; collect(); };
 }
 buildSearch();
 
@@ -7718,7 +7836,7 @@ function fillDef(cell) {
   const LAYE = (typeof MM_LAYERS !== 'undefined' && MM_LAYERS[key]) || null;
   const LAY = LAYZ || LAYE;
   document.getElementById('mDefKind').textContent =
-    ((enMode && EN && EN.k) ? EN.k : (D0.k || '')) +
+    ((enMode && EN && EN.k) ? EN.k : ((enMode && KM && KM.enText) ? KM.enText(D0.k || '') : (D0.k || ''))) +
     (D0.as ? ((enMode ? '  ·  checked ' : '  ·  核验截至 ') + D0.as) : '');
 
   /* 前两层：一句话理解 / 为什么需要它 —— 默认可见 */
@@ -7755,7 +7873,7 @@ function fillDef(cell) {
   }
 
   const sd = document.getElementById('mStd');
-  sd.innerHTML = D0.s ? ((enMode ? '<span>Sources</span>　' : '<span>参考</span>　') + D0.s.join('　·　')) : '';
+  sd.innerHTML = D0.s ? ((enMode ? '<span>Sources</span>　' : '<span>参考</span>　') + D0.s.map(function (x) { return enMode && KM && KM.enText ? KM.enText(x) : x; }).join('　·　')) : '';
 
   /* 每次打开先收起严谨层；用户点开后保持到下一次开格 */
   const more = document.getElementById('mDefMore');
@@ -8385,7 +8503,7 @@ function buildT16() {
   R.groups.forEach(function (g) {
     h += '<div class="t16grp">' + L2(g.gz, g.ge) + '</div>';
     g.rows.forEach(function (r) {
-      h += '<details class="t16d" data-rn="' + r.n + '"><summary>'
+      h += '<details class="t16d" data-rn="' + r.n + '" data-rid="' + (r.id || '') + '"><summary>'
          + '<span class="t16n"><b>' + L2(r.n, r.ne) + '</b><i>' + L2(r.w, r.we) + '</i>' + (r.go ? '<a class="t16go" data-go="' + r.go + '">' + L2('打开地图格 →', 'open the cell →') + '</a>' : '') + '</span>'
          + '<span class="t16at">' + L2(r.at, r.ate) + '</span>'
          + '<span class="t16k"><span class="st-b ' + r.cls + '">' + L2(r.tz, r.te) + '</span></span>'
@@ -8409,7 +8527,11 @@ function buildT16() {
       if (r.urls && r.urls.length) {
         h += '　' + r.urls.map(function (u) { var ut = u.t; if (typeof MM_LANG === 'function' && MM_LANG() === 'en') { if (ut === 'Clay 千禧题') ut = 'Clay Millennium Problems'; else if (ut === 'arXiv:2608.14673（审计）') ut = 'arXiv:2608.14673 (audit)'; else if (ut === 'alpo.ge 归档') ut = 'alpo.ge archive'; } return '<a href="' + u.u + '" target="_blank" rel="noopener">' + ut + '</a>'; }).join('');
       }
-      h += '　<button type="button" class="cpb" data-cpr="' + r.n.replace(/"/g, '&quot;') + '" style="font:inherit;font-size:11px;color:#2b4f81;background:#f2f5fa;border:1px solid #cdd8e8;border-radius:10px;padding:0 8px;cursor:pointer">' + L2('复制链接', 'Copy link') + '</button>';
+      h += '　<button type="button" class="cpb" data-cpr="' + r.n.replace(/"/g, '&quot;') + '" style="font:inherit;font-size:11.5px;color:#2b4f81;background:#f2f5fa;border:1px solid #cdd8e8;border-radius:10px;padding:1px 9px;cursor:pointer">' + L2('复制链接', 'Copy link') + '</button>';
+      if (r.id) {
+        h += '　<button type="button" class="cpb" data-km-graph="' + r.id + '" style="font:inherit;font-size:11.5px;color:#2b4f81;background:#fff;border:1px solid #cdd8e8;border-radius:10px;padding:1px 9px;cursor:pointer">' + L2('关系图', 'Graph') + '</button>';
+        h += '　<button type="button" class="cpb" data-km-path="' + r.id + '" style="font:inherit;font-size:11.5px;color:#b3541e;background:#fff;border:1px solid #e8d3c2;border-radius:10px;padding:1px 9px;cursor:pointer">' + L2('学习路径', 'Learning path') + '</button>';
+      }
       h += '</div></div></details>';
     });
   });
@@ -8422,13 +8544,16 @@ function buildT16() {
   t16El.querySelectorAll('.t16go').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
+      var box = a.closest ? a.closest('.t16d') : null;
+      var rid = box ? box.getAttribute('data-rid') : null;
+      if (typeof KM !== 'undefined' && rid && KM.openPlacement(rid)) return;
       jumpTo(a.getAttribute('data-go'));
     });
   });
   t16El.querySelectorAll('.relb').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); showResult(b.getAttribute('data-rel')); });
   });
-  t16El.querySelectorAll('.cpb').forEach(function (b) {
+  t16El.querySelectorAll('.cpb[data-cpr]').forEach(function (b) {
     b.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
       copyWithFeedback(b, nodeUrl('r', b.getAttribute('data-cpr')));
@@ -8437,12 +8562,17 @@ function buildT16() {
 }
 function showResult(name) {
   if (!name) return false;
+  var src = name, rid = null;
+  if (typeof KM !== 'undefined') {
+    var n = KM.byId[name] || KM.resolveIn(name, 'result');
+    if (n && n.type === 'result') { src = n.source_key; rid = n.id; }
+  }
   setView('t16');
-  setHashSilent(nodeFrag('r', name));
+  setHashSilent(nodeFrag('r', rid || src));
   setTimeout(function () {
     var all = t16El.querySelectorAll('.t16d');
     for (var i = 0; i < all.length; i++) {
-      if (all[i].getAttribute('data-rn') === name) {
+      if (all[i].getAttribute('data-rn') === src) {
         all[i].open = true;
         all[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
         all[i].classList.add('t16flash');
@@ -8580,6 +8710,1059 @@ document.querySelectorAll('.hero-c[data-go]').forEach(function (b) {
   window.addEventListener('resize', placeSearchBox);
 })();
 
+
+/* ================= v1.24 知识使用层 =================
+   统一的双语搜索、知识点面板、学习路径与局部关系图。
+   数据来自离线索引 search_data.js（window.MM_SEARCH，由 build_dataset.py 生成）：
+   nodes 带 id / 双语名 / 别名 / 位置；edges 同时含已确认关系与待复核候选（以 status 区分）。
+   不访问网络、不引入第三方库；关系图用原生 Canvas 2D；所有布局与交互离线可用。 */
+const KM = (function () {
+  const S = window.MM_SEARCH || { nodes: [], edges: [], placements: {} };
+  const byId = {}, defKeyToId = {}, cellOrder = {}, cellSet = {};
+  (S.nodes || []).forEach(function (n, i) {
+    byId[n.id] = n;
+    if (n.type === 'definition') defKeyToId[n.source_key] = n.id;
+    if (n.type === 'cell') { cellOrder[n.id] = i; cellSet[n.id] = true; }
+  });
+  const typeOrder = { cell: 0, definition: 1, result: 2 };
+  const stageOrder = { '小学': 0, '初中': 1, '高中': 2, '本科': 3 };
+  const greek = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'ζ': 'zeta', 'η': 'eta', 'θ': 'theta', 'ι': 'iota', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'mu', 'ν': 'nu', 'ξ': 'xi', 'ο': 'omicron', 'π': 'pi', 'ρ': 'rho', 'σ': 'sigma', 'ς': 'sigma', 'τ': 'tau', 'υ': 'upsilon', 'φ': 'phi', 'χ': 'chi', 'ψ': 'psi', 'ω': 'omega' };
+  const blackboard = { 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c', 'ℕ': 'n', 'ℤ': 'z', 'ℍ': 'h', 'ℙ': 'p' };
+  let lastNode = null;
+  let pendingNotice = null;
+
+  function isEn() { return typeof MM_LANG === 'function' && MM_LANG() === 'en'; }
+  function t(zh, en) { return isEn() ? en : zh; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fold(s) {
+    var x = String(s == null ? '' : s);
+    try { x = x.normalize('NFKC'); } catch (e) {}
+    x = x.toLowerCase();
+    var out = '';
+    for (var i = 0; i < x.length; i++) {
+      var ch = x[i];
+      out += blackboard[ch] || greek[ch] || ch;
+    }
+    try { out = out.replace(/[^\p{L}\p{N}]/gu, ''); }
+    catch (e) { out = out.replace(/[^a-z0-9\u4e00-\u9fff]/g, ''); }
+    return out;
+  }
+  function disp(n) { return isEn() ? (n.name_en || n.name_zh) : n.name_zh; }
+  function typeLabel(type) {
+    return type === 'cell' ? t('课程格', 'Course cell') : type === 'definition' ? t('定义', 'Definition') : t('成果', 'Result');
+  }
+  function shortSub(n) {
+    if (!n) return '';
+    if (n.type === 'cell') return isEn() ? n.sub_en : n.sub_zh;
+    if (n.type === 'definition') return isEn() ? (n.sub_en || '') : (n.sub_zh || '');
+    return isEn() ? (n.sub_en_short || '') : (n.sub_zh_short || '');
+  }
+  function subLabel(n) {
+    if (!n) return '';
+    if (n.type === 'cell') return isEn() ? n.sub_en : n.sub_zh;
+    if (n.type === 'definition') { var v = isEn() ? (n.sub_en || '') : (n.sub_zh || ''); return v || typeLabel('definition'); }
+    return isEn() ? ((n.sub_en_short ? n.sub_en_short + ' · ' : '') + (n.sub_en || '')) : ((n.sub_zh_short ? n.sub_zh_short + ' · ' : '') + (n.sub_zh || ''));
+  }
+
+  /* ---------- 统一搜索：名称 · 英文名 · 永久 ID · 别名 · 说明/公式 ---------- */
+  function primaryValues(n) { return [n.name_zh, n.name_en, n.id, n.source_key].filter(function (x) { return x != null && x !== ''; }); }
+  function extraFold(n) { return fold([n.sub_zh, n.sub_en, n.extra_zh, n.extra_en].filter(Boolean).join(' ')); }
+  function scoreNode(n, tokens) {
+    var prim = primaryValues(n).map(fold).filter(Boolean);
+    var alias = (n.aliases || []).map(fold).filter(Boolean);
+    var extra = null, total = 0, how = {};
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i], best = 0, where = '';
+      for (var j = 0; j < prim.length; j++) {
+        var v = prim[j], sc = v === tok ? 100 : v.indexOf(tok) === 0 ? 70 : v.indexOf(tok) >= 0 ? 45 : 0;
+        if (sc > best) { best = sc; where = 'name'; }
+      }
+      for (var k = 0; k < alias.length; k++) {
+        var a = alias[k], sa = a === tok ? 90 : a.indexOf(tok) === 0 ? 64 : a.indexOf(tok) >= 0 ? 40 : 0;
+        if (sa > best) { best = sa; where = 'alias'; }
+      }
+      if (!best) {
+        if (extra === null) extra = extraFold(n);
+        if (extra.indexOf(tok) >= 0) { best = 15; where = 'extra'; }
+      }
+      if (!best) return null;
+      total += best; how[where] = true;
+    }
+    return { score: total, matched: Object.keys(how) };
+  }
+  function rank(tokens) {
+    var out = [];
+    (S.nodes || []).forEach(function (n) {
+      var r = scoreNode(n, tokens);
+      if (!r) return;
+      var score = r.score + (n.type === 'cell' ? 8 : n.type === 'result' ? 6 : 4);
+      out.push({ n: n, score: score, matched: r.matched });
+    });
+    out.sort(function (a, b) {
+      return (b.score - a.score) || (typeOrder[a.n.type] - typeOrder[b.n.type]) ||
+        (a.n.name_zh.length - b.n.name_zh.length) || a.n.name_zh.localeCompare(b.n.name_zh);
+    });
+    return out;
+  }
+  function search(q, limit) {
+    if (!q || !String(q).trim()) return [];
+    var tokens = String(q).trim().split(/\s+/).map(fold).filter(Boolean);
+    if (!tokens.length) return [];
+    var res = rank(tokens);
+    if (!res.length && tokens.length > 1) res = rank([fold(q)]);
+    return res.slice(0, limit || 30).map(function (r) {
+      return { id: r.n.id, type: r.n.type, name: r.n.name_zh, name_en: r.n.name_en, score: r.score, matched: r.matched };
+    });
+  }
+  function resolveIn(ref, type) {
+    if (ref == null) return null;
+    var s = String(ref).trim();
+    if (!s) return null;
+    var pool = [];
+    for (var i = 0; i < S.nodes.length; i++) if (!type || S.nodes[i].type === type) pool.push(S.nodes[i]);
+    for (var a = 0; a < pool.length; a++) if (pool[a].id === s) return pool[a];
+    for (var b = 0; b < pool.length; b++) if (pool[b].source_key === s) return pool[b];
+    for (var c = 0; c < pool.length; c++) if (pool[c].name_zh === s) return pool[c];
+    var f = fold(s);
+    for (var d = 0; d < pool.length; d++) if (pool[d].name_en && fold(pool[d].name_en) === f) return pool[d];
+    for (var e = 0; e < pool.length; e++) if ((pool[e].aliases || []).some(function (x) { return fold(x) === f; })) return pool[e];
+    return null;
+  }
+  function resolve(ref) { return resolveIn(ref, null); }
+
+  function edgesOf(id) {
+    var out = [];
+    for (var i = 0; i < S.edges.length; i++) { var e = S.edges[i]; if (e.from === id || e.to === id) out.push(e); }
+    return out;
+  }
+  function suggestLabel(kind) {
+    var m = { generalizes: t('推广', 'generalises'), special_case_of: t('特例', 'special case'), equivalent_to: t('等价', 'equivalent'), applies_to: t('应用', 'applies to'), related_to: t('相关', 'related'), requires: t('先修', 'prerequisite'), part_of: t('归属', 'part of') };
+    return m[kind] || kind;
+  }
+  function edgeLabel(e) {
+    var base = isEn() ? (e.label_en || e.type) : (e.label_zh || e.type);
+    if (e.type === 'requires' && e.strength === 'required') base = t('必修先修', 'required prerequisite');
+    if (e.type === 'requires' && e.strength === 'soft') base = t('建议先修', 'suggested prerequisite');
+    if (e.type === 'part_of') base = t('归属课程格', 'part of course cell');
+    if (e.type === 'related_to') base = t('正文提及', 'mentioned in text');
+    if (e.type === 'placement_reference') base = t('落点指向', 'placement target');
+    if ((e.type === 'related_to' || e.type === 'part_of') && e.suggested_type) base += t('（提示：', ' (hint: ') + suggestLabel(e.suggested_type) + t('）', ')');
+    return base;
+  }
+  function confLabel(c) { return c === 'high' ? t('高', 'high') : c === 'medium' ? t('中', 'medium') : t('低', 'low'); }
+
+
+  /* ---- 弹窗动态段落里 MM_STR 未覆盖的少量旧标签（只补译名，不改内容） ---- */
+  const EN_EXTRA = {
+    '原方程': 'Original equation', '分配律': 'Distributive law', '有序对': 'Ordered pair',
+    '一般式': 'General form', '开方': 'Taking roots', '标准式': 'Standard form',
+    '斜截式': 'Slope–intercept form', '点斜式': 'Point–slope form', '截距式': 'Intercept form',
+    '容斥': 'Inclusion–exclusion', '代数式': 'Algebraic form', '三角式': 'Trigonometric form',
+    '解方程': 'Solving the equation', '包含链': 'Chain of inclusions',
+    '奇点': 'Singularity', '经典命题演算': 'Classical propositional calculus',
+    '一阶语言与结构': 'First-order language and structures',
+    '一阶逻辑的元定理': 'Metatheorems of first-order logic', '判定问题': 'Decision problem',
+    '可计算': 'Computable', '同调': 'Homology',
+    'E1 · 线性映射的代数': 'E1 · algebra of linear maps',
+    'E2 · 群的线性化': 'E2 · linearising a group',
+    'E3 · 向量空间的自由代数': 'E3 · free algebra on a vector space',
+    'E4 · 交错乘法': 'E4 · alternating product', 'E4′ · 交换乘法': 'E4′ · commutative product',
+    'E5 · 把二次型写进乘法': 'E5 · putting a quadratic form into the product',
+    'E6 · 李代数的结合化': 'E6 · turning a Lie algebra associative',
+    'E7 · 复形的局部化': 'E7 · localising complexes',
+    'F1 · 前沿（尚未教材化）': 'F1 · frontier (not yet in textbooks)',
+    'F2 · 前沿（尚未教材化）': 'F2 · frontier (not yet in textbooks)',
+    'F3 · 前沿（尚未教材化）': 'F3 · frontier (not yet in textbooks)',
+    '天平': 'Balance', '异常值': 'Outlier', '条形图': 'Bar chart', '可数性': 'Countability',
+    '等差': 'Arithmetic sequence', '等比': 'Geometric sequence',
+    '长': 'Length', '宽': 'Width', '视角': 'Viewing angle', '总头数': 'Total heads',
+    "Cox, Little, O'Shea《Ideals, Varieties, and Algorithms》第 1 章": "Cox, Little, O'Shea, Ideals, Varieties, and Algorithms, Ch. 1",
+    "Enderton《A Mathematical Introduction to Logic》第 1 章（真值指派与重言式）": "Enderton, A Mathematical Introduction to Logic, Ch. 1 (truth assignments and tautologies)",
+    "Enderton《A Mathematical Introduction to Logic》第 2 章（结构与满足关系）": "Enderton, A Mathematical Introduction to Logic, Ch. 2 (structures and satisfaction)",
+    "Enderton《A Mathematical Introduction to Logic》第 2 章（完备性与紧致性）": "Enderton, A Mathematical Introduction to Logic, Ch. 2 (completeness and compactness)",
+    "Enderton《A Mathematical Introduction to Logic》第 3 章（Church–Turing 论题与一阶逻辑的不可判定性）": "Enderton, A Mathematical Introduction to Logic, Ch. 3 (the Church–Turing thesis and undecidability of first-order logic)",
+    "Sipser《Introduction to the Theory of Computation》第 4 章": "Sipser, Introduction to the Theory of Computation, Ch. 4",
+    "Enderton, A Mathematical Introduction to Logic, Ch.3（Undecidability：可表示性与不完备定理）": "Enderton, A Mathematical Introduction to Logic, Ch. 3 (Undecidability: representability and the incompleteness theorems)",
+    "Sørensen & Urzyczyn, Lectures on the Curry–Howard Isomorphism, Ch.1（简单类型 λ 演算与自然演绎）": "Sørensen & Urzyczyn, Lectures on the Curry–Howard Isomorphism, Ch. 1 (simply typed λ-calculus and natural deduction)",
+    "Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines（3.1–3.3，含 Church–Turing 论题）": "Sipser, Introduction to the Theory of Computation, Ch. 3 Turing Machines (3.1–3.3, including the Church–Turing thesis)",
+    "Sipser, Introduction to the Theory of Computation, Ch.5 Reducibility（5.1 与 5.3 Mapping Reducibility）": "Sipser, Introduction to the Theory of Computation, Ch. 5 Reducibility (5.1 and 5.3 Mapping Reducibility)",
+    "Falconer, Fractal Geometry, Ch.9（Iterated Function Systems：开集条件与相似维数）": "Falconer, Fractal Geometry, Ch. 9 (Iterated Function Systems: the open set condition and similarity dimension)",
+    "Falconer, Fractal Geometry, Ch.9（自相似集的相似维数，Cantor 集与 Koch 曲线为例）": "Falconer, Fractal Geometry, Ch. 9 (similarity dimension of self-similar sets, with the Cantor set and the Koch curve as examples)",
+    "Strogatz, Nonlinear Dynamics and Chaos, Ch.10（One-Dimensional Maps：倍周期分岔与普适性）": "Strogatz, Nonlinear Dynamics and Chaos, Ch. 10 (One-Dimensional Maps: period doubling and universality)",
+    "Devaney, An Introduction to Chaotic Dynamical Systems, Ch.1（Chaos 的定义）；Strogatz, Ch.9（Lorenz 方程中的敏感依赖）": "Devaney, An Introduction to Chaotic Dynamical Systems, Ch. 1 (the definition of chaos); Strogatz, Ch. 9 (sensitive dependence in the Lorenz equations)",
+    "Strogatz, Nonlinear Dynamics and Chaos, Ch.9（Lorenz Equations：奇怪吸引子）、Ch.10（Liapunov Exponent）": "Strogatz, Nonlinear Dynamics and Chaos, Ch. 9 (Lorenz Equations: strange attractors), Ch. 10 (Liapunov Exponent)",
+    "Hatcher, Algebraic Topology, §2.1（Theorem 2.27：单纯同调与奇异同调自然同构）": "Hatcher, Algebraic Topology, §2.1 (Theorem 2.27: natural isomorphism between simplicial and singular homology)",
+    "Bott–Tu, Differential Forms in Algebraic Topology, Ch.II（Čech 上同调与 Leray 定理）": "Bott–Tu, Differential Forms in Algebraic Topology, Ch. II (Čech cohomology and Leray's theorem)",
+    "Bott–Tu, Ch.II–III（Mayer–Vietoris 序列、de Rham 定理）；Hatcher, §2.2": "Bott–Tu, Ch. II–III (Mayer–Vietoris sequence, de Rham's theorem); Hatcher, §2.2",
+    "Serre《Linear Representations of Finite Groups》第 6 章": "Serre, Linear Representations of Finite Groups, Ch. 6",
+    "Dixmier《Enveloping Algebras》Ch.2（PBW 定理）": "Dixmier, Enveloping Algebras, Ch. 2 (the PBW theorem)",
+    "Gelfand–Manin《Methods of Homological Algebra》Ch.III（导出范畴）": "Gelfand–Manin, Methods of Homological Algebra, Ch. III (derived categories)",
+    "Lurie, Higher Algebra (2017 定稿) / Derived Algebraic Geometry I–VI (2009–)": "Lurie, Higher Algebra (final version 2017) / Derived Algebraic Geometry I–VI (2009–)",
+    "Clausen–Scholze, Lectures on Condensed Mathematics (2019 讲授，2026 修订)": "Clausen–Scholze, Lectures on Condensed Mathematics (lectured 2019, revised 2026)",
+    "Scholze 讲义 Lecture I–V（凝聚集 / 凝聚交换群 / 固态模）": "Scholze lecture notes, Lectures I–V (condensed sets / condensed abelian groups / solid modules)",
+    'x = 35 − y（代入另一个式子）': 'x = 35 − y (substituted into the other equation)',
+    'y = kx ⇔ 图像是过原点的直线': 'y = kx ⇔ the graph is a line through the origin',
+    '表格、图像、式子': 'Table, graph, formula',
+    'x̄新 = (n·x̄ + x₀)/(n+1)': 'x̄_new = (n·x̄ + x₀)/(n+1)',
+    'Me、Mo 不能这样变形': 'Me and Mo cannot be transformed this way',
+    '假设法 ≡ 消元法': 'Assumption method ≡ elimination',
+    'Δaₙ = 常数 ⇔ 等差': 'Δaₙ = constant ⇔ arithmetic',
+    'aₙ₊₁/aₙ = 常数 ⇔ 等比': 'aₙ₊₁/aₙ = constant ⇔ geometric',
+    'det = 0 ⇔ 不可逆 ⇔ 面积被压成零': 'det = 0 ⇔ not invertible ⇔ area crushed to zero',
+    'ℝ = ℚ 的全体戴德金分割': 'ℝ = the set of all Dedekind cuts of ℚ',
+    'ℝ = ℚ 的柯西序列商集': 'ℝ = ℚ’s Cauchy sequences modulo null sequences',
+    'ℂ 代数闭，ℝ 不闭': 'ℂ is algebraically closed; ℝ is not',
+    '有解 ⇔ rank(A) = rank([A|b])': 'consistent ⇔ rank(A) = rank([A|b])',
+    '唯一解 ⇔ rank(A) = n': 'unique solution ⇔ rank(A) = n',
+    '二次曲面标准型 ⇔ 二次型矩阵对角化': 'normal form of a quadric ⇔ diagonalising its quadratic-form matrix',
+    'xᵀAx > 0 (x≠0) ⇔ 特征值全正': 'xᵀAx > 0 (x≠0) ⇔ all eigenvalues positive',
+  };
+  function enText(s) {
+    if (s == null) return '';
+    var str = String(s);
+    if (!isEn()) return str;
+    var D = window.MM_STR || {};
+    if (D[str]) return D[str];
+    if (Object.prototype.hasOwnProperty.call(EN_EXTRA, str)) return EN_EXTRA[str];
+    /* 组合串：A　·　B 拆开逐段查 */
+    if (str.indexOf('　·　') >= 0) {
+      var parts = str.split('　·　').map(function (pp) { return enText(pp); });
+      return parts.join(' · ');
+    }
+    return str;
+  }
+
+  /* ---------- 打开节点：一律按永久 ID；旧显示名只用于兼容解析 ---------- */
+  function nodeUrl(kind, id) { return '#' + kind + '/' + encodeURIComponent(id); }
+  function absNodeUrl(kind, id) { return location.href.split('#')[0] + nodeUrl(kind, id); }
+  function cellKind(n) { return n.type === 'cell' ? 'c' : n.type === 'definition' ? 'd' : 'r'; }
+
+  function findCellEl(id) {
+    var list = document.querySelectorAll('.cell');
+    for (var i = 0; i < list.length; i++) if (list[i]._cell && list[i]._cell.id === id) return list[i];
+    return null;
+  }
+  function openCellById(id) {
+    var n = byId[id];
+    if (!n || n.type !== 'cell') return false;
+    lastNode = id;
+    var el = findCellEl(id);
+    if (!el) return false;
+    var p = el.parentNode, vid = null;
+    while (p && p !== document.body) { if (p.id && p.id.length <= 3) { vid = p.id; break; } p = p.parentNode; }
+    if (vid && vid !== 'cur') setView(vid);
+    setTimeout(function () {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { el.click(); }, 330);
+    }, 60);
+    return true;
+  }
+  function openDefNode(idOrNode) {
+    var n = typeof idOrNode === 'string' ? byId[idOrNode] : idOrNode;
+    if (!n || n.type !== 'definition') return false;
+    lastNode = n.id;
+    openModal({ t: disp(n), defKey: n.source_key, _nodeId: n.id, eq: '', note: '', items: [], def: '' }, '');
+    return true;
+  }
+  function showResultNode(id) {
+    var n = byId[id];
+    if (!n || n.type !== 'result') return false;
+    lastNode = id;
+    setView('t16');
+    setHashSilent(nodeFrag('r', n.source_key));
+    setTimeout(function () {
+      var all = t16El.querySelectorAll('.t16d');
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].getAttribute('data-rn') === n.source_key) {
+          all[i].open = true;
+          all[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          all[i].classList.add('t16flash');
+          setTimeout(function () { all[i].classList.remove('t16flash'); }, 1600);
+          return;
+        }
+      }
+    }, 90);
+    return true;
+  }
+  function openNodeId(id) {
+    var n = byId[id];
+    if (!n) return false;
+    if (n.type === 'cell') return openCellById(n.id);
+    if (n.type === 'definition') return openDefNode(n.id);
+    return showResultNode(n.id);
+  }
+
+  /* 成果落点：按数据登记的目标 ID 打开；两类历史问题在面板顶部说明，不再按名称模糊搜索。 */
+  function openPlacement(resultId) {
+    var resNode = byId[resultId];
+    if (!resNode || resNode.type !== 'result') resNode = resolveIn(resultId, 'result');
+    if (!resNode) return false;
+    var p = S.placements && S.placements[resNode.id];
+    if (!p) return false;
+    var target = byId[p.target];
+    if (!target) return false;
+    if (p.ambiguous) {
+      var alt = (p.candidates || []).filter(function (x) { return x !== p.target; })[0] || null;
+      pendingNotice = { node: p.target, kind: 'ambiguous', alt: alt, targetName: resNode.name_zh };
+    } else if (p.review_status === 'definition_target_not_cell') {
+      pendingNotice = { node: p.target, kind: 'definition', targetName: resNode.name_zh };
+    }
+    return openNodeId(p.target);
+  }
+
+  /* ---------- 知识点面板（弹窗内：先修 / 后继 / 相关成果 / 所在位置 / 候选关系） ---------- */
+  function nodeForCell(cell) {
+    if (!cell) return null;
+    if (cell._nodeId && byId[cell._nodeId]) return byId[cell._nodeId];
+    if (cell.id && byId[cell.id]) return byId[cell.id];
+    if (cell.defKey && defKeyToId[cell.defKey]) return byId[defKeyToId[cell.defKey]];
+    var title = cell.t || cell.name || '';
+    if (title && defKeyToId[title]) return byId[defKeyToId[title]];
+    return title ? resolveIn(title, 'definition') : null;
+  }
+  function section(title, body) {
+    if (!body) return '';
+    return '<div class="km-sec"><div class="km-sh">' + title + '</div><div class="km-sb">' + body + '</div></div>';
+  }
+  function rowBtn(id, label, extra) {
+    var n = byId[id];
+    if (!n) return '';
+    return '<button type="button" class="km-row" data-node="' + esc(id) + '"><span class="km-main"><i class="km-dot t-' + n.type + '"></i>' + esc(label || disp(n)) + '</span>' + (extra ? '<span class="km-tag">' + extra + '</span>' : '') + '</button>';
+  }
+  function candidateRow(e, centerId) {
+    var external = e.from === centerId ? e.to : e.from;
+    var other = byId[external];
+    if (!other) return '';
+    var dir = e.from === centerId ? 'out' : 'in';
+    var badge = e.status === 'extracted' ? t('自动提取 · 待复核', 'extracted · pending review') : t('机器提议 · 待复核', 'proposed · pending review');
+    var bits = [];
+    if (e.confidence) bits.push(t('置信度', 'confidence') + ' ' + confLabel(e.confidence));
+    if (e.suggested_type) bits.push(t('机器提示：', 'machine hint: ') + suggestLabel(e.suggested_type));
+    if (e.provenance) bits.push('<code>' + esc(e.provenance) + '</code>');
+    return '<div class="km-crow"><button type="button" class="km-row km-row-sm" data-node="' + esc(other.id) + '"><span class="km-main"><span class="km-arrow">' + (dir === 'out' ? '→' : '←') + '</span><i class="km-dot t-' + other.type + '"></i>' + esc(disp(other)) + '</span><span class="km-tag">' + esc(edgeLabel(e)) + '</span></button><div class="km-ev"><span class="km-badge ' + (e.status === 'extracted' ? 'ok' : 'warn') + '">' + badge + '</span>' + (bits.length ? ' · ' + bits.join(' · ') : '') + '</div></div>';
+  }
+  function renderKnowPanel(cell) {
+    var box = document.getElementById('mKnow');
+    if (!box) return;
+    var n = nodeForCell(cell);
+    var hb0 = document.getElementById('mKnowHead');
+    if (!n) { box.style.display = 'none'; box.innerHTML = ''; if (hb0) { hb0.style.display = 'none'; hb0.innerHTML = ''; } return; }
+    lastNode = n.id;
+    var pre = document.getElementById('mPreWrap'); if (pre) pre.style.display = 'none';
+    var inc = edgesOf(n.id);
+    var confirmed = inc.filter(function (e) { return e.status === 'confirmed'; });
+    var cands = inc.filter(function (e) { return e.status !== 'confirmed'; });
+    function reqOut(soft) { return confirmed.filter(function (e) { return e.type === 'requires' && e.from === n.id && (e.strength === 'soft') === !!soft; }).map(function (e) { return e.to; }); }
+    function reqIn(soft) { return confirmed.filter(function (e) { return e.type === 'requires' && e.to === n.id && (e.strength === 'soft') === !!soft; }).map(function (e) { return e.from; }); }
+    var loc = n.type === 'cell' ? (isEn() ? n.sub_en : n.sub_zh) : n.type === 'definition' ? (isEn() ? (n.sub_en || '') : (n.sub_zh || '')) : subLabel(n);
+    var headHtml = '<div class="km-head"><div class="km-ident"><span class="km-type t-' + n.type + '">' + typeLabel(n.type) + '</span><code class="km-id">' + esc(n.id) + '</code>' + (loc ? '<span class="km-loc">' + esc(loc) + '</span>' : '') + '</div><div class="km-acts"><button type="button" class="km-btn" data-km="graph">' + t('关系图', 'Graph') + '</button><button type="button" class="km-btn" data-km="path">' + t('学习路径', 'Learning path') + '</button></div></div>';
+    var headBox = document.getElementById('mKnowHead');
+    if (headBox) { headBox.innerHTML = headHtml; headBox.style.display = 'block'; }
+    var html = headBox ? '' : headHtml;
+
+    if (pendingNotice && pendingNotice.node === n.id) {
+      var note = pendingNotice; pendingNotice = null;
+      var nt = '';
+      if (note.kind === 'ambiguous') {
+        nt = t('这个成果的落点标签「', 'This result’s placement label “') + esc(note.targetName || '') + t('」同时对应课程格与定义：两个节点同名而身份不同。这里按数据登记打开「', '” matches both a course cell and a definition: same name, different nodes. Opened the recorded ') + typeLabel(n.type) + t('」。', '” node.');
+        if (note.alt && byId[note.alt]) nt += ' <button type="button" class="km-inline" data-node="' + esc(note.alt) + '">' + t('打开另一个同名节点（' + typeLabel(byId[note.alt].type) + '）→', 'Open the other same-named node (' + typeLabel(byId[note.alt].type) + ') →') + '</button>';
+      } else if (note.kind === 'definition') {
+        nt = t('这条成果的落点原文写的是定义名，不是课程格名。v1.24 起按数据直接打开这个定义（' + n.id + '），不再用标题去模糊搜索课程格。', 'This placement names a definition, not a course cell. Since v1.24 it opens that definition directly (' + n.id + ') instead of fuzzy-searching course-cell titles.');
+      }
+      if (nt) html += '<div class="km-notice">' + nt + '</div>';
+    }
+
+    var blocks = [];
+    if (n.type === 'cell') {
+      var pr = reqOut(false), so = reqOut(true), nx = reqIn(false), ns = reqIn(true);
+      if (pr.length) blocks.push(section(t('在此之前（必修先修）', 'Before this (required)'), pr.map(function (id) { return rowBtn(id); }).join('')));
+      if (so.length) blocks.push(section(t('建议先懂（不强制）', 'Helpful before (not required)'), so.map(function (id) { return rowBtn(id); }).join('')));
+      if (nx.length) blocks.push(section(t('学完它之后可以学（直接后继）', 'Unlocks (direct successors)'), nx.map(function (id) { return rowBtn(id); }).join('')));
+      if (ns.length) blocks.push(section(t('被列为建议先修', 'Suggested prerequisite for'), ns.map(function (id) { return rowBtn(id); }).join('')));
+      var covered = cands.filter(function (e) { return e.type === 'part_of' && e.to === n.id; });
+      if (covered.length) {
+        var seen = {}, rows = '';
+        covered.forEach(function (e) { if (seen[e.from]) return; seen[e.from] = 1; rows += rowBtn(e.from, '', t('待复核', 'pending')); });
+        blocks.push(section(t('本格涉及的定义（自动提取 · 待复核）', 'Definitions attached to this cell (extracted · pending review)'), rows));
+      }
+      if (!pr.length && !so.length && !nx.length && !ns.length && !covered.length) blocks.push('<div class="km-empty">' + t('目前还没有已确认的课程依赖；可点右上角「关系图」查看候选关系。', 'No confirmed course dependency yet; open the graph to see candidate relations.') + '</div>');
+    } else if (n.type === 'definition') {
+      var homes = cands.filter(function (e) { return e.type === 'part_of' && e.from === n.id && byId[e.to] && byId[e.to].type === 'cell'; });
+      if (homes.length) blocks.push(section(t('所在课程格（自动提取 · 待复核）', 'Taught in (extracted · pending review)'), homes.map(function (e) { return rowBtn(e.to, disp(byId[e.to]), t('归属', 'part of') + ' · ' + t('待复核', 'pending')); }).join('')));
+      var lands = confirmed.filter(function (e) { return e.type === 'placement_reference' && e.to === n.id && byId[e.from] && byId[e.from].type === 'result'; });
+      if (lands.length) blocks.push(section(t('落点指向这里的结果', 'Results that land here'), lands.map(function (e) { return rowBtn(e.from, disp(byId[e.from]), t('成果', 'result')); }).join('')));
+      if (!homes.length && !lands.length) blocks.push('<div class="km-empty">' + t('还没有已确认的课程格归属或落点；下面是机器从正文提取的候选关系，仅供核查。', 'No confirmed course-cell home or placement yet; below are machine-extracted candidates for review only.') + '</div>');
+    } else {
+      var place = S.placements && S.placements[n.id];
+      if (place && byId[place.target]) {
+        var pn = byId[place.target];
+        var extra = typeLabel(pn.type) + (place.ambiguous ? t(' · 同名歧义，待确认', ' · same-name ambiguity, pending') : place.review_status === 'definition_target_not_cell' ? t(' · 定义目标', ' · definition target') : '');
+        var body = rowBtn(place.target, disp(pn), esc(extra));
+        if (place.ambiguous) {
+          var alts = (place.candidates || []).filter(function (x) { return x !== place.target && byId[x]; });
+          body += '<div class="km-ev">' + t('数据登记的主目标；另一个候选节点：', 'Recorded primary target; the other candidate: ') + alts.map(function (x) { return '<button type="button" class="km-inline" data-node="' + esc(x) + '">' + esc(disp(byId[x])) + '（' + typeLabel(byId[x].type) + '）</button>'; }).join('') + '</div>';
+        }
+        blocks.push(section(t('落点', 'Placement'), body));
+      }
+      var rrels = confirmed.filter(function (e) { return e.type === 'result_relation' && byId[e.from === n.id ? e.to : e.from] && byId[e.from === n.id ? e.to : e.from].type === 'result'; });
+      if (rrels.length) {
+        var seenR = {}, rowsR = '';
+        rrels.forEach(function (e) {
+          var otherId = e.from === n.id ? e.to : e.from;
+          if (seenR[otherId]) return; seenR[otherId] = 1;
+          rowsR += '<button type="button" class="km-row" data-node="' + esc(otherId) + '"><span class="km-main"><span class="km-arrow">' + (e.from === n.id ? '→' : '←') + '</span><i class="km-dot t-result"></i>' + esc(disp(byId[otherId])) + '</span><span class="km-tag">' + esc(edgeLabel(e)) + '</span></button>';
+        });
+        blocks.push(section(t('相关成果', 'Related results'), rowsR));
+      }
+    }
+    html += blocks.join('');
+
+    var shownPart = cands.filter(function (e) { return e.type === 'part_of' && ((n.type === 'definition' && e.from === n.id) || (n.type === 'cell' && e.to === n.id)); }).map(function (e) { return e.id; });
+    var rest = cands.filter(function (e) { return shownPart.indexOf(e.id) < 0; }).sort(function (a, b) {
+      var ca = (a.status === 'extracted' ? 0 : 2) + (a.confidence === 'high' ? 0 : a.confidence === 'medium' ? 1 : 2);
+      var cb = (b.status === 'extracted' ? 0 : 2) + (b.confidence === 'high' ? 0 : b.confidence === 'medium' ? 1 : 2);
+      return ca - cb;
+    });
+    if (rest.length) {
+      var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('这些边由名称包含或正文提及自动生成，只作为核查线索：不进入先修闭包，也不当作数学事实。', 'These edges come from name containment or text mentions. They are review leads only: never used in prerequisite closure and not mathematical facts.') + '</div>' + rowsC + '</details>';
+    }
+    html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
+    box.innerHTML = html;
+    box.style.display = 'block';
+    var typ = n.type;
+    var scope = headBox || box;
+    var bindRoots = headBox ? [box, headBox] : [box];
+    bindRoots.forEach(function (root) { root.querySelectorAll('[data-node]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var id = b.getAttribute('data-node');
+        if (!byId[id] || id === n.id) return;
+        if (typ === 'result') closeModal();
+        if (byId[id].type === 'cell') { closeModal(); openCellById(id); }
+        else if (byId[id].type === 'definition') openDefNode(id);
+        else { closeModal(); showResultNode(id); }
+      });
+    });
+    root.querySelectorAll('[data-km]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var act = b.getAttribute('data-km');
+        if (act === 'graph') { closeModal(); openGraph(n.id); }
+        else if (act === 'path') { closeModal(); openPath(n.id); }
+        else if (act === 'copy') copyWithFeedback(b, absNodeUrl(cellKind(n), n.id), t('复制节点链接', 'Copy node link'));
+      });
+    });
+    });
+  }
+
+  /* ---------- 学习路径：只用已确认的必修先修；目标无归属课程格时直接说明 ---------- */
+  function homesOf(id) {
+    var n = byId[id];
+    if (!n) return { homes: [], via: null };
+    if (n.type === 'cell') return { homes: [id], via: 'cell' };
+    if (n.type === 'definition') {
+      var hs = [];
+      S.edges.forEach(function (e) { if (e.type === 'part_of' && e.status !== 'confirmed' && e.from === id && cellSet[e.to] && hs.indexOf(e.to) < 0) hs.push(e.to); });
+      hs.sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
+      return { homes: hs, via: hs.length ? 'candidate:part_of' : null };
+    }
+    var place = S.placements && S.placements[id];
+    if (!place) return { homes: [], via: null };
+    var tgt = byId[place.target];
+    if (!tgt) return { homes: [], via: null };
+    if (tgt.type === 'cell') return { homes: [tgt.id], via: 'placement_reference' };
+    if (tgt.type === 'definition') { var h2 = homesOf(tgt.id); return { homes: h2.homes, via: h2.homes.length ? 'placement_reference>definition>' + h2.via : null }; }
+    return { homes: [], via: null };
+  }
+  var reqMap = {}, softMap = {};
+  S.edges.forEach(function (e) {
+    if (e.status !== 'confirmed' || e.type !== 'requires' || !cellSet[e.from] || !cellSet[e.to]) return;
+    if (e.strength === 'soft') { (softMap[e.from] = softMap[e.from] || []).push(e.to); }
+    else { (reqMap[e.from] = reqMap[e.from] || []).push(e.to); }
+  });
+  function ancestors(start, map) {
+    var out = {}, stack = (map[start] || []).slice();
+    while (stack.length) {
+      var cur = stack.pop();
+      if (out[cur]) continue;
+      out[cur] = 1;
+      (map[cur] || []).forEach(function (p) { if (!out[p]) stack.push(p); });
+    }
+    return out;
+  }
+  function path(targetId, knownStage, includeSoft) {
+    var n = byId[targetId];
+    if (!n) return { ok: false, warnings: [{ code: 'unknown_target' }] };
+    var h = homesOf(targetId);
+    var known = {};
+    if (knownStage && knownStage !== 'none' && stageOrder[knownStage] != null) {
+      var lim = stageOrder[knownStage];
+      S.nodes.forEach(function (x) { if (x.type === 'cell' && stageOrder[x.stage] <= lim) known[x.id] = true; });
+    }
+    var result = { ok: false, target: n, homeCells: h.homes, via: h.via, known: Object.keys(known), steps: [], skipped: [], suggested: [], warnings: [], edges: [], near: [] };
+    if (n.type === 'definition') result.warnings.push({ code: 'target_definition' });
+    if (h.via && h.via.indexOf('candidate') >= 0) result.warnings.push({ code: 'candidate_home' });
+    if (!h.homes.length) {
+      result.warnings.push({ code: 'no_home' });
+      var seenNear = {};
+      edgesOf(targetId).forEach(function (e) {
+        var other = e.from === targetId ? e.to : e.from;
+        var hn = homesOf(other);
+        hn.homes.forEach(function (cid) {
+          if (seenNear[cid]) return;
+          seenNear[cid] = 1;
+          result.near.push({ id: cid, through: other, status: e.status, via: hn.via });
+        });
+      });
+      result.near.sort(function (a, b) { return cellOrder[a.id] - cellOrder[b.id]; });
+      return result;
+    }
+    var required = {};
+    h.homes.forEach(function (x) { required[x] = 1; var a = ancestors(x, reqMap); Object.keys(a).forEach(function (k) { required[k] = 1; }); });
+    if (includeSoft) {
+      var frontier = Object.keys(required);
+      while (frontier.length) {
+        var add = {};
+        frontier.forEach(function (cur) { var a = ancestors(cur, softMap); Object.keys(a).forEach(function (k) { if (!required[k]) add[k] = 1; }); });
+        var ks = Object.keys(add); if (!ks.length) break;
+        ks.forEach(function (k) { required[k] = 1; });
+        frontier = ks;
+      }
+    }
+    var suggested = {};
+    Object.keys(required).forEach(function (cur) { var a = ancestors(cur, softMap); Object.keys(a).forEach(function (k) { if (!required[k]) suggested[k] = 1; }); });
+    result.suggested = Object.keys(suggested).sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
+    var skipped = [], missing = {};
+    Object.keys(required).forEach(function (cid) { if (known[cid]) skipped.push(cid); else missing[cid] = 1; });
+    skipped.sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
+    result.skipped = skipped;
+    var missingIds = Object.keys(missing);
+    if (!missingIds.length) { result.ok = true; result.steps = []; result.missing_count = 0; return result; }
+
+    var indeg = {}, children = {}, outEdges = [];
+    missingIds.forEach(function (cid) { indeg[cid] = 0; children[cid] = []; });
+    missingIds.forEach(function (cid) {
+      (reqMap[cid] || []).forEach(function (p) { if (missing[p]) { indeg[cid]++; children[p].push(cid); outEdges.push([p, cid]); } });
+    });
+    function sKey(cid) { return cellOrder[cid]; }
+    var ready = missingIds.filter(function (cid) { return indeg[cid] === 0; }).sort(function (a, b) { return sKey(a) - sKey(b); });
+    var ordered = [], depth = {};
+    missingIds.forEach(function (cid) { depth[cid] = 0; });
+    while (ready.length) {
+      var cur = ready.shift();
+      ordered.push(cur);
+      children[cur].forEach(function (ch) {
+        if (depth[ch] < depth[cur] + 1) depth[ch] = depth[cur] + 1;
+        indeg[ch]--;
+        if (indeg[ch] === 0) { ready.push(ch); ready.sort(function (a, b) { return sKey(a) - sKey(b); }); }
+      });
+    }
+    if (ordered.length !== missingIds.length) {
+      result.warnings.push({ code: 'cycle' });
+      missingIds.filter(function (cid) { return ordered.indexOf(cid) < 0; }).sort(function (a, b) { return sKey(a) - sKey(b); }).forEach(function (cid) { ordered.push(cid); });
+    }
+    var homeSet = {}; h.homes.forEach(function (x) { homeSet[x] = 1; });
+    result.ok = true;
+    result.steps = ordered.map(function (cid) {
+      var node = byId[cid];
+      return { id: cid, name: node.name_zh, name_en: node.name_en, stage: node.stage, stage_en: node.stage_en, strand: node.strand, strand_en: node.strand_en, depth: depth[cid] || 0, status: homeSet[cid] ? 'target' : 'learn' };
+    });
+    result.edges = outEdges;
+    result.missing_count = missingIds.length;
+    return result;
+  }
+
+  /* ---------- 学习路径弹层 ---------- */
+  var pathState = { target: null };
+  function ensurePathDom() {
+    if (document.getElementById('pOvl')) return;
+    var d = document.createElement('div');
+    d.id = 'pOvl'; d.className = 'km-ovl';
+    d.innerHTML = '<div class="km-sheet km-pclass" role="dialog" aria-modal="true"><button type="button" class="km-x" id="pClose" aria-label="close">×</button><h3 id="pTitle"></h3><p class="km-hint" id="pHint"></p>'
+      + '<div class="km-form"><label for="pTarget" id="pL1"></label><div class="km-ac"><input id="pTarget" type="text" autocomplete="off" spellcheck="false"><div id="pSug" class="km-sug"></div></div>'
+      + '<label for="pKnown" id="pL2"></label><select id="pKnown"></select>'
+      + '<label class="km-chk"><input type="checkbox" id="pSoft"> <span id="pL3"></span></label>'
+      + '<button type="button" id="pGo" class="km-primary"></button></div><div id="pOut" class="km-pout"></div><div class="km-quick" id="pQuick"></div></div>';
+    document.body.appendChild(d);
+    d.querySelector('#pClose').addEventListener('click', closePath);
+    d.addEventListener('click', function (ev) { if (ev.target === d) closePath(); });
+    var input = d.querySelector('#pTarget'), sug = d.querySelector('#pSug');
+    function renderSug() {
+      var q = input.value.trim();
+      if (!q) { sug.style.display = 'none'; sug.innerHTML = ''; return; }
+      var res = search(q, 7);
+      if (!res.length) { sug.style.display = 'none'; sug.innerHTML = ''; return; }
+      sug.innerHTML = res.map(function (r) {
+        var n = byId[r.id];
+        return '<button type="button" class="km-sg" data-id="' + esc(n.id) + '"><b>' + esc(disp(n)) + '</b><span>' + typeLabel(n.type) + ' · ' + esc(shortSub(n)) + '</span></button>';
+      }).join('');
+      sug.style.display = 'block';
+    }
+    input.addEventListener('input', function () { pathState.target = null; renderSug(); });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); sug.style.display = 'none'; runPathFromInput(); }
+      if (ev.key === 'Escape') { ev.stopPropagation(); sug.style.display = 'none'; }
+    });
+    sug.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-id]') : null; if (!b) return;
+      var n = byId[b.getAttribute('data-id')];
+      pathState.target = n.id; input.value = disp(n); sug.style.display = 'none'; runPath(n.id);
+    });
+    d.querySelector('#pGo').addEventListener('click', runPathFromInput);
+    d.querySelector('#pKnown').addEventListener('change', function () { if (pathState.target) runPath(pathState.target); });
+    d.querySelector('#pSoft').addEventListener('click', function () { if (pathState.target) runPath(pathState.target); });
+    d.addEventListener('click', function (ev) { var ac = d.querySelector('.km-ac'); if (sug.style.display !== 'none' && ac && !ac.contains(ev.target)) sug.style.display = 'none'; });
+  }
+  function syncPathChrome() {
+    var d = document.getElementById('pOvl'); if (!d) return;
+    d.querySelector('#pTitle').textContent = t('学习路径', 'Learning path');
+    d.querySelector('#pHint').textContent = t('按地图里已确认的必修先修关系，算出从「已经会」到「想学会」还缺哪些课程格。数据只到本科；目标没有归属课程格时直接说明，不猜。', 'Following confirmed required-prerequisite edges, list the course cells still missing between what you know and what you want to learn. The map stops at undergraduate level; if a target has no course-cell home, it says so instead of guessing.');
+    d.querySelector('#pL1').textContent = t('我想学会', 'I want to learn');
+    d.querySelector('#pL2').textContent = t('我已经会', 'I already know');
+    d.querySelector('#pL3').textContent = t('把建议先修也排进路径（默认只用必修）', 'Include suggested prerequisites (off = required only)');
+    d.querySelector('#pGo').textContent = t('生成路径', 'Build path');
+    d.querySelector('#pTarget').setAttribute('placeholder', t('输入名称或别名：概率论与数理统计 / 线性代数 / 勾股定理', 'Type a name or alias: probability / linear algebra / Pythagorean'));
+    var sel = d.querySelector('#pKnown');
+    var cur = sel.value || 'none';
+    var opts = [['none', t('零基础（不预设）', 'None assumed')], ['小学', t('小学', 'Primary school')], ['初中', t('初中', 'Middle school')], ['高中', t('高中', 'High school')], ['本科', t('本科', 'Undergraduate')]];
+    sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('');
+    sel.value = cur;
+  }
+  function openPath(prefillId) {
+    ensurePathDom();
+    var d = document.getElementById('pOvl');
+    syncPathChrome();
+    d.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    var inp = d.querySelector('#pTarget'), sug = d.querySelector('#pSug');
+    sug.style.display = 'none';
+    pathState.target = null;
+    renderQuick();
+    if (prefillId && byId[prefillId]) {
+      var n = byId[prefillId];
+      pathState.target = n.id;
+      inp.value = disp(n);
+      runPath(n.id);
+    } else {
+      inp.value = '';
+      d.querySelector('#pOut').innerHTML = '';
+    }
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  function closePath() {
+    var d = document.getElementById('pOvl'); if (!d) return;
+    d.classList.remove('on');
+    restoreScroll();
+  }
+  function restoreScroll() {
+    var g = document.getElementById('gOvl'), p = document.getElementById('pOvl'), ov = document.getElementById('ov');
+    var any = (g && g.classList.contains('on')) || (p && p.classList.contains('on')) || (ov && ov.classList.contains('on'));
+    if (!any) document.body.style.overflow = '';
+  }
+  function renderQuick() {
+    var q = document.getElementById('pQuick'); if (!q) return;
+    var ids = ['b_prob', 'b_linalg', 'b_calc', 'j_pyth'];
+    q.innerHTML = '<span>' + t('试试：', 'Try: ') + '</span>' + ids.map(function (id) { return '<button type="button" class="km-chip" data-quick="' + id + '">' + esc(disp(byId[id])) + '</button>'; }).join('');
+    q.querySelectorAll('[data-quick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-quick');
+        pathState.target = id;
+        document.getElementById('pTarget').value = disp(byId[id]);
+        document.getElementById('pSug').style.display = 'none';
+        runPath(id);
+      });
+    });
+  }
+  function runPathFromInput() {
+    var d = document.getElementById('pOvl'), input = d.querySelector('#pTarget');
+    var q = input.value.trim();
+    if (!q) { d.querySelector('#pOut').innerHTML = '<div class="km-empty">' + t('先输入一个想学的概念、课程格或成果。', 'Type a concept, course cell or result first.') + '</div>'; return; }
+    var n = resolve(q), approx = false;
+    if (!n) {
+      var res = search(q, 1);
+      if (res.length) { n = byId[res[0].id]; approx = true; }
+    }
+    if (!n) { d.querySelector('#pOut').innerHTML = '<div class="km-empty">' + t('地图里没有找到这个名称或别名。可以换一个更短的关键词再试。', 'No node matches that name or alias. Try a shorter keyword.') + '</div>'; return; }
+    input.value = disp(n); pathState.target = n.id;
+    runPath(n.id, approx);
+  }
+  function runPath(targetId, approx) {
+    var d = document.getElementById('pOvl'); if (!d) return;
+    var knownStage = d.querySelector('#pKnown').value || 'none';
+    var includeSoft = d.querySelector('#pSoft').checked;
+    var r = path(targetId, knownStage, includeSoft);
+    var out = d.querySelector('#pOut'), n = r.target;
+    var html = '';
+    if (approx) html += '<div class="km-note">' + t('没有完全同名的节点，下面按最接近的搜索结果「', 'No exact match; using the closest search hit “') + esc(disp(n)) + t('」生成。', '”.') + '</div>';
+    var want = t('想学：', 'Goal: ') + '<b>' + esc(disp(n)) + '</b> <span class="km-id">' + esc(n.id) + '</span>';
+    var warnText = {
+      no_home: t('这个目标暂时没有可验证的课程格归属（没有已提取的「定义 → 课程格」归属，也没有落点课程格），所以不硬造一条路径。', 'This target has no verifiable course-cell home in the data (no extracted definition→cell binding and no placement cell), so no path is forced.'),
+      target_definition: t('目标是定义，路径按它归属的课程格计算。', 'The target is a definition; the path is computed to its course cell.'),
+      candidate_home: t('目标所在课程格来自自动提取的候选归属，尚未人工复核，请把它当作提示。', 'The target’s course-cell home is an extracted candidate, not yet reviewed; treat it as a hint.'),
+      cycle: t('依赖图里检测到环，受影响的格子已附在末尾；请核对先修关系。', 'A cycle was detected; affected cells are appended at the end — check the prerequisite edges.'),
+      unknown_target: t('没找到这个目标。', 'Target not found.')
+    };
+    var warns = r.warnings.map(function (w) { return warnText[w.code] || w.code; }).filter(Boolean);
+    if (!r.ok) {
+      html += '<div class="km-pathhead">' + want + '</div>';
+      html += warns.map(function (w) { return '<div class="km-note">' + esc(w) + '</div>'; }).join('');
+      if (r.near && r.near.length) {
+        html += '<div class="km-sh">' + t('地图里与它相邻、且有课程格归属的节点（路径提示，不是先修结论）', 'Neighbours in the map that do have a course-cell home (hints, not a prerequisite claim)') + '</div><div class="km-chips">';
+        r.near.forEach(function (x) { var cn = byId[x.id]; html += '<button type="button" class="km-chip" data-path-node="' + esc(x.id) + '">' + esc(disp(cn)) + ' <small>' + esc(typeLabel(cn.type)) + '</small></button>'; });
+        html += '</div>';
+      }
+      html += '<div class="km-pathacts"><button type="button" class="km-btn" id="pGraph">' + t('看它的局部关系图', 'Open its local graph') + '</button></div>';
+      out.innerHTML = html;
+      bindPathOut(out, r);
+      return;
+    }
+    var steps = r.steps || [];
+    var counts = t('还需 ', 'Still needed: ') + '<b>' + steps.length + '</b>' + t(' 个课程格', ' course cells') + (r.skipped.length ? t(' · 已跳过 ', ' · skipped ') + r.skipped.length : '');
+    html += '<div class="km-pathhead">' + want + '<span class="km-count">' + counts + '</span></div>';
+    if (warns.length) html += warns.map(function (w) { return '<div class="km-note">' + esc(w) + '</div>'; }).join('');
+    if (!steps.length) {
+      html += '<div class="km-empty">' + t('按当前已知范围，不需要再学新的课程格；可以直接打开目标查看。', 'Nothing new is needed under the current known level; open the target directly.') + '</div>';
+    } else {
+      html += '<ol class="km-steps">';
+      steps.forEach(function (s, i) {
+        var nm = isEn() ? (s.name_en || s.name) : s.name;
+        var stg = isEn() ? (s.stage_en || s.stage) : s.stage;
+        var strand = isEn() ? (s.strand_en || s.strand) : s.strand;
+        html += '<li class="km-step' + (s.status === 'target' ? ' target' : '') + '"><span class="km-no">' + (i + 1) + '</span><div class="km-stepmain"><button type="button" class="km-stepname" data-path-node="' + esc(s.id) + '">' + esc(nm) + '</button><span class="km-stepmeta">' + esc(stg) + ' · ' + esc(strand) + (s.status === 'target' ? ' · ' + t('目标', 'goal') : '') + '</span></div></li>';
+      });
+      html += '</ol>';
+    }
+    if (r.suggested.length) html += '<details class="km-skip"><summary>' + t('建议先修（不强制，未计入路径）', 'Suggested prerequisites (optional, not in the path)') + '</summary><div class="km-chips">' + r.suggested.map(function (id) { return '<button type="button" class="km-chip" data-path-node="' + esc(id) + '">' + esc(disp(byId[id])) + '</button>'; }).join('') + '</div></details>';
+    if (r.skipped.length) html += '<details class="km-skip"><summary>' + t('已跳过（你已掌握或不在必修范围）', 'Skipped (already known or not required)') + ' <b>' + r.skipped.length + '</b></summary><div class="km-chips">' + r.skipped.map(function (id) { return '<button type="button" class="km-chip" data-path-node="' + esc(id) + '">' + esc(disp(byId[id])) + '</button>'; }).join('') + '</div></details>';
+    html += '<div class="km-pathfoot">' + t('依据：已确认的必修先修边；排序按学段与分支，同层可互换。', 'Basis: confirmed required-prerequisite edges; ordered by stage and strand, interchangeable within a layer.') + '</div>';
+    out.innerHTML = html;
+    bindPathOut(out, r);
+  }
+  function bindPathOut(out, r) {
+    out.querySelectorAll('[data-path-node]').forEach(function (b) {
+      b.addEventListener('click', function () { var id = b.getAttribute('data-path-node'); closePath(); openNodeId(id); });
+    });
+    var gb = out.querySelector('#pGraph');
+    if (gb) gb.addEventListener('click', function () { closePath(); openGraph(r.target.id); });
+  }
+
+  /* ---------- 局部关系图（原生 Canvas 2D） ---------- */
+  var G = { open: false, center: null, depth: 2, req: true, res: true, cand: true, hover: null, nodes: [], edges: [], pos: {}, truncated: false };
+
+  function ensureGraphDom() {
+    if (document.getElementById('gOvl')) return;
+    var d = document.createElement('div');
+    d.id = 'gOvl'; d.className = 'km-ovl km-govl';
+    d.innerHTML = '<div class="km-sheet km-gsheet" role="dialog" aria-modal="true">'
+      + '<div class="km-gtop"><b id="gTitle2"></b><span id="gNow" class="km-gnow"></span><button type="button" class="km-btn" id="gBack"></button><button type="button" class="km-x km-gx" id="gClose" aria-label="close">×</button></div>'
+      + '<div class="km-gctrls"><label><span id="gLdepth"></span> <select id="gDepth"><option value="1">1</option><option value="2">2</option></select></label>'
+      + '<label class="km-chk"><input type="checkbox" id="gReq" checked> <span id="gLreq"></span></label>'
+      + '<label class="km-chk"><input type="checkbox" id="gRes" checked> <span id="gLres"></span></label>'
+      + '<label class="km-chk"><input type="checkbox" id="gCand" checked> <span id="gLcand"></span></label>'
+      + '<span class="km-gtip" id="gTip"></span></div>'
+      + '<div class="km-gbody"><div id="gCvWrap" class="km-gcvwrap"><canvas id="gCv"></canvas></div><aside class="km-gside" id="gSide"></aside></div>'
+      + '<div class="km-leg" id="gLeg"></div></div>';
+    document.body.appendChild(d);
+    d.querySelector('#gClose').addEventListener('click', closeGraph);
+    d.querySelector('#gBack').addEventListener('click', closeGraph);
+    d.addEventListener('click', function (ev) { if (ev.target === d) closeGraph(); });
+    ['gReq', 'gRes', 'gCand', 'gDepth'].forEach(function (id) { d.querySelector('#' + id).addEventListener('change', graphControls); });
+    window.addEventListener('resize', function () { if (G.open) drawGraph(); });
+  }
+  function syncGraphChrome() {
+    var d = document.getElementById('gOvl'); if (!d) return;
+    d.querySelector('#gTitle2').textContent = t('局部关系图', 'Local relation graph');
+    d.querySelector('#gBack').textContent = t('返回原来的数学表格', 'Back to the map');
+    d.querySelector('#gLdepth').textContent = t('关系深度', 'Depth');
+    d.querySelector('#gLreq').textContent = t('先修 / 后续（已确认）', 'Prerequisites (confirmed)');
+    d.querySelector('#gLres').textContent = t('成果 / 落点（已确认）', 'Results (confirmed)');
+    d.querySelector('#gLcand').textContent = t('候选关系（待复核）', 'Candidates (pending review)');
+    d.querySelector('#gTip').textContent = t('点击任意节点切换中心；悬停看关系标签', 'Click a node to recentre; hover to read edge labels');
+    d.querySelector('#gLeg').innerHTML = '<span><i style="background:#2b4f81"></i>' + t('先修', 'prerequisite') + '</span><span><i style="background:#b3541e"></i>' + t('成果关系 / 落点', 'results') + '</span><span><i style="background:#3f6b4a"></i>' + t('候选归属', 'candidate part-of') + '</span><span><i style="background:#8a7f68"></i>' + t('候选提及', 'candidate mention') + '</span><span><i class="dash"></i>' + t('虚线 = 建议 / 候选', 'dashed = suggested / candidate') + '</span><span><b class="o">' + t('格', 'C') + '</b>' + t('课程格', 'cell') + '</span><span><b class="o" style="color:#8a6a3a">' + t('定', 'D') + '</b>' + t('定义', 'definition') + '</span><span><b class="o" style="color:#b3541e">' + t('果', 'R') + '</b>' + t('成果', 'result') + '</span>';
+  }
+  function edgeCat(e) { if (e.status === 'confirmed') return e.type === 'requires' ? 'req' : 'res'; return 'cand'; }
+  function graphData(centerId, depth, filters) {
+    var allowed = function (e) { return !!filters[edgeCat(e)]; };
+    var inc = {};
+    S.edges.forEach(function (e) { if (!allowed(e)) return; (inc[e.from] = inc[e.from] || []).push(e); (inc[e.to] = inc[e.to] || []).push(e); });
+    var nodes = [centerId], seen = {}, frontier = [centerId], depthOf = {};
+    seen[centerId] = 1; depthOf[centerId] = 0;
+    var cap = 20, truncated = false;
+    for (var d = 1; d <= depth; d++) {
+      var next = [], cands = [];
+      frontier.forEach(function (cur) {
+        var list = (inc[cur] || []).slice().sort(function (a, b) {
+          var pa = edgeCat(a) === 'req' ? 0 : edgeCat(a) === 'res' ? 1 : 2;
+          var pb = edgeCat(b) === 'req' ? 0 : edgeCat(b) === 'res' ? 1 : 2;
+          if (pa !== pb) return pa - pb;
+          var oa = byId[a.from === cur ? a.to : a.from], ob = byId[b.from === cur ? b.to : b.from];
+          return (typeOrder[oa.type] - typeOrder[ob.type]) || oa.name_zh.localeCompare(ob.name_zh);
+        });
+        list.forEach(function (e) { var o = e.from === cur ? e.to : e.from; if (seen[o]) return; seen[o] = 1; depthOf[o] = d; cands.push(o); });
+      });
+      cands.forEach(function (o) { if (nodes.length >= cap) { truncated = true; return; } nodes.push(o); next.push(o); });
+      frontier = next;
+      if (!frontier.length) break;
+    }
+    var used = S.edges.filter(function (e) { return allowed(e) && seen[e.from] && seen[e.to] && e.from !== e.to; });
+    return { nodes: nodes, edges: used, depthOf: depthOf, truncated: truncated };
+  }
+  function openGraph(id) {
+    if (!byId[id]) return;
+    ensureGraphDom();
+    G.open = true; G.center = id; G.hover = null;
+    var ov = document.getElementById('gOvl');
+    syncGraphChrome();
+    ov.classList.add('on');
+    document.getElementById('gReq').checked = G.req;
+    document.getElementById('gRes').checked = G.res;
+    document.getElementById('gCand').checked = G.cand;
+    document.getElementById('gDepth').value = String(G.depth);
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { drawGraph(); }, 30);
+  }
+  function closeGraph() {
+    G.open = false;
+    var ov = document.getElementById('gOvl'); if (ov) ov.classList.remove('on');
+    restoreScroll();
+  }
+  function graphControls() {
+    G.req = document.getElementById('gReq').checked;
+    G.res = document.getElementById('gRes').checked;
+    G.cand = document.getElementById('gCand').checked;
+    G.depth = +document.getElementById('gDepth').value;
+    drawGraph();
+  }
+  function drawGraph() {
+    if (!G.open) return;
+    var data = graphData(G.center, G.depth, { req: G.req, res: G.res, cand: G.cand });
+    G.nodes = data.nodes; G.edges = data.edges; G.truncated = data.truncated;
+    var wrap = document.getElementById('gCvWrap'), cv = document.getElementById('gCv');
+    var W = Math.max(300, wrap.clientWidth || 640), H = Math.max(300, wrap.clientHeight || 440);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2 + 4;
+    var maxR = Math.min(W, H) / 2 - 42;
+    var r1 = Math.min(Math.min(W, H) * 0.27, maxR * 0.60);
+    var r2 = Math.min(Math.min(W, H) * 0.43, maxR);
+    var pos = {}, nodes = data.nodes, depthOf = data.depthOf;
+    pos[G.center] = { x: cx, y: cy };
+    [1, 2].forEach(function (d) {
+      var list = nodes.filter(function (id) { return depthOf[id] === d; });
+      var r = d === 1 ? r1 : r2;
+      list.forEach(function (id, i) {
+        var ang = -Math.PI / 2 + (i / list.length) * Math.PI * 2 + (d === 2 ? 0.28 : 0);
+        pos[id] = { x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r * 0.94 };
+      });
+    });
+    G.pos = pos;
+    var typeColor = { cell: ['#eaf0f8', '#2b4f81'], definition: ['#f7f2e6', '#8a6a3a'], result: ['#fbeadf', '#b3541e'] };
+    function nodeR(id) { return id === G.center ? 18 : 12.5; }
+    function drawEdge(e) {
+      var a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
+      var hot = !!(G.hover && (e.from === G.hover || e.to === G.hover));
+      var cat = edgeCat(e);
+      var color = cat === 'req' ? '#2b4f81' : cat === 'res' ? '#b3541e' : (e.type === 'part_of' ? '#3f6b4a' : '#8a7f68');
+      var dash = e.status === 'confirmed' ? (e.type === 'requires' && e.strength === 'soft' ? [5, 4] : []) : [3, 4];
+      var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      var off = (e.from < e.to ? 1 : -1) * Math.min(11, len * 0.07);
+      var mx = (a.x + b.x) / 2 - dy / len * off, my = (a.y + b.y) / 2 + dx / len * off;
+      function trim(x0, y0, x1, y1, dist) { var l = Math.hypot(x1 - x0, y1 - y0) || 1; return [x0 + (x1 - x0) * dist / l, y0 + (y1 - y0) * dist / l]; }
+      var p1 = trim(a.x, a.y, mx, my, nodeR(e.from) + 3);
+      var p2 = trim(b.x, b.y, mx, my, nodeR(e.to) + 6);
+      ctx.save();
+      ctx.globalAlpha = hot ? 1 : 0.76;
+      ctx.strokeStyle = color; ctx.lineWidth = hot ? 2.3 : 1.4;
+      ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.quadraticCurveTo(mx, my, p2[0], p2[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      var ang = Math.atan2(p2[1] - my, p2[0] - mx), ah = 7;
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.moveTo(p2[0], p2[1]); ctx.lineTo(p2[0] - ah * Math.cos(ang - 0.42), p2[1] - ah * Math.sin(ang - 0.42)); ctx.lineTo(p2[0] - ah * Math.cos(ang + 0.42), p2[1] - ah * Math.sin(ang + 0.42)); ctx.closePath(); ctx.fill();
+      if (hot) {
+        ctx.globalAlpha = 1;
+        ctx.font = '600 11.5px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var txt = edgeLabel(e); if (txt.length > 16) txt = txt.slice(0, 15) + '…';
+        var tw = ctx.measureText(txt).width + 10;
+        var lx = (p1[0] + p2[0]) / 2, ly = (p1[1] + p2[1]) / 2;
+        lx = Math.max(tw / 2 + 2, Math.min(W - tw / 2 - 2, lx)); ly = Math.max(10, Math.min(H - 10, ly));
+        ctx.fillStyle = 'rgba(250,249,246,.95)'; ctx.fillRect(lx - tw / 2, ly - 9, tw, 18);
+        ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.strokeRect(lx - tw / 2, ly - 9, tw, 18);
+        ctx.fillStyle = color; ctx.fillText(txt, lx, ly);
+      }
+      ctx.restore();
+    }
+    function drawNode(id) {
+      var p = pos[id], n = byId[id], r = nodeR(id);
+      var hot = G.hover === id;
+      var c = typeColor[n.type] || ['#eee', '#555'];
+      ctx.save();
+      if (id === G.center) { ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(179,84,30,.13)'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fillStyle = c[0]; ctx.fill();
+      ctx.lineWidth = hot ? 2.6 : (id === G.center ? 2 : 1.4); ctx.strokeStyle = c[1]; ctx.stroke();
+      ctx.fillStyle = c[1]; ctx.font = '600 11.5px "Cambria Math","Times New Roman",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(n.type === 'cell' ? t('格', 'C') : n.type === 'definition' ? t('定', 'D') : t('果', 'R'), p.x, p.y + 0.5);
+      var label = disp(n);
+      if (label.length > 16) label = label.slice(0, 15) + '…';
+      var lines = [];
+      ctx.font = '600 11.5px "Microsoft YaHei","PingFang SC",sans-serif';
+      if (label.length <= 6 || W < 520) lines = [label.length > 9 ? label.slice(0, 8) + '…' : label];
+      else {
+        var cut = Math.min(7, Math.ceil(label.length / 2));
+        lines = [label.slice(0, cut), label.slice(cut, 15)];
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      var lh = 14, maxW = 0; lines.forEach(function (ln) { maxW = Math.max(maxW, ctx.measureText(ln).width); });
+      var bw = maxW + 8, bh = lines.length * lh + 4;
+      var bx = p.x - bw / 2, by = p.y + r + 4;
+      if (by + bh > H - 2) by = p.y - r - 6 - bh;
+      if (bx < 2) bx = 2; if (bx + bw > W - 2) bx = W - 2 - bw;
+      ctx.fillStyle = 'rgba(250,249,246,.92)'; ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = id === G.center ? '#b3541e' : '#1c1b19';
+      lines.forEach(function (ln, i) { ctx.fillText(ln, p.x, by + 2 + i * lh); });
+      ctx.restore();
+    }
+    data.edges.forEach(function (e) { if (!(G.hover && (e.from === G.hover || e.to === G.hover))) drawEdge(e); });
+    data.edges.forEach(function (e) { if (G.hover && (e.from === G.hover || e.to === G.hover)) drawEdge(e); });
+    nodes.forEach(drawNode);
+    if (G.truncated) {
+      ctx.save(); ctx.font = '11.5px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillStyle = '#8a7f68'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText(t('节点较多，这里只画前 20 个；点击节点可切换中心。', 'Many nodes: the first 20 are shown. Click any node to recentre.'), 10, 8); ctx.restore();
+    }
+    var side = document.getElementById('gSide');
+    var center = byId[G.center];
+    var inc = S.edges.filter(function (e) {
+      if (!(e.from === G.center || e.to === G.center)) return false;
+      return !!G[edgeCat(e)] && G.nodes.indexOf(e.from) >= 0 && G.nodes.indexOf(e.to) >= 0;
+    });
+    var h = '<div class="km-gtitle"><span class="km-type t-' + center.type + '">' + typeLabel(center.type) + '</span><code class="km-id">' + esc(center.id) + '</code></div>';
+    h += '<div class="km-gname">' + esc(disp(center)) + '</div>';
+    h += '<div class="km-gloc">' + esc(subLabel(center)) + '</div>';
+    h += '<div class="km-gacts"><button type="button" class="km-btn" id="gOpen">' + t('查看详情', 'Open details') + '</button></div>';
+    h += '<div class="km-gcount">' + t('图中节点 ', 'Nodes: ') + G.nodes.length + t(' · 关系 ', ' · edges: ') + G.edges.length + '</div>';
+    var confList = inc.filter(function (e) { return e.status === 'confirmed'; });
+    var candList = inc.filter(function (e) { return e.status !== 'confirmed'; });
+    function sideGroup(title, list) {
+      if (!list.length) return '';
+      var out = '<div class="km-sideh">' + title + ' <b>' + list.length + '</b></div>';
+      list.sort(function (a, b) { var oa = byId[a.from === G.center ? a.to : a.from], ob = byId[b.from === G.center ? b.to : b.from]; return oa.name_zh.localeCompare(ob.name_zh); });
+      list.forEach(function (e) {
+        var other = byId[e.from === G.center ? e.to : e.from];
+        out += '<button type="button" class="km-srow" data-center="' + esc(other.id) + '"><span class="km-main"><span class="km-arrow">' + (e.from === G.center ? '→' : '←') + '</span><i class="km-dot t-' + other.type + '"></i>' + esc(disp(other)) + '</span><span class="km-tag">' + esc(edgeLabel(e)) + '</span></button>';
+      });
+      return out;
+    }
+    h += sideGroup(t('已确认', 'Confirmed'), confList);
+    h += sideGroup(t('候选（待复核）', 'Candidate (pending review)'), candList);
+    if (!inc.length) h += '<div class="km-empty">' + t('当前筛选下没有相邻节点。可以调整深度或勾选关系类型。', 'No neighbours under the current filters. Try another depth or relation type.') + '</div>';
+    side.innerHTML = h;
+    side.querySelectorAll('[data-center]').forEach(function (b) { b.addEventListener('click', function () { G.center = b.getAttribute('data-center'); G.hover = null; drawGraph(); }); });
+    var go = document.getElementById('gOpen');
+    if (go) go.addEventListener('click', function () { var target = G.center; closeGraph(); openNodeId(target); });
+    document.getElementById('gNow').textContent = t('当前中心：', 'Centre: ') + disp(center);
+    if (!cv._kmBound) {
+      cv._kmBound = true;
+      cv.addEventListener('mousemove', function (ev) {
+        var r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, found = null;
+        G.nodes.forEach(function (id) { var p = G.pos && G.pos[id]; if (!p) return; var rr = (id === G.center ? 18 : 12.5) + 5; if (Math.hypot(x - p.x, y - p.y) <= rr) found = id; });
+        if (found !== G.hover) { G.hover = found; cv.style.cursor = found ? 'pointer' : 'default'; drawGraph(); }
+      });
+      cv.addEventListener('click', function () {
+        if (!G.hover || G.hover === G.center) return;
+        G.center = G.hover; G.hover = null; drawGraph();
+      });
+    }
+  }
+
+  function onLangChange() {
+    var g = document.getElementById('gOvl');
+    if (G.open && g && g.classList.contains('on')) { syncGraphChrome(); drawGraph(); }
+    var p = document.getElementById('pOvl');
+    if (p && p.classList.contains('on')) {
+      var keep = pathState.target, known = p.querySelector('#pKnown').value, soft = p.querySelector('#pSoft').checked;
+      syncPathChrome();
+      p.querySelector('#pKnown').value = known;
+      p.querySelector('#pSoft').checked = soft;
+      renderQuick();
+      if (keep && byId[keep]) { p.querySelector('#pTarget').value = disp(byId[keep]); runPath(keep); }
+    }
+    var ov = document.getElementById('ov');
+    if (lastNode && ov && ov.classList.contains('on')) {
+      var n = byId[lastNode];
+      if (n && n.type !== 'result') renderKnowPanel({ _nodeId: n.id });
+    }
+  }
+
+  return {
+    S: S, byId: byId, search: search, resolve: resolve, resolveIn: resolveIn,
+    openNodeId: openNodeId, openCellById: openCellById, openDefNode: openDefNode,
+    showResultNode: showResultNode, openPlacement: openPlacement,
+    openPath: openPath, closePath: closePath, path: path, homesOf: homesOf,
+    openGraph: openGraph, closeGraph: closeGraph, graphData: graphData, drawGraph: drawGraph,
+    renderKnowPanel: renderKnowPanel, nodeForCell: nodeForCell,
+    onLangChange: onLangChange, edgeLabel: edgeLabel, subLabel: subLabel,
+    typeLabel: typeLabel, disp: disp, shortSub: shortSub, isEn: isEn, t: t, esc: esc, fold: fold, enText: enText,
+    lastId: function () { return lastNode; }
+  };
+})();
+window.KM = KM;
+
+/* ================= v1.24 接线：旧入口改用永久 ID 与新搜索 ================= */
+KM.nodeIdForCell = function (cell) {
+  if (!cell) return null;
+  var id = cell._nodeId || null;
+  if (!id && cell.id && KM.byId[cell.id]) id = cell.id;
+  if (!id) {
+    var key = cell.defKey || cell.t || cell.name || '';
+    var dn = key ? KM.resolveIn(key, 'definition') : null;
+    if (dn) id = dn.id;
+  }
+  if (!id) return null;
+  var type = KM.byId[id].type;
+  return { kind: type === 'cell' ? 'c' : type === 'definition' ? 'd' : 'r', id: id };
+};
+KM.openNodeRef = function (kind, val) {
+  if (!val) return false;
+  var n = null;
+  if (kind === 'c') n = KM.byId[val] || KM.resolveIn(val, 'cell');
+  else if (kind === 'd') n = KM.byId[val] || KM.resolveIn(val, 'definition');
+  else if (kind === 'r') n = KM.byId[val] || KM.resolveIn(val, 'result');
+  if (!n) {
+    /* 历史链接兜底：按旧显示名打开 */
+    if (kind === 'd') { openDefByKey(val, val); return true; }
+    if (kind === 'r') return showResult(val);
+    return false;
+  }
+  if (kind === 'r') window.__view = 't16';
+  return KM.openNodeId(n.id);
+};
+/* 表 16 行内的「关系图 / 学习路径」按钮统一走事件委托 */
+document.addEventListener('click', function (ev) {
+  var g = ev.target.closest ? ev.target.closest('[data-km-graph]') : null;
+  if (g) { ev.preventDefault(); ev.stopPropagation(); KM.openGraph(g.getAttribute('data-km-graph')); return; }
+  var p = ev.target.closest ? ev.target.closest('[data-km-path]') : null;
+  if (p) { ev.preventDefault(); ev.stopPropagation(); KM.openPath(p.getAttribute('data-km-path')); }
+});
+document.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Escape') return;
+  var p = document.getElementById('pOvl'), g = document.getElementById('gOvl');
+  if (g && g.classList.contains('on')) { ev.stopPropagation(); KM.closeGraph(); return; }
+  if (p && p.classList.contains('on')) { ev.stopPropagation(); KM.closePath(); }
+}, true);
+(function () {
+  var _ol = window.MM_ONLANG;
+  window.MM_ONLANG = function (l) {
+    if (typeof _ol === 'function') _ol(l);
+    try { KM.onLangChange(); } catch (e) {}
+  };
+})();
 </script>
 </body>
 </html>

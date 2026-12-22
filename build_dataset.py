@@ -9,6 +9,13 @@ results, tables and their references are the only input. The generated
 ``nodes.json`` and ``relations.json`` expose a unified identifier convention
 while every legacy field remains valid for the website and old Python callers.
 
+v1.24 adds a read-only knowledge-usage layer derived from the same sources:
+
+* ``aliases.json`` — curated search aliases (synonyms, acronyms, symbols)
+* ``curriculum.json`` — stage / strand coordinates used for path ordering
+* ``candidates.json`` — machine-extracted, **unreviewed** relation proposals
+* ``search.json`` + ``search_data.js`` — unified offline search/graph index
+
 Stable IDs live in ``data/ids.json``. Adding an item allocates the next free
 numeric ID for its type; existing mappings are never rewritten by this script.
 """
@@ -20,7 +27,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 from typing import Any
 
@@ -28,8 +35,15 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.23"
+VERSION = "1.24"
+AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
+
+# Relation kinds reserved for future human-confirmed multi-type relations.
+CANDIDATE_TYPES = {
+    "requires", "recommended", "part_of", "generalizes",
+    "special_case_of", "equivalent_to", "applies_to", "related_to",
+}
 
 
 def read(path: Path) -> dict[str, Any]:
@@ -129,6 +143,348 @@ def load_or_create_ids(cells: list[dict[str, Any]], defs: dict[str, Any],
     return reg
 
 
+# ---------------------------------------------------------------------------
+# Candidate relations (machine-extracted, never merged into relations.json)
+# ---------------------------------------------------------------------------
+
+# Short or formula-like titles produce too many incidental matches to be useful
+# as free-text mention targets. They remain in aliases and structured fields.
+MENTION_SKIP = {
+    "定点", "直线", "平面", "矩阵", "概型", "椭球", "数列",
+    "一次", "二次", "三次", "四次", "五次", "六次",
+    "一元一次", "一元二次", "二元一次", "三元一次",
+}
+
+SIGNAL_PATTERNS = [
+    (re.compile(r"推广|一般化"), "generalizes"),
+    (re.compile(r"特例|特殊情形|退化|分别退回"), "special_case_of"),
+    (re.compile(r"等价|同构|一一对应|视为同一个"), "equivalent_to"),
+    (re.compile(r"应用于|用于|用来|可作为|工具"), "applies_to"),
+]
+
+
+def _mentionable(title: str) -> bool:
+    """A reliable free-text target: a CJK title of at least three characters."""
+    if title in MENTION_SKIP:
+        return False
+    if not re.search(r"[\u4e00-\u9fff]", title):
+        return False
+    return len(title.replace(" ", "")) >= 3
+
+
+def _normal_label(text: str) -> str:
+    return " ".join(text.replace("\u3000", " ").split())
+
+
+def build_candidates(cells: list[dict[str, Any]], defs: dict[str, Any],
+                     nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Extract candidate relations from existing text with an audit trail.
+
+    Two deterministic, evidence-bearing signals are used:
+
+    1. ``part_of`` (status ``extracted``): a definition title equals a course
+       cell's name or one of its listed items exactly, or (for titles of three
+       or more characters) is a substring of such an item.
+    2. ``related_to`` (status ``proposed``): a definition's strict statement or
+       key result mentions another definition title. A sentence-level keyword
+       may add a ``suggested_type`` hint, but the edge itself stays
+       ``related_to`` and is marked pending review.
+
+    Nothing here is merged into ``relations.json``. A human must promote an
+    edge before it becomes a confirmed relation.
+    """
+    order = {node["id"]: i for i, node in enumerate(nodes)}
+    out: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    def push(from_id: str, to_id: str, kind: str, label_zh: str, label_en: str,
+             provenance: str, method: str, evidence: dict[str, Any], status: str,
+             confidence: str, suggested_type: str | None = None) -> None:
+        key = (from_id, to_id, kind)
+        if key in seen:
+            return
+        seen.add(key)
+        item: dict[str, Any] = {
+            "from": from_id, "to": to_id, "type": kind,
+            "label_zh": label_zh, "label_en": label_en,
+            "status": status, "provenance": provenance, "method": method,
+            "evidence": evidence, "confidence": confidence,
+            "review_status": "pending",
+        }
+        if suggested_type and suggested_type != "related_to":
+            item["suggested_type"] = suggested_type
+        out.append(item)
+
+    # 1) definition -> course cell (deterministic text containment)
+    for key, record in defs.items():
+        nk = _normal_label(key)
+        for cell in cells:
+            options = [("cells.json:name", cell["name"])]
+            options += [(f"cells.json:items[{i}]", text) for i, text in enumerate(cell["items"])]
+            best: tuple[int, str, str] | None = None
+            for location, text in options:
+                nt = _normal_label(text)
+                if nk == nt:
+                    cand = (0, location, text)
+                elif len(nk) >= 3 and nk in nt:
+                    cand = (1, location, text)
+                else:
+                    continue
+                if best is None or cand[0] < best[0]:
+                    best = cand
+            if best is None:
+                continue
+            rank, location, text = best
+            push(record["id"], cell["id"], "part_of", "归属课程格", "part of course cell",
+                 location, "exact_name" if rank == 0 else "substring_name",
+                 {"location": location, "quote": _normal_label(text)},
+                 "extracted", "high" if rank == 0 else "medium")
+
+    # 2) definition -> definition (mention in strict definition / key result)
+    targets = [(key, record) for key, record in defs.items() if _mentionable(key)]
+    for a_key, a_rec in defs.items():
+        text = ((a_rec.get("d") or "") + " " + (a_rec.get("t") or "")).strip()
+        if not text:
+            continue
+        sentences = [s.strip() for s in re.split(r"(?<=[。；;！？])", text) if s.strip()]
+        for b_key, b_rec in targets:
+            if b_key == a_key:
+                continue
+            quote = None
+            for sentence in sentences:
+                if b_key in sentence:
+                    quote = _normal_label(sentence)
+                    break
+            if quote is None:
+                continue
+            suggested = None
+            for pattern, kind in SIGNAL_PATTERNS:
+                if pattern.search(quote):
+                    suggested = kind
+                    break
+            push(a_rec["id"], b_rec["id"], "related_to", "正文提及", "mentioned in text",
+                 "defs.json:d+t", "sentence_mention",
+                 {"location": "defs.json:d|t", "quote": quote[:220]},
+                 "proposed", "medium" if suggested else "low", suggested)
+
+    out.sort(key=lambda e: (order.get(e["from"], 10**6), order.get(e["to"], 10**6), e["type"]))
+    for i, item in enumerate(out, 1):
+        item["id"] = f"cand:{i:04d}"
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Audit helpers
+# ---------------------------------------------------------------------------
+
+def _has_cycle(edges: list[dict[str, Any]]) -> bool:
+    adj: dict[str, list[str]] = defaultdict(list)
+    indeg: dict[str, int] = defaultdict(int)
+    for e in edges:
+        adj[e["from"]].append(e["to"])
+        indeg[e["to"]] += 1
+        indeg.setdefault(e["from"], 0)
+    queue = deque(n for n in indeg if indeg[n] == 0)
+    visited = 0
+    while queue:
+        cur = queue.popleft()
+        visited += 1
+        for nxt in adj[cur]:
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                queue.append(nxt)
+    return visited != len(indeg)
+
+
+def _components(ids: list[str], edges: list[dict[str, Any]]) -> list[int]:
+    adj: dict[str, set[str]] = defaultdict(set)
+    for e in edges:
+        adj[e["from"]].add(e["to"])
+        adj[e["to"]].add(e["from"])
+    seen: set[str] = set()
+    sizes: list[int] = []
+    for node in ids:
+        if node in seen:
+            continue
+        stack = [node]
+        seen.add(node)
+        size = 0
+        while stack:
+            cur = stack.pop()
+            size += 1
+            for nxt in adj.get(cur, ()):
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        sizes.append(size)
+    return sorted(sizes, reverse=True)
+
+
+def audit_graph(nodes: list[dict[str, Any]], relations: list[dict[str, Any]],
+                candidates: list[dict[str, Any]]) -> dict[str, Any]:
+    ids = [n["id"] for n in nodes]
+    node_set = set(ids)
+    confirmed_ids = [e["id"] for e in relations]
+    confirmed_dupes = sorted(k for k, v in Counter(confirmed_ids).items() if v > 1)
+
+    def invalid(edges: list[dict[str, Any]]) -> list[str]:
+        bad = []
+        for e in edges:
+            if e["from"] not in node_set or e["to"] not in node_set:
+                bad.append(e["id"])
+        return bad
+
+    strong = [e for e in relations if e["type"] == "requires" and e.get("strength") == "required"]
+    deg_c: dict[str, int] = defaultdict(int)
+    for e in relations:
+        deg_c[e["from"]] += 1
+        deg_c[e["to"]] += 1
+    combined = relations + candidates
+    deg_all: dict[str, int] = defaultdict(int)
+    for e in combined:
+        deg_all[e["from"]] += 1
+        deg_all[e["to"]] += 1
+    comp_c = _components(ids, relations)
+    comp_all = _components(ids, combined)
+    return {
+        "confirmed": {
+            "edges": len(relations),
+            "duplicate_ids": confirmed_dupes,
+            "invalid_targets": invalid(relations),
+            "self_loops": [e["id"] for e in relations if e["from"] == e["to"]],
+            "required_requires_cycle": _has_cycle(strong),
+            "isolated_count": sum(1 for i in ids if deg_c.get(i, 0) == 0),
+            "isolated_nodes": [i for i in ids if deg_c.get(i, 0) == 0],
+            "components": len(comp_c),
+            "largest_component": comp_c[0] if comp_c else 0,
+            "component_sizes": comp_c,
+        },
+        "with_candidates": {
+            "edges": len(combined),
+            "duplicate_ids": sorted(k for k, v in Counter(e["id"] for e in combined).items() if v > 1),
+            "invalid_targets": invalid(combined),
+            "self_loops": [e["id"] for e in combined if e["from"] == e["to"]],
+            "isolated_count": sum(1 for i in ids if deg_all.get(i, 0) == 0),
+            "isolated_nodes": [i for i in ids if deg_all.get(i, 0) == 0],
+            "components": len(comp_all),
+            "largest_component": comp_all[0] if comp_all else 0,
+            "candidate_cycles_ignored_as_unconfirmed": True,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Search index
+# ---------------------------------------------------------------------------
+
+def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
+                     defs: dict[str, Any], rows: list[dict[str, Any]],
+                     relations: list[dict[str, Any]], candidates: list[dict[str, Any]],
+                     curriculum: dict[str, Any], en_items: dict[str, list[str]],
+                     en_layers: dict[str, dict[str, str]]) -> dict[str, Any]:
+    cur_by_id = {x["id"]: x for x in curriculum["cells"]}
+    cells_by_id = {c["id"]: c for c in cells}
+    rows_by_id = {r["id"]: r for r in rows}
+    defs_by_id = {v["id"]: (k, v) for k, v in defs.items()}
+    type_label = {
+        "placement_reference": ("落点指向", "placement target"),
+        "result_relation": ("成果关系", "result relation"),
+    }
+    out_nodes: list[dict[str, Any]] = []
+    for n in nodes:
+        rec: dict[str, Any] = {
+            "id": n["id"], "type": n["type"], "name_zh": n["name_zh"],
+            "name_en": n["name_en"], "aliases": list(n.get("aliases") or []),
+            "source_key": n["source_key"],
+        }
+        if n["type"] == "cell":
+            cur = cur_by_id[n["id"]]
+            c = cells_by_id[n["id"]]
+            rec.update({
+                "stage": cur["stage"], "stage_en": cur["stage_en"],
+                "strand": cur["strand"], "strand_en": cur["strand_en"],
+                "sub_zh": cur["stage"] + " · " + cur["strand"],
+                "sub_en": cur["stage_en"] + " · " + cur["strand_en"],
+                "extra_zh": " ".join(c.get("items") or []),
+                "extra_en": " ".join(en_items.get(n["id"], [])),
+            })
+        elif n["type"] == "definition":
+            key, d = defs_by_id[n["id"]]
+            lay = en_layers.get(key, {})
+            rec.update({
+                "sub_zh": d.get("k", ""),
+                "sub_en": "",
+                "extra_zh": " ".join([d.get("k", ""), d.get("e", "")]),
+                "extra_en": " ".join([lay.get("e", ""), lay.get("w", "")]),
+            })
+        elif n["type"] == "result":
+            r = rows_by_id[n["id"]]
+            rel_zh = " ".join(x.get("kz", "") for x in r.get("rel", []))
+            rel_en = " ".join(x.get("ke", "") for x in r.get("rel", []))
+            rec.update({
+                "sub_zh": r.get("at", ""), "sub_en": r.get("ate", ""),
+                "sub_zh_short": r.get("tz", ""), "sub_en_short": r.get("te", ""),
+                "extra_zh": " ".join([r.get("w", ""), r.get("tz", ""), r.get("at", ""),
+                                      r.get("srcz", ""), rel_zh]),
+                "extra_en": " ".join([r.get("we", ""), r.get("te", ""), r.get("ate", ""),
+                                      r.get("srce", ""), rel_en]),
+            })
+        out_nodes.append(rec)
+
+    edges: list[dict[str, Any]] = []
+    for rel in relations:
+        e = {
+            "id": rel["id"], "from": rel["from"], "to": rel["to"],
+            "type": rel["type"], "label_zh": rel.get("label_zh", ""),
+            "label_en": rel.get("label_en", ""), "status": "confirmed",
+            "provenance": rel.get("provenance", ""),
+        }
+        if rel.get("strength"):
+            e["strength"] = rel["strength"]
+        if rel.get("relation_kind_zh"):
+            e["relation_kind_zh"] = rel["relation_kind_zh"]
+        if rel.get("relation_kind_en"):
+            e["relation_kind_en"] = rel["relation_kind_en"]
+        edges.append(e)
+    for c in candidates:
+        edges.append({
+            "id": c["id"], "from": c["from"], "to": c["to"], "type": c["type"],
+            "label_zh": c["label_zh"], "label_en": c["label_en"],
+            "status": c["status"], "provenance": c.get("provenance", ""),
+            "confidence": c.get("confidence", "low"),
+            "suggested_type": c.get("suggested_type"),
+        })
+
+    placements: dict[str, dict[str, Any]] = {}
+    for rel in relations:
+        if rel["type"] != "placement_reference":
+            continue
+        cands = [rel["to"]] + list(rel.get("alternate_candidates") or [])
+        placements[rel["from"]] = {
+            "target": rel["to"],
+            "ambiguous": rel.get("review_status") == "ambiguous_label",
+            "candidates": cands,
+            "resolution": rel.get("resolution", ""),
+            "review_status": rel.get("review_status", ""),
+        }
+
+    alias_terms = sum(len(n.get("aliases") or []) for n in nodes)
+    return {
+        "_meta": {
+            "version": VERSION, "as_of": AS_OF, "license": "CC BY 4.0",
+            "counts": {
+                "nodes": len(nodes), "aliases": alias_terms, "edges": len(edges),
+                "confirmed_relations": len(relations), "candidates": len(candidates),
+                "placements": len(placements),
+            },
+            "note": "Offline search and local-graph index. Confirmed edges come from relations.json; candidate edges are unverified proposals from candidates.json.",
+        },
+        "nodes": out_nodes,
+        "edges": edges,
+        "placements": placements,
+    }
+
+
 def main() -> None:
     cells_raw = read(DATA / "cells.json")
     defs_raw = read(DATA / "defs.json")
@@ -139,17 +495,43 @@ def main() -> None:
     groups = results_raw["groups"]
     rows = [row for group in groups for row in group["rows"]]
     en_cells = cell_names_en(HERE / "i18n.js")
+    en_items = read_js_object(HERE / "i18n.js", "var ITEMS =")
     en_defs = read_js_object(HERE / "defs_en.js", "window.MM_DEFS =")
+    en_layers = read_js_object(HERE / "layers_en.js", "window.MM_LAYERS =")
+    mm_str = read_js_object(HERE / "mm_strings.js", "window.MM_STR =")
+    names_en_doc = read(DATA / "names_en.json")
+    curriculum = read(DATA / "curriculum.json")
+    aliases_doc = read(DATA / "aliases.json")
+    aliases_map: dict[str, list[str]] = aliases_doc["aliases"]
 
     cell_ids = {row["id"] for row in cells}
     for row in cells:
         if row["id"] not in en_cells:
             raise ValueError(f"missing English cell name: {row['id']}")
+        # b_real splits one Chinese item ("戴德金分割 / 柯西序列") into two English
+        # items; English item lists are search text only, so only presence is required.
+        if not en_items.get(row["id"]):
+            raise ValueError(f"missing English items for {row['id']}")
         for old in row["pre"] + row["soft"]:
             if old not in cell_ids:
                 raise ValueError(f"unknown cell reference {row['id']} -> {old}")
     if len({row["n"] for row in rows}) != len(rows):
         raise ValueError("duplicate result name; refusing ambiguous result identities")
+
+    # Complete English display names for definitions: existing names first,
+    # then the curated supplement. Never fall back to the key-result text.
+    def_en_name: dict[str, str] = {}
+    for key in defs:
+        if mm_str.get(key):
+            def_en_name[key] = mm_str[key]
+    for key, name in names_en_doc.get("names", {}).items():
+        if key in defs:
+            def_en_name[key] = name
+    missing_en = [key for key in defs if not def_en_name.get(key)]
+    if missing_en:
+        raise ValueError(f"missing English definition names: {missing_en[:5]}")
+    if len({n for n in def_en_name.values()}) < 150:
+        raise ValueError("English definition names suspiciously duplicated")
 
     reg = load_or_create_ids(cells, defs, rows)
     def_ids: dict[str, str] = reg["definitions"]
@@ -164,27 +546,45 @@ def main() -> None:
 
     nodes: list[dict[str, Any]] = []
     cell_by_name = {row["name"]: row["id"] for row in cells}
+    node_ids: set[str] = set()
+    for row in cells:
+        node_ids.add(row["id"])
+    for key, value in defs.items():
+        node_ids.add(value["id"])
+    for row in rows:
+        node_ids.add(row["id"])
+    for key in aliases_map:
+        if key not in node_ids:
+            raise ValueError(f"alias target is not a node ID: {key!r}")
+
+    def clean_aliases(node_id: str) -> list[str]:
+        out: list[str] = []
+        for term in aliases_map.get(node_id, []):
+            term = str(term).strip()
+            if term and term not in out:
+                out.append(term)
+        return out
+
     for row in cells:
         nodes.append({
             "id": row["id"], "type": "cell", "name_zh": row["name"],
-            "name_en": en_cells[row["id"]], "aliases": [],
+            "name_en": en_cells[row["id"]], "aliases": clean_aliases(row["id"]),
             "source": "data/cells.json", "source_key": row["id"],
         })
     for key, value in defs.items():
         nodes.append({
             "id": value["id"], "type": "definition", "name_zh": key,
-            "name_en": en_defs.get(key, {}).get("t") or None, "aliases": [],
+            "name_en": def_en_name[key], "aliases": clean_aliases(value["id"]),
             "source": "data/defs.json", "source_key": key,
         })
     for row in rows:
         nodes.append({
             "id": row["id"], "type": "result", "name_zh": row["n"],
-            "name_en": row.get("ne") or None, "aliases": [],
+            "name_en": row.get("ne") or None, "aliases": clean_aliases(row["id"]),
             "source": "data/results.json", "source_key": row["n"],
         })
 
-    node_ids = {node["id"] for node in nodes}
-    if len(node_ids) != len(nodes):
+    if len(node_ids) != len(nodes) or len({n["id"] for n in nodes}) != len(nodes):
         raise ValueError("node IDs must be globally unique")
 
     relations: list[dict[str, Any]] = []
@@ -232,8 +632,7 @@ def main() -> None:
         extra: dict[str, Any] = {}
         if len(candidates) > 1:
             ambiguous.append({"from": row["n"], "to": target, "candidates": candidates})
-            # v1.22 jumpTo() searches .cell titles and stops on an exact title
-            # match, so the course cell is the observable website target.
+            # v1.22 jumpTo() searched .cell titles only; keep the recorded cell target.
             to_id = cell_hit or candidates[0]
             extra = {
                 "review_status": "ambiguous_label",
@@ -248,7 +647,7 @@ def main() -> None:
             extra = {"resolution": "definition-key", "review_status": "definition_target_not_cell"}
             placement_notes.append({
                 "from": row["n"], "to": target, "definition_id": def_hit,
-                "issue": "go names a definition, but the v1.22 jumpTo() searches only course-cell titles",
+                "issue": "go names a definition; the pre-v1.24 page searched only course-cell titles. v1.24 opens the recorded definition node.",
             })
         add(row["id"], to_id, "placement_reference", "落点指向", "placement target",
             "results.json:go", **extra)
@@ -272,21 +671,40 @@ def main() -> None:
             rel["pair_key"] = ":".join(sorted([rel["from"], rel["to"]]))
             rel["reciprocal"] = True
 
+    candidates = build_candidates(cells, defs, nodes)
+    graph_audit = audit_graph(nodes, unique, candidates)
+
     nodes_doc = {
         "_meta": {
             "version": VERSION, "count": len(nodes),
             "id_scheme": "course cells keep their short stage ID; definitions are def_NNN; results are res_NNN; see data/ids.json",
             "license": "CC BY 4.0",
+            "note": "name_en for definitions is a display name, never a key result; aliases are curated search terms (see data/aliases.json).",
         },
         "nodes": nodes,
     }
     relations_doc = {
         "_meta": {
             "version": VERSION, "count": len(unique), "license": "CC BY 4.0",
-            "note": "Extracted only from existing source fields; no new mathematical claims. See data_audit.json.",
+            "note": "Confirmed edges extracted only from existing source fields; no new mathematical claims. Machine candidates live in candidates.json. See data_audit.json.",
         },
         "relations": unique,
     }
+    candidates_doc = {
+        "_meta": {
+            "version": VERSION, "count": len(candidates), "license": "CC BY 4.0",
+            "note": "Unreviewed, machine-extracted relation proposals with quoted evidence. Never treat as confirmed mathematics.",
+            "status_legend": {
+                "extracted": "deterministic text containment from structured fields (part_of)",
+                "proposed": "sentence mention / keyword hint from definition prose (related_to)",
+            },
+            "review_workflow": "A reviewer checks evidence in data_audit.json and the source text; accepted edges are promoted to relations.json by a human edit, rejected ones stay or are removed with a note.",
+        },
+        "candidates": candidates,
+    }
+    candidates_by_type = Counter(c["type"] for c in candidates)
+    candidates_by_status = Counter(c["status"] for c in candidates)
+    candidates_by_confidence = Counter(c["confidence"] for c in candidates)
 
     cells_raw["_meta"] = {**cells_raw.get("_meta", {}), "version": VERSION, "count": len(cells),
                           "identity": "id is the permanent course-cell ID; pre/soft reference it"}
@@ -295,13 +713,30 @@ def main() -> None:
     results_raw["_meta"] = {**results_raw.get("_meta", {}), "version": VERSION, "count": len(rows),
                             "identity": "n is the legacy route; id is the permanent node ID (see ids.json)"}
 
+    search_doc = build_search_doc(nodes, cells, defs, rows, unique, candidates,
+                                  curriculum, en_items, en_layers)
+
+    # ---- write source-of-truth / derived files ----
     write(DATA / "nodes.json", nodes_doc)
     write(DATA / "relations.json", relations_doc)
+    write(DATA / "candidates.json", candidates_doc)
     write(DATA / "cells.json", cells_raw, 2)
     write(DATA / "defs.json", defs_raw, 1)
     write(DATA / "results.json", results_raw, 2)
-    for name in ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json"]:
-        write(PKG / name, read(DATA / name), 1 if name == "defs.json" else 2)
+    write(DATA / "search.json", search_doc)
+    with (HERE / "results_data.js").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("// SPDX-License-Identifier: CC-BY-4.0\n"
+                 "// 表 16 成果定位数据（由 data/results.json 生成；页面经 window.MM_RESULTS 读取）\n"
+                 "window.MM_RESULTS = " + json.dumps(results_raw, ensure_ascii=False) + ";\n")
+    with (HERE / "search_data.js").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("/* SPDX-License-Identifier: CC-BY-4.0 */\n"
+                 "/* Generated by build_dataset.py from data/search.json — do not edit by hand. */\n"
+                 "window.MM_SEARCH = " + json.dumps(search_doc, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    mirror = ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json",
+              "candidates.json", "aliases.json", "search.json", "curriculum.json", "names_en.json"]
+    for name in mirror:
+        obj = read(DATA / name)
+        write(PKG / name, obj, 1 if name == "defs.json" else 2)
     for schema in (DATA / "schema").glob("*.json"):
         raw = schema.read_text(encoding="utf-8").replace("\r\n", "\n")
         pkg_schema = PKG / "schema" / schema.name
@@ -309,6 +744,7 @@ def main() -> None:
         with pkg_schema.open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(raw if raw.endswith("\n") else raw + "\n")
 
+    # ---- export bundle ----
     EXPORT.mkdir(parents=True, exist_ok=True)
     with (EXPORT / "nodes.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         fields = ["id", "type", "name_zh", "name_en", "aliases", "source", "source_key"]
@@ -323,6 +759,17 @@ def main() -> None:
         writer.writeheader()
         for rel in unique:
             writer.writerow({k: rel.get(k, "") for k in fields})
+    with (EXPORT / "candidates.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+        fields = ["id", "from", "to", "type", "status", "confidence", "method", "provenance",
+                  "label_zh", "label_en", "suggested_type", "evidence_quote"]
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for c in candidates:
+            writer.writerow({"id": c["id"], "from": c["from"], "to": c["to"], "type": c["type"],
+                             "status": c["status"], "confidence": c["confidence"], "method": c["method"],
+                             "provenance": c["provenance"], "label_zh": c["label_zh"], "label_en": c["label_en"],
+                             "suggested_type": c.get("suggested_type", ""),
+                             "evidence_quote": c.get("evidence", {}).get("quote", "")})
 
     graphml = ET.Element(f"{XMLNS}graphml")
     for spec in [
@@ -331,6 +778,7 @@ def main() -> None:
         {"id": "edge_type", "for": "edge", "attr.name": "type", "attr.type": "string"},
         {"id": "label_zh", "for": "edge", "attr.name": "label_zh", "attr.type": "string"},
         {"id": "provenance", "for": "edge", "attr.name": "provenance", "attr.type": "string"},
+        {"id": "status", "for": "edge", "attr.name": "status", "attr.type": "string"},
     ]:
         ET.SubElement(graphml, f"{XMLNS}key", spec)
     graph = ET.SubElement(graphml, f"{XMLNS}graph", edgedefault="directed")
@@ -343,6 +791,7 @@ def main() -> None:
         ET.SubElement(edge, f"{XMLNS}data", key="edge_type").text = rel["type"]
         ET.SubElement(edge, f"{XMLNS}data", key="label_zh").text = rel["label_zh"]
         ET.SubElement(edge, f"{XMLNS}data", key="provenance").text = rel["provenance"]
+        ET.SubElement(edge, f"{XMLNS}data", key="status").text = "confirmed"
     ET.indent(graphml, space="  ")
     ET.ElementTree(graphml).write(EXPORT / "relations.graphml", encoding="utf-8", xml_declaration=True)
 
@@ -354,22 +803,35 @@ def main() -> None:
         "soft_prerequisite_edges": sum(len(c["soft"]) for c in cells),
         "result_relations": sum(len(x.get("rel", [])) for x in rows),
         "placement_references": sum(1 for x in unique if x["type"] == "placement_reference"),
-        "nodes": len(nodes), "relations": len(unique),
+        "nodes": len(nodes), "relations": len(unique), "candidates": len(candidates),
     }
     audit = {
         "version": VERSION,
-        "as_of": "2026-12-22",
+        "as_of": AS_OF,
         "baseline": baseline,
         "relations_by_type": dict(counts),
+        "candidates_by_type": dict(candidates_by_type),
+        "candidates_by_status": dict(candidates_by_status),
+        "candidates_by_confidence": dict(candidates_by_confidence),
         "placement_resolution": dict(Counter(rel.get("resolution") for rel in unique
                                              if rel["type"] == "placement_reference")),
         "ambiguous_placement": ambiguous,
         "placement_definition_targets": placement_notes,
         "unresolved_relation_targets": unresolved,
         "name_overlap_definitions_results": sorted(set(defs) & result_names),
+        "graph_audit": graph_audit,
+        "pending_human_review": {
+            "ambiguous_placements": [x["from"] for x in ambiguous],
+            "placement_definition_targets_resolved_in_ui": len(placement_notes),
+            "candidate_relations_total": len(candidates),
+            "candidate_relations_reviewed": 0,
+            "candidate_relations_pending": len(candidates),
+            "note": "v1.24 resolves the 12 definition-target placement links by node ID and keeps the 2 colliding labels as recorded. Candidate relations and mathematical-semantic correctness still need human review.",
+        },
     }
     write(DATA / "data_audit.json", audit)
-    write(PKG / "data_audit.json", audit)
+    if (PKG / "data_audit.json").exists():
+        write(PKG / "data_audit.json", audit)
 
     # A self-contained, deterministic data bundle for people who do not use git.
     bundle = EXPORT / "math-map-data.zip"
@@ -377,14 +839,20 @@ def main() -> None:
         "README.md": (EXPORT / "README.md").read_bytes(),
         "nodes.json": (DATA / "nodes.json").read_bytes(),
         "relations.json": (DATA / "relations.json").read_bytes(),
+        "candidates.json": (DATA / "candidates.json").read_bytes(),
+        "aliases.json": (DATA / "aliases.json").read_bytes(),
+        "search.json": (DATA / "search.json").read_bytes(),
+        "curriculum.json": (DATA / "curriculum.json").read_bytes(),
         "ids.json": (DATA / "ids.json").read_bytes(),
         "nodes.csv": (EXPORT / "nodes.csv").read_bytes(),
         "relations.csv": (EXPORT / "relations.csv").read_bytes(),
+        "candidates.csv": (EXPORT / "candidates.csv").read_bytes(),
         "relations.graphml": (EXPORT / "relations.graphml").read_bytes(),
         **{f"schema/{p.name}": p.read_bytes() for p in sorted((DATA / "schema").glob("*.json"))},
     }
     manifest = {
-        "version": VERSION, "counts": {"nodes": len(nodes), "relations": len(unique)},
+        "version": VERSION,
+        "counts": {"nodes": len(nodes), "relations": len(unique), "candidates": len(candidates)},
         "files": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
     }
     files["manifest.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
@@ -396,7 +864,17 @@ def main() -> None:
             zf.writestr(info, data)
     (EXPORT / f"math-map-data-v{VERSION}.zip").write_bytes(bundle.read_bytes())
 
-    print(json.dumps(audit, ensure_ascii=False, indent=2))
+    print(json.dumps({
+        "version": VERSION,
+        "baseline": baseline,
+        "candidates_by_type": dict(candidates_by_type),
+        "candidates_by_status": dict(candidates_by_status),
+        "candidates_by_confidence": dict(candidates_by_confidence),
+        "confirmed_isolated": graph_audit["confirmed"]["isolated_count"],
+        "combined_isolated": graph_audit["with_candidates"]["isolated_count"],
+        "search_nodes": len(search_doc["nodes"]),
+        "search_edges": len(search_doc["edges"]),
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1350 @@
+{
+  "_meta": {
+    "version": "1.24",
+    "count": 78,
+    "license": "CC BY 4.0",
+    "note": "Unreviewed, machine-extracted relation proposals with quoted evidence. Never treat as confirmed mathematics.",
+    "status_legend": {
+      "extracted": "deterministic text containment from structured fields (part_of)",
+      "proposed": "sentence mention / keyword hint from definition prose (related_to)"
+    },
+    "review_workflow": "A reviewer checks evidence in data_audit.json and the source text; accepted edges are promoted to relations.json by a human edit, rejected ones stay or are removed with a note."
+  },
+  "candidates": [
+    {
+      "from": "def_009",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "substring_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "一元二次方程"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "id": "cand:0001"
+    },
+    {
+      "from": "def_010",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:items[4]",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:items[4]",
+        "quote": "二次曲面"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0002"
+    },
+    {
+      "from": "def_010",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "special_case_of",
+      "id": "cand:0003"
+    },
+    {
+      "from": "def_011",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:items[5]",
+      "method": "substring_name",
+      "evidence": {
+        "location": "cells.json:items[5]",
+        "quote": "二次型与正定性"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "id": "cand:0004"
+    },
+    {
+      "from": "def_014",
+      "to": "def_030",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0005"
+    },
+    {
+      "from": "def_014",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0006"
+    },
+    {
+      "from": "def_015",
+      "to": "def_024",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0007"
+    },
+    {
+      "from": "def_019",
+      "to": "def_024",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0008"
+    },
+    {
+      "from": "def_023",
+      "to": "def_022",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0009"
+    },
+    {
+      "from": "def_027",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0010"
+    },
+    {
+      "from": "def_030",
+      "to": "def_025",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "P³ 中由不可约三次齐次多项式定义的光滑代数曲面。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0011"
+    },
+    {
+      "from": "def_030",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "27 条直线的构型是 19 世纪代数几何的起点之一；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0012"
+    },
+    {
+      "from": "def_031",
+      "to": "def_026",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "四次曲面（d = 4）特殊——它正是 K3 曲面的模型。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0013"
+    },
+    {
+      "from": "def_036",
+      "to": "def_015",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "赋予复结构后它就是一条椭圆曲线。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0014"
+    },
+    {
+      "from": "def_038",
+      "to": "def_010",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "它是 R³ 中唯一的紧致无边二次曲面。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0015"
+    },
+    {
+      "from": "def_039",
+      "to": "def_024",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0016"
+    },
+    {
+      "from": "def_045",
+      "to": "def_073",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "所有非退化圆锥曲线在射影变换下彼此等价；"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "special_case_of",
+      "id": "cand:0017"
+    },
+    {
+      "from": "def_047",
+      "to": "def_163",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0018"
+    },
+    {
+      "from": "def_048",
+      "to": "def_008",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0019"
+    },
+    {
+      "from": "def_048",
+      "to": "def_047",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "与辛几何一样，没有局部不变量。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0020"
+    },
+    {
+      "from": "def_058",
+      "to": "def_037",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0021"
+    },
+    {
+      "from": "def_059",
+      "to": "s_frac",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "分数与小数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0022"
+    },
+    {
+      "from": "def_060",
+      "to": "s_area",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "周长与面积"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0023"
+    },
+    {
+      "from": "def_061",
+      "to": "s_letter",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "用字母表示数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0024"
+    },
+    {
+      "from": "def_062",
+      "to": "s_prop",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "找规律与正比例"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0025"
+    },
+    {
+      "from": "def_063",
+      "to": "s_coord",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "数对与坐标系"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0026"
+    },
+    {
+      "from": "def_064",
+      "to": "s_stat",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "统计三中心"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0027"
+    },
+    {
+      "from": "def_065",
+      "to": "j_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "无理数与实数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0028"
+    },
+    {
+      "from": "def_066",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "一元二次方程"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0029"
+    },
+    {
+      "from": "def_067",
+      "to": "j_pyth",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "勾股定理"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0030"
+    },
+    {
+      "from": "def_067",
+      "to": "def_042",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "它在欧氏几何中居核心，是因为坐标距离公式由它给出——换成双曲或球面几何，同一关系变成含 cosh 或 cos 的形式。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0031"
+    },
+    {
+      "from": "def_068",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "一次与二次函数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0032"
+    },
+    {
+      "from": "def_069",
+      "to": "j_sys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "二元一次方程组"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0033"
+    },
+    {
+      "from": "def_070",
+      "to": "j_prob",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "频率与概率"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0034"
+    },
+    {
+      "from": "def_071",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "数列"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0035"
+    },
+    {
+      "from": "def_072",
+      "to": "g_trig",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "三角函数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0036"
+    },
+    {
+      "from": "def_073",
+      "to": "g_conic",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "圆锥曲线"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0037"
+    },
+    {
+      "from": "def_074",
+      "to": "g_cplx",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "复数与复平面"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0038"
+    },
+    {
+      "from": "def_075",
+      "to": "g_mat",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "矩阵与行列式初步"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0039"
+    },
+    {
+      "from": "def_076",
+      "to": "g_dist",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "分布列与期望"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0040"
+    },
+    {
+      "from": "def_077",
+      "to": "b_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "实数完备与数系结构"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0041"
+    },
+    {
+      "from": "def_078",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "线性方程组解的结构"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0042"
+    },
+    {
+      "from": "def_079",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "空间解析几何"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0043"
+    },
+    {
+      "from": "def_079",
+      "to": "def_010",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "二次曲面则由二次型分类。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0044"
+    },
+    {
+      "from": "def_079",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "二次曲面则由二次型分类。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0045"
+    },
+    {
+      "from": "def_080",
+      "to": "b_calc",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "极限 · 导数 · 积分 · 级数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0046"
+    },
+    {
+      "from": "def_081",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "线性代数"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0047"
+    },
+    {
+      "from": "def_082",
+      "to": "b_prob",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:name",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:name",
+        "quote": "概率论与数理统计"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0048"
+    },
+    {
+      "from": "def_089",
+      "to": "def_008",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0049"
+    },
+    {
+      "from": "def_090",
+      "to": "def_008",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "解集是 R⁴ 中的 3 维超平面，无法直接画出，只能投影。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0050"
+    },
+    {
+      "from": "def_090",
+      "to": "def_081",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0051"
+    },
+    {
+      "from": "def_091",
+      "to": "g_conic",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:items[3]",
+      "method": "substring_name",
+      "evidence": {
+        "location": "cells.json:items[3]",
+        "quote": "离心率与准线"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "id": "cand:0052"
+    },
+    {
+      "from": "def_091",
+      "to": "def_073",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "圆锥曲线的离心率 e 是「到焦点距离」与「到准线距离」之比。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0053"
+    },
+    {
+      "from": "def_100",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "这会使二次型的交叉项反号，从而改变主轴方向。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0054"
+    },
+    {
+      "from": "def_102",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "分类依据是主符号的二次型：退化、不定、定。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "special_case_of",
+      "id": "cand:0055"
+    },
+    {
+      "from": "def_104",
+      "to": "def_124",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "路径积分把 e^{iS/ħ} 对所有路径求和。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0056"
+    },
+    {
+      "from": "def_116",
+      "to": "def_072",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0057"
+    },
+    {
+      "from": "def_130",
+      "to": "def_015",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "special_case_of",
+      "id": "cand:0058"
+    },
+    {
+      "from": "def_137",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:items[4]",
+      "method": "exact_name",
+      "evidence": {
+        "location": "cells.json:items[4]",
+        "quote": "二项式定理"
+      },
+      "confidence": "high",
+      "review_status": "pending",
+      "id": "cand:0059"
+    },
+    {
+      "from": "def_139",
+      "to": "def_138",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "m = 2 与 m = 3 分别退回二项式与三项式定理，故后者均为其特例。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "special_case_of",
+      "id": "cand:0060"
+    },
+    {
+      "from": "def_140",
+      "to": "def_008",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "零点集 {x : a·x = 0} 是过原点的超平面，a 是该超平面的法向量，故一次型与超平面一一对应。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0061"
+    },
+    {
+      "from": "def_141",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "d = 2 时即二次型与对称矩阵的对应。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0062"
+    },
+    {
+      "from": "def_143",
+      "to": "def_035",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "球面 S²：χ = 2，单连通；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0063"
+    },
+    {
+      "from": "def_143",
+      "to": "def_036",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "环面 T² = R²/Z²：χ = 0，基本群 Z²。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0064"
+    },
+    {
+      "from": "def_144",
+      "to": "def_015",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "光滑（非奇异）的椭圆曲线作为实曲面是环面：E(C) ≅ C/Λ ≅ T²。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0065"
+    },
+    {
+      "from": "def_146",
+      "to": "def_037",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0066"
+    },
+    {
+      "from": "def_159",
+      "to": "def_067",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "《几何原本》第一卷命题 47 给出勾股定理，其证明只用前四个公设；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0067"
+    },
+    {
+      "from": "def_160",
+      "to": "def_073",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "在该对应下直线对应一次方程、圆锥曲线对应二次方程；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0068"
+    },
+    {
+      "from": "def_171",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "理论 T 可判定，指存在图灵机对每个句子 φ 在有限步内判定 φ ∈ T；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0069"
+    },
+    {
+      "from": "def_171",
+      "to": "def_175",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "停机问题不可判定（Turing 1936）；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0070"
+    },
+    {
+      "from": "def_175",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0071"
+    },
+    {
+      "from": "def_176",
+      "to": "def_171",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "B 可判定蕴含 A 可判定，故不可判定性反向传递；"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0072"
+    },
+    {
+      "from": "def_177",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0073"
+    },
+    {
+      "from": "def_178",
+      "to": "def_174",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。"
+      },
+      "confidence": "medium",
+      "review_status": "pending",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0074"
+    },
+    {
+      "from": "def_178",
+      "to": "def_176",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0075"
+    },
+    {
+      "from": "def_196",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "它也是代数几何坐标环的来源（多项式环即对称代数）。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0076"
+    },
+    {
+      "from": "def_197",
+      "to": "def_011",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0077"
+    },
+    {
+      "from": "def_201",
+      "to": "def_050",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。"
+      },
+      "confidence": "low",
+      "review_status": "pending",
+      "id": "cand:0078"
+    }
+  ]
+}

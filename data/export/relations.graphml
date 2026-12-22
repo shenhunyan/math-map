@@ -5,6 +5,7 @@
   <ns0:key id="edge_type" for="edge" attr.name="type" attr.type="string" />
   <ns0:key id="label_zh" for="edge" attr.name="label_zh" attr.type="string" />
   <ns0:key id="provenance" for="edge" attr.name="provenance" attr.type="string" />
+  <ns0:key id="status" for="edge" attr.name="status" attr.type="string" />
   <ns0:graph edgedefault="directed">
     <ns0:node id="s_frac">
       <ns0:data key="name_zh">分数与小数</ns0:data>
@@ -1066,586 +1067,703 @@
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0002" source="s_area" target="s_frac">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0003" source="s_prop" target="s_letter">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0004" source="s_prop" target="s_coord">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0005" source="s_coord" target="s_frac">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0006" source="s_stat" target="s_frac">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0007" source="j_real" target="s_frac">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0008" source="j_quad" target="s_letter">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0009" source="j_quad" target="j_real">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0010" source="j_pyth" target="s_area">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0011" source="j_func" target="s_letter">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0012" source="j_func" target="s_coord">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0013" source="j_sys" target="s_letter">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0014" source="j_prob" target="s_stat">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0015" source="g_cplx" target="j_quad">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0016" source="g_cplx" target="s_coord">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0017" source="g_cplx" target="g_trig">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">建议先修</ns0:data>
       <ns0:data key="provenance">cells.json:soft</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0018" source="g_seq" target="j_func">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0019" source="g_conic" target="j_quad">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0020" source="g_conic" target="j_pyth">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0021" source="g_conic" target="j_func">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0022" source="g_trig" target="s_coord">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0023" source="g_trig" target="j_pyth">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0024" source="g_trig" target="j_func">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0025" source="g_mat" target="j_sys">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0026" source="g_dist" target="j_prob">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0027" source="b_real" target="j_real">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0028" source="b_real" target="g_cplx">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0029" source="b_linsys" target="j_sys">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0030" source="b_linsys" target="g_mat">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0031" source="b_vec3" target="g_mat">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0032" source="b_vec3" target="g_conic">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">建议先修</ns0:data>
       <ns0:data key="provenance">cells.json:soft</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0033" source="b_calc" target="j_func">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0034" source="b_calc" target="g_seq">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0035" source="b_calc" target="g_trig">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0036" source="b_linalg" target="b_linsys">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0037" source="b_linalg" target="b_vec3">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">建议先修</ns0:data>
       <ns0:data key="provenance">cells.json:soft</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0038" source="b_prob" target="g_dist">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0039" source="b_prob" target="b_calc">
       <ns0:data key="edge_type">requires</ns0:data>
       <ns0:data key="label_zh">先修</ns0:data>
       <ns0:data key="provenance">cells.json:pre</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0040" source="res_001" target="res_008">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">推广：n&gt;2 时无解</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0041" source="res_002" target="res_020">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：积分与弱解</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0042" source="res_003" target="res_012">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：对称群的分类</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0043" source="res_004" target="res_005">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：编码与对角线</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0044" source="res_004" target="res_034">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">警示：形式系统不能自证相容</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0045" source="res_005" target="res_004">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：同一条对角线</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0046" source="res_005" target="res_017">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：资源 vs 判定</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0047" source="res_006" target="res_018">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：代数簇与上同调</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0048" source="res_007" target="res_018">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：拓扑与代数</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0049" source="res_008" target="res_001">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">特例来源：n=2 有解</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0050" source="res_008" target="res_016">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：椭圆曲线</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0051" source="res_008" target="res_030">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">被形式化：1995 证明</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0052" source="res_009" target="res_010">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">同类：计算机辅助证明</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0053" source="res_010" target="res_014">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：球堆积</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0054" source="res_010" target="res_024">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：上界</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0055" source="res_010" target="res_031">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：维度</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0056" source="res_011" target="res_018">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：拓扑与几何的边界</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0057" source="res_012" target="res_025">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：群论核心问题</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0058" source="res_013" target="res_015">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：素数分布</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0059" source="res_014" target="res_010">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">推广：3 维 → 8, 24 维</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0060" source="res_014" target="res_031">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：维度 5</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0061" source="res_015" target="res_013">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：素数分布</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0062" source="res_015" target="res_016">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：L 函数</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0063" source="res_015" target="res_028">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">进展：零点占比</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0064" source="res_015" target="res_034">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">声称：2026-11</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0065" source="res_016" target="res_008">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：椭圆曲线</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0066" source="res_016" target="res_015">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：L 函数</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0067" source="res_016" target="res_037">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">声称：2026-12-19</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0068" source="res_017" target="res_005">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：可计算 vs 可高效计算</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0069" source="res_017" target="res_027">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：下界</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0070" source="res_018" target="res_006">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：代数几何</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0071" source="res_018" target="res_007">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：拓扑与代数</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0072" source="res_020" target="res_002">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">依赖：分析基础</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0073" source="res_020" target="res_035">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">声称：2026-09-08</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0074" source="res_021" target="res_022">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">同类：2026 AI 数论结果</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0075" source="res_022" target="res_021">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：Erdős 问题</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0076" source="res_022" target="res_027">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：Lean 形式化</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0077" source="res_022" target="res_030">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：机器核验</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0078" source="res_024" target="res_014">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：球堆积</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0079" source="res_024" target="res_010">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：球堆积</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0080" source="res_025" target="res_012">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：群论</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0081" source="res_025" target="res_026">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：群 → 冯·诺依曼代数</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0082" source="res_026" target="res_025">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：同一批结果</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0083" source="res_027" target="res_017">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：复杂度下界</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0084" source="res_027" target="res_029">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：代数算法</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0085" source="res_027" target="res_022">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：Lean 形式化</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0086" source="res_028" target="res_015">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">进展：零点占比</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0087" source="res_029" target="res_027">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：复杂度下界</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0088" source="res_030" target="res_008">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">依赖：1995 年的证明</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0089" source="res_030" target="res_034">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：形式化验证</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0090" source="res_030" target="res_022">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：机器核验</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0091" source="res_031" target="res_014">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：球堆积</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0092" source="res_031" target="res_010">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：球堆积</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0093" source="res_034" target="res_015">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">针对：RH 与 GRH</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0094" source="res_034" target="res_030">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">对比：已核验的形式化</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0095" source="res_034" target="res_004">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">警示：形式系统不能自证相容</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0096" source="res_035" target="res_020">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">针对：千禧题</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0097" source="res_036" target="res_008">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">连接：指数相等时为 FLT 新证明</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0098" source="res_036" target="res_038">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">同类：openai/math 产物</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0099" source="res_037" target="res_016">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">针对：千禧题</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0100" source="res_037" target="res_038">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">同类：openai/math 产物</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0101" source="res_038" target="res_036">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">成员族：Beal</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0102" source="res_038" target="res_037">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">成员族：BSD</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0103" source="res_038" target="res_034">
       <ns0:data key="edge_type">result_relation</ns0:data>
       <ns0:data key="label_zh">相关：2026 秋 AI 数学潮</ns0:data>
       <ns0:data key="provenance">results.json:rel</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0104" source="res_001" target="j_pyth">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0105" source="res_002" target="b_calc">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0106" source="res_006" target="def_028">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0107" source="res_008" target="def_119">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0108" source="res_014" target="def_119">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0109" source="res_015" target="def_118">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0110" source="res_016" target="def_015">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0111" source="res_019" target="def_057">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0112" source="res_020" target="def_123">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0113" source="res_028" target="def_118">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0114" source="res_030" target="def_119">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0115" source="res_034" target="def_118">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0116" source="res_035" target="def_123">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
     <ns0:edge id="rel:0117" source="res_037" target="def_015">
       <ns0:data key="edge_type">placement_reference</ns0:data>
       <ns0:data key="label_zh">落点指向</ns0:data>
       <ns0:data key="provenance">results.json:go</ns0:data>
+      <ns0:data key="status">confirmed</ns0:data>
     </ns0:edge>
   </ns0:graph>
 </ns0:graphml>

@@ -115,7 +115,7 @@ class SourceDataTests(unittest.TestCase):
 
     def test_schema_files_are_well_formed_json(self):
         schemas = sorted((DATA / "schema").glob("*.json"))
-        self.assertEqual(len(schemas), 6)
+        self.assertEqual(len(schemas), 8)
         for path in schemas:
             doc = load(path)
             self.assertIn("$schema", doc)
@@ -187,7 +187,8 @@ class PythonPackageTests(unittest.TestCase):
         graph = ET.fromstring(self.mm.export("graphml"))
         self.assertTrue(graph.tag.endswith("graphml"))
         data = json.loads(self.mm.export("json"))
-        self.assertEqual(data["counts"], {"nodes": 264, "relations": 117})
+        self.assertEqual(data["counts"], {"nodes": 264, "relations": 117, "candidates": 78})
+        self.assertEqual(len(data["candidates"]), 78)
         csv_text = self.mm.export("csv")
         self.assertIn("[nodes]", csv_text)
         self.assertIn("[relations]", csv_text)
@@ -195,8 +196,15 @@ class PythonPackageTests(unittest.TestCase):
         with zipfile.ZipFile(zip_path) as zf:
             self.assertIn("manifest.json", zf.namelist())
             manifest = json.loads(zf.read("manifest.json"))
-            self.assertEqual(manifest["counts"], {"nodes": 264, "relations": 117})
+            self.assertEqual(manifest["counts"], {"nodes": 264, "relations": 117, "candidates": 78})
             self.assertIsNone(zf.testzip())
+            for name in ("nodes.json", "relations.json", "candidates.json", "search.json",
+                         "aliases.json", "curriculum.json", "candidates.csv"):
+                self.assertIn(name, zf.namelist())
+            import hashlib
+            for name, digest in manifest["files"].items():
+                self.assertEqual(hashlib.sha256(zf.read(name)).hexdigest(), digest, name)
+            self.assertEqual(manifest["version"], "1.24")
 
     def test_csv_and_graphml_exports_are_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -240,7 +248,7 @@ class BrowserContractTests(unittest.TestCase):
 
     def test_page_version_and_links(self):
         page = self.mm.read_text(encoding="utf-8")
-        self.assertIn("<title>数学地图 · v1.23</title>", page)
+        self.assertIn("<title>数学地图 · v1.24</title>", page)
         self.assertIn('meta name="description"', page)
         self.assertIn('property="og:title"', page)
         self.assertIn("three worked journeys", (ROOT / "README.md").read_text(encoding="utf-8").lower())
@@ -261,6 +269,19 @@ class BrowserContractTests(unittest.TestCase):
         proc = subprocess.run([sys.executable, str(ROOT / "sync_defs.py"), "--check"],
                               cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_page_wires_v124_knowledge_layer(self):
+        page = self.mm.read_text(encoding="utf-8")
+        for marker in ["<title>数学地图 · v1.24</title>", '<script src="search_data.js"></script>',
+                       'const KM = (function () {', 'id="mKnowHead"', 'id="mKnow"',
+                       "KM.openNodeRef = function (kind, val)", "data-km-graph", "data-km-path",
+                       "Ctrl K", "window.MM_SEARCH"]:
+            self.assertIn(marker, page)
+        # old DOM-scraping search and name-based placement jump are gone
+        self.assertNotIn("querySelectorAll('#t15 .k[data-k], #t9ledger .n[data-k]')", page)
+        self.assertIn("KM.openPlacement(rid)", page)
+        # legacy name-based jump remains only as a last-resort fallback
+        self.assertLess(page.index("KM.openPlacement(rid)"), page.index("jumpTo(a.getAttribute('data-go'))"))
 
     def test_route_parser_recognizes_legacy_fragments(self):
         page = self.mm.read_text(encoding="utf-8")
@@ -286,6 +307,167 @@ class NodeRunnerTests(unittest.TestCase):
         import subprocess
         proc = subprocess.run(["node", str(ROOT / "verify_closure.js")], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+
+
+class KnowledgeUsageTests(unittest.TestCase):
+    """v1.24: search, aliases, local graph, learning path and candidate audit."""
+
+    def setUp(self):
+        import mathmap
+        self.mm = mathmap
+        self.nodes = load(DATA / "nodes.json")["nodes"]
+        self.edges = load(DATA / "relations.json")["relations"]
+        self.cands = load(DATA / "candidates.json")["candidates"]
+        self.search = load(DATA / "search.json")
+        self.aliases = load(DATA / "aliases.json")["aliases"]
+        self.node_ids = {n["id"] for n in self.nodes}
+
+    def test_every_node_has_a_real_english_name(self):
+        for node in self.nodes:
+            self.assertTrue(node.get("name_en"), node["id"])
+            self.assertNotRegex(node["name_en"], r"[\u4e00-\u9fff]", node["id"])
+            self.assertLess(len(node["name_en"]), 80, node["id"])
+        # the old defect: key-result prose leaking into name_en
+        d = self.mm.get("def_015")
+        self.assertEqual(self.mm.nodes()[[n["id"] for n in self.nodes].index("def_015")]["name_en"], "Elliptic curves")
+        self.assertNotIn("Mordell", next(n for n in self.nodes if n["id"] == "def_015")["name_en"])
+
+    def test_aliases_are_known_nodes_and_searchable(self):
+        self.assertEqual(len(self.aliases), 177)
+        self.assertEqual(sum(len(v) for v in self.aliases.values()), 581)
+        self.assertTrue(set(self.aliases) <= self.node_ids)
+        for term in ("RH", "Riemann hypothesis", "zeta", "ζ", "Pythagorean", "Fourier", "傅里叶", "S_4", "PSPACE"):
+            self.assertTrue(self.mm.search(term), term)
+        top = self.mm.search("RH")[0]
+        self.assertEqual(top["id"], "res_015")
+        self.assertIn("alias", top["matched"])
+        self.assertEqual(self.mm.search("Pythagorean")[0]["id"], "res_001")
+        self.assertEqual(self.mm.search("ζ(s)")[0]["id"], "def_118")
+        # symbol folding: S_4, S₄ and s4 all reach the same node
+        for q in ("S_4", "S₄", "s4", "S4"):
+            self.assertEqual(self.mm.search(q)[0]["id"], "def_155", q)
+        # English query in Chinese mode and vice versa
+        self.assertTrue(any(x["id"] == "def_116" for x in self.mm.search("Fourier")))
+        self.assertTrue(any(x["id"] == "res_015" for x in self.mm.search("黎曼")))
+        # same-name nodes stay distinct
+        ids = {x["id"] for x in self.mm.search("勾股定理")}
+        self.assertTrue({"j_pyth", "def_067", "res_001"} <= ids)
+
+    def test_search_index_is_consistent_with_sources(self):
+        self.assertEqual(self.search["_meta"]["version"], "1.24")
+        self.assertEqual(len(self.search["nodes"]), 264)
+        self.assertEqual(len(self.search["edges"]), 195)
+        self.assertEqual(self.search["_meta"]["counts"]["confirmed_relations"], 117)
+        self.assertEqual(self.search["_meta"]["counts"]["candidates"], 78)
+        self.assertEqual({n["id"] for n in self.search["nodes"]}, self.node_ids)
+        built = (ROOT / "search_data.js").read_text(encoding="utf-8")
+        prefix = "window.MM_SEARCH = "
+        payload = built[built.index(prefix) + len(prefix):].rstrip().rstrip(";")
+        self.assertEqual(json.loads(payload), self.search)
+        for edge in self.search["edges"]:
+            self.assertIn(edge["from"], self.node_ids)
+            self.assertIn(edge["to"], self.node_ids)
+            self.assertIn(edge["status"], {"confirmed", "extracted", "proposed"})
+
+    def test_candidates_are_unconfirmed_and_audited(self):
+        audit = load(DATA / "data_audit.json")
+        self.assertEqual(audit["baseline"]["candidates"], 78)
+        self.assertEqual(audit["candidates_by_type"], {"part_of": 29, "related_to": 49})
+        self.assertEqual(audit["candidates_by_status"], {"extracted": 29, "proposed": 49})
+        self.assertEqual(len(self.cands), 78)
+        self.assertTrue(all(c["review_status"] == "pending" for c in self.cands))
+        self.assertTrue(all(c["evidence"]["quote"] for c in self.cands))
+        self.assertTrue(set(c["from"] for c in self.cands) <= self.node_ids)
+        self.assertTrue(set(c["to"] for c in self.cands) <= self.node_ids)
+        # candidates are never merged into the confirmed relation layer
+        confirmed_pairs = {(e["from"], e["to"], e["type"]) for e in self.edges}
+        for c in self.cands:
+            self.assertNotIn((c["from"], c["to"], c["type"]), confirmed_pairs)
+        # edge targets of candidates use the reserved vocabulary
+        for c in self.cands:
+            self.assertIn(c["type"], {"part_of", "related_to"})
+            if c["type"] == "related_to":
+                self.assertEqual(c["method"], "sentence_mention")
+
+    def test_candidate_graph_proposal_is_acyclic_where_structured(self):
+        # part_of edges always go definition -> cell, so they can never create a definition cycle
+        for c in self.cands:
+            if c["type"] == "part_of":
+                self.assertEqual(next(n for n in self.nodes if n["id"] == c["from"])["type"], "definition")
+                self.assertEqual(next(n for n in self.nodes if n["id"] == c["to"])["type"], "cell")
+
+    def test_neighborhood_contract(self):
+        one = self.mm.neighborhood("b_calc")
+        self.assertEqual(one["center"], "b_calc")
+        self.assertEqual(len(one["nodes"]), 7)
+        self.assertEqual(len(one["edges"]), 8)
+        self.assertFalse(one["truncated"])
+        out_only = self.mm.neighborhood("b_calc", direction="out", include_candidates=False)
+        self.assertEqual({n["id"] for n in out_only["nodes"]}, {"b_calc", "g_seq", "g_trig", "j_func"})
+        self.assertTrue(all(e["from"] != "b_prob" for e in out_only["edges"]))
+        in_only = self.mm.neighborhood("b_calc", direction="in", include_candidates=False)
+        self.assertEqual({n["id"] for n in in_only["nodes"]}, {"b_calc", "b_prob", "res_002"})
+        no_cand = self.mm.neighborhood("def_011", include_candidates=False)
+        self.assertEqual(len(no_cand["edges"]), 0)
+        with_cand = self.mm.neighborhood("def_011", include_candidates=True)
+        self.assertGreater(len(with_cand["edges"]), 0)
+        self.assertTrue(all(e["status"] in {"extracted", "proposed"} for e in with_cand["edges"]))
+        # max_nodes truncates deterministically
+        small = self.mm.neighborhood("s_frac", depth=2, max_nodes=5)
+        self.assertTrue(small["truncated"])
+        self.assertEqual(len(small["nodes"]), 5)
+        with self.assertRaises(KeyError):
+            self.mm.neighborhood("no_such_node")
+
+    def test_learning_path_contract(self):
+        p = self.mm.learning_path("b_calc", "初中")
+        self.assertTrue(p["ok"])
+        self.assertEqual([s["id"] for s in p["steps"]], ["g_seq", "g_trig", "b_calc"])
+        self.assertIn("j_func", p["skipped"])
+        # every step is ordered after its prerequisites
+        idx = {s["id"]: i for i, s in enumerate(p["steps"])}
+        for pre, child in p["edges"]:
+            self.assertLess(idx[pre], idx[child])
+        # definition targets resolve through extracted part_of with an explicit warning
+        pd = self.mm.learning_path("勾股定理")
+        self.assertTrue(pd["ok"])
+        self.assertEqual(pd["resolved_via"], "candidate:part_of")
+        self.assertEqual([s["id"] for s in pd["steps"]], ["s_frac", "s_area", "j_pyth"])
+        self.assertTrue(any("pending human review" in w for w in pd["warnings"]))
+        # a target without a course-cell home is refused, with a warning (never guessed)
+        pf = self.mm.learning_path("def_116")
+        self.assertFalse(pf["ok"])
+        self.assertEqual(pf["steps"], [])
+        self.assertTrue(any("no course-cell binding" in w for w in pf["warnings"]))
+        pr = self.mm.learning_path("res_006")
+        self.assertFalse(pr["ok"])
+        # soft prerequisites are excluded by default and only added on request
+        hard = self.mm.learning_path("b_linalg")
+        soft = self.mm.learning_path("b_linalg", include_soft=True)
+        self.assertNotIn("b_vec3", [s["id"] for s in hard["steps"]])
+        self.assertIn("b_vec3", [s["id"] for s in soft["steps"]])
+        # already-known stage yields no new cells
+        done = self.mm.learning_path("b_calc", "本科")
+        self.assertTrue(done["ok"])
+        self.assertEqual(done["steps"], [])
+        with self.assertRaises(KeyError):
+            self.mm.learning_path("复分析")
+
+    def test_candidate_part_of_schema_and_registry_invariants(self):
+        schemas = sorted((DATA / "schema").glob("*.json"))
+        self.assertEqual(len(schemas), 8)
+        for path in schemas:
+            doc = load(path)
+            self.assertIn("$schema", doc)
+            self.assertIn("$id", doc)
+        self.assertEqual(load(DATA / "schema" / "candidates.schema.json")["properties"]["candidates"]["items"]["required"][0], "id")
+
+    def test_curriculum_file_matches_cells(self):
+        cur = load(DATA / "curriculum.json")["cells"]
+        self.assertEqual([c["id"] for c in cur], [c["id"] for c in load(DATA / "cells.json")["cells"]])
+        self.assertEqual({c["stage"] for c in cur}, {"小学", "初中", "高中", "本科"})
+        self.assertEqual(len({c["strand"] for c in cur}), 6)
 
 
 if __name__ == "__main__":

@@ -3,3 +3,15 @@ _*.json
 # 这两份英文源稿没有别的副本，必须入库
 !data/_new_cells_en.json
 !data/_leftover_en.json
+
+# v1.24: data-layer files tracked intentionally (not caches / scratch)
+!data/candidates.json
+!data/search.json
+!data/aliases.json
+!data/curriculum.json
+!data/names_en.json
+!mathmap/data/candidates.json
+!mathmap/data/search.json
+!mathmap/data/aliases.json
+!mathmap/data/curriculum.json
+!mathmap/data/names_en.json

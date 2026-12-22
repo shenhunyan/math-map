@@ -41,6 +41,26 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 
 ## 版本
 
+### v1.24 · 2026-12-22 知识使用层：统一搜索、节点面板、学习路径、局部关系图、候选关系审计
+
+按 2026-12-22「下一步 v1.24–v1.29」建议，先做 ①–⑥ 六步（不改 16 张表、不扩充数学内容、不重画界面骨架；页面结构是原布局上加面板）：
+
+- **统一离线搜索**：`build_dataset.py` 生成 `data/search.json`（264 节点 / 195 边 / 14 落点）并镜像为 `search_data.js`（单文件版内联）；`math-map.html` 的 `buildSearch()` 重写为使用统一索引——中英文名、永久 ID、别名、缩写、希腊字母（ζ→zeta、ω→omega）、NFKC 下标（S₄→s4）、空格 AND 分词；结果按 课程格 / 定义 / 成果 分组，标出命中层（名称 / 别名 / 说明），支持 `↑ ↓ Enter Esc` 与 `Ctrl K`。删除旧的 DOM 抓取搜索。
+- **别名登记表**：新增 `data/aliases.json`（177 个节点、581 个检索别名：同义、缩写如 RH/FLT/FTC/CH、符号如 ζ、∇、特征值与特征向量等），并入 `nodes.json` 的 `aliases` 字段与搜索结果。
+- **所有节点双语显示名**：新增 `data/names_en.json` 补齐 49 条定义英文名；原来 `nodes.json` 的 4 条 `name_en` 为空、另有 5 条与成果同名而误抓了「关键结论」当名字的问题一并修正（定义英文名只来自 i18n/`mm_strings`/人工补充表，绝不取 `d`/`t`）。
+- **知识点详情面板**：弹窗内新增 `#mKnowHead` / `#mKnow`。课程格：必修先修、建议先修、直接后继、被列为建议先修、本格涉及的定义（候选，待复核）；定义：所在课程格（候选）、落点指向它的结果；成果：落点（含同名歧义另一候选）、相关成果；底部单列「候选关系 · 机器提取，尚未确认」（含状态、置信度、机器提示、出处字段），以及「复制节点链接」「关系图」「学习路径」。旧 `renderPre()` 保留为兜底。
+- **成果落点按 ID 打开**：表 16 的「打开地图格」改走 `KM.openPlacement()`：12 条指向定义键的落点直接打开那个定义（不再按标题模糊搜课程格）；2 条同名歧义（勾股定理、微积分基本定理）打开数据登记的节点，并在面板顶部说明 + 给出另一个同名节点的直链；`jumpTo()` 改为先精确匹配课程格 ID、再 `KM.resolve`。
+- **节点链接统一为永久 ID**：弹窗地址栏写入 `#c/<课程格id>` / `#d/<def_NNN>`；`openNode()` 兼容旧 `#d/<名字>`、`#r/<名字>`，`showResult()` 同时接受 `res_NNN` 与源码键；复制链接给出 `#d/def_118` 形式的绝对 URL。
+- **学习路径**：纯本地有向图算法（必修先修闭包 + 按课程顺序的 Kahn 拓扑排序），目标可为课程格 / 定义 / 成果 / 英文名 / 别名；已知范围可选 零基础 / 小学 / 初中 / 高中 / 本科；定义与成果的目标经 `part_of` 候选归属解析并明确提示「待复核」；无归属课程格（如 `def_116` 傅里叶级数、`res_006` 格罗滕迪克概型）返回 `ok=false`、说明原因并给出相邻提示，不硬造路径；建议先修单独列出，`include_soft` 可并入。`mathmap` 包同名 API 已对齐（`learning_path()`）。
+- **局部关系图**：弹窗内「关系图」和表 16 每行的「关系图」按钮打开 `#gOvl`（原生 Canvas 2D）：以节点为中心 1–2 层，三类边开关（先修 / 成果 / 候选），虚线区分建议与候选，箭头分色，点击节点换中心、悬停显示边标签，右侧栏列出已确认与候选邻接，一键返回；390px 下自动改为单列。
+- **候选关系层**：`build_dataset.py` 从既有字段/正文提取 78 条候选并写入 `data/candidates.json`（附原文 `evidence.quote`、`confidence`、`review_status: pending`）：29 条 `part_of`（定义 → 课程格，精确/包含匹配，`extracted`）、49 条 `related_to`（定义正文提及另一条定义，`proposed`；关键词只作 `suggested_type` 提示）。**不并入 `relations.json`**，`data_audit.json` 新增 `candidates_by_type/status/confidence`、`graph_audit`（已确认孤立 199 → 含候选 121；重复 ID / 无效目标 / 自环均为 0）与 `pending_human_review`。
+- **数据契约与导出**：新增 `data/schema/candidates.schema.json`、`search.schema.json`（共 8 份 Schema）；`relations.schema.json` 扩展允许 `part_of / related_to` 等候选词表与 `review_status` 取值；新增 `export/candidates.csv`；数据包 `math-map-data.zip`（v1.24）加入 `candidates.json / aliases.json / search.json / curriculum.json / candidates.csv` 与新的 SHA-256 manifest。新增 `data/curriculum.json`（学段/分支坐标，供路径排序）。
+- **Python 包 1.24**：`search()` 与网页同分同序；新增 `candidates()`、`aliases()`、`neighborhood(node_id, depth, include_candidates, direction, max_nodes)`、`learning_path(target, known, include_soft)`；`export("json")` 与 `frame("candidates")`；旧 API 形状不变。
+- **开发者示例**：`examples/` 新增 `learning_path.py`、`obsidian_export.py`、`anki_cards.py`、`rag_index.py`、`branch_dependencies.py` 与 `README.md`（全部只用标准库；已实际运行验证）。
+- **英文模式修复**：弹窗动态文本（live 说明、等价变形的公式/说明两列、定义类型标签、出处、滑块标签、变体按钮、旋转提示、复位、诊断条）改为从 `MM_STR` + `KM.enText()` 取英文；新增 `EN_EXTRA` 补 60 余条旧标签/出处的英文。逐个打开 24 个课程格扫描英文模式弹窗：中文残留从 159 条降到 **0**；英文模式页面可见汉字 0。
+- **测试/CI**：`tests/test_data.py` 32 项（新增 10 项：双语名完整性、别名可检索、搜索索引与源一致、候选未并入事实层、邻接契约、学习路径契约、Schema 与坐标文件等）；`verify_closure.js`、`sync_defs.py --check` 通过；`.github/workflows/data.yml` 仍为构建一致性 + 单测 + 闭包检查（`search_data.js`、`results_data.js` 由 `build_dataset.py` 生成，避免漂移）。
+- **版本**：页面标题/页眉/页脚 `v1.24`，`pyproject.toml`、`CITATION.cff`、`tools_cfg.json`、`mathmap/__init__.py` 同步 1.24；`build_single.py` 内联 `search_data.js`；未推送 GitHub、未动 Zenodo 草稿。
+
 ### v1.23 · 2026-12-22 稳定知识身份 + 独立关系层 + 数据规范与自动检查（不加新表、不删内容）
 
 按 2026-12-22 接续的八项数据基线工作执行；不改页面布局，不改数学分类，不生成未经确认的关系：

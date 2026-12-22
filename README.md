@@ -15,7 +15,7 @@ Find where a mathematical idea belongs — what it depends on, what it unlocks, 
 
 [![The map — 171 cells, four stages, six strands](assets/map.png)](https://shenhunyan.github.io/math-map/math-map.html)
 
-*24 course cells · 124 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 202 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status.*
+*24 course cells · 124 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 202 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status · offline search, learning paths and a local knowledge graph.*
 
 </div>
 
@@ -26,6 +26,16 @@ Find where a mathematical idea belongs — what it depends on, what it unlocks, 
 Most math resources are organised as lists — by grade, by alphabet, by topic. **Math Map is organised by relationship**: what must come before what, what can be skipped, what is a special case of what, and where a result or an open problem sits in the whole field.
 
 It is one static HTML file you can open offline, in Chinese or English, with no build step, no CDN and no tracking. A small Python package exposes the same data as JSON.
+
+## What v1.24 adds: use the knowledge, not just read it
+
+- **One offline search (`Ctrl K`).** Search by Chinese name, English name, permanent ID, acronym, alias or formula — `RH`, `zeta`, `ζ`, `Fourier`, `傅里叶`, `S_4`, `PSK`, `a²+b²=c²` all resolve. Results are grouped by type (course cells / definitions / results), keyboard-navigable (`↑ ↓ Enter Esc`), and show which layer matched (name / alias / description). Same-named nodes stay distinct: searching `勾股定理` returns the cell, the definition and the result.
+- **Every knowledge node is a navigation hub.** Opening a cell or definition now shows a knowledge panel: required and suggested prerequisites, what it unlocks, results that land on it, its home course cells, related results, and a **separate, clearly-labelled list of machine-extracted candidate relations** (never counted as fact). One click opens the local graph or a learning path.
+- **Placement jumps are by node ID.** The 12 result placements whose `go` text names a definition now open that definition directly (previously the page fuzzy-searched course-cell titles and missed). The 2 same-title collisions (勾股定理, 微积分基本定理) open the recorded node and offer the other candidate explicitly in the panel note.
+- **Learning paths (local graph algorithm).** Pick a target and what you already know (a stage or nothing) → the page lists the course cells still missing, returned in a valid topological order (required prerequisites only by default; suggested prerequisites shown separately). If a target has no course-cell home in the data (for example `傅里叶级数`, `def_116`), the page says so and shows hints instead of inventing a path.
+- **Local relation graph (native Canvas 2D).** Centre on any node, depth 1 or 2, toggle confirmed prerequisite edges, confirmed result edges and candidate edges; click a node to recenter, hover to read edge labels; back to the map in one click. No external libraries, fully offline.
+- **78 reviewable candidate relations (`data/candidates.json`).** Machine-extracted with quoted evidence: 29 `part_of` (definition → course cell, exact/contained name) and 49 `related_to` (a definition sentence mentions another definition, with keyword hints such as special case / generalises / equivalent). They are kept apart from the 117 confirmed relations, audited in `data/data_audit.json`, and never enter closure or paths as fact.
+- **Developer examples**: `examples/` now ships a learning-path CLI, an Obsidian exporter (264 notes with wikilinks), an Anki TSV (202 cards), a RAG JSONL index and a six-strand dependency report — all standard library only.
 
 ## Three worked journeys
 
@@ -80,10 +90,13 @@ mathmap.cells()        # 24 course cells: stage, strand, prerequisites, item lis
 mathmap.defs()         # 202 definitions: statement, key result, textbook source, layers
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
-mathmap.nodes()        # 264 stable identities across all three node types
-mathmap.relations()    # 117 directed relations extracted from the source fields
-mathmap.search("傅里叶") # name, English name and alias lookup
+mathmap.nodes()        # 264 stable identities across all three node types, with aliases
+mathmap.relations()    # 117 confirmed directed relations extracted from the source fields
+mathmap.candidates()   # 78 machine-extracted, unreviewed relation proposals (separate layer)
+mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
+mathmap.neighborhood("b_calc", depth=2)   # local graph (confirmed + candidates, marked by status)
+mathmap.learning_path("b_calc", "初中")   # missing course cells from a known stage to the target
 mathmap.export("graphml") # json / csv / graphml; optional directory path
 mathmap.frame("cells") # optional pandas DataFrame
 ```
@@ -112,7 +125,12 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/defs.json` | 202 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
 | `data/nodes.json` | 264 unified identities (cells + definitions + results) |
-| `data/relations.json` | 117 directed edges extracted from existing fields |
+| `data/relations.json` | 117 confirmed directed edges extracted from existing fields |
+| `data/candidates.json` | 78 machine-extracted, unreviewed relation proposals with quoted evidence |
+| `data/aliases.json` | Curated search aliases (177 nodes, 581 terms) |
+| `data/search.json` / `search_data.js` | Offline search + local-graph index used by the page |
+| `data/curriculum.json` | Stage / strand coordinates for learning-path ordering |
+| `examples/` | Learning-path CLI, Obsidian, Anki, RAG and branch-dependency scripts |
 | `data/ids.json` | Permanent ID registry; never renumber existing nodes |
 | `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
 | `data/export/math-map-data.zip` | Nodes, relations, CSV, GraphML, schemas and manifest |
@@ -131,7 +149,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.23     # writes 数学地图_v1.23.html one level up (the repo folder is math-map/)
+python build_single.py 1.24     # writes 数学地图_v1.24.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -161,7 +179,7 @@ python sync_defs.py --check
   author    = {shenhunyan (神魂魇)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.23},
+  version   = {1.24},
   doi       = {10.5281/zenodo.24246636},
   url       = {https://doi.org/10.5281/zenodo.24246636}
 }
@@ -205,18 +223,31 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.24 新增：把已有知识用起来**
+
+- **一个离线搜索（`Ctrl K`）**：中文名、英文名、永久 ID、缩写、别名、公式都能搜——`RH`、`zeta`、`ζ`、`Fourier`、`傅里叶`、`S_4`、`PSK`、`a²+b²=c²` 都能命中。结果按课程格 / 定义 / 成果分组，键盘 `↑ ↓ Enter Esc` 可选，并标出命中层（名称 / 别名 / 说明）。同名节点保持区分：搜「勾股定理」会同时给出课程格、定义和成果。
+- **每个知识点都是导航入口**：打开课程格或定义，面板列出必修先修、建议先修、直接后继、落点指向它的成果、所在课程格、相关成果，以及**单列、标明待复核的机器候选关系**（不计入事实）。一键打开局部关系图或学习路径。
+- **成果落点改为按节点 ID 打开**：12 条落点原文写的是定义名，现在直接打开该定义（旧版只按标题模糊搜索课程格，跳不到）；2 条同名歧义（勾股定理、微积分基本定理）打开数据登记的节点，并在面板里明确给出另一个同名候选。
+- **学习路径（本地有向图）**：选目标和已知范围（学段或零基础），列出还缺的课程格，按合法拓扑序排列（默认只用必修先修，建议先修单独列出）。目标在数据里没有归属课程格时（如「傅里叶级数」`def_116`）直接说明并给出相邻提示，不硬造路径。
+- **局部关系图（原生 Canvas 2D）**：以任意节点为中心，深度 1 或 2，可分别开关先修边、成果边和候选边；点击节点换中心，悬停看标签，一键回到数学表格。无第三方库、全离线。
+- **78 条可复核候选关系（`data/candidates.json`）**：机器提取并附原文证据——29 条 `part_of`（定义 → 课程格，名称相等或包含）、49 条 `related_to`（定义正文提到另一条定义，附「特例 / 推广 / 等价」等关键词提示）。与 117 条已确认关系统一层，审计见 `data/data_audit.json`，不作为事实进入闭包与路径。
+- **开发者示例**：`examples/` 提供学习路径命令行、Obsidian 导出（264 篇双链笔记）、Anki 卡片（202 张）、RAG 检索 JSONL、六分支依赖统计，全部只用标准库。
+
 **怎么用数据**
 
 ```python
 import mathmap
 mathmap.cells(); mathmap.defs(); mathmap.tables(); mathmap.results()
-mathmap.nodes(); mathmap.relations(); mathmap.search("傅里叶")
+mathmap.nodes(); mathmap.relations(); mathmap.candidates()
+mathmap.search("傅里叶")                       # 名称 / 英文名 / ID / 别名 / 说明 / 符号
 mathmap.prerequisites("b_calc", recursive=True)
+mathmap.neighborhood("b_calc", depth=2)      # 局部关系图（已确认 + 候选）
+mathmap.learning_path("b_calc", "初中")      # 学习路径
 ```
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.23` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.24` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 

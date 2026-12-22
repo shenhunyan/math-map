@@ -66,7 +66,26 @@ Disagreeing with a classification marked **map classification** (结构阶数 k,
 地位五档) is also a valid issue — say what the classification gets wrong and, if you
 can, what it should be instead.
 
-### 4. Translate or fix bilingual text
+### 4. Review a candidate relation (v1.24 review queue)
+
+`data/candidates.json` holds 78 machine-extracted, **unreviewed** proposals
+(29 `part_of` definition → course cell; 49 `related_to` sentence mentions).
+Each has a `review_status: pending`, a confidence level and an `evidence.quote`.
+To accept one:
+
+1. Check the quoted sentence in `data/defs.json` (or the cell item for `part_of`).
+2. Add the edge by hand to the confirmed layer: either the structured source
+   (`pre` / `soft` in `data/cells.json`, `go` in `data/results.json`) or an entry
+   in `data/candidates.json` with `review_status: accepted` and a note.
+   Accepted edges are promoted to `relations.json` only by a deliberate edit —
+   the build script never auto-promotes.
+3. Run `python build_dataset.py` and the test suite; `data_audit.json` records
+   how many candidates remain pending.
+
+Rejected proposals should be documented (issue or a `rejected` status with a reason)
+rather than silently deleted.
+
+### 5. Translate or fix bilingual text
 
 The site is bilingual (中文 / English). A sentence that is still only in one language,
 or a term translated against a glossary instead of a textbook, is worth fixing. Terms
@@ -93,7 +112,11 @@ of truth for definitions and the page receives them through `DEF6`:
    untouched for existing nodes; the build script assigns a new ID to any new definition
    or result.
 2. Run `python build_dataset.py` to assign permanent IDs, rebuild `nodes.json` /
-   `relations.json` and refresh both the package mirror and CSV/GraphML exports.
+   `relations.json`, regenerate `candidates.json`, `aliases`-augmented `nodes.json`,
+   `search.json` / `search_data.js`, `results_data.js` and refresh both the package
+   mirror and CSV/GraphML/zip exports. New English display names for definitions
+   go in `data/names_en.json` when `mm_strings.js` has none; search aliases go in
+   `data/aliases.json`.
 3. Run `python sync_defs.py` to inject definition changes into `math-map.html`.
 4. For English, update `defs_en.js` / `layers_en.js` (or add the English name to
    `i18n.js` for a new cell).

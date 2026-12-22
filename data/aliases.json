@@ -1,0 +1,943 @@
+{
+  "_meta": {
+    "version": "1.24",
+    "note": "Curated search aliases (synonyms, abbreviations, symbols, English variants). Node display names remain authoritative; aliases only help retrieval. Scalar/vector symbols may map to several nodes."
+  },
+  "aliases": {
+    "s_frac": [
+      "分数",
+      "小数",
+      "fraction",
+      "decimal",
+      "百分数"
+    ],
+    "s_letter": [
+      "方程",
+      "未知数",
+      "equation",
+      "unknown"
+    ],
+    "s_area": [
+      "面积",
+      "周长",
+      "area",
+      "perimeter"
+    ],
+    "s_coord": [
+      "坐标",
+      "坐标系",
+      "coordinates",
+      "Cartesian"
+    ],
+    "s_stat": [
+      "平均数",
+      "中位数",
+      "众数",
+      "mean",
+      "median",
+      "mode"
+    ],
+    "j_real": [
+      "无理数",
+      "实数",
+      "irrational number",
+      "√2",
+      "square root of 2",
+      "real numbers"
+    ],
+    "j_quad": [
+      "判别式",
+      "求根公式",
+      "韦达定理",
+      "quadratic formula",
+      "discriminant",
+      "Vieta"
+    ],
+    "j_pyth": [
+      "勾股",
+      "毕达哥拉斯定理",
+      "Pythagoras",
+      "a²+b²=c²"
+    ],
+    "j_func": [
+      "函数",
+      "一次函数",
+      "二次函数",
+      "抛物线",
+      "function",
+      "parabola",
+      "linear function",
+      "quadratic function"
+    ],
+    "j_sys": [
+      "方程组",
+      "消元",
+      "linear system",
+      "two unknowns",
+      "鸡兔同笼"
+    ],
+    "j_prob": [
+      "概率",
+      "频率",
+      "probability",
+      "frequency"
+    ],
+    "g_cplx": [
+      "复数",
+      "complex numbers",
+      "imaginary unit",
+      "i² = −1",
+      "complex plane"
+    ],
+    "g_seq": [
+      "等差",
+      "等比",
+      "数列求和",
+      "arithmetic sequence",
+      "geometric sequence",
+      "series"
+    ],
+    "g_conic": [
+      "椭圆",
+      "双曲线",
+      "抛物线",
+      "ellipse",
+      "hyperbola",
+      "parabola",
+      "eccentricity",
+      "离心率"
+    ],
+    "g_trig": [
+      "sin",
+      "cos",
+      "tan",
+      "正弦",
+      "余弦",
+      "单位圆",
+      "弧度",
+      "trigonometric",
+      "unit circle"
+    ],
+    "g_mat": [
+      "矩阵",
+      "行列式",
+      "matrix",
+      "determinant",
+      "linear transformation",
+      "inverse matrix"
+    ],
+    "g_dist": [
+      "期望",
+      "方差",
+      "二项分布",
+      "正态分布",
+      "expectation",
+      "variance",
+      "binomial",
+      "normal distribution"
+    ],
+    "b_real": [
+      "实数完备性",
+      "确界原理",
+      "戴德金分割",
+      "柯西序列",
+      "completeness",
+      "Dedekind cut",
+      "Cauchy sequence",
+      "supremum"
+    ],
+    "b_linsys": [
+      "线性方程组",
+      "高斯消元",
+      "矩阵的秩",
+      "linear system",
+      "Gaussian elimination",
+      "rank",
+      "null space"
+    ],
+    "b_vec3": [
+      "空间向量",
+      "叉积",
+      "数量积",
+      "平面方程",
+      "cross product",
+      "dot product",
+      "analytic geometry"
+    ],
+    "b_calc": [
+      "微积分",
+      "高等数学",
+      "导数",
+      "积分",
+      "极限",
+      "级数",
+      "微分",
+      "calculus",
+      "derivative",
+      "integral",
+      "limit",
+      "series",
+      "ODE"
+    ],
+    "b_linalg": [
+      "线代",
+      "线性代数",
+      "特征值",
+      "特征向量",
+      "对角化",
+      "linear algebra",
+      "eigenvalue",
+      "eigenvector",
+      "diagonalisation",
+      "vector space"
+    ],
+    "b_prob": [
+      "概统",
+      "概率论",
+      "数理统计",
+      "概率统计",
+      "期望",
+      "中心极限定理",
+      "假设检验",
+      "概率",
+      "probability",
+      "statistics",
+      "central limit theorem",
+      "expectation",
+      "hypothesis testing"
+    ],
+    "def_001": [
+      "点",
+      "point"
+    ],
+    "def_006": [
+      "line"
+    ],
+    "def_007": [
+      "plane"
+    ],
+    "def_008": [
+      "hyperplane"
+    ],
+    "def_011": [
+      "quadratic form",
+      "二次齐次式"
+    ],
+    "def_012": [
+      "matrix",
+      "matrices"
+    ],
+    "def_015": [
+      "elliptic curve",
+      "EC"
+    ],
+    "def_022": [
+      "power series"
+    ],
+    "def_026": [
+      "K3",
+      "K3 surface"
+    ],
+    "def_027": [
+      "scheme",
+      "schemes"
+    ],
+    "def_028": [
+      "谱",
+      "素谱",
+      "Spec",
+      "prime spectrum"
+    ],
+    "def_035": [
+      "sphere",
+      "S2",
+      "球面"
+    ],
+    "def_036": [
+      "torus",
+      "T2",
+      "环面"
+    ],
+    "def_037": [
+      "Möbius strip",
+      "Möbius band",
+      "莫比乌斯"
+    ],
+    "def_041": [
+      "Mandelbrot",
+      "M 集"
+    ],
+    "def_042": [
+      "Euclidean geometry",
+      "欧几里得几何"
+    ],
+    "def_045": [
+      "projective geometry"
+    ],
+    "def_046": [
+      "conformal geometry"
+    ],
+    "def_047": [
+      "symplectic geometry",
+      "辛几何"
+    ],
+    "def_048": [
+      "contact geometry"
+    ],
+    "def_051": [
+      "gradient",
+      "grad",
+      "∇"
+    ],
+    "def_052": [
+      "divergence",
+      "div"
+    ],
+    "def_053": [
+      "curl",
+      "rot"
+    ],
+    "def_057": [
+      "Lie algebra",
+      "李代数",
+      "exponential map"
+    ],
+    "def_067": [
+      "Pythagorean theorem",
+      "勾股"
+    ],
+    "def_071": [
+      "number sequence",
+      "数列"
+    ],
+    "def_072": [
+      "trigonometric functions",
+      "三角函数"
+    ],
+    "def_073": [
+      "conic",
+      "conic sections",
+      "圆锥曲线"
+    ],
+    "def_074": [
+      "complex numbers",
+      "复数"
+    ],
+    "def_075": [
+      "matrix",
+      "determinant",
+      "矩阵",
+      "行列式"
+    ],
+    "def_076": [
+      "distribution",
+      "expectation",
+      "分布列",
+      "期望"
+    ],
+    "def_080": [
+      "微积分",
+      "calculus",
+      "极限",
+      "导数",
+      "积分",
+      "级数"
+    ],
+    "def_081": [
+      "linear algebra",
+      "线代"
+    ],
+    "def_082": [
+      "probability",
+      "statistics",
+      "概率论",
+      "数理统计"
+    ],
+    "def_094": [
+      "Dedekind cut",
+      "实数构造",
+      "countability"
+    ],
+    "def_095": [
+      "algebraic closure",
+      "代数闭包",
+      "complexification"
+    ],
+    "def_096": [
+      "数系",
+      "number systems",
+      "ℕℤℚℝℂ"
+    ],
+    "def_099": [
+      "sin",
+      "cos",
+      "正弦",
+      "余弦"
+    ],
+    "def_101": [
+      "ODE",
+      "常微分方程"
+    ],
+    "def_102": [
+      "PDE",
+      "偏微分方程",
+      "heat equation",
+      "wave equation",
+      "Laplace equation"
+    ],
+    "def_103": [
+      "Maxwell",
+      "麦克斯韦",
+      "Navier-Stokes",
+      "纳维-斯托克斯"
+    ],
+    "def_104": [
+      "变分法",
+      "calculus of variations",
+      "变分"
+    ],
+    "def_105": [
+      "线性函数",
+      "linear equation",
+      "一次函数"
+    ],
+    "def_106": [
+      "rational function",
+      "有理函数"
+    ],
+    "def_107": [
+      "continued fraction",
+      "连分数"
+    ],
+    "def_108": [
+      "continued fraction",
+      "连分数",
+      "irrational"
+    ],
+    "def_109": [
+      "平方根",
+      "square root",
+      "根号"
+    ],
+    "def_112": [
+      "algebraic number",
+      "代数数"
+    ],
+    "def_116": [
+      "傅里叶",
+      "傅里叶级数",
+      "傅里叶变换",
+      "泰勒级数",
+      "Fourier",
+      "Fourier series",
+      "Fourier transform",
+      "Taylor series"
+    ],
+    "def_117": [
+      "Airy",
+      "艾里函数",
+      "Airy function"
+    ],
+    "def_118": [
+      "黎曼ζ",
+      "ζ函数",
+      "zeta",
+      "zeta function",
+      "Riemann zeta",
+      "黎曼 zeta",
+      "RH"
+    ],
+    "def_119": [
+      "模形式",
+      "modular form",
+      "modular forms",
+      "fundamental domain"
+    ],
+    "def_120": [
+      "超几何函数",
+      "hypergeometric",
+      "₂F₁"
+    ],
+    "def_121": [
+      "狄拉克δ",
+      "delta function",
+      "Dirac delta",
+      "δ函数"
+    ],
+    "def_122": [
+      "Euler–Lagrange",
+      "欧拉-拉格朗日",
+      "变分导数"
+    ],
+    "def_123": [
+      "Navier–Stokes",
+      "纳维-斯托克斯",
+      "weak solution"
+    ],
+    "def_124": [
+      "path integral",
+      "Feynman path integral",
+      "费曼路径积分"
+    ],
+    "def_125": [
+      "Hilbert space",
+      "希尔伯特空间"
+    ],
+    "def_126": [
+      "Sobolev"
+    ],
+    "def_129": [
+      "attractor",
+      "吸引子"
+    ],
+    "def_133": [
+      "moduli space",
+      "M_g",
+      "模空间"
+    ],
+    "def_134": [
+      "j-invariant",
+      "j 不变量",
+      "j-line"
+    ],
+    "def_135": [
+      "instanton",
+      "Yang-Mills",
+      "瞬子"
+    ],
+    "def_137": [
+      "binomial theorem",
+      "二项式"
+    ],
+    "def_138": [
+      "trinomial theorem",
+      "三项式定理"
+    ],
+    "def_139": [
+      "multinomial theorem",
+      "多项式定理"
+    ],
+    "def_141": [
+      "degree-d form",
+      "d 次型"
+    ],
+    "def_142": [
+      "open ball",
+      "开球"
+    ],
+    "def_144": [
+      "smooth elliptic curve",
+      "光滑椭圆曲线"
+    ],
+    "def_147": [
+      "C3",
+      "C₃"
+    ],
+    "def_148": [
+      "C4",
+      "C₄"
+    ],
+    "def_149": [
+      "C6",
+      "C₆"
+    ],
+    "def_150": [
+      "D3",
+      "D₃"
+    ],
+    "def_151": [
+      "D4",
+      "D₄"
+    ],
+    "def_152": [
+      "D6",
+      "D₆"
+    ],
+    "def_153": [
+      "V4",
+      "V₄",
+      "Klein four-group",
+      "Klein 四元群"
+    ],
+    "def_154": [
+      "A4",
+      "A₄",
+      "正四面体群"
+    ],
+    "def_155": [
+      "S4",
+      "S₄",
+      "立方体旋转群"
+    ],
+    "def_156": [
+      "Cayley table",
+      "凯莱表"
+    ],
+    "def_157": [
+      "μ6",
+      "μ₆",
+      "roots of unity",
+      "单位根"
+    ],
+    "def_160": [
+      "坐标系",
+      "coordinates",
+      "Cartesian"
+    ],
+    "def_168": [
+      "propositional logic",
+      "PL",
+      "命题逻辑"
+    ],
+    "def_169": [
+      "first-order logic",
+      "FOL",
+      "谓词逻辑",
+      "quantifier"
+    ],
+    "def_170": [
+      "completeness",
+      "compactness",
+      "完备性",
+      "紧致性"
+    ],
+    "def_171": [
+      "decidability",
+      "判定问题",
+      "Entscheidungsproblem"
+    ],
+    "def_172": [
+      "Gödel",
+      "Godel",
+      "哥德尔",
+      "incompleteness theorem"
+    ],
+    "def_173": [
+      "Curry–Howard",
+      "CH correspondence",
+      "命题即类型",
+      "propositions as types"
+    ],
+    "def_174": [
+      "Turing machine",
+      "TM"
+    ],
+    "def_175": [
+      "halting problem"
+    ],
+    "def_176": [
+      "many-one reduction",
+      "m-reduction"
+    ],
+    "def_177": [
+      "P vs NP",
+      "P≠NP",
+      "P=NP",
+      "P versus NP",
+      "P/NP"
+    ],
+    "def_178": [
+      "NP-complete",
+      "NP-completeness",
+      "NPC"
+    ],
+    "def_179": [
+      "PSPACE",
+      "complexity classes"
+    ],
+    "def_180": [
+      "IFS",
+      "迭代函数系统",
+      "iterated function system"
+    ],
+    "def_181": [
+      "Hausdorff dimension",
+      "分形维数",
+      "fractal dimension",
+      "box-counting"
+    ],
+    "def_182": [
+      "Koch snowflake",
+      "Koch curve",
+      "Cantor set",
+      "科赫曲线",
+      "康托集"
+    ],
+    "def_183": [
+      "Logistic map",
+      "倍周期分岔",
+      "period doubling"
+    ],
+    "def_184": [
+      "chaos",
+      "混沌"
+    ],
+    "def_185": [
+      "strange attractor",
+      "Lyapunov exponent",
+      "李雅普诺夫指数",
+      "奇异吸引子"
+    ],
+    "def_186": [
+      "chain complex",
+      "链复形",
+      "链群"
+    ],
+    "def_187": [
+      "simplicial homology",
+      "singular homology",
+      "同调"
+    ],
+    "def_188": [
+      "cohomology",
+      "cup product",
+      "上同调"
+    ],
+    "def_189": [
+      "sheaf",
+      "stalk",
+      "层与茎"
+    ],
+    "def_190": [
+      "Čech cohomology",
+      "Cech cohomology",
+      "sheaf cohomology"
+    ],
+    "def_191": [
+      "local-global",
+      "局部-整体"
+    ],
+    "def_192": [
+      "matrix algebra",
+      "矩阵代数"
+    ],
+    "def_193": [
+      "group algebra",
+      "群代数"
+    ],
+    "def_194": [
+      "tensor algebra",
+      "张量代数"
+    ],
+    "def_195": [
+      "exterior algebra",
+      "Grassmann algebra",
+      "格拉斯曼代数",
+      "外代数"
+    ],
+    "def_196": [
+      "symmetric algebra",
+      "对称代数"
+    ],
+    "def_197": [
+      "Clifford algebra",
+      "Clifford",
+      "克利福德代数"
+    ],
+    "def_198": [
+      "enveloping algebra",
+      "包络代数",
+      "PBW",
+      "U(g)"
+    ],
+    "def_199": [
+      "derived category",
+      "导出范畴",
+      "D(A)"
+    ],
+    "def_200": [
+      "A-infinity",
+      "A∞",
+      "A∞-代数"
+    ],
+    "def_201": [
+      "derived algebraic geometry",
+      "DAG",
+      "导出代数几何"
+    ],
+    "def_202": [
+      "condensed mathematics",
+      "condensed algebra",
+      "凝聚数学",
+      "solid 模"
+    ],
+    "res_001": [
+      "Pythagorean",
+      "勾股",
+      "Pythagoras theorem"
+    ],
+    "res_002": [
+      "FTC",
+      "Newton–Leibniz",
+      "Newton-Leibniz",
+      "微积分基本定理"
+    ],
+    "res_003": [
+      "Galois",
+      "伽罗瓦"
+    ],
+    "res_004": [
+      "Gödel",
+      "Godel",
+      "哥德尔"
+    ],
+    "res_005": [
+      "Turing",
+      "图灵",
+      "halting"
+    ],
+    "res_006": [
+      "Grothendieck",
+      "格罗滕迪克"
+    ],
+    "res_007": [
+      "Atiyah",
+      "Singer",
+      "指标定理"
+    ],
+    "res_008": [
+      "FLT",
+      "Fermat",
+      "费马"
+    ],
+    "res_009": [
+      "four colour theorem",
+      "four color theorem",
+      "四色"
+    ],
+    "res_010": [
+      "Kepler",
+      "Flyspeck",
+      "开普勒"
+    ],
+    "res_011": [
+      "Poincaré",
+      "庞加莱"
+    ],
+    "res_012": [
+      "CFSG",
+      "有限单群"
+    ],
+    "res_013": [
+      "prime gaps",
+      "孪生素数"
+    ],
+    "res_014": [
+      "sphere packing",
+      "E8",
+      "Leech",
+      "球堆积"
+    ],
+    "res_015": [
+      "RH",
+      "Riemann hypothesis",
+      "黎曼"
+    ],
+    "res_016": [
+      "BSD",
+      "Birch",
+      "Swinnerton-Dyer",
+      "Birch and Swinnerton-Dyer"
+    ],
+    "res_017": [
+      "P vs NP",
+      "P≠NP",
+      "P versus NP",
+      "P/NP"
+    ],
+    "res_018": [
+      "Hodge",
+      "霍奇"
+    ],
+    "res_019": [
+      "Yang–Mills",
+      "Yang-Mills",
+      "质量间隙",
+      "mass gap"
+    ],
+    "res_020": [
+      "Navier–Stokes",
+      "Navier-Stokes",
+      "纳维-斯托克斯"
+    ],
+    "res_021": [
+      "Erdős",
+      "Erdos",
+      "unit distance",
+      "单位距离"
+    ],
+    "res_022": [
+      "AlphaProof"
+    ],
+    "res_023": [
+      "Jacobian conjecture",
+      "雅可比猜想",
+      "Dixmier",
+      "Poisson"
+    ],
+    "res_024": [
+      "sphere packing bound",
+      "球堆积上界"
+    ],
+    "res_025": [
+      "sofic",
+      "sofic groups"
+    ],
+    "res_026": [
+      "Connes",
+      "刚性猜想"
+    ],
+    "res_027": [
+      "arithmetic circuit",
+      "算术电路"
+    ],
+    "res_028": [
+      "critical line",
+      "临界线",
+      "ζ zeros",
+      "零点占比"
+    ],
+    "res_029": [
+      "matrix multiplication",
+      "矩阵乘法",
+      "ω"
+    ],
+    "res_030": [
+      "FLT Lean",
+      "形式化"
+    ],
+    "res_031": [
+      "sphere packing 5D",
+      "5 维球堆积"
+    ],
+    "res_032": [
+      "Nesterov",
+      "加速梯度"
+    ],
+    "res_033": [
+      "KLS"
+    ],
+    "res_034": [
+      "RH Lean",
+      "GRH",
+      "Lean 归档"
+    ],
+    "res_035": [
+      "Navier–Stokes claim",
+      "Navier-Stokes AI"
+    ],
+    "res_036": [
+      "Beal",
+      "比尔猜想"
+    ],
+    "res_037": [
+      "BSD rank",
+      "BSD 秩"
+    ],
+    "res_038": [
+      "722",
+      "openai/math",
+      "批量手稿"
+    ]
+  }
+}

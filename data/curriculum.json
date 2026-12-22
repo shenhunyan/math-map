@@ -1,0 +1,176 @@
+{
+  "_meta": {
+    "version": "1.24",
+    "note": "课程格在课程地图中的学段 / 分支坐标；顺序与 math-map.html 的 CUR 一致，用于学习路径排序与分支依赖统计。"
+  },
+  "cells": [
+    {
+      "id": "s_frac",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "数系与运算",
+      "strand_en": "Number and operation"
+    },
+    {
+      "id": "s_letter",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "代数与方程",
+      "strand_en": "Algebra and equations"
+    },
+    {
+      "id": "s_area",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "几何与图形",
+      "strand_en": "Geometry and shape"
+    },
+    {
+      "id": "s_prop",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "函数与分析",
+      "strand_en": "Functions and analysis"
+    },
+    {
+      "id": "s_coord",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "线性与矩阵",
+      "strand_en": "Linear algebra and matrices"
+    },
+    {
+      "id": "s_stat",
+      "stage": "小学",
+      "stage_en": "Primary",
+      "strand": "概率与统计",
+      "strand_en": "Probability and statistics"
+    },
+    {
+      "id": "j_real",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "数系与运算",
+      "strand_en": "Number and operation"
+    },
+    {
+      "id": "j_quad",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "代数与方程",
+      "strand_en": "Algebra and equations"
+    },
+    {
+      "id": "j_pyth",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "几何与图形",
+      "strand_en": "Geometry and shape"
+    },
+    {
+      "id": "j_func",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "函数与分析",
+      "strand_en": "Functions and analysis"
+    },
+    {
+      "id": "j_sys",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "线性与矩阵",
+      "strand_en": "Linear algebra and matrices"
+    },
+    {
+      "id": "j_prob",
+      "stage": "初中",
+      "stage_en": "Middle school",
+      "strand": "概率与统计",
+      "strand_en": "Probability and statistics"
+    },
+    {
+      "id": "g_cplx",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "数系与运算",
+      "strand_en": "Number and operation"
+    },
+    {
+      "id": "g_seq",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "代数与方程",
+      "strand_en": "Algebra and equations"
+    },
+    {
+      "id": "g_conic",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "几何与图形",
+      "strand_en": "Geometry and shape"
+    },
+    {
+      "id": "g_trig",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "函数与分析",
+      "strand_en": "Functions and analysis"
+    },
+    {
+      "id": "g_mat",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "线性与矩阵",
+      "strand_en": "Linear algebra and matrices"
+    },
+    {
+      "id": "g_dist",
+      "stage": "高中",
+      "stage_en": "High school",
+      "strand": "概率与统计",
+      "strand_en": "Probability and statistics"
+    },
+    {
+      "id": "b_real",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "数系与运算",
+      "strand_en": "Number and operation"
+    },
+    {
+      "id": "b_linsys",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "代数与方程",
+      "strand_en": "Algebra and equations"
+    },
+    {
+      "id": "b_vec3",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "几何与图形",
+      "strand_en": "Geometry and shape"
+    },
+    {
+      "id": "b_calc",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "函数与分析",
+      "strand_en": "Functions and analysis"
+    },
+    {
+      "id": "b_linalg",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "线性与矩阵",
+      "strand_en": "Linear algebra and matrices"
+    },
+    {
+      "id": "b_prob",
+      "stage": "本科",
+      "stage_en": "Undergraduate",
+      "strand": "概率与统计",
+      "strand_en": "Probability and statistics"
+    }
+  ]
+}
