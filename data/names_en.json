@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.24.1",
+    "version": "1.25",
     "note": "English display names for definitions. Authored to fill gaps and correct name-vs-key-result confusions; keys are legacy definition keys. Cell names come from i18n.js NAMES and result names from results.json ne."
   },
   "names": {

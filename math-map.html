@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.24.1</title>
+<title>数学地图 · v1.25</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -720,9 +720,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.24.1 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.25 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.24.1 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.25 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -816,7 +816,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.24.1 · 2026-12-22</span><span class="en">Version v1.24.1 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.25 · 2026-12-22</span><span class="en">Version v1.25 · 2026-12-22</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -972,15 +972,18 @@ function axes(ctx, v) {
     ctx.lineTo(Math.round(sx) + .5, Math.round(ly) + 3); ctx.stroke();
     ctx.fillText(fmtTick(k * st, st), sx, ly + 5);
   }
+  /* v1.25：y 轴本身贴近左边界时（lx 很小），右对齐的刻度数字会被画到画布外。
+     左侧留白不足 34px 就把数字放到 y 轴右边。 */
   const lx = Math.min(Math.max(ox, 2), v.w - 2);
-  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const ylblLeft = lx >= 34;
+  ctx.textAlign = ylblLeft ? 'right' : 'left'; ctx.textBaseline = 'middle';
   for (let k = Math.ceil((oy - v.h) / px); k <= Math.floor(oy / px); k++) {
     if (k === 0) continue;
     const sy = oy - k * px;
     if (sy < 11 || sy > v.h - 11) continue;
     ctx.beginPath(); ctx.moveTo(Math.round(lx) - 3, Math.round(sy) + .5);
     ctx.lineTo(Math.round(lx) + 3, Math.round(sy) + .5); ctx.stroke();
-    ctx.fillText(fmtTick(k * st, st), lx - 6, sy);
+    ctx.fillText(fmtTick(k * st, st), ylblLeft ? lx - 6 : lx + 6, sy);
   }
   ctx.restore();
 }
@@ -1007,9 +1010,31 @@ function dot(ctx, v, x, y, r, c) {
   ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), r || 3.4, 0, TAU);
   ctx.fillStyle = c || ACC; ctx.fill();
 }
+/* v1.25 画布文案双语：英文模式下把中文整串或「带数字的模板」换成英文。
+   模板键把数字折叠成 #（例：'a = #　b = #　Δ = #　一支'），运行时按 # 逐段取数还原。
+   字典来自 window.MM_STR（mm_strings.js，含 data/_canvas_en.json 的 72 条画布补充）。 */
+let CV_TPL = null;
+function cvEn(s) {
+  if (typeof MM_LANG !== 'function' || MM_LANG() !== 'en') return s;
+  var str = String(s);
+  var D = window.MM_STR || {};
+  if (D[str]) return D[str];
+  if (!CV_TPL) {
+    CV_TPL = {};
+    Object.keys(D).forEach(function (k) { if (k.indexOf('#') >= 0) CV_TPL[k] = D[k]; });
+  }
+  var sk = str.replace(/-?\d+(?:\.\d+)?/g, '#');
+  var en = CV_TPL[sk];
+  if (en) {
+    var nums = str.match(/-?\d+(?:\.\d+)?/g) || [], i = 0;
+    return en.replace(/#/g, function () { return i < nums.length ? nums[i++] : '#'; });
+  }
+  return str;
+}
 function txt(ctx, s, x, y, c, size, align) {
   ctx.font = (size || 11) + 'px "Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif';
-  ctx.fillStyle = c || MU; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y);
+  ctx.fillStyle = c || MU; ctx.textAlign = align || 'left';
+  ctx.fillText(cvEn(s), x, y);
   ctx.textAlign = 'left';
 }
 function circ(ctx, v, cx, cy, r, color, lw) {
@@ -1292,40 +1317,6 @@ D.quad = function (ctx, w, h, t) {
   txt(ctx, '抛物线上下移动，交点就出现或消失', 10, h - 10, MU, 10.5);
 };
 
-D.pyth = function (ctx, w, h, t) {
-  const a = Math.max(2, paI(t, 'a', 4, 2, 0.26));
-  const b = Math.max(2, paI(t, 'b', 3, 2, 0.33));
-  const c = Math.sqrt(a * a + b * b);
-  const v = mkView(w, h, [-b - 1.6, a + 1.6], [-a - 1.6, b + 1.6]);
-  poly(ctx, v, [[0, 0], [a, 0], [0, b], [0, 0]], BLUE, 2.4);
-  const p = saw(t, 6);
-  const nA = a * a, nB = b * b;
-  const litA = Math.floor(p * (nA + nB + 1));
-  let idx = 0;
-  for (let j = 0; j < a; j++) for (let i = 0; i < a; i++) {
-    const on = idx < litA; idx++;
-    fill(ctx, v, [[i, -1 - j], [i + 1, -1 - j], [i + 1, -j], [i, -j]],
-         on ? 'rgba(179,84,30,.34)' : 'rgba(179,84,30,.07)');
-  }
-  idx = 0;
-  for (let j = 0; j < b; j++) for (let i = 0; i < b; i++) {
-    const on = nA + idx < litA; idx++;
-    fill(ctx, v, [[-1 - i, j], [-i, j], [-i, j + 1], [-1 - i, j + 1]],
-         on ? 'rgba(43,79,129,.26)' : 'rgba(43,79,129,.06)');
-  }
-  txt(ctx, 'a² = ' + nA, v.X(a * 0.34), v.Y(-a * 0.5), ACC, 10);
-  txt(ctx, 'b² = ' + nB, v.X(-b * 0.55), v.Y(b * 0.45), BLUE, 10);
-  const m = saw(t, 3.2);
-  const mx = a * (1 - m), my = b * m;
-  dot(ctx, v, mx, my, 4.4, '#1c1b19');
-  ctx.strokeStyle = 'rgba(28,27,25,.35)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
-  ctx.beginPath(); ctx.moveTo(v.X(mx), v.Y(my)); ctx.lineTo(v.X(0), v.Y(my)); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(v.X(mx), v.Y(my)); ctx.lineTo(v.X(mx), v.Y(0)); ctx.stroke();
-  ctx.setLineDash([]);
-  txt(ctx, nA + ' + ' + nB + ' = ' + (nA + nB) + '　c = ' + c.toFixed(3), 10, 18, BLUE, 11.5);
-  txt(ctx, '两条直角边上的正方形，面积加起来正好是斜边的', 10, h - 10, MU, 10.5);
-};
-
 D.linearfn = function (ctx, w, h, t) {
   const v = mkView(w, h, [-3, 3], [-2.6, 3.4]);
   gridLines(ctx, v); axes(ctx, v);
@@ -1489,7 +1480,7 @@ D.nested = function (ctx, w, h, t) {
     ctx.strokeStyle = i === 0 ? ACC : '#b8b1a0';
     ctx.lineWidth = i === 0 ? 1.9 : 1.2; ctx.stroke();
     ctx.fillStyle = i === 0 ? ACC : '#7d7666'; ctx.font = '11.5px serif';
-    ctx.fillText(e[2], v.X(0) - 3, v.Y(0) - e[1] * v.s + 15);
+    ctx.fillText(cvEn(e[2]), v.X(0) - 3, v.Y(0) - e[1] * v.s + 15);
   });
   txt(ctx, 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ', 10, 18, MU, 12);
   txt(ctx, '每往外一层，都付出一个代价', 10, h - 10, MU, 10.5);
@@ -1545,14 +1536,19 @@ D.integral = function (ctx, w, h, t) {
   const f = function (x) { return 0.26 * x * x + 0.35; };
   const n = Math.max(1, paI(t, 'n', 4, 22, 0.30));
   const a = 0.25, b = pv('b', 3.25), dx = (b - a) / n;
+  let rectSum = 0;
   for (let i = 0; i < n; i++) {
     const x = a + i * dx, y = f(x + dx / 2);
+    rectSum += y * dx;
     fill(ctx, v, [[x, 0], [x + dx, 0], [x + dx, y], [x, y]], 'rgba(179,84,30,.15)');
     poly(ctx, v, [[x, 0], [x + dx, 0], [x + dx, y], [x, y]], 'rgba(179,84,30,.34)', 1);
   }
   plotE(ctx, v, f, 0, 3.6, BLUE, 2.2);
-  const sum = n * dx * f((a + b) / 2);
-  txt(ctx, n + ' 个矩形　面积 ≈ ' + sum.toFixed(3), 10, 18, ACC, 12);
+  /* v1.25：原式 n·dx·f((a+b)/2) 把全部矩形高度都算成中点一个值；
+     中点法应逐块累加中点高度 × dx，并与解析原函数对照。 */
+  const sum = rectSum;
+  const exact = 0.26 * (b * b * b - a * a * a) / 3 + 0.35 * (b - a);
+  txt(ctx, n + ' 个矩形　面积 ≈ ' + sum.toFixed(3) + '　（精确 ' + exact.toFixed(3) + '）', 10, 18, ACC, 12);
   txt(ctx, '矩形越多，越贴曲线', 10, h - 10, MU, 10.5);
 };
 
@@ -1598,7 +1594,7 @@ D.normal = function (ctx, w, h, t) {
     if (Math.abs(z) > 3.5) continue;
     dot(ctx, v, z, -0.07 - 0.022 * (i % 2), 2.1, 'rgba(179,84,30,.6)');
   }
-  txt(ctx, '±1σ 内 ≈ 68.3%', 10, 18, ACC, 12);
+  txt(ctx, '±1σ 内 ≈ 68.3%（标准正态；当前 σ=' + sg.toFixed(2) + '，峰高 1/σ）', 10, 18, ACC, 12);
   txt(ctx, '大量独立相加 → 都趋近正态', 10, h - 10, MU, 10.5);
 };
 
@@ -1989,17 +1985,6 @@ function dimAxes(n, label) {
 }
 
 /* 通用：隐式曲线格 */
-function implCell(F, box, label, opt) {
-  opt = opt || {};
-  return function (ctx, w, h, t) {
-    const v = mkView(w, h, [box[0], box[1]], [box[2], box[3]]);
-    gridLines(ctx, v); axes(ctx, v);
-    plotI(ctx, v, F, box, BLUE, 2, opt.res || 96);
-    if (opt.pts) opt.pts(t).forEach(function (p) { dot(ctx, v, p[0], p[1], 3.6, ACC); });
-    txt(ctx, label, 9, 15, MU, 10);
-  };
-}
-
 /* 通用：三维曲面格 */
 function surfCell(f, label, rr, opt) {
   opt = opt || {};
@@ -2265,7 +2250,7 @@ D.taylor = function (ctx, w, h, t) {
     }
     return s;
   }, -8, 8, BLUE, 2);
-  txt(ctx, '泰勒展到 ' + order + ' 次', 9, 15, ACC, 10.5);
+  txt(ctx, '泰勒展到 ' + order + ' 次（低阶只在 0 附近贴合）', 9, 15, ACC, 10.5);
 };
 
 D.algcurve = function (ctx, w, h, t) {
@@ -2377,22 +2362,6 @@ D.gMandel = function (ctx, w, h, t) {
   }
   txt(ctx, '曼德勃罗集的边界：局部不可求导', 9, 14, MU, 9.5);
   txt(ctx, '分形维数 2 —— C2 那一行', 9, h - 9, ACC, 9.5);
-};
-
-D.gSpec = function (ctx, w, h, t) {
-  const v = mkView(w, h, [-1.9, 1.9], [-1.5, 1.5]);
-  const N = 11;
-  for (let i = 0; i < N; i++) {
-    const a = i / N * TAU + t * 0.12;
-    const rr = 1.25 + 0.18 * Math.sin(t * 0.9 + i);
-    const x = rr * Math.cos(a), y = rr * Math.sin(a) * 0.72;
-    circ(ctx, v, x, y, 0.13, '#b6c0d4', 1.1);
-    dot(ctx, v, x, y, 2.2, ACC);
-    const a2 = (i + 1) / N * TAU + t * 0.12;
-    poly(ctx, v, [[x, y], [(rr * Math.cos(a2)), rr * Math.sin(a2) * 0.72]], '#e2dccc', 0.9);
-  }
-  txt(ctx, 'Spec(R)：每个圈是一个素理想', 9, 14, MU, 9.5);
-  txt(ctx, '「点」不再是位置，而是一个理想', 9, h - 9, ACC, 9);
 };
 
 /* ================= 群论视角（埃尔朗根纲领） ================= */
@@ -2986,13 +2955,13 @@ const STRUCT = [
   { d: '4', n: '1', name: '四次方程', eq: '费拉里解法', draw: 'quartic' },
   {
       d: '4', n: '2', name: '双纽线', eq: '(x²+y²)² = 2a²(x²−y²)', draw: 'lemniscate',
-      live: '参数 a 从大到小：两个卵 → 8 字 → 一个腰细的卵',
-      items: ['卡西尼卵形线族', 'a > c：两个分离的卵', 'a = c：伯努利双纽线', 'a < c：一个卵形', '极坐标 r² = 2a²cos2θ'],
-      note: '同一个方程只改一个参数：两个卵 → 8 字 → 一个卵。参数过临界点的那一刻，拓扑突变——这是最干净的一条闭包。',
+      live: '参数 a 从大到小：一个腰细的卵 → 8 字 → 两个分离的卵',
+      items: ['卡西尼卵形线族', 'a > c：一个卵形（中间收腰但不断开）', 'a = c：伯努利双纽线', 'a < c：两个分离的卵形', '极坐标 r² = 2a²cos2θ'],
+      note: '同一个方程只改一个参数：一个卵 → 8 字 → 两个卵。参数过临界点的那一刻，拓扑突变——这是最干净的一条闭包。',
       variants: [
-        { n: 'a > c　两个卵', d: 'casBig', eq: '(x²+y²)² − 2(x²−y²) = a⁴ − 1，a = 1.32', live: '两个互不相连的卵形' },
-        { n: 'a = c　双纽线', d: 'casEq', eq: '(x²+y²)² = 2(x²−y²)', live: '两卵在原点相遇，成为 8 字' },
-        { n: 'a < c　一个卵', d: 'casSml', eq: '(x²+y²)² − 2(x²−y²) = a⁴ − 1，a = 0.74', live: '中间黏住，腰变细但不断' }
+        { n: 'a > c　一个卵', d: 'casBig', eq: '(x²+y²)² − 2(x²−y²) = a⁴ − 1，a = 1.32', live: '一个连通卵形，中间收腰但不断开' },
+        { n: 'a = c　双纽线', d: 'casEq', eq: '(x²+y²)² = 2(x²−y²)', live: '两瓣在原点相遇，成为 8 字' },
+        { n: 'a < c　两个卵', d: 'casSml', eq: '(x²+y²)² − 2(x²−y²) = a⁴ − 1，a = 0.74', live: '两个互不相连的卵形' }
       ]
     },
   { d: '4', n: '3', name: 'K3 曲面', eq: '卡拉比–丘', draw: 'k3' },
@@ -3302,7 +3271,7 @@ D.tL23 = function (ctx, w, h, t) {
     return sum;
   }, -7, 7, BLUE, 2, 400);
   txt(ctx, '泰勒部分和：1, 3, 5… 阶逐次逼近', 9, 15, MU, 10);
-  txt(ctx, '当前阶数 ' + N + '　灰线是 sin x 本身', 9, h - 10, ACC, 10);
+  txt(ctx, '当前阶数 ' + N + '　灰线是 sin x 本身（低阶只在 |x|<2 附近贴合）', 9, h - 10, ACC, 10);
 };
 
 /* ---- L3 特殊函数 ---- */
@@ -3345,7 +3314,7 @@ D.tL30 = fnC(function (x) { return airy(x); }, [-8, 6, -0.55, 0.65],
 D.tL0a = fnC(function (x) {
   const a = 1 + x;
   return 1 / (1 + 1 / (1 + 1 / (1 + a)));
-}, [0, 6, 0.35, 1.05], '三层连分式', '括号套三层，仍然只有四则运算：D = 3');
+}, [-0.6, 6, 0.35, 1.05], '三层连分式', '括号套三层，仍然只有四则运算：D = 3');
 
 D.tL1a = fnC(function (x) { return Math.sqrt(1 + Math.sqrt(1 + Math.sqrt(Math.max(x, 0)))); },
   [-0.4, 8, 0.95, 2.1], '√(1+√(1+√x))', '根号套三层：收敛更快，但还是有限层');
@@ -3964,7 +3933,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.24.1\n' : '\n\n所在格：' + nm + '\n版本：v1.24.1\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.25\n' : '\n\n所在格：' + nm + '\n版本：v1.25\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -4419,8 +4388,6 @@ const CTL = {
   irrDedekind: [{ k: 'n', l: '逼进项数', min: 1, max: 8, step: 1, v: 4, int: 1 }],
   quad: [{ k: 'a', l: '二次项 a', min: 0.25, max: 2, step: 0.05, v: 1 },
          { k: 'c', l: '常数项 c', min: -5, max: 5, step: 0.05, v: -3 }],
-  pyth: [{ k: 'a', l: '直角边 a', min: 2, max: 6, step: 1, v: 4, int: 1 },
-         { k: 'b', l: '直角边 b', min: 2, max: 6, step: 1, v: 3, int: 1 }],
   linearfn: [{ k: 'k', l: '斜率 k', min: -2.5, max: 2.5, step: 0.05, v: 1.6 },
              { k: 'b', l: '截距 b', min: -2, max: 2.5, step: 0.05, v: 0.6 }],
   twolines: [{ k: 'k2', l: '第二条斜率', min: -2.5, max: 2.5, step: 0.05, v: 1 }],
@@ -6349,26 +6316,7 @@ D.sCylP = surfCell(function (u, v) {
   return [u * 1.15, u * u * 1.1 - 0.8, v * 1.2];
 }, '抛物柱面　y² = 2px', 1.6, { u0: -1.15, u1: 1.15, v0: -1.2, v1: 1.2, nu: 14, nv: 6 });
 
-/* ================= 闭包：三次曲线（椭圆曲线）的四种形状 ================= */
-D.ecOne = implCell(function (x, y) {
-  return x * x * x - 3 * x + 3 - y * y;
-}, [-2.4, 2.7, -2.6, 2.6], 'y² = x³ − 3x + 3　一支（Δ<0）', { res: 104 });
-
-D.ecCusp = implCell(function (x, y) {
-  return x * x * x - y * y;
-}, [-1.5, 2.3, -2.1, 2.1], 'y² = x³　尖点（Δ=0）', { res: 112 });
-
-D.ecNode = implCell(function (x, y) {
-  return x * x * (x + 1) - y * y;
-}, [-1.8, 1.3, -1.6, 1.6], 'y² = x²(x+1)　结点（Δ=0）', { res: 112 });
-
 /* ================= 闭包：卡西尼卵形线族（双纽线的母族） ================= */
-function casF(a2) {
-  return function (x, y) {
-    const r2 = x * x + y * y;
-    return r2 * r2 - 2 * (x * x - y * y) + 1 - a2 * a2;
-  };
-}
 /* 同一个族，只改 a。c = 1 固定，a 过 1 的那一刻拓扑突变。 */
 function casFam(a0, kA, lab, amp) {
   return function (ctx, w, h, t) {
@@ -6382,13 +6330,13 @@ function casFam(a0, kA, lab, amp) {
     }, box, BLUE, 1.9, 120);
     txt(ctx, lab, 9, 15, MU, 10);
     txt(ctx, 'a = ' + a.toFixed(2) + '　c = 1　' +
-             (a > 1.02 ? '两个卵' : (a < 0.98 ? '一个卵' : '临界：8 字')),
+             (a > 1.02 ? '一个卵' : (a < 0.98 ? '两个卵' : '临界：8 字')),
         9, h - 10, ACC, 10);
   };
 }
-D.casBig = casFam(1.32, 'casA1', 'a > c　两个分离的卵', 0.16);
+D.casBig = casFam(1.32, 'casA1', 'a > c　一个卵（腰细不断）', 0.16);
 D.casEq = casFam(1.0, 'casA2', 'a = c　伯努利双纽线', 0.22);
-D.casSml = casFam(0.74, 'casA3', 'a < c　一个卵（腰细不断）', 0.16);
+D.casSml = casFam(0.74, 'casA3', 'a < c　两个分离的卵', 0.16);
 CTL.casBig = [{ k: 'casA1', l: '参数 a', min: 0.6, max: 1.7, step: 0.01, v: 1.32 }];
 CTL.casEq = [{ k: 'casA2', l: '参数 a', min: 0.6, max: 1.6, step: 0.01, v: 1.0 }];
 CTL.casSml = [{ k: 'casA3', l: '参数 a', min: 0.3, max: 1.2, step: 0.01, v: 0.74 }];
@@ -6409,7 +6357,7 @@ function ecFam(a0, b0, kA, kB, lab) {
     const Dt = -4 * a * a * a - 27 * b * b;
     txt(ctx, lab, 9, 15, MU, 10);
     txt(ctx, 'a = ' + a.toFixed(2) + '　b = ' + b.toFixed(2) + '　Δ = ' + Dt.toFixed(1) +
-             (Math.abs(Dt) < 0.8 ? '　← 退化' : (Dt > 0 ? '　两支' : '　一支')),
+             (Math.abs(Dt) < 0.05 ? '　← 退化' : (Dt > 0 ? '　两支' : '　一支')),
         9, h - 10, ACC, 10);
   };
 }
@@ -6669,7 +6617,7 @@ const DEF1 = {
   '双纽线': {
     k: '四次曲线 · 椭圆函数原型',
     d: '伯努利双纽线是到两定点距离之积为定值的点集：(x²+y²)² = 2a²(x² − y²)，极坐标下为 r² = 2a²cos 2θ。它是椭圆积分 ∫dx/√(1−x⁴) 的反函数图像。',
-    t: '它是 Cassini 卵形线族在 a = c 时的临界成员：a 略大于 c 是两个分离的卵，略小于 c 是一个腰细的单卵。族在临界点发生拓扑突变。',
+    t: '它是 Cassini 卵形线族在 a = c 时的临界成员：a 略大于 c 是一个连通卵形（中间收腰但不断开），略小于 c 是两个分离的卵。族在临界点发生拓扑突变。',
     s: ['Whittaker & Watson《A Course of Modern Analysis》', '人教A版选修·极坐标']
   },
   '六次曲线': {
@@ -7641,7 +7589,7 @@ const DEF_LAYER = {
   "四次方程": { e: "最高四次的一元方程，总能拆成两个二次方程，故根式可解。", w: "它标出根式可解的边界：四次行，五次不行。", l: "公式冗长且数值上不稳定；实际计算多用数值法。" },
   "五次及以上": { e: "一般五次及以上方程没有根式通解。", w: "它逼出了群论：能不能解，取决于方程根的对称群。", l: "无通解不等于每个五次方程都不可解；x⁵ = 2 可解，要看具体 Galois 群。" },
   "高次曲线": { e: "次数 d ≥ 5 的平面代数曲线。", w: "次数一高，奇点与亏格的关系开始丰富，代数几何的许多现象首次出现。", l: "不光滑的曲线要先算奇点对亏格的修正；只靠次数算亏格会出错。" },
-  "双纽线": { e: "到两定点距离之积为常数的点画出的「8」字形曲线。", w: "它是椭圆积分的反函数原型，最早让人碰到「积分不能写成初等函数」。", l: "参数取临界值时两瓣合成一个腰细的卵形；越过临界点则裂成两个分离的卵。" },
+  "双纽线": { e: "到两定点距离之积为常数的点画出的「8」字形曲线。", w: "它是椭圆积分的反函数原型，最早让人碰到「积分不能写成初等函数」。", l: "它是 Cassini 卵形线族在 a = c 时的临界成员：a > c 是一个连通的卵形（中间收腰不断开），a < c 裂成两个分离的卵形。" },
   "六次曲线": { e: "次数为 6 的平面代数曲线，光滑时亏格为 10。", w: "次数越高越无法直接画；它检验的是亏格与奇点理论。", l: "画出来的只是实部的某一小块，复数部分看不到。" },
   "幂级数": { e: "无限长的多项式级数 Σ aₙ(x − x₀)ⁿ。", w: "很多函数局部都能用多项式无限逼近；微分方程的解、数值计算都靠它。", l: "只在收敛半径内有效；在边界上的收敛性要单独判断。" },
   "级数反演": { e: "已知 f，反过来求满足 f(g(x)) = x 的幂级数 g。", w: "反函数、方程解的渐近展开、组合计数都归结为反演。", l: "要求 f(0) = 0 且一次项系数非零；否则不能直接反演。" },

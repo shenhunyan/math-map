@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.24.1",
+    "version": "1.25",
     "note": "Stable node identities. Keys are legacy display keys; never edit an existing ID. Keep a record's id when renaming it; old keys go to aliases."
   },
   "cells": {

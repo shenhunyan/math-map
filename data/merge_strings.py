@@ -10,7 +10,7 @@ FILES = ['_mm_part1_en.json', '_mm_part2_en.json', '_mm_part3_en.json',
          '_mm_a_en.json', '_mm_b_en.json',
          '_var_1_en.json', '_var_2_en.json', '_var_3_en.json', '_var_4_en.json',
          '_fit_en.json', '_diag2_en.json', '_var_rest_en.json', '_src_a_en.json', '_src_b_en.json',
-         '_leftover_en.json']
+         '_leftover_en.json', '_canvas_en.json']
 
 merged = {}
 report = []
@@ -27,6 +27,9 @@ for f in FILES:
     n = 0
     for k, v in d.items():
         if not isinstance(v, str) or not v.strip():
+            continue
+        # 键里夹换行的一律是历史抽取错误（多行代码片段被当成整段文案），丢弃
+        if '\n' in k:
             continue
         if k in merged and merged[k] != v:
             n += 1

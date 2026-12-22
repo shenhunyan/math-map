@@ -27,9 +27,18 @@ Most math resources are organised as lists — by grade, by alphabet, by topic. 
 
 It is one static HTML file you can open offline, in Chinese or English, with no build step, no CDN and no tracking. A small Python package exposes the same data as JSON.
 
-## What v1.24 adds: use the knowledge, not just read it
+## What v1.24 added: use the knowledge, not just read it
 
-*(v1.24.1 fixes two graphics defects: the ODE demo dot now rides the highlighted solution curve instead of an undrawn one, and the quartic / quintic / cubic / quadratic and straight-line plots now extend with the viewport when zoomed out or panned.)*
+## What v1.25 adds: an audit of every demo (math + drawing + bilingual canvas)
+
+*(v1.24.1 already fixed two graphics defects: the ODE demo dot now rides the highlighted solution curve, and the quartic / quintic / cubic / quadratic and straight-line plots extend with the viewport when zoomed out or panned. v1.25 audits all 159 demo functions systematically.)*
+
+- **Every demo checked four ways.** Scripted runs over all 159 `D.*` demos at four animation times, five zoom/pan states, and every slider at min / mid / max: **0 exceptions, 0 blank canvases**; no text is drawn outside the canvas (the y-axis tick labels now sit on the right when the axis is near the left edge, and the three-layer continued-fraction cell no longer clips).
+- **Math corrections found by the audit** — the Cassini-oval family had its two regimes swapped (`a > c` is one pinched oval, `a < c` is two separate ovals) in all four places (structure cell, legend, canvas readout, `defs.json`); the definite-integral sum was `n·dx·f((a+b)/2)` (one midpoint height times width — wrong); it now accumulates each midpoint rectangle and shows the exact value beside it; the elliptic-curve "degenerate" threshold (0.8) mislabelled ordinary one-branch curves near Δ≈0 — now 0.05; Taylor truncation and the normal σ note now state where the picture is honest.
+- **Bilingual canvas — English mode now has zero Chinese inside every demo.** The 464 distinct Chinese strings drawn by demos (static labels plus 72 numeric templates such as `a = #　b = #　Δ = #　一支`) are matched against `MM_STR`; numeric templates substitute the actual numbers back, so English mode reads `a = -2.93　b = 2.00　Δ = -7.6　one branch`. Scanned across all demos × slider extremes: **0 CJK characters**.
+- **Dead code removed.** Three demos were defined twice (the later definition silently overwrote the earlier one) and `D.pyth` (superseded by the four Pythagorean variants) was unreferenced; their orphaned helpers and the slider entry are gone. 159 unique demos, every referenced one drawn.
+- **No new tables, no content removed**; 24 course cells · 202 definitions · 16 tables · 38 results · 264 nodes unchanged.
+
 
 - **One offline search (`Ctrl K`).** Search by Chinese name, English name, permanent ID, acronym, alias or formula — `RH`, `zeta`, `ζ`, `Fourier`, `傅里叶`, `S_4`, `PSK`, `a²+b²=c²` all resolve. Results are grouped by type (course cells / definitions / results), keyboard-navigable (`↑ ↓ Enter Esc`), and show which layer matched (name / alias / description). Same-named nodes stay distinct: searching `勾股定理` returns the cell, the definition and the result.
 - **Every knowledge node is a navigation hub.** Opening a cell or definition now shows a knowledge panel: required and suggested prerequisites, what it unlocks, results that land on it, its home course cells, related results, and a **separate, clearly-labelled list of machine-extracted candidate relations** (never counted as fact). One click opens the local graph or a learning path.
@@ -151,7 +160,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.24.1     # writes 数学地图_v1.24.1.html one level up (the repo folder is math-map/)
+python build_single.py 1.25       # writes 数学地图_v1.25.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -224,6 +233,13 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 202 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.25 新增：把 159 个数学演示逐个审一遍（数学 · 绘图 · 双语画布）**
+
+- **每个演示四种方式核**：全部 159 个 `D.*` 演示在 4 个时间点 × 5 种缩放/平移 × 每个滑块最小/中点/最大下自动渲染——**0 异常、0 空白画布**；再扫所有画布文字是否越界。
+- **审出来的数学错误**：卡西尼卵形线两段方向写反了（`a > c` 是一个收腰的连通卵形，`a < c` 才是两个分离的卵形——四处同步修正）；定积分演示把矩形总面积算成了 `n·dx·f(中点)`（错），改为逐块累加中点高度 × `dx` 并并列解析值；椭圆曲线「退化」阈值从 0.8 收紧到 0.05；泰勒部分和与正态 σ 读数注明适用范围。
+- **英文模式画布 0 中文**：新增 `cvEn()`，画布文字整串查 `MM_STR`，带数字的按 `#` 折叠成模板查（`a = #　b = #　Δ = #　一支` → `one branch`），运行时把数字填回去；补 72 条模板译文（`data/_canvas_en.json`）。全部演示 × 滑块极端下 CJK 字符 = 0。
+- **清理死代码**：三处被后来的同名定义覆盖的重复演示、无引用的 `D.pyth` 及其辅助函数/滑块项清掉；159 个唯一演示全部有引用。
 
 **v1.24 新增：把已有知识用起来**
 
