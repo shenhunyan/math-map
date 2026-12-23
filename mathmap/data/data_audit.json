@@ -1,21 +1,21 @@
 {
-  "version": "1.31",
+  "version": "1.32",
   "as_of": "2026-12-22",
   "baseline": {
     "cells": 24,
-    "definitions": 207,
+    "definitions": 216,
     "results": 38,
     "tables": 16,
     "strong_prerequisite_edges": 31,
     "soft_prerequisite_edges": 7,
     "result_relations": 64,
     "placement_references": 14,
-    "nodes": 269,
-    "relations": 482,
-    "candidates": 78
+    "nodes": 278,
+    "relations": 525,
+    "candidates": 114
   },
   "relations_by_type": {
-    "requires": 129,
+    "requires": 171,
     "recommended_before": 10,
     "result_relation": 64,
     "placement_reference": 14,
@@ -26,29 +26,30 @@
     "instance_of": 5,
     "applies_to": 1,
     "subgroup_of": 7,
-    "part_of": 38,
+    "part_of": 39,
     "quotient_of": 4
   },
   "candidates_by_type": {
-    "part_of": 29,
-    "related_to": 49
+    "part_of": 30,
+    "related_to": 84
   },
   "candidates_by_status": {
-    "extracted": 29,
-    "proposed": 49
+    "extracted": 30,
+    "proposed": 84
   },
   "candidates_by_confidence": {
-    "medium": 12,
+    "medium": 20,
     "high": 26,
-    "low": 40
+    "low": 68
   },
   "candidates_by_review": {
-    "accepted": 71,
-    "deferred": 7
+    "accepted": 104,
+    "deferred": 7,
+    "rejected": 3
   },
   "relations_by_provenance": {
     "legacy": 110,
-    "curated": 372
+    "curated": 415
   },
   "isolated_nodes": 0,
   "deferred_candidates": [
@@ -59,6 +60,11 @@
     "cand:0061",
     "cand:0065",
     "cand:0067"
+  ],
+  "rejected_candidates": [
+    "cand:0079",
+    "cand:0112",
+    "cand:0113"
   ],
   "placement_resolution": {
     "cell-name-preferred (same as jumpTo)": 2,
@@ -166,7 +172,7 @@
   ],
   "graph_audit": {
     "confirmed": {
-      "edges": 482,
+      "edges": 525,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],
@@ -174,20 +180,20 @@
       "isolated_count": 0,
       "isolated_nodes": [],
       "components": 1,
-      "largest_component": 269,
+      "largest_component": 278,
       "component_sizes": [
-        269
+        278
       ]
     },
     "with_candidates": {
-      "edges": 560,
+      "edges": 639,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],
       "isolated_count": 0,
       "isolated_nodes": [],
       "components": 1,
-      "largest_component": 269,
+      "largest_component": 278,
       "candidate_cycles_ignored_as_unconfirmed": true
     }
   },
@@ -197,11 +203,13 @@
       "微积分基本定理"
     ],
     "placement_definition_targets_resolved_in_ui": 12,
-    "candidate_relations_total": 78,
-    "candidate_relations_reviewed": 78,
-    "candidate_relations_accepted": 71,
+    "candidate_relations_total": 114,
+    "candidate_relations_reviewed": 114,
+    "candidate_relations_accepted": 104,
+    "candidate_relations_deferred": 7,
+    "candidate_relations_rejected": 3,
     "candidate_relations_pending": 7,
-    "note": "v1.26 reviewed all 78 machine candidates: 71 accepted and promoted, 7 deferred pending correction of the source wording. Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
+    "note": "v1.32 reviewed all 114 machine candidates: 106 accepted and promoted, 7 deferred and 1 rejected. Earlier candidates were reviewed in v1.26 (71 accepted, 7 deferred). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
   },
   "relation_vocabulary": {
     "version": "1.26",
@@ -270,9 +278,11 @@
     "note": "v1.26 separates mathematical dependence from teaching order and from weak association. Special-case/instance directions point from the special object to the general object; their inverse labels are generated in the UI only."
   },
   "candidate_review_summary": {
-    "total": 78,
-    "accepted": 71,
+    "total": 114,
+    "accepted": 104,
     "deferred": 7,
+    "rejected": 3,
+    "pending": 0,
     "deferred_ids": [
       "cand:0005",
       "cand:0013",
@@ -281,6 +291,11 @@
       "cand:0061",
       "cand:0065",
       "cand:0067"
+    ],
+    "rejected_ids": [
+      "cand:0079",
+      "cand:0112",
+      "cand:0113"
     ],
     "reclassified_legacy": 8
   }

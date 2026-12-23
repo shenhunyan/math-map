@@ -1,11 +1,12 @@
 {
   "_meta": {
-    "version": "1.28",
+    "version": "1.32",
     "license": "CC BY 4.0",
-    "note": "Human-style review decisions for the 78 machine-extracted candidates. Accepted candidates are promoted by build_dataset.py; deferred ones remain in candidates.json.",
-    "reviewed": 78,
-    "accepted": 71,
-    "deferred": 7
+    "note": "Human-style review decisions for machine-extracted candidates. Accepted candidates are promoted by build_dataset.py; deferred or rejected ones stay out of confirmed relations.",
+    "reviewed": 114,
+    "accepted": 104,
+    "deferred": 7,
+    "rejected": 3
   },
   "reviews": {
     "cand:0001": {
@@ -475,6 +476,222 @@
       "resolved_type": "special_case_of",
       "flip": true,
       "rationale": "经典代数几何是导出代数几何取 π₀ 后的特例；方向改为特例 → 一般。"
+    },
+    "cand:0079": {
+      "decision": "rejected",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "原句在说 R² 同时是二维实向量空间，主语是 R² 而非「平面上的点」；「点」与「向量空间」不存在实例或先修关系。该候选为片段提及的误召回，不转正。"
+    },
+    "cand:0080": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0081": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0082": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0083": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0084": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0085": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0086": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0087": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0088": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0089": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0090": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0091": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0092": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0093": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0094": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0095": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0096": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0097": {
+      "decision": "accepted",
+      "resolved_type": "part_of",
+      "flip": false,
+      "rationale": "「线性代数」课程格的条目「向量空间与子空间」直接对应。"
+    },
+    "cand:0098": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": true,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0099": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0100": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0101": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0102": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0103": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0104": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0105": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0106": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0107": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0108": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0109": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0110": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0111": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
+    },
+    "cand:0112": {
+      "decision": "rejected",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "机器因「同构」字样给了 equivalent_to 提示，但原句说的是同构「保持」线性组合 / 线性无关，是性质而非概念等价；线性同构与线性组合 / 线性无关不是等价关系，退回。"
+    },
+    "cand:0113": {
+      "decision": "rejected",
+      "resolved_type": "related_to",
+      "flip": false,
+      "rationale": "机器因「同构」字样给了 equivalent_to 提示，但原句说的是同构「保持」线性组合 / 线性无关，是性质而非概念等价；线性同构与线性组合 / 线性无关不是等价关系，退回。"
+    },
+    "cand:0114": {
+      "decision": "accepted",
+      "resolved_type": "requires",
+      "flip": false,
+      "rationale": "新定义的原句明确构成该先修边，已在 curated:v1.32 写入并带证据句。"
     }
   }
 }

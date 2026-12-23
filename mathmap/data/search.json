@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "version": "1.31",
+    "version": "1.32",
     "as_of": "2026-12-22",
     "license": "CC BY 4.0",
     "counts": {
-      "nodes": 269,
-      "aliases": 621,
-      "edges": 489,
-      "confirmed_relations": 482,
-      "candidates": 78,
-      "pending_candidates": 7,
+      "nodes": 278,
+      "aliases": 661,
+      "edges": 532,
+      "confirmed_relations": 525,
+      "candidates": 114,
+      "pending_candidates": 10,
       "placements": 14
     },
     "note": "Offline search and local-graph index. Confirmed edges come from relations.json (v1.26 reviewed vocabulary); only deferred/unreviewed candidate edges are kept."
@@ -3545,6 +3545,163 @@
       "sub_en": "",
       "extra_zh": "群在集合上的运动 · 轨道与稳定子 把群里的对称动作送到一个集合上，看元素被搬到哪里。",
       "extra_en": "The symmetries of a group moving the elements of a set around. A group stops being an isolated multiplication table and becomes a symmetry of something."
+    },
+    {
+      "id": "def_208",
+      "type": "definition",
+      "name_zh": "向量空间",
+      "name_en": "Vector space",
+      "aliases": [
+        "vector space",
+        "linear space",
+        "向量空间",
+        "线性空间",
+        "实向量空间",
+        "复向量空间"
+      ],
+      "source_key": "向量空间",
+      "sub_zh": "域上的加法与数乘 · 八条公理",
+      "sub_en": "",
+      "extra_zh": "域上的加法与数乘 · 八条公理 能做向量加法与数乘、并满足八条运算规则的集合。",
+      "extra_en": "A set where you can add vectors and scale them, subject to eight rules. Plane vectors, polynomials, matrices and functions all satisfy these rules; treating them alike is what makes linear algebra general."
+    },
+    {
+      "id": "def_209",
+      "type": "definition",
+      "name_zh": "线性子空间",
+      "name_en": "Linear subspace",
+      "aliases": [
+        "linear subspace",
+        "subspace",
+        "子空间",
+        "线性子空间"
+      ],
+      "source_key": "线性子空间",
+      "sub_zh": "对加法与数乘封闭的子集",
+      "sub_en": "",
+      "extra_zh": "对加法与数乘封闭的子集 向量空间里对加法和数乘都封闭的那部分。",
+      "extra_en": "The part of a vector space closed under addition and scalar multiplication. Solution spaces, eigenspaces and spans are subspaces; sorting objects into subspaces is what lets dimension count them."
+    },
+    {
+      "id": "def_210",
+      "type": "definition",
+      "name_zh": "线性组合",
+      "name_en": "Linear combination",
+      "aliases": [
+        "linear combination",
+        "线性组合",
+        "线性表出"
+      ],
+      "source_key": "线性组合",
+      "sub_zh": "有限个向量的加权和",
+      "sub_en": "",
+      "extra_zh": "有限个向量的加权和 把若干向量分别乘上标量再相加。",
+      "extra_en": "Scaling a few vectors and adding them up. It is the concrete form of the only two operations linear algebra allows; dependence, span and basis are all defined through it."
+    },
+    {
+      "id": "def_211",
+      "type": "definition",
+      "name_zh": "张成空间",
+      "name_en": "Span",
+      "aliases": [
+        "span",
+        "linear span",
+        "张成空间",
+        "张成",
+        "生成空间"
+      ],
+      "source_key": "张成空间",
+      "sub_zh": "全体线性组合的集合",
+      "sub_en": "",
+      "extra_zh": "全体线性组合的集合 用这组向量反复做线性组合，能凑出的全部向量。",
+      "extra_en": "Everything you can reach by taking linear combinations of a set of vectors. Testing whether a list generates the whole space is testing whether its span equals V; a linear system is solvable iff b lies in the span of the columns."
+    },
+    {
+      "id": "def_212",
+      "type": "definition",
+      "name_zh": "线性无关",
+      "name_en": "Linear independence",
+      "aliases": [
+        "linear independence",
+        "linearly independent",
+        "线性无关",
+        "线性相关"
+      ],
+      "source_key": "线性无关",
+      "sub_zh": "只有平凡线性组合为零",
+      "sub_en": "",
+      "extra_zh": "只有平凡线性组合为零 没有任何一个向量能由其余向量拼出来，没有多余成员。",
+      "extra_en": "No vector can be built from the others — the list has no redundancy. Independence is the guarantee of unique coordinates; a basis is exactly a spanning independent list."
+    },
+    {
+      "id": "def_213",
+      "type": "definition",
+      "name_zh": "基",
+      "name_en": "Basis",
+      "aliases": [
+        "basis",
+        "基",
+        "基底",
+        "坐标"
+      ],
+      "source_key": "基",
+      "sub_zh": "线性无关的生成组",
+      "sub_en": "",
+      "extra_zh": "线性无关的生成组 既能拼出整个空间、又不含多余向量的那一组向量。",
+      "extra_en": "An independent spanning list — just enough vectors to build the space. With a basis, abstract vectors become coordinate columns and linear maps become matrices, so computation becomes possible."
+    },
+    {
+      "id": "def_214",
+      "type": "definition",
+      "name_zh": "维数",
+      "name_en": "Dimension",
+      "aliases": [
+        "dimension",
+        "维数",
+        "维",
+        "dim"
+      ],
+      "source_key": "维数",
+      "sub_zh": "基的势 · 坐标数",
+      "sub_en": "",
+      "extra_zh": "基的势 · 坐标数 空间至少需要几个独立方向才能撑起来。",
+      "extra_en": "How many independent directions a space needs. Keeping finite dimension apart from infinite dimension is what decides injectivity and surjectivity of linear maps and degrees of freedom in systems."
+    },
+    {
+      "id": "def_215",
+      "type": "definition",
+      "name_zh": "线性映射",
+      "name_en": "Linear map",
+      "aliases": [
+        "linear map",
+        "linear transformation",
+        "linear operator",
+        "线性映射",
+        "线性变换",
+        "线性算子"
+      ],
+      "source_key": "线性映射",
+      "sub_zh": "保持加法与数乘的映射",
+      "sub_en": "",
+      "extra_zh": "保持加法与数乘的映射 先相加再映射与先映射再相加结果相同，数乘同理。",
+      "extra_en": "A map respecting addition and scalar multiplication: map first or add first, the result is the same. Linear algebra's main subject is linear maps, not matrices; a matrix is only a linear map written in a chosen basis."
+    },
+    {
+      "id": "def_216",
+      "type": "definition",
+      "name_zh": "线性同构",
+      "name_en": "Linear isomorphism",
+      "aliases": [
+        "linear isomorphism",
+        "isomorphism",
+        "线性同构",
+        "同构映射"
+      ],
+      "source_key": "线性同构",
+      "sub_zh": "可逆的线性映射",
+      "sub_en": "",
+      "extra_zh": "可逆的线性映射 一一对应的线性映射，可以原样倒推。",
+      "extra_en": "A one-to-one linear map: you can run it backwards completely. It is the precise sense in which two vector spaces are 'the same'; after a basis is chosen every n-dimensional space is isomorphic to Kⁿ."
     },
     {
       "id": "res_001",
@@ -9173,6 +9330,522 @@
     },
     {
       "id": "rel:0420",
+      "from": "def_209",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性子空间 W 是向量空间 V 的子集，并对加法与数乘封闭。"
+    },
+    {
+      "id": "rel:0421",
+      "from": "def_210",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性组合 a₁v₁+⋯+aₖvₖ 定义在向量空间 V 上，系数来自同一个标量域。"
+    },
+    {
+      "id": "rel:0422",
+      "from": "def_211",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "张成空间 span(S) 是 S 中有限个向量的全体线性组合。"
+    },
+    {
+      "id": "rel:0423",
+      "from": "def_212",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性无关用线性组合 a₁v₁+⋯+aₖvₖ=0 只有零系数来定义。"
+    },
+    {
+      "id": "rel:0424",
+      "from": "def_213",
+      "to": "def_212",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "基要求向量组线性无关。"
+    },
+    {
+      "id": "rel:0425",
+      "from": "def_213",
+      "to": "def_211",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "基要求 V=span(B)，即这组向量张成整个空间。"
+    },
+    {
+      "id": "rel:0426",
+      "from": "def_214",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "维数 dim V 定义为任意一组基的势。"
+    },
+    {
+      "id": "rel:0427",
+      "from": "def_215",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性映射定义在同一个域上的两个向量空间之间，并保持加法与数乘。"
+    },
+    {
+      "id": "rel:0428",
+      "from": "def_215",
+      "to": "def_204",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性映射是满足线性条件的映射，映射概念是它的上位概念。"
+    },
+    {
+      "id": "rel:0429",
+      "from": "def_216",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性同构是可逆的线性映射。"
+    },
+    {
+      "id": "rel:0430",
+      "from": "def_012",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "m×n 矩阵是线性映射 A: Kⁿ→Kᵐ 在给定基下的坐标表示。"
+    },
+    {
+      "id": "rel:0431",
+      "from": "def_012",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵是线性映射在给定基下的坐标表示，换基对应相似变换。"
+    },
+    {
+      "id": "rel:0432",
+      "from": "def_034",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "泛函与算子都定义在向量空间上。"
+    },
+    {
+      "id": "rel:0433",
+      "from": "def_034",
+      "to": "def_204",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "泛函是向量空间到标量域的映射。"
+    },
+    {
+      "id": "rel:0434",
+      "from": "def_034",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "算子是向量空间之间的线性映射。"
+    },
+    {
+      "id": "rel:0435",
+      "from": "def_057",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "李代数是配 Lie 括号的向量空间。"
+    },
+    {
+      "id": "rel:0436",
+      "from": "def_032",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "三阶张量是多重线性映射 T: V*×V*×V→K，线性映射概念是其基础。"
+    },
+    {
+      "id": "rel:0437",
+      "from": "def_033",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "四阶张量是多重线性映射 T: V*×V*×V×V→K。"
+    },
+    {
+      "id": "rel:0438",
+      "from": "def_078",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "齐次解空间 ker A 与像、秩都是线性映射的概念。"
+    },
+    {
+      "id": "rel:0439",
+      "from": "def_078",
+      "to": "def_214",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "rank–nullity 定理 dim ker A + rank A = n 直接以维数表述。"
+    },
+    {
+      "id": "rel:0440",
+      "from": "def_081",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性代数研究向量空间以及配加法与数乘的集合。"
+    },
+    {
+      "id": "rel:0441",
+      "from": "def_081",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性映射保持向量空间的加法与数乘两种运算。"
+    },
+    {
+      "id": "rel:0442",
+      "from": "def_140",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "一次型是线性映射 f(x)=Σ aᵢxᵢ。"
+    },
+    {
+      "id": "rel:0443",
+      "from": "def_192",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵乘法就是线性映射的复合在基下的坐标。"
+    },
+    {
+      "id": "rel:0444",
+      "from": "def_193",
+      "to": "def_205",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "群代数 K[G] 以群 G 的元素为基。"
+    },
+    {
+      "id": "rel:0445",
+      "from": "def_193",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "群代数 K[G] 是以 G 为基的自由 K-向量空间。"
+    },
+    {
+      "id": "rel:0446",
+      "from": "def_193",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "群代数以 G 的元素为一组基。"
+    },
+    {
+      "id": "rel:0447",
+      "from": "def_194",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "张量代数 T(V) 由向量空间 V 的逐次张量幂直和构成。"
+    },
+    {
+      "id": "rel:0448",
+      "from": "def_194",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "张量代数的万有性质以线性映射 V→A 的延拓表述。"
+    },
+    {
+      "id": "rel:0449",
+      "from": "def_196",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "V 取基 e₁,…,eₙ 时对称代数 S(V) ≅ K[e₁,…,eₙ]。"
+    },
+    {
+      "id": "rel:0450",
+      "from": "def_200",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "A∞-代数是 Z-分次向量空间 A 连同运算 m_k。"
+    },
+    {
+      "id": "rel:0451",
+      "from": "def_200",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "A∞-代数的运算 m_k: A^{⊗k}→A 是线性映射。"
+    },
+    {
+      "id": "rel:0452",
+      "from": "def_208",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "「线性代数」课程格条目「向量空间与子空间」直接讲向量空间。"
+    },
+    {
+      "id": "rel:0453",
+      "from": "def_196",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "对称代数 S(V) 的万有性质以线性映射 V → A（A 为交换代数）的延拓表述。"
+    },
+    {
+      "id": "rel:0454",
+      "from": "def_197",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "Clifford 代数 Cl(V, q) 由向量空间 V 与二次型 q 构造，V 是其底空间。"
+    },
+    {
+      "id": "rel:0455",
+      "from": "def_198",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "泛包络代数 U(g) 的万有性质以线性映射 φ: g → A 的延拓表述。"
+    },
+    {
+      "id": "rel:0456",
+      "from": "def_209",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性子空间的定义等价于对线性组合封闭。"
+    },
+    {
+      "id": "rel:0457",
+      "from": "def_211",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "张成空间 span(S) 是向量空间 V 的子空间。"
+    },
+    {
+      "id": "rel:0458",
+      "from": "def_213",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "基是向量空间 V 的生成组，V = span(B)。"
+    },
+    {
+      "id": "rel:0459",
+      "from": "def_213",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "V 中每个向量表成基向量的线性组合。"
+    },
+    {
+      "id": "rel:0460",
+      "from": "def_214",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "维数是向量空间 V 的基的势。"
+    },
+    {
+      "id": "rel:0461",
+      "from": "def_214",
+      "to": "def_212",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "维数由基的线性无关性与基定理定义。"
+    },
+    {
+      "id": "rel:0462",
+      "from": "def_216",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed",
+      "evidence": "线性同构是同一域上两个向量空间之间的双射线性映射。"
+    },
+    {
+      "id": "rel:0463",
       "from": "def_009",
       "to": "j_quad",
       "type": "part_of",
@@ -9185,7 +9858,7 @@
       "rationale": "定义「一元二次」的归属格就是「一元二次方程」。"
     },
     {
-      "id": "rel:0421",
+      "id": "rel:0464",
       "from": "def_010",
       "to": "b_vec3",
       "type": "part_of",
@@ -9198,7 +9871,7 @@
       "rationale": "二次曲面是空间解析几何课程格中的明确条目。"
     },
     {
-      "id": "rel:0422",
+      "id": "rel:0465",
       "from": "def_010",
       "to": "def_011",
       "type": "recommended_before",
@@ -9211,7 +9884,7 @@
       "rationale": "二次曲面的标准型分类以二次型的惯性指数为工具；建议先学二次型。"
     },
     {
-      "id": "rel:0423",
+      "id": "rel:0466",
       "from": "def_011",
       "to": "b_linalg",
       "type": "part_of",
@@ -9224,7 +9897,7 @@
       "rationale": "二次型与正定性是线性代数课程格的内容。"
     },
     {
-      "id": "rel:0424",
+      "id": "rel:0467",
       "from": "def_014",
       "to": "def_050",
       "type": "related_to",
@@ -9237,7 +9910,7 @@
       "rationale": "三次型与计数代数几何有直接联系。"
     },
     {
-      "id": "rel:0425",
+      "id": "rel:0468",
       "from": "def_015",
       "to": "def_024",
       "type": "special_case_of",
@@ -9250,7 +9923,7 @@
       "rationale": "椭圆曲线是亏格 1 的非奇异射影代数曲线，是代数曲线的特例。"
     },
     {
-      "id": "rel:0426",
+      "id": "rel:0469",
       "from": "def_019",
       "to": "def_024",
       "type": "special_case_of",
@@ -9263,7 +9936,7 @@
       "rationale": "高次曲线（d ≥ 5）是平面代数曲线的子类。"
     },
     {
-      "id": "rel:0427",
+      "id": "rel:0470",
       "from": "def_023",
       "to": "def_022",
       "type": "requires",
@@ -9276,7 +9949,7 @@
       "rationale": "级数反演研究的是形式幂级数的复合逆，先修幂级数。"
     },
     {
-      "id": "rel:0428",
+      "id": "rel:0471",
       "from": "def_027",
       "to": "def_050",
       "type": "related_to",
@@ -9289,7 +9962,7 @@
       "rationale": "概型把方程解集换成环的素谱，是代数几何的语言。"
     },
     {
-      "id": "rel:0429",
+      "id": "rel:0472",
       "from": "def_030",
       "to": "def_025",
       "type": "special_case_of",
@@ -9302,7 +9975,7 @@
       "rationale": "三次曲面是代数曲面的一种。"
     },
     {
-      "id": "rel:0430",
+      "id": "rel:0473",
       "from": "def_030",
       "to": "def_050",
       "type": "related_to",
@@ -9315,7 +9988,7 @@
       "rationale": "三次曲面上的 27 条直线是代数几何的经典对象。"
     },
     {
-      "id": "rel:0431",
+      "id": "rel:0474",
       "from": "def_038",
       "to": "def_010",
       "type": "special_case_of",
@@ -9328,7 +10001,7 @@
       "rationale": "椭球是紧致二次曲面，属于二次曲面的特例。"
     },
     {
-      "id": "rel:0432",
+      "id": "rel:0475",
       "from": "def_039",
       "to": "def_024",
       "type": "special_case_of",
@@ -9341,7 +10014,7 @@
       "rationale": "尖点三次曲线是平面代数曲线 y² = x³。"
     },
     {
-      "id": "rel:0433",
+      "id": "rel:0476",
       "from": "def_047",
       "to": "def_163",
       "type": "related_to",
@@ -9354,7 +10027,7 @@
       "rationale": "辛几何与黎曼几何的对照说明了局部不变量的有无。"
     },
     {
-      "id": "rel:0434",
+      "id": "rel:0477",
       "from": "def_048",
       "to": "def_008",
       "type": "recommended_before",
@@ -9367,7 +10040,7 @@
       "rationale": "切触几何研究超平面场，建议先了解超平面。"
     },
     {
-      "id": "rel:0435",
+      "id": "rel:0478",
       "from": "def_048",
       "to": "def_047",
       "type": "related_to",
@@ -9380,7 +10053,7 @@
       "rationale": "切触几何是辛几何在奇数维的类比。"
     },
     {
-      "id": "rel:0436",
+      "id": "rel:0479",
       "from": "def_037",
       "to": "def_058",
       "type": "instance_of",
@@ -9393,7 +10066,7 @@
       "rationale": "莫比乌斯带是底为 S¹、纤维为区间的非平凡纤维丛实例；方向改为实例 → 类。"
     },
     {
-      "id": "rel:0437",
+      "id": "rel:0480",
       "from": "def_059",
       "to": "s_frac",
       "type": "part_of",
@@ -9406,7 +10079,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0438",
+      "id": "rel:0481",
       "from": "def_060",
       "to": "s_area",
       "type": "part_of",
@@ -9419,7 +10092,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0439",
+      "id": "rel:0482",
       "from": "def_061",
       "to": "s_letter",
       "type": "part_of",
@@ -9432,7 +10105,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0440",
+      "id": "rel:0483",
       "from": "def_062",
       "to": "s_prop",
       "type": "part_of",
@@ -9445,7 +10118,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0441",
+      "id": "rel:0484",
       "from": "def_063",
       "to": "s_coord",
       "type": "part_of",
@@ -9458,7 +10131,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0442",
+      "id": "rel:0485",
       "from": "def_064",
       "to": "s_stat",
       "type": "part_of",
@@ -9471,7 +10144,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0443",
+      "id": "rel:0486",
       "from": "def_065",
       "to": "j_real",
       "type": "part_of",
@@ -9484,7 +10157,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0444",
+      "id": "rel:0487",
       "from": "def_066",
       "to": "j_quad",
       "type": "part_of",
@@ -9497,7 +10170,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0445",
+      "id": "rel:0488",
       "from": "def_067",
       "to": "j_pyth",
       "type": "part_of",
@@ -9510,7 +10183,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0446",
+      "id": "rel:0489",
       "from": "def_068",
       "to": "j_func",
       "type": "part_of",
@@ -9523,7 +10196,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0447",
+      "id": "rel:0490",
       "from": "def_069",
       "to": "j_sys",
       "type": "part_of",
@@ -9536,7 +10209,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0448",
+      "id": "rel:0491",
       "from": "def_070",
       "to": "j_prob",
       "type": "part_of",
@@ -9549,7 +10222,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0449",
+      "id": "rel:0492",
       "from": "def_071",
       "to": "g_seq",
       "type": "part_of",
@@ -9562,7 +10235,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0450",
+      "id": "rel:0493",
       "from": "def_072",
       "to": "g_trig",
       "type": "part_of",
@@ -9575,7 +10248,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0451",
+      "id": "rel:0494",
       "from": "def_073",
       "to": "g_conic",
       "type": "part_of",
@@ -9588,7 +10261,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0452",
+      "id": "rel:0495",
       "from": "def_074",
       "to": "g_cplx",
       "type": "part_of",
@@ -9601,7 +10274,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0453",
+      "id": "rel:0496",
       "from": "def_075",
       "to": "g_mat",
       "type": "part_of",
@@ -9614,7 +10287,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0454",
+      "id": "rel:0497",
       "from": "def_076",
       "to": "g_dist",
       "type": "part_of",
@@ -9627,7 +10300,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0455",
+      "id": "rel:0498",
       "from": "def_077",
       "to": "b_real",
       "type": "part_of",
@@ -9640,7 +10313,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0456",
+      "id": "rel:0499",
       "from": "def_078",
       "to": "b_linsys",
       "type": "part_of",
@@ -9653,7 +10326,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0457",
+      "id": "rel:0500",
       "from": "def_079",
       "to": "b_vec3",
       "type": "part_of",
@@ -9666,7 +10339,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0458",
+      "id": "rel:0501",
       "from": "def_079",
       "to": "def_011",
       "type": "related_to",
@@ -9679,7 +10352,7 @@
       "rationale": "空间解析几何把二次曲面归结为二次型。"
     },
     {
-      "id": "rel:0459",
+      "id": "rel:0502",
       "from": "def_080",
       "to": "b_calc",
       "type": "part_of",
@@ -9692,7 +10365,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0460",
+      "id": "rel:0503",
       "from": "def_081",
       "to": "b_linalg",
       "type": "part_of",
@@ -9705,7 +10378,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0461",
+      "id": "rel:0504",
       "from": "def_082",
       "to": "b_prob",
       "type": "part_of",
@@ -9718,7 +10391,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0462",
+      "id": "rel:0505",
       "from": "def_089",
       "to": "def_008",
       "type": "related_to",
@@ -9731,7 +10404,7 @@
       "rationale": "三元一次方程的解集是 R³ 中的平面（超平面）。"
     },
     {
-      "id": "rel:0463",
+      "id": "rel:0506",
       "from": "def_090",
       "to": "def_081",
       "type": "related_to",
@@ -9744,7 +10417,7 @@
       "rationale": "高维线性方程的解集由线性代数描述。"
     },
     {
-      "id": "rel:0464",
+      "id": "rel:0507",
       "from": "def_091",
       "to": "g_conic",
       "type": "part_of",
@@ -9757,7 +10430,7 @@
       "rationale": "离心率与准线是圆锥曲线课程格中的条目。"
     },
     {
-      "id": "rel:0465",
+      "id": "rel:0508",
       "from": "def_100",
       "to": "def_011",
       "type": "related_to",
@@ -9770,7 +10443,7 @@
       "rationale": "交叉项变号会改变二次型的主轴方向。"
     },
     {
-      "id": "rel:0466",
+      "id": "rel:0509",
       "from": "def_102",
       "to": "def_011",
       "type": "related_to",
@@ -9783,7 +10456,7 @@
       "rationale": "二阶线性 PDE 按主符号的二次型分类。"
     },
     {
-      "id": "rel:0467",
+      "id": "rel:0510",
       "from": "def_116",
       "to": "def_072",
       "type": "recommended_before",
@@ -9796,7 +10469,7 @@
       "rationale": "傅里叶级数部分需要三角函数；节点合并泰勒与傅里叶，故只作推荐先修。"
     },
     {
-      "id": "rel:0468",
+      "id": "rel:0511",
       "from": "def_130",
       "to": "def_015",
       "type": "requires",
@@ -9809,7 +10482,7 @@
       "rationale": "椭圆纤维化曲面的一般纤维是椭圆曲线。"
     },
     {
-      "id": "rel:0469",
+      "id": "rel:0512",
       "from": "def_137",
       "to": "g_seq",
       "type": "part_of",
@@ -9822,7 +10495,7 @@
       "rationale": "二项式定理列在数列课程格的条目中。"
     },
     {
-      "id": "rel:0470",
+      "id": "rel:0513",
       "from": "def_011",
       "to": "def_141",
       "type": "special_case_of",
@@ -9835,7 +10508,7 @@
       "rationale": "二次型是 d 次型在 d = 2 时的特例；方向改为特例 → 一般。"
     },
     {
-      "id": "rel:0471",
+      "id": "rel:0514",
       "from": "def_143",
       "to": "def_035",
       "type": "related_to",
@@ -9848,7 +10521,7 @@
       "rationale": "复合节点「球面 S² / 环面 T²」包含球面 S²。"
     },
     {
-      "id": "rel:0472",
+      "id": "rel:0515",
       "from": "def_146",
       "to": "def_037",
       "type": "related_to",
@@ -9861,7 +10534,7 @@
       "rationale": "复合节点「莫比乌斯带 / Hopf 纤维化」包含莫比乌斯带。"
     },
     {
-      "id": "rel:0473",
+      "id": "rel:0516",
       "from": "def_160",
       "to": "def_073",
       "type": "related_to",
@@ -9874,7 +10547,7 @@
       "rationale": "笛卡尔坐标系把圆锥曲线翻译成二次方程。"
     },
     {
-      "id": "rel:0474",
+      "id": "rel:0517",
       "from": "def_171",
       "to": "def_175",
       "type": "related_to",
@@ -9887,7 +10560,7 @@
       "rationale": "停机问题是不可判定性的标准实例。"
     },
     {
-      "id": "rel:0475",
+      "id": "rel:0518",
       "from": "def_175",
       "to": "def_174",
       "type": "requires",
@@ -9900,7 +10573,7 @@
       "rationale": "停机问题问的是给定图灵机在输入上是否停机。"
     },
     {
-      "id": "rel:0476",
+      "id": "rel:0519",
       "from": "def_176",
       "to": "def_171",
       "type": "related_to",
@@ -9913,7 +10586,7 @@
       "rationale": "多一归约用于传递可判定性与不可判定性。"
     },
     {
-      "id": "rel:0477",
+      "id": "rel:0520",
       "from": "def_177",
       "to": "def_174",
       "type": "requires",
@@ -9926,7 +10599,7 @@
       "rationale": "P 用确定型图灵机的多项式时间定义。"
     },
     {
-      "id": "rel:0478",
+      "id": "rel:0521",
       "from": "def_178",
       "to": "def_174",
       "type": "related_to",
@@ -9939,7 +10612,7 @@
       "rationale": "Cook–Levin 定理用非确定图灵机刻画 NP。"
     },
     {
-      "id": "rel:0479",
+      "id": "rel:0522",
       "from": "def_178",
       "to": "def_176",
       "type": "requires",
@@ -9952,7 +10625,7 @@
       "rationale": "NP 完全性由多项式多一归约定义。"
     },
     {
-      "id": "rel:0480",
+      "id": "rel:0523",
       "from": "def_196",
       "to": "def_050",
       "type": "related_to",
@@ -9965,7 +10638,7 @@
       "rationale": "对称代数是多项式环，也是代数几何坐标环的来源。"
     },
     {
-      "id": "rel:0481",
+      "id": "rel:0524",
       "from": "def_197",
       "to": "def_011",
       "type": "requires",
@@ -9978,7 +10651,7 @@
       "rationale": "Clifford 代数 Cl(V, q) 由二次型 q 构造。"
     },
     {
-      "id": "rel:0482",
+      "id": "rel:0525",
       "from": "def_050",
       "to": "def_201",
       "type": "special_case_of",

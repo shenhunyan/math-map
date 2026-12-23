@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.31",
-    "count": 269,
+    "version": "1.32",
+    "count": 278,
     "id_scheme": "course cells keep their short stage ID; definitions are def_NNN; results are res_NNN; see data/ids.json",
     "license": "CC BY 4.0",
     "note": "name_en for definitions is a display name, never a key result; aliases are curated search terms (see data/aliases.json)."
@@ -2748,6 +2748,136 @@
       ],
       "source": "data/defs.json",
       "source_key": "群作用"
+    },
+    {
+      "id": "def_208",
+      "type": "definition",
+      "name_zh": "向量空间",
+      "name_en": "Vector space",
+      "aliases": [
+        "vector space",
+        "linear space",
+        "向量空间",
+        "线性空间",
+        "实向量空间",
+        "复向量空间"
+      ],
+      "source": "data/defs.json",
+      "source_key": "向量空间"
+    },
+    {
+      "id": "def_209",
+      "type": "definition",
+      "name_zh": "线性子空间",
+      "name_en": "Linear subspace",
+      "aliases": [
+        "linear subspace",
+        "subspace",
+        "子空间",
+        "线性子空间"
+      ],
+      "source": "data/defs.json",
+      "source_key": "线性子空间"
+    },
+    {
+      "id": "def_210",
+      "type": "definition",
+      "name_zh": "线性组合",
+      "name_en": "Linear combination",
+      "aliases": [
+        "linear combination",
+        "线性组合",
+        "线性表出"
+      ],
+      "source": "data/defs.json",
+      "source_key": "线性组合"
+    },
+    {
+      "id": "def_211",
+      "type": "definition",
+      "name_zh": "张成空间",
+      "name_en": "Span",
+      "aliases": [
+        "span",
+        "linear span",
+        "张成空间",
+        "张成",
+        "生成空间"
+      ],
+      "source": "data/defs.json",
+      "source_key": "张成空间"
+    },
+    {
+      "id": "def_212",
+      "type": "definition",
+      "name_zh": "线性无关",
+      "name_en": "Linear independence",
+      "aliases": [
+        "linear independence",
+        "linearly independent",
+        "线性无关",
+        "线性相关"
+      ],
+      "source": "data/defs.json",
+      "source_key": "线性无关"
+    },
+    {
+      "id": "def_213",
+      "type": "definition",
+      "name_zh": "基",
+      "name_en": "Basis",
+      "aliases": [
+        "basis",
+        "基",
+        "基底",
+        "坐标"
+      ],
+      "source": "data/defs.json",
+      "source_key": "基"
+    },
+    {
+      "id": "def_214",
+      "type": "definition",
+      "name_zh": "维数",
+      "name_en": "Dimension",
+      "aliases": [
+        "dimension",
+        "维数",
+        "维",
+        "dim"
+      ],
+      "source": "data/defs.json",
+      "source_key": "维数"
+    },
+    {
+      "id": "def_215",
+      "type": "definition",
+      "name_zh": "线性映射",
+      "name_en": "Linear map",
+      "aliases": [
+        "linear map",
+        "linear transformation",
+        "linear operator",
+        "线性映射",
+        "线性变换",
+        "线性算子"
+      ],
+      "source": "data/defs.json",
+      "source_key": "线性映射"
+    },
+    {
+      "id": "def_216",
+      "type": "definition",
+      "name_zh": "线性同构",
+      "name_en": "Linear isomorphism",
+      "aliases": [
+        "linear isomorphism",
+        "isomorphism",
+        "线性同构",
+        "同构映射"
+      ],
+      "source": "data/defs.json",
+      "source_key": "线性同构"
     },
     {
       "id": "res_001",

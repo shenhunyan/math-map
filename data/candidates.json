@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.31",
-    "count": 78,
+    "version": "1.32",
+    "count": 114,
     "license": "CC BY 4.0",
     "note": "Machine-extracted relation proposals with quoted evidence. In v1.26 71 were reviewed and promoted into relations.json; 7 remain deferred and are not confirmed mathematics.",
     "status_legend": {
@@ -1422,6 +1422,661 @@
       "confidence": "low",
       "review_status": "accepted",
       "id": "cand:0078",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_002",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "R² 同时是二维实向量空间与二维欧氏空间——加上标准内积之后才有长度与角度。"
+      },
+      "confidence": "low",
+      "review_status": "rejected",
+      "id": "cand:0079",
+      "review_decision": "rejected"
+    },
+    {
+      "from": "def_012",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "m×n 矩阵是线性映射 A: Kⁿ → Kᵐ 在给定基下的坐标表示；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0080",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_032",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "三阶张量是多重线性映射 T: V*×V*×V → K，坐标下写成 T^{ij}_k，三个指标。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0081",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_033",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "四阶张量是多重线性映射 T: V*×V*×V×V → K，坐标下写成 T^{ij}_{kl}，四个指标。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0082",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_034",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "泛函是向量空间到标量域的映射；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0083",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_034",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "算子是向量空间之间的线性映射。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0084",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_057",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "李代数 g 是配 Lie 括号 [·,·]（反对称、满足 Jacobi 恒等式）的向量空间。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0085",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_081",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间是配加法与数乘并满足八条公理的集合；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0086",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_081",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "线性映射保持这两种运算。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0087",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_140",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "一次型是线性映射 f(x) = Σ aᵢxᵢ = a·x，其系数 a = (a₁, …, a_n) 是向量，即一阶协变张量。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0088",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_192",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "矩阵乘法就是线性映射的复合在基下的坐标：M_n(K) ≅ End_K(Kⁿ)。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0089",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_193",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "群代数 K[G] 是以 G 的元素为基的自由 K-向量空间，乘法由基的乘法双线性扩张：(Σ a_g g)(Σ b_h h) = Σ a_g b_h · gh。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0090",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_194",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "满足万有性质：任意线性映射 V → A（A 为结合代数）唯一延拓为代数同态 T(V) → A。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0091",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_196",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "满足万有性质：任意线性映射 V → A（A 为交换代数）唯一延拓为代数同态 S(V) → A。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0092",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_197",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "q 非退化时 Cl(V, q) 作为向量空间同构于 Λ(V)（Chevalley）。"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "suggested_type": "special_case_of",
+      "id": "cand:0093",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_198",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "满足万有性质：若线性映射 φ: g → A（A 为结合代数）满足 φ([x,y]) = φ(x)φ(y) − φ(y)φ(x)，则 φ 唯一延拓为代数同态 U(g) → A。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0094",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_200",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0095",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_200",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0096",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_208",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "extracted",
+      "provenance": "cells.json:items[0]",
+      "method": "substring_name",
+      "evidence": {
+        "location": "cells.json:items[0]",
+        "quote": "向量空间与子空间"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "id": "cand:0097",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_208",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "保持这两种运算的映射是线性映射。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0098",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_209",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 的非空子集 W 称为线性子空间，若对任意 u, v∈W 与 a∈K 有 u+v∈W、a u∈W。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0099",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_209",
+      "to": "def_210",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "等价地，W 含 0 且对线性组合封闭。"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0100",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_210",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 中有限个向量 v₁,…,vₖ 的线性组合是 a₁v₁+⋯+aₖvₖ，其中 aᵢ∈K；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0101",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_211",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 中向量组 S 的张成空间 span(S) 是 S 中有限个向量的全体线性组合，它是 V 的包含 S 的最小子空间（所有含 S 的子空间之交）。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0102",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_211",
+      "to": "def_210",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 中向量组 S 的张成空间 span(S) 是 S 中有限个向量的全体线性组合，它是 V 的包含 S 的最小子空间（所有含 S 的子空间之交）。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0103",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_212",
+      "to": "def_210",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量组线性无关当且仅当其中每个向量都不能由其余向量线性组合表示；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0104",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_213",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 的基是满足两个条件的向量组 B：B 线性无关，且 V=span(B)。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0105",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_213",
+      "to": "def_210",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "V 的每个向量表成基向量的线性组合的方式唯一，系数称为该基下的坐标。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0106",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_213",
+      "to": "def_212",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 的基是满足两个条件的向量组 B：B 线性无关，且 V=span(B)。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0107",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_214",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "向量空间 V 的维数 dim V 是它的任意一组基的势；"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0108",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_214",
+      "to": "def_212",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "n 维空间 V 与 Kⁿ 同构，n 维空间中线性无关组至多有 n 个向量，任意 n+1 个向量线性相关。"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0109",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_215",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "同一域 K 上向量空间 V, W 之间的映射 T: V→W 称为线性映射，若对一切 u, v∈V 与 a∈K 有 T(u+v)=T(u)+T(v) 与 T(a u)=a T(u)。"
+      },
+      "confidence": "low",
+      "review_status": "accepted",
+      "id": "cand:0110",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_216",
+      "to": "def_208",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "同一域上的两个有限维向量空间同构当且仅当维数相等；"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0111",
+      "review_decision": "accepted"
+    },
+    {
+      "from": "def_216",
+      "to": "def_210",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "同构保持线性组合、线性无关性、张成与维数。"
+      },
+      "confidence": "medium",
+      "review_status": "rejected",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0112",
+      "review_decision": "rejected"
+    },
+    {
+      "from": "def_216",
+      "to": "def_212",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "同构保持线性组合、线性无关性、张成与维数。"
+      },
+      "confidence": "medium",
+      "review_status": "rejected",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0113",
+      "review_decision": "rejected"
+    },
+    {
+      "from": "def_216",
+      "to": "def_215",
+      "type": "related_to",
+      "label_zh": "正文提及",
+      "label_en": "mentioned in text",
+      "status": "proposed",
+      "provenance": "defs.json:d+t",
+      "method": "sentence_mention",
+      "evidence": {
+        "location": "defs.json:d|t",
+        "quote": "线性映射 T: V→W 称为线性同构，若它作为映射是双射；"
+      },
+      "confidence": "medium",
+      "review_status": "accepted",
+      "suggested_type": "equivalent_to",
+      "id": "cand:0114",
       "review_decision": "accepted"
     }
   ]

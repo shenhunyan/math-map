@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.31",
+    "version": "1.32",
     "note": "Curated search aliases (synonyms, abbreviations, symbols, English variants). Node display names remain authoritative; aliases only help retrieval. Scalar/vector symbols may map to several nodes."
   },
   "aliases": {
@@ -988,6 +988,64 @@
       "轨道",
       "稳定子",
       "Burnside 引理"
+    ],
+    "def_208": [
+      "vector space",
+      "linear space",
+      "向量空间",
+      "线性空间",
+      "实向量空间",
+      "复向量空间"
+    ],
+    "def_209": [
+      "linear subspace",
+      "subspace",
+      "子空间",
+      "线性子空间"
+    ],
+    "def_210": [
+      "linear combination",
+      "线性组合",
+      "线性表出"
+    ],
+    "def_211": [
+      "span",
+      "linear span",
+      "张成空间",
+      "张成",
+      "生成空间"
+    ],
+    "def_212": [
+      "linear independence",
+      "linearly independent",
+      "线性无关",
+      "线性相关"
+    ],
+    "def_213": [
+      "basis",
+      "基",
+      "基底",
+      "坐标"
+    ],
+    "def_214": [
+      "dimension",
+      "维数",
+      "维",
+      "dim"
+    ],
+    "def_215": [
+      "linear map",
+      "linear transformation",
+      "linear operator",
+      "线性映射",
+      "线性变换",
+      "线性算子"
+    ],
+    "def_216": [
+      "linear isomorphism",
+      "isomorphism",
+      "线性同构",
+      "同构映射"
     ]
   }
 }

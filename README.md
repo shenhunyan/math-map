@@ -15,7 +15,7 @@ Find where a mathematical idea belongs — what it depends on, what it unlocks, 
 
 [![The map — 171 cells, four stages, six strands](assets/map.png)](https://shenhunyan.github.io/math-map/math-map.html)
 
-*24 course cells · 124 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 207 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status · offline search, learning paths and a local knowledge graph.*
+*24 course cells · 124 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 216 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status · offline search, learning paths and a local knowledge graph.*
 
 </div>
 
@@ -36,11 +36,19 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.32 adds: the linear-space foundational layer
+
+- **Nine new definitions, IDs `def_208`–`def_216`**: 向量空间 (vector space: axioms over a field), 线性子空间 (linear subspace), 线性组合 (linear combination), 张成空间 (span), 线性无关 (linear independence), 基 (basis), 维数 (dimension), 线性映射 (linear map), 线性同构 (linear isomorphism). Each has three Chinese layers, an English translation with English layers, and curated search aliases (`vector space`, `subspace`, `linear combination`, `basis`, `dimension`, `linear map`, `isomorphism`, …).
+- **Wired into the graph, 43 curated edges (`curated:v1.32`)**: the nine definitions form a prerequisite chain (`子空间 / 组合 / 映射 → 向量空间`; `张成 → 组合`; `无关 → 组合`; `基 → 无关 + 张成`; `维数 → 基`; `同构 → 映射`; `映射 → 映射(def_204)`). 11 existing definitions now require them — 矩阵 → 线性映射 + 基, 泛函 / 算子 → 向量空间 + 映射 + 线性映射, 李代数 → 向量空间, 三阶 / 四阶张量 → 线性映射, 线性方程组解的结构 → 线性映射 + 维数, 线性代数 → 向量空间 + 线性映射, 一次型 → 线性映射, 矩阵代数 → 线性映射, 群代数 → 群 + 向量空间 + 基, 张量代数 → 向量空间 + 线性映射, 对称代数 → 基 + 线性映射, Clifford 代数 → 向量空间, 包络代数 → 线性映射, A∞-代数 → 向量空间 + 线性映射; `向量空间` is taught in 线性代数 (`part_of`).
+- **36 new machine candidates reviewed in the same pass**: 33 accepted (32 `requires` + 1 `part_of` 向量空间→b_linalg, each matching a confirmed curated edge on the same ordered pair), 3 rejected (`平面上的点→向量空间` misread the subject R²; `线性同构→线性组合` and `线性同构→线性无关` are properties, not equivalence of concepts); together with the earlier 71 accepted, 7 deferred and the 3 new rejections the candidate pool is 114 (104 accepted / 7 deferred / 3 rejected). Candidate IDs are stable (old 78 keep `cand:0001`–`cand:0078`, new ones are `cand:0079`–`cand:0114`).
+- **Counts**: definitions 207→216, nodes 269→278, relations 482→525, `requires` 129→171, `part_of` 38→39, `search.json` 489→532, candidates 78→114 (104 accepted, 7 deferred, 3 rejected), aliases 182 nodes / 621 terms → 191 / 661. Resolvable definitions 75→88 of 216 (128 remain).
+- **Tests**: 38 unittest cases (+ `test_v132_linear_space_layer`), all passing; `sync_defs.py --check` 216/216; `verify_closure.js` PASS.
+
 ## What v1.31 adds: five foundational definitions (relation · map · group · homomorphism · group action)
 
 - **Five new definitions, IDs `def_203`–`def_207`**: 关系 (binary relation, equivalence relations and partitions), 映射 (maps, injections/surjections/bijections), 群 (group axioms, Lagrange), 同态 (group homomorphisms, kernel, first isomorphism theorem), 群作用 (group actions, orbits, orbit–stabiliser, Burnside). Each has three Chinese layers, an English translation and an English layer, plus curated search aliases (`relation`, `bijection`, `homomorphism`, `orbit`, …).
 - **Into the graph, not just the list**: 6 curated edges (`part_of` 关系→找规律与正比例, 映射→一次与二次函数; `special_case_of` 一次与二次函数→映射; `requires` 群→映射, 同态→群, 群作用→群). All five resolve to learning paths; no isolated nodes (269 nodes / 482 edges).
-- **Counts**: definitions 202→207, nodes 264→269, relations 476→482, `search.json` 483→489, aliases 177→182 nodes / 581→621 terms, candidates unchanged 78. 37 unittest cases (+ `test_v131_foundational_concepts`).
+- **Counts (at v1.31)**: definitions 202→207, nodes 264→269, relations 476→482, `search.json` 483→489, aliases 177→182 nodes / 581→621 terms, candidates unchanged 78. 37 unittest cases (+ `test_v131_foundational_concepts`).
 
 ## What v1.30 adds: relation hygiene
 
@@ -113,7 +121,7 @@ Every node has a permanent link (`#c/<cell>`, `#d/<definition>`, `#r/<result>`) 
 
 | Module | What it does | Count |
 |---|---|---|
-| **[Math Map](math-map.html)** — the map itself | Sixteen views: course order, structure, operators, geometry, groups, physics, all tables, number systems, plus degree × variables, operators and nesting, structure order, forgetting, resources, boundary and placement, methods, guesses, packaged algebras, and **table 16: placing results**. | 24 cells · 124 points · 171 grid cells · 207 definitions · 16 tables |
+| **[Math Map](math-map.html)** — the map itself | Sixteen views: course order, structure, operators, geometry, groups, physics, all tables, number systems, plus degree × variables, operators and nesting, structure order, forgetting, resources, boundary and placement, methods, guesses, packaged algebras, and **table 16: placing results**. | 24 cells · 124 points · 171 grid cells · 216 definitions · 16 tables |
 | **[Variations](variations.html)** — supporting tool | Equivalence operators on algebraic seed forms, closed under composition; useful for diagnosis. | 1,998 variants |
 | **[Fitting Lab](fitting-lab.html)** — supporting tool | Curve → equation families, ranked by error × parsimony. | 35 families |
 | **[Diagnose](diagnose.html)** — supporting tool | Twelve questions that locate the cell you are actually stuck in, using prerequisite inference. | 124 items · ~12 questions |
@@ -140,12 +148,12 @@ Two editorial principles shape the structure. *The structure is argued, not scra
 import mathmap
 
 mathmap.cells()        # 24 course cells: stage, strand, prerequisites, item list
-mathmap.defs()         # 207 definitions: statement, key result, textbook source, layers
+mathmap.defs()         # 216 definitions: statement, key result, textbook source, layers
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
-mathmap.nodes()        # 269 stable identities across all three node types, with aliases
-mathmap.relations()    # 482 reviewed directed relations (v1.31 vocabulary)
-mathmap.candidates()   # 78 machine-extracted candidates with v1.26 review status (71 accepted, 7 deferred)
+mathmap.nodes()        # 278 stable identities across all three node types, with aliases
+mathmap.relations()    # 525 reviewed directed relations (v1.32 vocabulary)
+mathmap.candidates()   # 114 machine-extracted candidates with review status (104 accepted, 7 deferred, 3 rejected)
 mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
 mathmap.neighborhood("b_calc", depth=2)   # local graph (confirmed + candidates, marked by status)
@@ -156,7 +164,7 @@ mathmap.frame("cells") # optional pandas DataFrame
 
 Download the self-contained data bundle from [`data/export/math-map-data.zip`](data/export/math-map-data.zip) (JSON + CSV + GraphML + schemas). The full file list and identity convention are in [`data/README.md`](data/README.md).
 
-Permanent IDs are stored in [`data/ids.json`](data/ids.json): course cells keep their short IDs (`s_frac`), definitions are `def_001`–`def_207`, results are `res_001`–`res_038`. Legacy display names and all `#c/` `#d/` `#r/` links still work.
+Permanent IDs are stored in [`data/ids.json`](data/ids.json): course cells keep their short IDs (`s_frac`), definitions are `def_001`–`def_216`, results are `res_001`–`res_038`. Legacy display names and all `#c/` `#d/` `#r/` links still work.
 
 ```bash
 pip install "git+https://github.com/shenhunyan/math-map.git"
@@ -175,14 +183,14 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | File | Contents |
 |---|---|
 | `data/cells.json` | 24 course cells, prerequisites, knowledge points |
-| `data/defs.json` | 207 definitions with layered explanations |
+| `data/defs.json` | 216 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
-| `data/nodes.json` | 269 unified identities (cells + definitions + results) |
-| `data/relations.json` | 482 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
-| `data/candidates.json` | 78 machine-extracted candidates with quoted evidence and v1.26 review status |
-| `data/candidate_reviews.json` | 78 review decisions with rationale (71 accepted, 7 deferred) |
+| `data/nodes.json` | 278 unified identities (cells + definitions + results) |
+| `data/relations.json` | 525 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
+| `data/candidates.json` | 114 machine-extracted candidates with quoted evidence and review status |
+| `data/candidate_reviews.json` | 114 review decisions with rationale (104 accepted, 7 deferred, 3 rejected) |
 | `data/relations_curated.json` | curated definition-layer relation source and 8 legacy-edge reclassifications |
-| `data/aliases.json` | Curated search aliases (182 nodes, 621 terms) |
+| `data/aliases.json` | Curated search aliases (191 nodes, 661 terms) |
 | `data/search.json` / `search_data.js` | Offline search + local-graph index used by the page |
 | `data/curriculum.json` | Stage / strand coordinates for learning-path ordering |
 | `examples/` | Learning-path CLI, Obsidian, Anki, RAG and branch-dependency scripts |
@@ -274,9 +282,17 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 另有几何序、群论序、物理序等不同观察顺序，以及拟合实验室（手画一条曲线，反解出描述它的表达族，按误差 × 简约度排序）。
 
-**内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 207 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
+**内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.32 新增：线性空间基础概念层**
+
+- **新增 9 个基础定义**，永久 ID `def_208`–`def_216`：向量空间 / 线性子空间 / 线性组合 / 张成空间 / 线性无关 / 基 / 维数 / 线性映射 / 线性同构；每条有中文三层、英文译文与英文分层，并登记检索别名（`vector space`、`subspace`、`linear combination`、`basis`、`dimension`、`linear map`、`isomorphism` 等）。
+- **接入关系图（43 条 `curated:v1.32`）**：九个新定义连成先修链（子空间 / 组合 / 映射 → 向量空间；张成 → 组合；无关 → 组合；基 → 无关 + 张成；维数 → 基；同构 → 映射；线性映射 → 映射 `def_204`）。11 个存量定义补上线性先修：矩阵 → 线性映射 + 基，泛函 / 算子 → 向量空间 + 映射 + 线性映射，李代数 → 向量空间，三阶 / 四阶张量 → 线性映射，线性方程组解的结构 → 线性映射 + 维数，线性代数 → 向量空间 + 线性映射，一次型 → 线性映射，矩阵代数 → 线性映射，群代数 → 群 + 向量空间 + 基，张量代数 → 向量空间 + 线性映射，对称代数 → 基 + 线性映射，Clifford 代数 → 向量空间，包络代数 → 线性映射，A∞-代数 → 向量空间 + 线性映射；`向量空间` 归属线性代数（`part_of`）。
+- **新抽取 36 条候选一并复核**：33 条转正（32 条 `requires` + 1 条 `part_of` 向量空间→b_linalg，均与同序节点对上的已确认 curated 边对应），3 条退回（`平面上的点→向量空间` 原句主语是 R²；`线性同构→线性组合`、`线性同构→线性无关` 是同构的性质而非概念等价）；连此前 71 条转正与 7 条暂缓，候选池共 114 条（104 转正 / 7 暂缓 / 3 退回）。候选 ID 保持稳定：旧 78 条仍为 `cand:0001`–`cand:0078`，新 36 条为 `cand:0079`–`cand:0114`。
+- **计数**：定义 207→216、节点 269→278、已确认关系 482→525、`requires` 129→171、`part_of` 38→39、`search.json` 489→532、候选 78→114（104 转正 / 7 暂缓 / 3 退回）、别名 182 节点 / 621 词→191 / 661。可解析定义 75→88 / 216。
+- **测试**：38 项 unittest 通过（新增 `test_v132_linear_space_layer`）；`sync_defs.py --check` 216/216；`verify_closure.js` PASS。
 
 **v1.31 新增：五个基础定义（关系 · 映射 · 群 · 同态 · 群作用）**
 
@@ -351,7 +367,7 @@ mathmap.learning_path("b_calc", known=["b_calc"]) # v1.28 起：已掌握即截�
 mathmap.concepts_for("def_197")               # 定义级概念先修
 ```
 
-数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_207`，成果为 `res_001`–`res_038`。
+数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_216`，成果为 `res_001`–`res_038`。
 
 **下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.30` 自行构建。
 

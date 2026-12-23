@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.31</title>
-<meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。207 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
+<title>数学地图 · v1.32</title>
+<meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。216 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
 <meta property="og:description" content="Find where a mathematical idea belongs — what it depends on, what it unlocks, and where human knowledge ends.">
@@ -741,9 +741,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.31 · 十六张表 · 207 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 482 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.32 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.31 · sixteen tables · 207 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 482 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.32 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -837,7 +837,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.31 · 2026-12-23</span><span class="en">Version v1.31 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.32 · 2026-12-23</span><span class="en">Version v1.32 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -3963,7 +3963,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.31\n' : '\n\n所在格：' + nm + '\n版本：v1.31\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.32\n' : '\n\n所在格：' + nm + '\n版本：v1.32\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -6452,7 +6452,7 @@ function buildSearch() {
     if (!cur) { close(); return; }
     const res = KM.search(cur, 12);
     if (!res.length) {
-      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。可试：椭圆 / 积分 / 矩阵 / RH / zeta / Fourier / 中文或英文名、缩写、别名、公式</span><span class="en">No match. Try: ellipse / integral / matrix / RH / zeta / Fourier — names, acronyms, aliases or formulas</span></div><div class="srFoot"><span class="zh">搜索覆盖 269 个节点：24 课程格 · 207 定义 · 38 成果</span><span class="en">Search covers 264 nodes: 24 cells · 207 definitions · 38 results</span></div>';
+      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。可试：椭圆 / 积分 / 矩阵 / RH / zeta / Fourier / 中文或英文名、缩写、别名、公式</span><span class="en">No match. Try: ellipse / integral / matrix / RH / zeta / Fourier — names, acronyms, aliases or formulas</span></div><div class="srFoot"><span class="zh">搜索覆盖 278 个节点：24 课程格 · 216 定义 · 38 成果</span><span class="en">Search covers 278 nodes: 24 cells · 216 definitions · 38 results</span></div>';
       r.style.display = 'block'; q.setAttribute('aria-expanded', 'true'); flat = []; active = -1; return;
     }
     flat = res; active = 0;
@@ -7600,6 +7600,15 @@ const DEF6 = {
   "群": { k: "一种运算 · 四条公理", d: "群是集合 G 连同二元运算 ·: G × G → G，满足：结合律 (ab)c = a(bc)；存在单位元 e 使 ea = ae = a 对一切 a 成立；每个 a ∈ G 有逆元 a⁻¹ 使 aa⁻¹ = a⁻¹a = e。若还满足交换律 ab = ba，称 G 为交换群（Abel 群）。", t: "拉格朗日定理：有限群 G 的子群 H 的阶整除 |G|，故素数阶群必为循环群；由此得费马小定理 a^{p−1} ≡ 1 (mod p)。群同态与作用把不同的群和集合连在一起。", s: ["Dummit & Foote《Abstract Algebra》§1.1", "Artin《Algebra》Ch.2"] },
   "同态": { k: "保持运算的映射 · 群同态", d: "群同态 φ: (G, ·) → (H, ∗) 是满足 φ(ab) = φ(a) ∗ φ(b)（对一切 a, b ∈ G）的映射。它必把单位元映到单位元、逆元映到逆元：φ(e_G) = e_H，φ(a⁻¹) = φ(a)⁻¹。核 ker φ = {a ∈ G : φ(a) = e_H} 是 G 的正规子群；像 im φ = φ(G) 是 H 的子群。", t: "同态基本定理（第一同构定理）：G / ker φ ≅ im φ。核度量被压掉的部分，像度量保留下来的部分；同态单射当且仅当 ker φ = {e_G}，满射当且仅当 im φ = H。", s: ["Dummit & Foote《Abstract Algebra》§10.1", "Artin《Algebra》Ch.2 §8"] },
   "群作用": { k: "群在集合上的运动 · 轨道与稳定子", d: "群 G 在集合 X 上的作用指映射 G × X → X，(g, x) ↦ g·x，满足 e·x = x 与 (gh)·x = g·(h·x)。等价地，它是群同态 ρ: G → S_X（X 的对称群）。对 x ∈ X，轨道是 G·x = {g·x : g ∈ G}，稳定子是 G_x = {g ∈ G : g·x = x}；轨道构成 X 的划分。", t: "轨道—稳定子定理：|G·x| = [G : G_x]，故 |G| = |G·x|·|G_x|；轨道大小整除 |G|。Burnside 引理：轨道个数 = (1/|G|) Σ_{g∈G} |Fix(g)|，用来数项链、图着色等对称计数问题。", s: ["Dummit & Foote《Abstract Algebra》§1.7", "Artin《Algebra》Ch.6"] },
+  "向量空间": { k: "域上的加法与数乘 · 八条公理", d: "域 K 上的向量空间是集合 V 连同加法 V×V→V 与数乘 K×V→V，满足：加法交换律 u+v=v+u；结合律 (u+v)+w=u+(v+w)；存在零向量 0 使 v+0=v；每个 v 有负元 −v 使 v+(−v)=0；数乘相容 a(bv)=(ab)v；单位律 1·v=v；分配律 a(u+v)=au+av 与 (a+b)v=av+bv。K=ℝ 时称实向量空间，K=ℂ 时称复向量空间。", t: "向量空间由基与维数完全刻画：有限维空间 V 有基 v₁,…,vₙ，则 V≅Kⁿ。W⊆V 对加法与数乘封闭则是子空间；保持这两种运算的映射是线性映射。", s: ["Axler《Linear Algebra Done Right》§1.A", "Strang《Introduction to Linear Algebra》§2.1"] },
+  "线性子空间": { k: "对加法与数乘封闭的子集", d: "向量空间 V 的非空子集 W 称为线性子空间，若对任意 u, v∈W 与 a∈K 有 u+v∈W、a u∈W。等价地，W 含 0 且对线性组合封闭。{0} 与 V 本身是平凡子空间。", t: "子空间的交与和仍是子空间：U+W={u+w: u∈U, w∈W}，且 dim(U+W)=dim U+dim W−dim(U∩W)。有限维时，子空间的维数不超过 V 的维数。", s: ["Axler《Linear Algebra Done Right》§1.C", "丘维声《高等代数》§4.1"] },
+  "线性组合": { k: "有限个向量的加权和", d: "向量空间 V 中有限个向量 v₁,…,vₖ 的线性组合是 a₁v₁+⋯+aₖvₖ，其中 aᵢ∈K；这些向量的全体线性组合记作 span(v₁,…,vₖ)。", t: "线性组合的全体构成 V 的子空间；若 V 的子空间 W 含 v₁,…,vₖ，则它含这些向量的一切线性组合。", s: ["Axler《Linear Algebra Done Right》§2.A", "Strang《Introduction to Linear Algebra》§1.2"] },
+  "张成空间": { k: "全体线性组合的集合", d: "向量空间 V 中向量组 S 的张成空间 span(S) 是 S 中有限个向量的全体线性组合，它是 V 的包含 S 的最小子空间（所有含 S 的子空间之交）。若 span(S)=V，称 S 张成 V。", t: "span(S) 中的每个向量都能写成 S 的有限线性组合；从 S 中删去可由其余向量线性组合表示的向量不改变 span。", s: ["Axler《Linear Algebra Done Right》§2.A", "丘维声《高等代数》§4.2"] },
+  "线性无关": { k: "只有平凡线性组合为零", d: "向量组 v₁,…,vₖ 称为线性无关，若 a₁v₁+⋯+aₖvₖ=0（aᵢ∈K）蕴含 a₁=⋯=aₖ=0；否则称线性相关。单个非零向量线性无关，含零向量的向量组一定线性相关。", t: "向量组线性无关当且仅当其中每个向量都不能由其余向量线性组合表示；在 n 维空间中，任意多于 n 个向量的向量组必线性相关。", s: ["Axler《Linear Algebra Done Right》§2.A", "Strang《Introduction to Linear Algebra》§3.1"] },
+  "基": { k: "线性无关的生成组", d: "向量空间 V 的基是满足两个条件的向量组 B：B 线性无关，且 V=span(B)。", t: "基定理：有限维空间 V 的任意两组基含相同个数的向量，这个数称为 dim V；V 的每个向量表成基向量的线性组合的方式唯一，系数称为该基下的坐标。", s: ["Axler《Linear Algebra Done Right》§2.B", "Strang《Introduction to Linear Algebra》§3.3"] },
+  "维数": { k: "基的势 · 坐标数", d: "向量空间 V 的维数 dim V 是它的任意一组基的势；约定零空间 {0} 的维数为 0。若 dim V=n，称 V 为 n 维向量空间。", t: "维数是同构不变量：同构的空间维数相同；n 维空间 V 与 Kⁿ 同构，n 维空间中线性无关组至多有 n 个向量，任意 n+1 个向量线性相关。", s: ["Axler《Linear Algebra Done Right》§2.B", "丘维声《高等代数》§4.3"] },
+  "线性映射": { k: "保持加法与数乘的映射", d: "同一域 K 上向量空间 V, W 之间的映射 T: V→W 称为线性映射，若对一切 u, v∈V 与 a∈K 有 T(u+v)=T(u)+T(v) 与 T(a u)=a T(u)。T 的核 ker T={v∈V: T(v)=0}，像 im T=T(V)={T(v): v∈V}。", t: "线性映射由其在一组基上的取值唯一确定；dim V=dim ker T+dim im T（秩–零化度定理）。选定基后，线性映射唯一对应一个矩阵，复合对应矩阵乘法。", s: ["Axler《Linear Algebra Done Right》§3.A", "Strang《Introduction to Linear Algebra》§7.1"] },
+  "线性同构": { k: "可逆的线性映射", d: "线性映射 T: V→W 称为线性同构，若它作为映射是双射；此时逆映射 T⁻¹: W→V 也是线性映射。存在同构的两个空间记作 V≅W。", t: "同一域上的两个有限维向量空间同构当且仅当维数相等；线性映射 T 是同构当且仅当 ker T={0} 且 im T=W。同构保持线性组合、线性无关性、张成与维数。", s: ["Axler《Linear Algebra Done Right》§3.D", "丘维声《高等代数》§5.2"] },
 };
 /* ==DEF6:SYNC:END== */
 
@@ -7812,6 +7821,15 @@ const DEF_LAYER = {
   "群": { e: "有单位元、每个元素可逆、乘法满足结合律的集合。", w: "把旋转、置换、同余乘法里共有的结构抽出来，只留四条运算规则，就能一次讨论所有对称。", l: "乘法不要求交换；群只有一个运算，没有加法与数乘；结合律失效时不能称群，只能退到半群或 magma。" },
   "同态": { e: "只要求先算后映与先映后算结果相同的映射。", w: "比较两个群是否同一个结构，靠的正是保持运算的映射；同态把群论的问题翻译成核与像。", l: "同态只保证保运算，不保证单射或满射；不同元素可以被压成同一个，因此不能由同态像倒推原群。" },
   "群作用": { e: "把群里的对称动作送到一个集合上，看元素被搬到哪里。", w: "群不再是孤立的乘法表，而是对称本身：正方形的旋转作用在四个顶点上，置换群作用在字母上。", l: "必须先给定群和集合；不是任意 G × X → X 都是作用，必须与群乘法相容（结合律）并保持单位元；作用的核可以非平凡。" },
+  "向量空间": { e: "能做向量加法与数乘、并满足八条运算规则的集合。", w: "把平面、多项式、矩阵与函数放进同一个框架：凡满足八条公理的都可当向量算，线性代数才不只管箭头。", l: "没有内积就没有长度与角度；没有基与维数，抽象定义无法计算。标量域必须固定，换域（如实数换复数）会改变线性相关性与维数。" },
+  "线性子空间": { e: "向量空间里对加法和数乘都封闭的那部分。", w: "解空间、特征空间与张成空间都是子空间；把对象归到子空间，才能用维数计数。", l: "必须是同一向量空间中的子集且含零向量；不过原点的仿射子空间不是线性子空间。数域须与母空间一致。" },
+  "线性组合": { e: "把若干向量分别乘上标量再相加。", w: "它是线性代数「只做两种运算」的具体形式；线性相关、张成与基都由它定义。", l: "只允许有限个向量的组合；无限和需要收敛等额外概念，不能在纯代数意义下任意使用。系数必须来自同一个标量域。" },
+  "张成空间": { e: "用这组向量反复做线性组合，能凑出的全部向量。", w: "判断一组向量「够不够」生成整个空间，就是判断 span 是否等于 V；线性方程组有解等价于 b 落在列空间的张成里。", l: "张成空间依赖系数的标量域：在 ℝ 上张成不出 i；只取有限线性组合，不取极限。" },
+  "线性无关": { e: "没有任何一个向量能由其余向量拼出来，没有多余成员。", w: "无关组没有冗余，是坐标唯一的保证；基就是「张成 + 无关」的向量组。", l: "线性无关是整组向量的性质，不是单个向量的性质；无关组去掉部分仍无关，但加入向量后可能变成相关。" },
+  "基": { e: "既能拼出整个空间、又不含多余向量的那一组向量。", w: "有了基，抽象向量变成坐标列，线性映射变成矩阵，所有计算才落地。", l: "基不唯一，坐标随基改变；不是每个向量空间都有有限基（如多项式空间）；基的排列次序不同，坐标排列也不同。" },
+  "维数": { e: "空间至少需要几个独立方向才能撑起来。", w: "把空间分成 n 维与无限维，才能判断线性映射的单满与方程组的自由度。", l: "维数依赖标量域（ℂ 看作 ℝ 上空间时维数翻倍）；Hausdorff 维数与这里的线性维数不是同一个概念；无穷维空间要用基的势或 Hilbert 维数等语言。" },
+  "线性映射": { e: "先相加再映射与先映射再相加结果相同，数乘同理。", w: "线性代数的主角是线性映射而不是矩阵；矩阵只是它在选定基下的坐标。", l: "必须保持两种运算且定义域、陪域是同一标量域上的向量空间；平移 T(x)=x+b（b≠0）不是线性映射。" },
+  "线性同构": { e: "一一对应的线性映射，可以原样倒推。", w: "这是两个空间「一样」的严格说法；选定基后，任何 n 维空间同构于 Kⁿ，所以只需研究 Kⁿ 上的矩阵。", l: "同构必须同时单射与满射；单射线性映射不一定是同构（若陪域大于像）；无限维空间中单射不满射可以同时发生，例如右移算子。" },
 };
 /* ==DEF_LAYER:SYNC:END== */
 
@@ -9189,7 +9207,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.26 已审核全部候选：71 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项，仍只作为核查线索，不进入先修闭包。', 'v1.26 reviewed all candidates: 71 were promoted to confirmed relations; the 7 below are deferred leads and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.32 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.32 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;
@@ -9221,7 +9239,7 @@ const KM = (function () {
   }
 
   /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v131';
+  var PATH_LS = 'mm_path_v132';
   var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {

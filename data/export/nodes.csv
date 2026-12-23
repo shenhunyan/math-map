@@ -230,6 +230,15 @@ def_204,definition,映射,Map,map|mapping|function|bijection|injection|surjectio
 def_205,definition,群,Group,group|subgroup|abelian group|群|群论|Abel 群|子群,data/defs.json,群
 def_206,definition,同态,Homomorphism,homomorphism|hom|group homomorphism|kernel|image|同态|核|像,data/defs.json,同态
 def_207,definition,群作用,Group action,group action|orbit|stabiliser|stabilizer|Burnside lemma|群作用|轨道|稳定子|Burnside 引理,data/defs.json,群作用
+def_208,definition,向量空间,Vector space,vector space|linear space|向量空间|线性空间|实向量空间|复向量空间,data/defs.json,向量空间
+def_209,definition,线性子空间,Linear subspace,linear subspace|subspace|子空间|线性子空间,data/defs.json,线性子空间
+def_210,definition,线性组合,Linear combination,linear combination|线性组合|线性表出,data/defs.json,线性组合
+def_211,definition,张成空间,Span,span|linear span|张成空间|张成|生成空间,data/defs.json,张成空间
+def_212,definition,线性无关,Linear independence,linear independence|linearly independent|线性无关|线性相关,data/defs.json,线性无关
+def_213,definition,基,Basis,basis|基|基底|坐标,data/defs.json,基
+def_214,definition,维数,Dimension,dimension|维数|维|dim,data/defs.json,维数
+def_215,definition,线性映射,Linear map,linear map|linear transformation|linear operator|线性映射|线性变换|线性算子,data/defs.json,线性映射
+def_216,definition,线性同构,Linear isomorphism,linear isomorphism|isomorphism|线性同构|同构映射,data/defs.json,线性同构
 res_001,result,勾股定理,Pythagorean theorem,Pythagorean|勾股|Pythagoras theorem,data/results.json,勾股定理
 res_002,result,微积分基本定理,Fundamental theorem of calculus,FTC|Newton–Leibniz|Newton-Leibniz|微积分基本定理,data/results.json,微积分基本定理
 res_003,result,伽罗瓦理论,Galois theory,Galois|伽罗瓦,data/results.json,伽罗瓦理论

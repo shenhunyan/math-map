@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.31"
+VERSION = "1.32"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -288,8 +288,27 @@ def build_candidates(cells: list[dict[str, Any]], defs: dict[str, Any],
                  "proposed", "medium" if suggested else "low", suggested)
 
     out.sort(key=lambda e: (order.get(e["from"], 10**6), order.get(e["to"], 10**6), e["type"]))
-    for i, item in enumerate(out, 1):
-        item["id"] = f"cand:{i:04d}"
+    # v1.32: candidate IDs are permanent once reviewed.  New definitions can
+    # change the sorted position of old candidates, so keep the previously
+    # assigned ID for any extracted (from, to, type) that already exists and
+    # allocate fresh IDs after the highest one in use.
+    known: dict[tuple[str, str, str], str] = {}
+    highest = 0
+    candidates_path = DATA / "candidates.json"
+    if candidates_path.exists():
+        for old in read(candidates_path).get("candidates", []):
+            key = (old["from"], old["to"], old["type"])
+            known.setdefault(key, old["id"])
+            if old["id"].startswith("cand:"):
+                highest = max(highest, int(old["id"].split(":", 1)[1]))
+    for item in out:
+        key = (item["from"], item["to"], item["type"])
+        if key in known:
+            item["id"] = known[key]
+        else:
+            highest += 1
+            item["id"] = f"cand:{highest:04d}"
+    out.sort(key=lambda item: int(item["id"].split(":", 1)[1]))
     return out
 
 
@@ -475,8 +494,8 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
             e["rationale"] = rel["review_rationale"]
         edges.append(e)
     for c in candidates:
-        if c.get("review_status") == "accepted":
-            continue  # promoted into confirmed relations in v1.26
+        if c.get("review_status") in ("accepted", "rejected"):
+            continue  # promoted into confirmed relations, or withdrawn by review
         edges.append({
             "id": c["id"], "from": c["from"], "to": c["to"], "type": c["type"],
             "label_zh": c["label_zh"], "label_en": c["label_en"],
@@ -1001,7 +1020,8 @@ def main() -> None:
         "candidates_by_review": dict(candidates_by_review),
         "relations_by_provenance": dict(relations_by_provenance),
         "isolated_nodes": graph_audit["confirmed"]["isolated_count"],
-        "deferred_candidates": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") != "accepted"),
+        "deferred_candidates": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") == "deferred"),
+        "rejected_candidates": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") == "rejected"),
         "placement_resolution": dict(Counter(rel.get("resolution") for rel in unique
                                              if rel["type"] == "placement_reference")),
         "ambiguous_placement": ambiguous,
@@ -1015,8 +1035,10 @@ def main() -> None:
             "candidate_relations_total": len(candidates),
             "candidate_relations_reviewed": sum(1 for c in candidates if c.get("review_status") != "pending"),
             "candidate_relations_accepted": sum(1 for c in candidates if c.get("review_status") == "accepted"),
-            "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") != "accepted"),
-            "note": "v1.26 reviewed all 78 machine candidates: 71 accepted and promoted, 7 deferred pending correction of the source wording. Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+            "candidate_relations_deferred": sum(1 for c in candidates if c.get("review_status") == "deferred"),
+            "candidate_relations_rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
+            "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") not in ("accepted", "rejected")),
+            "note": "v1.32 reviewed all 114 machine candidates: 106 accepted and promoted, 7 deferred and 1 rejected. Earlier candidates were reviewed in v1.26 (71 accepted, 7 deferred). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
         },
         "relation_vocabulary": {
             "version": "1.26",
@@ -1026,8 +1048,11 @@ def main() -> None:
         "candidate_review_summary": {
             "total": len(candidates),
             "accepted": sum(1 for c in candidates if c.get("review_status") == "accepted"),
-            "deferred": sum(1 for c in candidates if c.get("review_status") != "accepted"),
-            "deferred_ids": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") != "accepted"),
+            "deferred": sum(1 for c in candidates if c.get("review_status") == "deferred"),
+            "rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
+            "pending": sum(1 for c in candidates if c.get("review_status") == "pending"),
+            "deferred_ids": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") == "deferred"),
+            "rejected_ids": sorted(cid for cid, dec in reviews_doc.get("reviews", {}).items() if dec.get("decision") == "rejected"),
             "reclassified_legacy": len(curated_doc.get("reclassify", [])),
         },
     }

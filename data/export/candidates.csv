@@ -77,3 +77,39 @@ cand:0075,def_178,def_176,related_to,proposed,low,sentence_mention,defs.json:d+t
 cand:0076,def_196,def_050,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,它也是代数几何坐标环的来源（多项式环即对称代数）。
 cand:0077,def_197,def_011,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
 cand:0078,def_201,def_050,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。
+cand:0079,def_002,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,R² 同时是二维实向量空间与二维欧氏空间——加上标准内积之后才有长度与角度。
+cand:0080,def_012,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,m×n 矩阵是线性映射 A: Kⁿ → Kᵐ 在给定基下的坐标表示；
+cand:0081,def_032,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,三阶张量是多重线性映射 T: V*×V*×V → K，坐标下写成 T^{ij}_k，三个指标。
+cand:0082,def_033,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,四阶张量是多重线性映射 T: V*×V*×V×V → K，坐标下写成 T^{ij}_{kl}，四个指标。
+cand:0083,def_034,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,泛函是向量空间到标量域的映射；
+cand:0084,def_034,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,算子是向量空间之间的线性映射。
+cand:0085,def_057,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"李代数 g 是配 Lie 括号 [·,·]（反对称、满足 Jacobi 恒等式）的向量空间。"
+cand:0086,def_081,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间是配加法与数乘并满足八条公理的集合；
+cand:0087,def_081,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,线性映射保持这两种运算。
+cand:0088,def_140,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"一次型是线性映射 f(x) = Σ aᵢxᵢ = a·x，其系数 a = (a₁, …, a_n) 是向量，即一阶协变张量。"
+cand:0089,def_192,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,矩阵乘法就是线性映射的复合在基下的坐标：M_n(K) ≅ End_K(Kⁿ)。
+cand:0090,def_193,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,群代数 K[G] 是以 G 的元素为基的自由 K-向量空间，乘法由基的乘法双线性扩张：(Σ a_g g)(Σ b_h h) = Σ a_g b_h · gh。
+cand:0091,def_194,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,满足万有性质：任意线性映射 V → A（A 为结合代数）唯一延拓为代数同态 T(V) → A。
+cand:0092,def_196,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,满足万有性质：任意线性映射 V → A（A 为交换代数）唯一延拓为代数同态 S(V) → A。
+cand:0093,def_197,def_208,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,special_case_of,"q 非退化时 Cl(V, q) 作为向量空间同构于 Λ(V)（Chevalley）。"
+cand:0094,def_198,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"满足万有性质：若线性映射 φ: g → A（A 为结合代数）满足 φ([x,y]) = φ(x)φ(y) − φ(y)φ(x)，则 φ 唯一延拓为代数同态 U(g) → A。"
+cand:0095,def_200,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。
+cand:0096,def_200,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。
+cand:0097,def_208,b_linalg,part_of,extracted,medium,substring_name,cells.json:items[0],归属课程格,part of course cell,,向量空间与子空间
+cand:0098,def_208,def_215,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,保持这两种运算的映射是线性映射。
+cand:0099,def_209,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"向量空间 V 的非空子集 W 称为线性子空间，若对任意 u, v∈W 与 a∈K 有 u+v∈W、a u∈W。"
+cand:0100,def_209,def_210,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,等价地，W 含 0 且对线性组合封闭。
+cand:0101,def_210,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"向量空间 V 中有限个向量 v₁,…,vₖ 的线性组合是 a₁v₁+⋯+aₖvₖ，其中 aᵢ∈K；"
+cand:0102,def_211,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间 V 中向量组 S 的张成空间 span(S) 是 S 中有限个向量的全体线性组合，它是 V 的包含 S 的最小子空间（所有含 S 的子空间之交）。
+cand:0103,def_211,def_210,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间 V 中向量组 S 的张成空间 span(S) 是 S 中有限个向量的全体线性组合，它是 V 的包含 S 的最小子空间（所有含 S 的子空间之交）。
+cand:0104,def_212,def_210,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量组线性无关当且仅当其中每个向量都不能由其余向量线性组合表示；
+cand:0105,def_213,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间 V 的基是满足两个条件的向量组 B：B 线性无关，且 V=span(B)。
+cand:0106,def_213,def_210,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,V 的每个向量表成基向量的线性组合的方式唯一，系数称为该基下的坐标。
+cand:0107,def_213,def_212,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间 V 的基是满足两个条件的向量组 B：B 线性无关，且 V=span(B)。
+cand:0108,def_214,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,向量空间 V 的维数 dim V 是它的任意一组基的势；
+cand:0109,def_214,def_212,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,n 维空间 V 与 Kⁿ 同构，n 维空间中线性无关组至多有 n 个向量，任意 n+1 个向量线性相关。
+cand:0110,def_215,def_208,related_to,proposed,low,sentence_mention,defs.json:d+t,正文提及,mentioned in text,,"同一域 K 上向量空间 V, W 之间的映射 T: V→W 称为线性映射，若对一切 u, v∈V 与 a∈K 有 T(u+v)=T(u)+T(v) 与 T(a u)=a T(u)。"
+cand:0111,def_216,def_208,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,同一域上的两个有限维向量空间同构当且仅当维数相等；
+cand:0112,def_216,def_210,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,同构保持线性组合、线性无关性、张成与维数。
+cand:0113,def_216,def_212,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,同构保持线性组合、线性无关性、张成与维数。
+cand:0114,def_216,def_215,related_to,proposed,medium,sentence_mention,defs.json:d+t,正文提及,mentioned in text,equivalent_to,线性映射 T: V→W 称为线性同构，若它作为映射是双射；

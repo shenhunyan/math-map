@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "1.31",
+    "version": "1.32",
     "license": "CC BY 4.0",
-    "count": 326,
+    "count": 369,
     "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately; subgroup_of goes from subgroup to ambient group (condition-free, injective homomorphism); quotient_of goes from quotient algebra to the algebra it quotients.",
     "type_labels": {
       "requires": {
@@ -3381,6 +3381,436 @@
       "label_zh": "先修",
       "label_en": "prerequisite",
       "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_209",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性子空间 W 是向量空间 V 的子集，并对加法与数乘封闭。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_210",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性组合 a₁v₁+⋯+aₖvₖ 定义在向量空间 V 上，系数来自同一个标量域。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_211",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "张成空间 span(S) 是 S 中有限个向量的全体线性组合。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_212",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性无关用线性组合 a₁v₁+⋯+aₖvₖ=0 只有零系数来定义。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_213",
+      "to": "def_212",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "基要求向量组线性无关。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_213",
+      "to": "def_211",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "基要求 V=span(B)，即这组向量张成整个空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_214",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "维数 dim V 定义为任意一组基的势。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_215",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性映射定义在同一个域上的两个向量空间之间，并保持加法与数乘。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_215",
+      "to": "def_204",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性映射是满足线性条件的映射，映射概念是它的上位概念。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_216",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性同构是可逆的线性映射。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_012",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "m×n 矩阵是线性映射 A: Kⁿ→Kᵐ 在给定基下的坐标表示。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_012",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "矩阵是线性映射在给定基下的坐标表示，换基对应相似变换。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_034",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "泛函与算子都定义在向量空间上。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_034",
+      "to": "def_204",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "泛函是向量空间到标量域的映射。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_034",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "算子是向量空间之间的线性映射。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_057",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "李代数是配 Lie 括号的向量空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_032",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "三阶张量是多重线性映射 T: V*×V*×V→K，线性映射概念是其基础。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_033",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "四阶张量是多重线性映射 T: V*×V*×V×V→K。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_078",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "齐次解空间 ker A 与像、秩都是线性映射的概念。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_078",
+      "to": "def_214",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "rank–nullity 定理 dim ker A + rank A = n 直接以维数表述。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_081",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性代数研究向量空间以及配加法与数乘的集合。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_081",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性映射保持向量空间的加法与数乘两种运算。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_140",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "一次型是线性映射 f(x)=Σ aᵢxᵢ。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_192",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "矩阵乘法就是线性映射的复合在基下的坐标。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_193",
+      "to": "def_205",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "群代数 K[G] 以群 G 的元素为基。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_193",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "群代数 K[G] 是以 G 为基的自由 K-向量空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_193",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "群代数以 G 的元素为一组基。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_194",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "张量代数 T(V) 由向量空间 V 的逐次张量幂直和构成。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_194",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "张量代数的万有性质以线性映射 V→A 的延拓表述。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_196",
+      "to": "def_213",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "V 取基 e₁,…,eₙ 时对称代数 S(V) ≅ K[e₁,…,eₙ]。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_200",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "A∞-代数是 Z-分次向量空间 A 连同运算 m_k。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_200",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "A∞-代数的运算 m_k: A^{⊗k}→A 是线性映射。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_208",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "「线性代数」课程格条目「向量空间与子空间」直接讲向量空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_196",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "对称代数 S(V) 的万有性质以线性映射 V → A（A 为交换代数）的延拓表述。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_197",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "Clifford 代数 Cl(V, q) 由向量空间 V 与二次型 q 构造，V 是其底空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_198",
+      "to": "def_215",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "泛包络代数 U(g) 的万有性质以线性映射 φ: g → A 的延拓表述。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_209",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性子空间的定义等价于对线性组合封闭。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_211",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "张成空间 span(S) 是向量空间 V 的子空间。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_213",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "基是向量空间 V 的生成组，V = span(B)。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_213",
+      "to": "def_210",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "V 中每个向量表成基向量的线性组合。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_214",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "维数是向量空间 V 的基的势。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_214",
+      "to": "def_212",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "维数由基的线性无关性与基定理定义。",
+      "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_216",
+      "to": "def_208",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "evidence": "线性同构是同一域上两个向量空间之间的双射线性映射。",
+      "provenance": "curated:v1.32",
       "review_status": "human_reviewed"
     }
   ]

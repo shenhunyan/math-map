@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.31",
+    "version": "1.32",
     "note": "Stable node identities. Keys are legacy display keys; never edit an existing ID. Keep a record's id when renaming it; old keys go to aliases."
   },
   "cells": {
@@ -236,7 +236,16 @@
     "映射": "def_204",
     "群": "def_205",
     "同态": "def_206",
-    "群作用": "def_207"
+    "群作用": "def_207",
+    "向量空间": "def_208",
+    "线性子空间": "def_209",
+    "线性组合": "def_210",
+    "张成空间": "def_211",
+    "线性无关": "def_212",
+    "基": "def_213",
+    "维数": "def_214",
+    "线性映射": "def_215",
+    "线性同构": "def_216"
   },
   "results": {
     "勾股定理": "res_001",
@@ -279,7 +288,7 @@
     "批量手稿：722 篇 / 372 个成果族": "res_038"
   },
   "next": {
-    "definition": 208,
+    "definition": 217,
     "result": 39
   },
   "aliases": {
