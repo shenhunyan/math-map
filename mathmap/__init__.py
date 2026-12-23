@@ -21,7 +21,7 @@ v1.24 query layer (ID-aware, bilingual, symbol-tolerant):
     recommended(node_id)                direct suggested-before prerequisites
     neighbours_by_type(node_id, type)   confirmed in/out neighbours of one relation type
     neighborhood(node_id, depth=1)      local confirmed + candidate graph around a node
-    learning_path(target, known=None)   ordered course cells needed for a target
+    learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.27 concepts)
 
 Legacy functions keep their historical return shapes.
 """
@@ -37,12 +37,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.26"
+__version__ = "1.27"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
     "prerequisites", "successors", "recommended", "neighbours_by_type",
-    "neighborhood", "learning_path", "export",
+    "neighborhood", "learning_path", "concepts_for", "export",
 ]
 
 _D = Path(__file__).parent / "data"
@@ -458,8 +458,8 @@ def _curriculum():
     return by_id, order, stage_index
 
 
-def _home_cells(node_id: str) -> tuple[list[str], str | None]:
-    """Course cells that teach a node, with the provenance of the mapping."""
+def _direct_home(node_id: str) -> tuple[list[str], str | None]:
+    """Course cells directly bound to a node (no prerequisite closure)."""
     _, by_id, edges, placements = _index()
     node = by_id[node_id]
     if node["type"] == "cell":
@@ -467,9 +467,8 @@ def _home_cells(node_id: str) -> tuple[list[str], str | None]:
     if node["type"] == "definition":
         homes: list[str] = []
         for edge in edges:
-            if edge.get("status") == "confirmed" \
-                    and edge["type"] == "part_of" and edge["from"] == node_id \
-                    and by_id[edge["to"]]["type"] == "cell":
+            if edge.get("status") == "confirmed" and edge["type"] == "part_of" \
+                    and edge["from"] == node_id and by_id[edge["to"]]["type"] == "cell":
                 if edge["to"] not in homes:
                     homes.append(edge["to"])
         homes.sort(key=lambda cid: _curriculum()[1].get(cid, 10 ** 6))
@@ -482,9 +481,77 @@ def _home_cells(node_id: str) -> tuple[list[str], str | None]:
         if by_id[target]["type"] == "cell":
             return [target], "placement_reference"
         if by_id[target]["type"] == "definition":
-            homes, _ = _home_cells(target)
-            return homes, ("placement_reference>definition>confirmed:part_of" if homes else None)
+            homes, via = _direct_home(target)
+            return homes, (("placement_reference>definition>" + via) if homes else None)
     return [], None
+
+
+def _requires_ancestors(node_id: str) -> list[str]:
+    """All confirmed ``requires`` ancestors of a node (BFS order)."""
+    graph: dict[str, list[str]] = {}
+    for edge in _edge_pairs():
+        if edge.get("status") == "confirmed" and edge["type"] == "requires":
+            graph.setdefault(edge["from"], []).append(edge["to"])
+    out: list[str] = []
+    seen: set[str] = set()
+    queue = deque([node_id])
+    while queue:
+        cur = queue.popleft()
+        for pre in sorted(graph.get(cur, ())):
+            if pre in seen:
+                continue
+            seen.add(pre)
+            out.append(pre)
+            queue.append(pre)
+    return out
+
+
+def _goal_cells(node_id: str) -> tuple[list[str], str | None, list[str]]:
+    """Course cells a goal is bound to, plus how it was resolved.
+
+    A course cell maps to itself, a definition maps through its confirmed
+    ``part_of`` home, and a result maps through its placement target.  A
+    definition without a direct home falls back to every confirmed ``requires``
+    ancestor that does have a direct home; nothing is guessed.
+    Returns ``(cells, via, definition_chain)``.
+    """
+    _, by_id, _, placements = _index()
+    node = by_id[node_id]
+    if node["type"] == "cell":
+        return [node_id], "cell", []
+    start = node_id
+    prefix = ""
+    if node["type"] == "result":
+        place = placements.get(node_id)
+        if not place:
+            return [], None, []
+        start = place["target"]
+        if by_id[start]["type"] == "cell":
+            return [start], "placement_reference", []
+        prefix = "placement_reference>"
+    direct, dvia = _direct_home(start)
+    if direct:
+        return direct, prefix + (dvia or ""), []
+    chain: list[str] = []
+    homes: list[str] = []
+    for anc in _requires_ancestors(start):
+        if by_id[anc]["type"] == "definition":
+            chain.append(anc)
+            h, _ = _direct_home(anc)
+            for cid in h:
+                if cid not in homes:
+                    homes.append(cid)
+    if homes:
+        order = _curriculum()[1]
+        homes.sort(key=lambda cid: order.get(cid, 10 ** 6))
+        return homes, prefix + "requires_closure", chain
+    return [], None, chain
+
+
+def _home_cells(node_id: str) -> tuple[list[str], str | None]:
+    """Backward-compatible wrapper returning ``(cells, via)``."""
+    cells, via, _ = _goal_cells(node_id)
+    return cells, via
 
 
 def _known_cells(known: Any, warnings: list[str]) -> set[str]:
@@ -530,56 +597,165 @@ def _known_cells(known: Any, warnings: list[str]) -> set[str]:
     return out
 
 
-def learning_path(target: str, known: Any = None,
-                  include_soft: bool = False) -> dict[str, Any]:
-    """Ordered course cells that lead from what is known to ``target``.
+def _definition_requires_map() -> dict[str, list[str]]:
+    """Definition -> definition ``requires`` edges (confirmed only)."""
+    _, by_id, _, _ = _index()
+    graph: dict[str, list[str]] = {}
+    for edge in _edge_pairs():
+        if edge.get("status") != "confirmed" or edge["type"] != "requires":
+            continue
+        if by_id[edge["from"]]["type"] == "definition" and by_id[edge["to"]]["type"] == "definition":
+            graph.setdefault(edge["from"], []).append(edge["to"])
+    for key in graph:
+        graph[key] = sorted(set(graph[key]))
+    return graph
 
-    ``target`` is any node ID, legacy key, Chinese or English name. A definition
-    or result is mapped to the course cell(s) that teach it: directly for a
-    cell, through a confirmed / extracted ``part_of`` relation for a definition,
-    or through a result's placement target. If no home cell exists the result
-    has ``ok=False`` and a warning instead of a guessed path.
+
+def _concept_order(targets: list[str]) -> list[str]:
+    """Definition concepts relevant to goals, prerequisites before dependents."""
+    _, by_id, edges, placements = _index()
+    def_graph = _definition_requires_map()
+    seeds: list[str] = []
+    for tid in targets:
+        node = by_id[tid]
+        if node["type"] == "definition":
+            seeds.append(tid)
+        elif node["type"] == "result":
+            place = placements.get(tid)
+            if place and by_id[place["target"]]["type"] == "definition":
+                seeds.append(place["target"])
+            elif place and by_id[place["target"]]["type"] == "cell":
+                for e in edges:
+                    if e.get("status") == "confirmed" and e["type"] == "part_of" and e["to"] == place["target"] and by_id[e["from"]]["type"] == "definition":
+                        seeds.append(e["from"])
+        else:
+            for e in edges:
+                if e.get("status") == "confirmed" and e["type"] == "part_of" and e["to"] == tid and by_id[e["from"]]["type"] == "definition":
+                    seeds.append(e["from"])
+    ordered: list[str] = []
+    state: dict[str, int] = {}
+
+    def visit(nid: str) -> None:
+        if state.get(nid) == 2:
+            return
+        if state.get(nid) == 1:
+            return
+        state[nid] = 1
+        for pre in def_graph.get(nid, ()):
+            visit(pre)
+        state[nid] = 2
+        if nid not in ordered:
+            ordered.append(nid)
+
+    for seed in seeds:
+        visit(seed)
+    return ordered
+
+
+def learning_path(target: Any, known: Any = None,
+                  include_soft: bool = False) -> dict[str, Any]:
+    """Ordered course cells that lead from what is known to one or more goals.
+
+    ``target`` may be a single node reference or an iterable of references
+    (node ID, legacy key, Chinese or English name; v1.27 personal goal set).
+    A course cell maps to itself, a definition maps through confirmed
+    ``part_of``, and a result maps through its placement target.  When a
+    definition has no direct course-cell home, every confirmed ``requires``
+    ancestor that has a direct home contributes its cell(s) (``requires_closure``);
+    if none exists the result has ``ok=False`` and a warning, never a guessed path.
 
     ``known`` may be ``None``, a stage name (``"小学"`` / ``"初中"`` /
     ``"高中"`` / ``"本科"``, English equivalents accepted), or an iterable of
-    node references (cell IDs, names). Stage names mean "everything up to and
-    including this stage".
+    node references (cell IDs, names).  Stage names mean "everything up to and
+    including this stage".  Already-known cells are skipped.
 
-    Only confirmed ``requires`` edges are used unless ``include_soft=True``;
-    ``recommended_before`` edges are the suggested layer and are reported in
-    ``suggested`` when not requested.
-    The order is a valid topological order (prerequisites first); ties are
-    broken by the curriculum order (stage, strand).
+    Only confirmed ``requires`` edges drive the cell order unless
+    ``include_soft=True``; ``recommended_before`` edges are the suggested layer
+    and are reported in ``suggested`` when not requested.  The order is a valid
+    topological order (prerequisites first), ties broken by curriculum order.
+
+    v1.27 fields: ``targets`` (per-goal resolution), ``goals`` (id/name),
+    ``concepts`` (definition-level goals and prerequisites, prerequisites first),
+    per-step ``concepts`` and ``goals`` tags.
     """
     warnings: list[str] = []
-    resolved = _resolve_node_id(target)
-    if resolved is None:
-        raise KeyError(f"unknown target: {target!r}")
+    if isinstance(target, str):
+        refs = [target]
+    elif isinstance(target, (list, tuple, set, frozenset)):
+        refs = list(target)
+    else:
+        raise TypeError("target must be a node reference or an iterable of references")
+    if not refs:
+        raise KeyError("unknown target: empty goal set")
+    resolved: list[str] = []
+    for ref in refs:
+        rid = _resolve_node_id(str(ref))
+        if rid is None:
+            raise KeyError(f"unknown target: {ref!r}")
+        if rid not in resolved:
+            resolved.append(rid)
+
     _, by_id, _, _ = _index()
     cur_by_id, cur_order, stage_index = _curriculum()
-    home, via = _home_cells(resolved)
-    node = by_id[resolved]
+
+    target_info: list[dict[str, Any]] = []
+    for tid in resolved:
+        node = by_id[tid]
+        cells, via, chain = _goal_cells(tid)
+        target_info.append({
+            "id": tid, "type": node["type"], "name_zh": node["name_zh"],
+            "name_en": node.get("name_en"), "home_cells": cells,
+            "resolved_via": via, "definition_chain": chain,
+        })
+
+    primary = by_id[resolved[0]]
+    home_all: list[str] = []
+    for info in target_info:
+        for cid in info["home_cells"]:
+            if cid not in home_all:
+                home_all.append(cid)
+    home_all.sort(key=lambda cid: cur_order.get(cid, 10 ** 6))
+
     result: dict[str, Any] = {
-        "ok": False, "target": resolved, "target_type": node["type"],
-        "target_name": node["name_zh"], "target_name_en": node.get("name_en"),
-        "home_cells": home, "resolved_via": via,
+        "ok": False, "target": resolved[0], "target_type": primary["type"],
+        "target_name": primary["name_zh"], "target_name_en": primary.get("name_en"),
+        "targets": target_info, "goals": list(resolved),
+        "home_cells": home_all,
+        "resolved_via": target_info[0]["resolved_via"] if len(target_info) == 1 else "multi",
         "known": [], "steps": [], "skipped": [], "suggested": [], "warnings": warnings,
+        "concepts": [], "concept_count": 0,
     }
-    if not home:
-        warnings.append(
-            f"{resolved} is a {node['type']} with no course-cell binding in the data; "
-            "no learning path can be derived without guessing")
+    if not home_all:
+        if len(target_info) == 1:
+            warnings.append(
+                f"{resolved[0]} is a {primary['type']} with no course-cell binding in the data; "
+                "no learning path can be derived without guessing")
+        else:
+            warnings.append(
+                "none of the goals has a course-cell binding in the data; "
+                "no learning path can be derived without guessing")
         result["known"] = sorted(_known_cells(known, warnings),
                                  key=lambda cid: cur_order.get(cid, 10 ** 6))
+        result["concepts"] = _concept_order(resolved)
+        result["concept_count"] = len(result["concepts"])
         return result
-    if via and ("candidate" in via):
+
+    # Warnings for goals resolved indirectly or failed
+    for info in target_info:
+        if not info["home_cells"]:
+            warnings.append(f"goal {info['id']} ({info['name_zh']}) has no course-cell home; omitted")
+        elif info["resolved_via"] and "requires_closure" in info["resolved_via"]:
+            warnings.append(
+                f"goal {info['id']} resolved through prerequisite definitions (requires_closure): "
+                + ", ".join(info["home_cells"]))
+        elif info["resolved_via"] == "requires_closure":
+            warnings.append(
+                f"goal {info['id']} resolved through prerequisite definitions (requires_closure): "
+                + ", ".join(info["home_cells"]))
+    if len(target_info) == 1 and primary["type"] != "cell":
         warnings.append(
-            "the target's course-cell binding is a machine-extracted part_of candidate; "
-            "treat the path's endpoint as pending human review")
-    if node["type"] != "cell":
-        warnings.append(
-            f"target {resolved} is a {node['type']}; the path is computed to its course cell(s) "
-            + ", ".join(home))
+            f"target {resolved[0]} is a {primary['type']}; the path is computed to its course cell(s) "
+            + ", ".join(target_info[0]["home_cells"]))
 
     known_set = _known_cells(known, warnings)
     # required / suggested prerequisite maps (cell -> prerequisite cells)
@@ -607,8 +783,8 @@ def learning_path(target: str, known: Any = None,
             stack.extend(graph.get(cur, ()))
         return out
 
-    required: set[str] = set(home)
-    for h in home:
+    required: set[str] = set(home_all)
+    for h in home_all:
         required |= ancestors(h, req)
     frontier_soft = set(required)
     if include_soft:
@@ -619,17 +795,35 @@ def learning_path(target: str, known: Any = None,
             new = extra - required
             required |= new
             frontier_soft = new
-    # suggested-only soft prerequisites (reported, not required)
     suggested: set[str] = set()
     for cur in required:
         suggested |= ancestors(cur, soft)
     suggested -= required
+
+    # per-goal required cell sets, for tagging which goals a step serves
+    goal_cells_map: dict[str, set[str]] = {}
+    for info in target_info:
+        if not info["home_cells"]:
+            continue
+        gset: set[str] = set(info["home_cells"])
+        for h in info["home_cells"]:
+            gset |= ancestors(h, req)
+        goal_cells_map[info["id"]] = gset
 
     missing = required - known_set
     skipped = sorted(required & known_set, key=lambda cid: cur_order.get(cid, 10 ** 6))
     result["known"] = sorted(known_set, key=lambda cid: cur_order.get(cid, 10 ** 6))
     result["skipped"] = skipped
     result["suggested"] = sorted(suggested, key=lambda cid: cur_order.get(cid, 10 ** 6))
+
+    concepts = _concept_order(resolved)
+    result["concepts"] = concepts
+    result["concept_count"] = len(concepts)
+    concept_homes: dict[str, list[str]] = {}
+    for cid in concepts:
+        cells, _ = _direct_home(cid)
+        concept_homes[cid] = cells
+
     if not missing:
         result["ok"] = True
         result["warnings"] = warnings
@@ -679,11 +873,37 @@ def learning_path(target: str, known: Any = None,
             "stage": row.get("stage"), "stage_en": row.get("stage_en"),
             "strand": row.get("strand"), "strand_en": row.get("strand_en"),
             "depth": depth.get(cid, 0),
-            "status": "target" if cid in home else "learn",
+            "status": "target" if cid in home_all else "learn",
+            "goals": sorted(gid for gid, gset in goal_cells_map.items() if cid in gset),
+            "concepts": [d for d in concepts if cid in concept_homes.get(d, ())
+                         or any(e.get("status") == "confirmed" and e.get("type") == "requires"
+                                and e.get("from") == d and e.get("to") == cid for e in _edge_pairs())],
         })
     result.update({"ok": True, "steps": steps, "edges": edges_out,
                    "missing_count": len(missing), "warnings": warnings})
     return result
+
+
+
+def concepts_for(target: Any) -> list[dict[str, Any]]:
+    """Definition concepts relevant to one or more goals (v1.27)."""
+    refs = [target] if isinstance(target, str) else list(target)
+    ids = []
+    for ref in refs:
+        rid = _resolve_node_id(str(ref))
+        if rid is None:
+            raise KeyError(f"unknown target: {ref!r}")
+        ids.append(rid)
+    _, by_id, _, _ = _index()
+    req = _definition_requires_map()
+    out = []
+    for cid in _concept_order(ids):
+        homes, _ = _direct_home(cid)
+        out.append({
+            "id": cid, "name_zh": by_id[cid]["name_zh"], "name_en": by_id[cid].get("name_en"),
+            "home_cells": homes, "requires": req.get(cid, []),
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------

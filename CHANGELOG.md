@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,19 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.27 · 2026-12-23 个性化学习路径（多目标 · 定义级概念 · 本机掌握记录）
+
+在 v1.24 单目标、仅课程格的学习路径上，按 v1.27 路线做成个性化版本，仍保持单文件离线、不加第三方库：
+
+- **多目标**：`learning_path()` 与页面 `KM.path()` 接受目标列表；共享先修只学习一次，每步输出 `goals`（它服务哪些目标）。
+- **定义级概念与归属闭包**：新增 `_direct_home` / `_requires_ancestors` / `_goal_cells`（Python）与 `directHome` / `requiresAncestors` / `goalCells`（页面）：定义目标先查已确认 `part_of`；没有时沿已确认 `requires` 向上取所有有 `part_of` 归属的先修定义，课程格按课程顺序合并；返回 `resolved_via`（`confirmed:part_of` / `requires_closure` / `placement_reference...`）与 `definition_chain`，闭包仍为空时 `ok=false` 并给出 `no_home`，不猜。覆盖从 v1.26 的 29 个有直接归属定义扩到 60/202 个目标可解析（`def_116`、`def_197`、`def_125`、`def_129` 等）。
+- **概念先修**：`concepts`（定义级，按 `requires` 拓扑序、先修在前）；`concepts_for(target)`（Python）；步骤级 `concepts` 标出该课程格承载的定义或直接先修定义。例：`def_197` Clifford 代数 → 矩阵、线性方程组解的结构、线性代数、张量代数、二次型、Clifford 代数。
+- **已掌握 / 进度（本机）**：页面学习路径弹层新增 `pGoals`（目标 chips，可移除）、`pClearMastered`、每步「已掌握」勾选与已掌握列表；状态写入 `localStorage['mm_path_v127']`，只用本机，不上传；重算时已掌握格从路径中跳过并进入 `skipped`。
+- **界面**：路径弹层标题「个性化学习路径」、提示说明多目标与概念先修；目标输入回车添加、自动补全；概念先修、闭合说明、目标服务标签；中文/英文全部双语（英文测试通过）；700px 以下每步勾选换行。
+- **测试与接口**：`mathmap.learning_path` 向后兼容单目标字符串；新增 `concepts_for()`、`__all__` 更新；33 项 unittest（多目标、已掌握跳过、闭包、`concepts_for`、拒绝无归属目标）；`_goal_cells`、`_home_cells` 兼容包装。
+- **版本**：页面标题/页眉/页脚/Issue、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、`build_dataset.py`、`data/*.json` 的 `_meta.version`、测试断言全部 1.27；保留 `curated:v1.26` 等历史出处标签。
+- **验证**：`python -m unittest discover -s tests` 33 项通过；`sync_defs.py --check` 202/202；`node verify_closure.js` PASS；159 个演示回归 0 异常 / 0 空白；英文画布 CJK 0；无头 Chrome 实测 `def_197` 闭包 + 6 个概念、`b_calc` 勾选已掌握后 9→8 步并持久化、清空恢复 9 步、多目标 16 步 / 14 概念、`def_201` 正确拒绝、英文面板正常。
 
 ### v1.26 · 2026-12-22 关系网络复核与补全（484 条已确认关系 · 0 孤立节点）
 

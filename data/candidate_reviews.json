@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.26",
+    "version": "1.27",
     "license": "CC BY 4.0",
     "note": "Human-style review decisions for the 78 machine-extracted candidates. Accepted candidates are promoted by build_dataset.py; deferred ones remain in candidates.json.",
     "reviewed": 78,

@@ -239,7 +239,7 @@ class PythonPackageTests(unittest.TestCase):
             import hashlib
             for name, digest in manifest["files"].items():
                 self.assertEqual(hashlib.sha256(zf.read(name)).hexdigest(), digest, name)
-            self.assertEqual(manifest["version"], "1.26")
+            self.assertEqual(manifest["version"], "1.27")
 
     def test_csv_and_graphml_exports_are_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -285,7 +285,7 @@ class BrowserContractTests(unittest.TestCase):
 
     def test_page_version_and_links(self):
         page = self.mm.read_text(encoding="utf-8")
-        self.assertIn("<title>数学地图 · v1.26</title>", page)
+        self.assertIn("<title>数学地图 · v1.27</title>", page)
         self.assertIn('meta name="description"', page)
         self.assertIn('property="og:title"', page)
         self.assertIn("three worked journeys", (ROOT / "README.md").read_text(encoding="utf-8").lower())
@@ -309,7 +309,7 @@ class BrowserContractTests(unittest.TestCase):
 
     def test_page_wires_v124_knowledge_layer(self):
         page = self.mm.read_text(encoding="utf-8")
-        for marker in ["<title>数学地图 · v1.26</title>", '<script src="search_data.js"></script>',
+        for marker in ["<title>数学地图 · v1.27</title>", '<script src="search_data.js"></script>',
                        'const KM = (function () {', 'id="mKnowHead"', 'id="mKnow"',
                        "KM.openNodeRef = function (kind, val)", "data-km-graph", "data-km-path",
                        "Ctrl K", "window.MM_SEARCH"]:
@@ -392,7 +392,7 @@ class KnowledgeUsageTests(unittest.TestCase):
         self.assertTrue({"j_pyth", "def_067", "res_001"} <= ids)
 
     def test_search_index_is_consistent_with_sources(self):
-        self.assertEqual(self.search["_meta"]["version"], "1.26")
+        self.assertEqual(self.search["_meta"]["version"], "1.27")
         self.assertEqual(len(self.search["nodes"]), 264)
         self.assertEqual(len(self.search["edges"]), 491)
         self.assertEqual(self.search["_meta"]["counts"]["confirmed_relations"], 484)
@@ -494,13 +494,18 @@ class KnowledgeUsageTests(unittest.TestCase):
         self.assertTrue(pd["ok"])
         self.assertEqual(pd["resolved_via"], "confirmed:part_of")
         self.assertEqual([s["id"] for s in pd["steps"]], ["s_area", "j_pyth"])
-        # a target without a course-cell home is refused, with a warning (never guessed)
+        # v1.27: a definition without a direct part_of home resolves through requires closure
         pf = self.mm.learning_path("def_116")
-        self.assertFalse(pf["ok"])
-        self.assertEqual(pf["steps"], [])
-        self.assertTrue(any("no course-cell binding" in w for w in pf["warnings"]))
+        self.assertTrue(pf["ok"])
+        self.assertEqual(pf["resolved_via"], "requires_closure")
+        self.assertIn("b_calc", [s["id"] for s in pf["steps"]])
+        self.assertEqual(pf["concepts"][-1], "def_116")
+        self.assertTrue(any("requires_closure" in w for w in pf["warnings"]))
+        # a goal whose closure reaches no course cell is still refused with a warning
         pr = self.mm.learning_path("res_006")
         self.assertFalse(pr["ok"])
+        pz = self.mm.learning_path("def_201")
+        self.assertFalse(pz["ok"])
         # soft prerequisites are excluded by default and only added on request
         hard = self.mm.learning_path("b_linalg")
         soft = self.mm.learning_path("b_linalg", include_soft=True)
@@ -512,6 +517,37 @@ class KnowledgeUsageTests(unittest.TestCase):
         self.assertEqual(done["steps"], [])
         with self.assertRaises(KeyError):
             self.mm.learning_path("复分析")
+
+    def test_personalised_learning_path_contract(self):
+        # multiple goals share prerequisites and tag steps by goal
+        multi = self.mm.learning_path(["b_linalg", "b_prob"])
+        self.assertTrue(multi["ok"])
+        self.assertEqual(multi["goals"], ["b_linalg", "b_prob"])
+        self.assertEqual(len(multi["targets"]), 2)
+        step_by_id = {s["id"]: s for s in multi["steps"]}
+        for sid, step in step_by_id.items():
+            self.assertTrue(step["goals"])
+            self.assertTrue(set(step["goals"]) <= {"b_linalg", "b_prob"})
+        self.assertIn("b_linalg", step_by_id["b_linsys"]["goals"])
+        self.assertIn("b_prob", step_by_id["b_calc"]["goals"])
+        # mastered cells are excluded from the path
+        partial = self.mm.learning_path("b_calc", known=["g_seq"])
+        self.assertNotIn("g_seq", [s["id"] for s in partial["steps"]])
+        self.assertIn("g_seq", partial["skipped"])
+        # definition closure and concept prerequisites
+        clifford = self.mm.learning_path("def_197")
+        self.assertTrue(clifford["ok"])
+        self.assertEqual(clifford["resolved_via"], "requires_closure")
+        self.assertIn("def_011", clifford["concepts"])
+        self.assertEqual(clifford["concepts"][-1], "def197" if False else "def_197")
+        first = self.mm.concepts_for("def_197")
+        self.assertEqual(first[0]["id"], "def_011")
+        self.assertEqual(first[-1]["id"], "def_197")
+        # a concept tag on a step names the definition served at that cell
+        linalg_step = next(s for s in clifford["steps"] if s["id"] == "b_linalg")
+        self.assertIn("def_011", linalg_step["concepts"])
+        # the last concept of the goal is always included
+        self.assertIn("def_197", clifford["concepts"])
 
     def test_candidate_part_of_schema_and_registry_invariants(self):
         schemas = sorted((DATA / "schema").glob("*.json"))

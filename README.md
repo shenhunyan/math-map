@@ -36,6 +36,14 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.27 adds: personalised learning paths
+
+- **Several goals at once.** The learning-path panel accepts a set of goals (course cells, definitions, results) instead of one; shared prerequisite cells appear once and each step is tagged with the goal(s) it serves.
+- **Definition-level concepts.** A definition goal resolves to its course cell(s) through a confirmed `part_of`, or — when it has none — through every confirmed `requires` ancestor that does (`requires_closure`). The panel lists the concept prerequisites (`concepts`, prerequisites first), e.g. Clifford algebra → 线性代数, 张量代数, 二次型. Goals whose closure reaches no cell are refused with a reason, never guessed.
+- **Personal progress.** Tick “mastered” on any step; mastered cells are stored only in this browser (`localStorage`, key `mm_path_v127`), skipped on recomputation, and survive reloads. “Clear” resets them. No account, no upload, no network.
+- **Same logic in Python**: `mathmap.learning_path(target_or_list, known=..., include_soft=...)` returns `goals`, per-goal `targets` (`home_cells`, `resolved_via`, `definition_chain`), `concepts`, and per-step `goals` / `concepts`; `mathmap.concepts_for(target)` lists concept prerequisites. The page's `KM.path()` returns the same fields.
+- **Tests**: 33 unittest cases (multi-goal overlap, mastered skipping, `requires_closure`, `concepts_for`, refusal with no home).
+
 ## What v1.24 added: use the knowledge, not just read it
 
 ## What v1.25 adds: an audit of every demo (math + drawing + bilingual canvas)
@@ -171,7 +179,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.26       # writes 数学地图_v1.26.html one level up (the repo folder is math-map/)
+python build_single.py 1.27       # writes 数学地图_v1.27.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -245,6 +253,14 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.27 新增：个性化学习路径**
+
+- **多目标**：学习路径面板可一次添加多个目标（课程格 / 定义 / 成果）；共享的先修课程格只出现一次，每步标出它服务的目标。
+- **定义级概念**：定义目标先经已确认 `part_of` 落到课程格；没有直接归属时，用已确认 `requires` 闭包中所有有归属的先修定义落到课程格（`requires_closure`），并列出概念先修（先修在前，如 Clifford 代数 → 线性代数、张量代数、二次型）。闭包仍到不了任何课程格时直接说明原因，不猜。
+- **个人进度**：每步可勾「已掌握」，只存在本机浏览器（`localStorage`，键 `mm_path_v127`），重算时自动跳过，刷新仍在；「清空」可重置。不需要账号、不上传、不联网。
+- **Python 同步**：`mathmap.learning_path(目标或目标列表, known=..., include_soft=...)` 返回 `goals`、每个目标的 `targets`（`home_cells` / `resolved_via` / `definition_chain`）、`concepts`，以及每步的 `goals` / `concepts` 标签；`mathmap.concepts_for(target)` 列出概念先修。页面 `KM.path()` 返回同一组字段。
+- **测试**：33 项 unittest（多目标重叠、已掌握跳过、`requires_closure`、`concepts_for`、无归属时拒绝）。
+
 **v1.26 新增：关系网络经过复核与补全**
 
 - **已确认关系 117 → 484 条**：78 条机器候选逐条审核——**71 条转正、7 条暂缓**并写明理由；8 条只反映教材编排顺序的旧「先修」被改判为 `recommended_before` 或 `related_to`；定义层补入带证据的精选关系（`requires` / `special_case_of` / `instance_of` / `equivalent_to` / `represented_by` / `part_of` / `related_to`）。
@@ -280,6 +296,8 @@ mathmap.search("傅里叶")                       # 名称 / 英文名 / ID / �
 mathmap.prerequisites("b_calc", recursive=True)
 mathmap.neighborhood("b_calc", depth=2)      # 局部关系图（已确认 + 候选）
 mathmap.learning_path("b_calc", "初中")      # 学习路径
+mathmap.learning_path(["b_linalg", "b_prob"]) # v1.27 多目标
+mathmap.concepts_for("def_197")               # 定义级概念先修
 ```
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。

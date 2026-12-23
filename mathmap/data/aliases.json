@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.26",
+    "version": "1.27",
     "note": "Curated search aliases (synonyms, abbreviations, symbols, English variants). Node display names remain authoritative; aliases only help retrieval. Scalar/vector symbols may map to several nodes."
   },
   "aliases": {
