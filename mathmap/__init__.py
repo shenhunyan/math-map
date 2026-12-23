@@ -21,7 +21,7 @@ v1.24 query layer (ID-aware, bilingual, symbol-tolerant):
     recommended(node_id)                direct suggested-before prerequisites
     neighbours_by_type(node_id, type)   confirmed in/out neighbours of one relation type
     neighborhood(node_id, depth=1)      local confirmed + candidate graph around a node
-    learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.29 concepts)
+    learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.30 concepts)
 
 Legacy functions keep their historical return shapes.
 """
@@ -37,7 +37,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.29"
+__version__ = "1.30"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
@@ -656,7 +656,7 @@ def _concept_steps(concepts: Sequence[str],
                    concept_homes: Mapping[str, Sequence[str]],
                    required_cells: set[str],
                    known_cells: set[str] | None = None) -> list[dict[str, Any]]:
-    """v1.29: definition-layer steps not already covered by the cell path.
+    """v1.30: definition-layer steps not already covered by the cell path.
 
     A concept is covered when one of its direct course-cell homes is required
     by the cell path, when a required cell directly requires the concept as a
@@ -714,7 +714,7 @@ def learning_path(target: Any, known: Any = None,
     """Ordered course cells that lead from what is known to one or more goals.
 
     ``target`` may be a single node reference or an iterable of references
-    (node ID, legacy key, Chinese or English name; v1.29 personal goal set).
+    (node ID, legacy key, Chinese or English name; v1.30 personal goal set).
     A course cell maps to itself, a definition maps through confirmed
     ``part_of``, and a result maps through its placement target.  When a
     definition has no direct course-cell home, every confirmed ``requires``
@@ -726,7 +726,7 @@ def learning_path(target: Any, known: Any = None,
     node references (cell IDs, names).  Stage names mean "everything up to and
     including this stage".
 
-    v1.29 personalisation rules:
+    v1.30 personalisation rules:
 
     * A known cell subsumes its own required prerequisites.  With
       ``prune_known=True`` (default) the required ancestors of a known cell
@@ -746,7 +746,7 @@ def learning_path(target: Any, known: Any = None,
     and are reported in ``suggested`` when not requested.  The order is a valid
     topological order (prerequisites first), ties broken by curriculum order.
 
-    Returned fields (v1.29): ``targets`` (per-goal resolution), ``goals``
+    Returned fields (v1.30): ``targets`` (per-goal resolution), ``goals``
     (id/name), ``concepts`` (definition-level goals and prerequisites,
     prerequisites first), per-step ``concepts`` and ``goals`` tags.
     """
@@ -888,7 +888,7 @@ def learning_path(target: Any, known: Any = None,
     missing = required - known_set
     subsumed: set[str] = set()
     if prune_known:
-        # v1.29: a known cell subsumes its own required prerequisites
+        # v1.30: a known cell subsumes its own required prerequisites
         for k in known_set:
             subsumed |= ancestors(k, req)
         subsumed &= required
@@ -980,7 +980,7 @@ def learning_path(target: Any, known: Any = None,
 
 
 def concepts_for(target: Any) -> list[dict[str, Any]]:
-    """Definition concepts relevant to one or more goals (v1.29)."""
+    """Definition concepts relevant to one or more goals (v1.30)."""
     refs = [target] if isinstance(target, str) else list(target)
     ids = []
     for ref in refs:

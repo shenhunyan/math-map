@@ -48,7 +48,7 @@ class SourceDataTests(unittest.TestCase):
         self.assertEqual(len(self.defs), 202)
         self.assertEqual(len(self.results), 38)
         self.assertEqual(len(self.nodes), 264)
-        self.assertEqual(len(self.edges), 496)
+        self.assertEqual(len(self.edges), 476)
         self.assertEqual(sum(len(row["pre"]) for row in self.cells), 31)
         self.assertEqual(sum(len(row["soft"]) for row in self.cells), 7)
         self.assertEqual(sum(len(row["rel"]) for row in self.results), 64)
@@ -59,7 +59,9 @@ class SourceDataTests(unittest.TestCase):
         self.assertEqual(by_type["special_case_of"], 30)
         self.assertEqual(by_type["subgroup_of"], 7)
         self.assertEqual(by_type["quotient_of"], 4)
-        self.assertEqual(by_type["related_to"], 195)
+        self.assertEqual(by_type["related_to"], 173)
+        self.assertEqual(by_type["applies_to"], 1)
+        self.assertEqual(by_type["instance_of"], 5)
         self.assertEqual(by_type["result_relation"], 64)
         self.assertEqual(by_type["placement_reference"], 14)
         self.assertEqual(len(self.node_ids), 264)
@@ -76,7 +78,7 @@ class SourceDataTests(unittest.TestCase):
 
     def test_every_edge_target_exists_and_relation_is_legal(self):
         allowed = {"requires", "recommended_before", "part_of", "special_case_of", "instance_of",
-                   "equivalent_to", "represented_by", "related_to", "subgroup_of", "quotient_of",
+                   "equivalent_to", "represented_by", "related_to", "subgroup_of", "quotient_of", "applies_to",
                    "result_relation", "placement_reference"}
         seen_ids = set()
         for edge in self.edges:
@@ -86,8 +88,8 @@ class SourceDataTests(unittest.TestCase):
             self.assertNotEqual(edge["from"], edge["to"], edge)
             self.assertNotIn(edge["id"], seen_ids)
             seen_ids.add(edge["id"])
-        self.assertEqual(len(seen_ids), 496)
-        self.assertEqual([edge["id"] for edge in self.edges], [f"rel:{i:04d}" for i in range(1, 497)])
+        self.assertEqual(len(seen_ids), 476)
+        self.assertEqual([edge["id"] for edge in self.edges], [f"rel:{i:04d}" for i in range(1, 477)])
 
     def test_prerequisite_graph_is_acyclic_and_soft_is_marked(self):
         graph = {}
@@ -171,7 +173,7 @@ class PythonPackageTests(unittest.TestCase):
         self.assertEqual(len(self.mm.results()), 38)
         self.assertEqual(len(self.mm.tables()), 16)
         self.assertEqual(len(self.mm.nodes()), 264)
-        self.assertEqual(len(self.mm.relations()), 496)
+        self.assertEqual(len(self.mm.relations()), 476)
         self.assertIn("id", self.mm.defs()["定点"])
 
     def test_lookup_by_legacy_key_and_permanent_id(self):
@@ -223,7 +225,7 @@ class PythonPackageTests(unittest.TestCase):
         graph = ET.fromstring(self.mm.export("graphml"))
         self.assertTrue(graph.tag.endswith("graphml"))
         data = json.loads(self.mm.export("json"))
-        self.assertEqual(data["counts"], {"nodes": 264, "relations": 496, "candidates": 78})
+        self.assertEqual(data["counts"], {"nodes": 264, "relations": 476, "candidates": 78})
         self.assertEqual(len(data["candidates"]), 78)
         csv_text = self.mm.export("csv")
         self.assertIn("[nodes]", csv_text)
@@ -232,7 +234,7 @@ class PythonPackageTests(unittest.TestCase):
         with zipfile.ZipFile(zip_path) as zf:
             self.assertIn("manifest.json", zf.namelist())
             manifest = json.loads(zf.read("manifest.json"))
-            self.assertEqual(manifest["counts"], {"nodes": 264, "relations": 496, "candidates": 78})
+            self.assertEqual(manifest["counts"], {"nodes": 264, "relations": 476, "candidates": 78})
             self.assertIsNone(zf.testzip())
             for name in ("nodes.json", "relations.json", "candidates.json", "search.json",
                          "aliases.json", "curriculum.json", "candidates.csv",
@@ -241,7 +243,7 @@ class PythonPackageTests(unittest.TestCase):
             import hashlib
             for name, digest in manifest["files"].items():
                 self.assertEqual(hashlib.sha256(zf.read(name)).hexdigest(), digest, name)
-            self.assertEqual(manifest["version"], "1.29")
+            self.assertEqual(manifest["version"], "1.30")
 
     def test_csv_and_graphml_exports_are_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -256,7 +258,7 @@ class PythonPackageTests(unittest.TestCase):
             with (out / "csv" / "relations.csv").open(encoding="utf-8-sig") as fh:
                 rels = list(csv.DictReader(fh))
             self.assertEqual(len(nodes), 264)
-            self.assertEqual(len(rels), 496)
+            self.assertEqual(len(rels), 476)
 
     def test_relations_cover_existing_semantics(self):
         strong = [r for r in self.mm.relations() if r["type"] == "requires"]
@@ -269,7 +271,7 @@ class PythonPackageTests(unittest.TestCase):
         for edge in self.mm.relations():
             self.assertTrue(edge["label_zh"] and edge["label_en"] and edge["provenance"])
         reviewed = [r for r in self.mm.relations() if r.get("review_status") == "human_reviewed"]
-        self.assertEqual(len(reviewed), 386)
+        self.assertEqual(len(reviewed), 366)
 
     def test_derived_files_match_package_copies(self):
         for name in ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json"]:
@@ -287,7 +289,7 @@ class BrowserContractTests(unittest.TestCase):
 
     def test_page_version_and_links(self):
         page = self.mm.read_text(encoding="utf-8")
-        self.assertIn("<title>数学地图 · v1.29</title>", page)
+        self.assertIn("<title>数学地图 · v1.30</title>", page)
         self.assertIn('meta name="description"', page)
         self.assertIn('property="og:title"', page)
         self.assertIn("three worked journeys", (ROOT / "README.md").read_text(encoding="utf-8").lower())
@@ -311,7 +313,7 @@ class BrowserContractTests(unittest.TestCase):
 
     def test_page_wires_v124_knowledge_layer(self):
         page = self.mm.read_text(encoding="utf-8")
-        for marker in ["<title>数学地图 · v1.29</title>", '<script src="search_data.js"></script>',
+        for marker in ["<title>数学地图 · v1.30</title>", '<script src="search_data.js"></script>',
                        'const KM = (function () {', 'id="mKnowHead"', 'id="mKnow"',
                        "KM.openNodeRef = function (kind, val)", "data-km-graph", "data-km-path",
                        "Ctrl K", "window.MM_SEARCH"]:
@@ -361,6 +363,24 @@ class KnowledgeUsageTests(unittest.TestCase):
         self.search = load(DATA / "search.json")
         self.aliases = load(DATA / "aliases.json")["aliases"]
         self.node_ids = {n["id"] for n in self.nodes}
+
+    def test_v130_relation_hygiene(self):
+        edges = self.mm.relations()
+        related = [e for e in edges if e["type"] == "related_to"]
+        # max one related_to per unordered pair, and never alongside a specific relation
+        pairs = [frozenset((e["from"], e["to"])) for e in related]
+        self.assertEqual(len(pairs), len(set(pairs)))
+        spec = {frozenset((e["from"], e["to"])) for e in edges if e["type"] != "related_to"}
+        self.assertFalse(set(pairs) & spec)
+        # no self loops, ids contiguous
+        self.assertFalse(any(e["from"] == e["to"] for e in edges))
+        self.assertEqual([e["id"] for e in edges], [f"rel:{i:04d}" for i in range(1, 477)])
+        # promoted candidates still represented on their ordered pair
+        for c in self.cands:
+            if c["review_status"] == "accepted":
+                self.assertTrue(any({e["from"], e["to"]} == {c["from"], c["to"]} for e in edges), c["id"])
+        # requires closure of cells still acyclic
+        self.assertEqual(len(self.mm.learning_path("def_197")["plan"]) > 0, True)
 
     def test_v129_structural_relations(self):
         edges = self.mm.relations()
@@ -425,10 +445,10 @@ class KnowledgeUsageTests(unittest.TestCase):
         self.assertTrue({"j_pyth", "def_067", "res_001"} <= ids)
 
     def test_search_index_is_consistent_with_sources(self):
-        self.assertEqual(self.search["_meta"]["version"], "1.29")
+        self.assertEqual(self.search["_meta"]["version"], "1.30")
         self.assertEqual(len(self.search["nodes"]), 264)
-        self.assertEqual(len(self.search["edges"]), 503)
-        self.assertEqual(self.search["_meta"]["counts"]["confirmed_relations"], 496)
+        self.assertEqual(len(self.search["edges"]), 483)
+        self.assertEqual(self.search["_meta"]["counts"]["confirmed_relations"], 476)
         self.assertEqual(self.search["_meta"]["counts"]["candidates"], 78)
         self.assertEqual({n["id"] for n in self.search["nodes"]}, self.node_ids)
         built = (ROOT / "search_data.js").read_text(encoding="utf-8")
@@ -490,7 +510,7 @@ class KnowledgeUsageTests(unittest.TestCase):
         one = self.mm.neighborhood("b_calc")
         self.assertEqual(one["center"], "b_calc")
         self.assertGreater(len(one["nodes"]), 5)
-        self.assertEqual(len(one["edges"]), 13)
+        self.assertEqual(len(one["edges"]), 12)
         self.assertFalse(one["truncated"])
         out_only = self.mm.neighborhood("b_calc", direction="out", include_candidates=False)
         self.assertTrue({"b_calc", "g_seq", "g_trig", "j_func"} <= {n["id"] for n in out_only["nodes"]})

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.29",
+    "version": "1.30",
     "count": 264,
     "id_scheme": "course cells keep their short stage ID; definitions are def_NNN; results are res_NNN; see data/ids.json",
     "license": "CC BY 4.0",

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.29",
+    "version": "1.30",
     "license": "CC BY 4.0",
     "count": 320,
     "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately; subgroup_of goes from subgroup to ambient group (condition-free, injective homomorphism); quotient_of goes from quotient algebra to the algebra it quotients.",
@@ -1325,11 +1325,11 @@
     {
       "from": "def_047",
       "to": "def_056",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "Hamilton 系统的相空间带有自然辛结构。",
+      "type": "applies_to",
+      "label_zh": "应用于",
+      "label_en": "applies to",
+      "provenance": "curated:v1.30",
+      "evidence": "辛几何应用于 Hamilton 系统的相空间轨道（相空间带自然辛结构）。",
       "review_status": "human_reviewed"
     },
     {
@@ -2065,11 +2065,11 @@
     {
       "from": "def_133",
       "to": "def_132",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "M_g 作为 Deligne–Mumford 叠是代数叠的典型例子。",
+      "type": "instance_of",
+      "label_zh": "实例",
+      "label_en": "instance of",
+      "provenance": "curated:v1.30",
+      "evidence": "黎曼面模空间 M_g 作为 Deligne–Mumford 叠是代数叠的典型实例。",
       "review_status": "human_reviewed"
     },
     {

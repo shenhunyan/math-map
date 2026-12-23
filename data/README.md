@@ -8,7 +8,7 @@ Source of truth for the atlas. License: **CC BY 4.0** (attribution only).
 | `defs.json` | 202 | Definitions, key conclusions, layers, sources |
 | `results.json` | 38 | Table 16 placements grouped by status tier |
 | `nodes.json` | 264 | Stable identities for all three node types, with aliases |
-| `relations.json` | 496 | Confirmed directed edges (v1.26 review + v1.29 structural relations) |
+| `relations.json` | 476 | Confirmed directed edges (v1.26 review + v1.29 structural relations) |
 | `candidates.json` | 78 | Machine-extracted, **unreviewed** relation proposals with quoted evidence |
 | `aliases.json` | 177 nodes / 581 terms | Curated search aliases (synonyms, acronyms, symbols) |
 | `curriculum.json` | 24 | Stage / strand coordinates used for learning-path ordering |
@@ -17,8 +17,8 @@ Source of truth for the atlas. License: **CC BY 4.0** (attribution only).
 | `data_audit.json` | — | Baseline and unresolved/ambiguous references |
 | `schema/*.schema.json` | 8 | JSON Schema 2020-12 contracts |
 | `export/nodes.csv` | 264 | Tabular node index (UTF-8 BOM) |
-| `export/relations.csv` | 496 | Tabular directed edges (UTF-8 BOM) |
-| `export/relations.graphml` | 496 | Confirmed directed graph for network software |
+| `export/relations.csv` | 476 | Tabular directed edges (UTF-8 BOM) |
+| `export/relations.graphml` | 476 | Confirmed directed graph for network software |
 | `export/candidates.csv` | 78 | Review queue: machine candidates with status, confidence, quoted evidence |
 | `export/math-map-data.zip` | — | Self-contained data bundle with manifest |
 

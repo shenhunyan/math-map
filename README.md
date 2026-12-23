@@ -29,18 +29,24 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 
 ## What v1.26 adds: a reviewed relation network
 
-- **484 confirmed relations** (from 117): the 78 machine candidates are now reviewed — **71 accepted and promoted, 7 deferred** with written reasons; 8 legacy prerequisite edges that merely encoded textbook order were reclassified as `recommended_before` or `related_to`; and the definition layer is linked with evidence-bearing curated relations (`requires`, `special_case_of`, `instance_of`, `equivalent_to`, `represented_by`, `part_of`, `related_to`).
+- **484 confirmed relations** (from 117; later versions revise the count — see v1.30): the 78 machine candidates are now reviewed — **71 accepted and promoted, 7 deferred** with written reasons; 8 legacy prerequisite edges that merely encoded textbook order were reclassified as `recommended_before` or `related_to`; and the definition layer is linked with evidence-bearing curated relations (`requires`, `special_case_of`, `instance_of`, `equivalent_to`, `represented_by`, `part_of`, `related_to`).
 - **No isolated nodes**: all 264 nodes sit in one connected component (was 199 isolated nodes, 75% of the graph).
 - **A typed vocabulary** — `requires` vs `recommended_before` are now separate types (teaching order is no longer passed off as logical necessity); `special_case_of` points from the special to the general concept; inverse labels are generated in the UI. Every reviewed edge carries `provenance`, `review_status: human_reviewed`, a short evidence sentence and, where needed, an optional condition.
 - **Every decision is traceable**: `data/candidate_reviews.json` holds all 78 verdicts and reasons; `data/relations_curated.json` holds the curated source and the 8 reclassifications; `data/data_audit.json` records the summary. The 7 deferred candidates stay visibly marked as unconfirmed leads inside the knowledge panel and local graph.
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.30 adds: relation hygiene
+
+- **One `related_to` per unordered pair.** Generic "related" edges are now deduplicated on the unordered pair; the 11 reverse duplicates and 9 edges already covered by a more specific relation on the same pair (in either direction) were removed. No specific relation was dropped. Confirmed edges: **496 → 476** (175 `related_to`, 173 after the refinements below); the reviewed count adjusted accordingly in the data audit.
+- **Two more edges promoted from `related_to` to an exact type**: `辛几何 → 相空间轨道` is now `applies_to`; `黎曼面模空间 M_g → 代数叠` is now `instance_of`.
+- **Tests and contracts**: a new `v1.30 relation hygiene` check enforces at most one `related_to` per unordered pair, no overlap with a specific relation, no self-loops and that accepted candidates remain represented. 36 unittest cases.
+
 ## What v1.29 adds: structural relations and 10 more resolvable definitions
 
 - **Structural relation types.** `subgroup_of` (subgroup → ambient group, 7 edges replacing generic `related_to`, 3 of them flipped to correct direction: C₃⊂D₃, C₄⊂D₄, C₆⊂D₆) and `quotient_of` (quotient algebra → algebra it quotients, 4 edges: exterior / symmetric / Clifford / enveloping algebra → tensor algebra). A conditional `special_case_of` records that the exterior algebra is the `q = 0` case of the Clifford algebra. Both directions get UI labels and a dedicated knowledge-panel group.
 - **10 more definitions get a learning path.** `part_of` homes were added with quoted evidence for `矩阵` (矩阵与行列式初步 + 线性代数), `幂级数`, `空间中的点`, `直线`, `平面` (空间解析几何), `sin 与 cos` (三角函数) and `牛顿–莱布尼茨微积分` (极限·导数·积分·级数), plus the `part_of` for `幂级数` feeds `级数反演` and `₂F₁ 超几何`; `矩阵代数` now resolves as well. Resolvable definitions rise from 60 to **70 of 202** (132 remain, mostly research-level objects with no `requires` chain yet).
-- **Vocabulary and contracts.** `relations.schema.json` accepts `subgroup_of` / `quotient_of`; `build_dataset.py` gained the labels and supports direction-flipping reclassifications; `data/relations.json` is now 496 edges / 0 isolated nodes; `search.json` 503 edges. 35 unittest cases (+ `test_v129_structural_relations`).
+- **Vocabulary and contracts.** `relations.schema.json` accepts `subgroup_of` / `quotient_of`; `build_dataset.py` gained the labels and supports direction-flipping reclassifications; at v1.29 `data/relations.json` was 496 edges / 0 isolated nodes (v1.30 revises to 476 after deduplication); `search.json` 503 edges then. 35 unittest cases at v1.29 (+ `test_v129_structural_relations`).
 
 ## What v1.28 adds: a learning path that actually ends at the goal
 
@@ -132,7 +138,7 @@ mathmap.defs()         # 202 definitions: statement, key result, textbook source
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
 mathmap.nodes()        # 264 stable identities across all three node types, with aliases
-mathmap.relations()    # 496 reviewed directed relations (v1.29 vocabulary)
+mathmap.relations()    # 476 reviewed directed relations (v1.30 vocabulary)
 mathmap.candidates()   # 78 machine-extracted candidates with v1.26 review status (71 accepted, 7 deferred)
 mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
@@ -166,7 +172,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/defs.json` | 202 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
 | `data/nodes.json` | 264 unified identities (cells + definitions + results) |
-| `data/relations.json` | 496 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
+| `data/relations.json` | 476 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
 | `data/candidates.json` | 78 machine-extracted candidates with quoted evidence and v1.26 review status |
 | `data/candidate_reviews.json` | 78 review decisions with rationale (71 accepted, 7 deferred) |
 | `data/relations_curated.json` | curated definition-layer relation source and 8 legacy-edge reclassifications |
@@ -192,7 +198,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.29       # writes 数学地图_v1.29.html one level up (the repo folder is math-map/)
+python build_single.py 1.30       # writes 数学地图_v1.30.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -266,11 +272,17 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.30 新增：关系卫生（去泛化重复）**
+
+- **同一无序对最多一条 `related_to`**：11 条方向相反（A~B 与 B~A 同时存在）的泛相关边、9 条同对已被具体关系（任一方向）覆盖的泛边删除；没有删除任何具体关系。已确认关系 **496 → 476**（`related_to` 175 条，下面两条改型后为 173）。
+- **两条改型**：`辛几何 → 相空间轨道` 由 `related_to` 改为 `applies_to`；`黎曼面模空间 M_g → 代数叠` 改为 `instance_of`。
+- **测试**：新增 `v1.30 relation hygiene`——无序对去重、与具体关系不重叠、无自环、已转正候选仍在对上；36 项 unittest。
+
 **v1.29 新增：结构关系与 10 个新可解析定义**
 
 - **两种结构关系**：`subgroup_of`（子群 → 母群，7 条替换原来的泛 `related_to`，其中 3 条翻转方向纠正为 C₃⊂D₃、C₄⊂D₄、C₆⊂D₆）；`quotient_of`（商代数 → 被商的代数，4 条：外代数 / 对称代数 / Clifford 代数 / 泛包络代数 → 张量代数）。外加一条带条件 `q ≡ 0` 的 `special_case_of`：外代数是 Clifford 代数在二次型为零时的特例。
 - **10 个定义新获得学习路径**：矩阵（矩阵与行列式初步 + 线性代数）、幂级数（极限·导数·积分·级数）、空间中的点 / 直线 / 平面（空间解析几何）、sin 与 cos（三角函数）、牛顿–莱布尼茨微积分（极限·导数·积分·级数）补了带证据句的 `part_of`；幂级数的归属使级数反演、₂F₁ 超几何随之可解析，矩阵代数也可解析了。可解析定义从 60 个升到 **70 / 202**（剩 132 个，多为研究级对象，尚无 `requires` 链）。
-- **词表与契约**：`relations.schema.json` 接受 `subgroup_of` / `quotient_of`；`build_dataset.py` 增加对应标签并支持翻转方向的改判；`data/relations.json` 现 496 条 / 0 孤立节点；`search.json` 503 条。35 项 unittest（新增 `test_v129_structural_relations`）。
+- **词表与契约**：`relations.schema.json` 接受 `subgroup_of` / `quotient_of`；`build_dataset.py` 增加对应标签并支持翻转方向的改判；本版 `data/relations.json` 496 条 / 0 孤立节点（v1.30 去重后为 476）；`search.json` 503 条（现 483）。35 项 unittest（新增 `test_v129_structural_relations`）。
 
 **v1.28 新增：学习路径真正走到目标**
 
@@ -329,7 +341,7 @@ mathmap.concepts_for("def_197")               # 定义级概念先修
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.29` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.30` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 

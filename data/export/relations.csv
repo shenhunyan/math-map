@@ -135,363 +135,343 @@ rel:0133,def_013,def_085,related_to,,相关,related to,,,curated:v1.26,,human_re
 rel:0134,def_017,def_018,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次与五次是根式可解性的分界两侧。
 rel:0135,def_018,def_162,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,五次以上一般方程无根式解由伽罗瓦理论解释。
 rel:0136,def_083,def_105,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,一次多项式是 ax + b。
-rel:0137,def_084,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二次多项式的零点问题就是一元二次方程。
-rel:0138,def_085,def_013,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三次多项式的零点问题就是三次方程。
-rel:0139,def_085,def_162,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三次方程的根式解由三次多项式的伽罗瓦群 S₃ 解释。
-rel:0140,def_086,def_018,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五次方程是一般高次方程不可根式解的第一个次数。
-rel:0141,def_060,def_059,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,周长与面积的计算要用到分数与小数。
-rel:0142,def_062,def_068,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,正比例函数是截距为零的一次函数。
-rel:0143,def_063,def_160,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,有序数对坐标系是笛卡尔坐标系的初等形态。
-rel:0144,def_064,def_076,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,平均数就是离散分布的期望。
-rel:0145,def_065,def_059,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,无理数定义为不能写成分数之比的实数。
-rel:0146,def_065,def_094,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,无理数与实数是 ℚ → ℝ 完备化的对象。
-rel:0147,def_066,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,一元二次方程与「一元二次」是同一主题的两种表述。
-rel:0148,def_067,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,勾股定理是欧氏几何的核心度量恒等式。
-rel:0149,def_068,def_062,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,学习一次与二次函数前先理解正比例关系。
-rel:0150,def_068,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二次函数的零点由一元二次方程给出。
-rel:0151,def_069,def_005,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,解二元一次方程组要会解一元一次方程。
-rel:0152,def_069,def_078,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,2×2 线性方程组是线性方程组解的结构的最小实例。
-rel:0153,def_071,def_068,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,数列把项看作下标 n 的函数，一次/二次函数是基础。
-rel:0154,def_071,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,级数是数列部分和的极限。
-rel:0155,def_072,def_067,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,单位圆上的 sin²θ + cos²θ = 1 就是勾股定理。
-rel:0156,def_073,def_009,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,圆锥曲线的一般方程是二次方程。
-rel:0157,def_073,def_091,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,离心率把圆锥曲线分成椭圆、抛物线、双曲线。
-rel:0158,def_074,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,"复数 a + bi 以实数 a, b 为基础。"
-rel:0159,def_074,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,复数域使一元二次方程总有根。
-rel:0160,def_075,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵与行列式初步是矩阵概念的入门。
-rel:0161,def_076,def_070,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,分布列与期望以概率为基础。
-rel:0162,def_076,def_064,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,期望是加权平均，与统计三中心相呼应。
-rel:0163,def_077,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,实数完备性建立在无理数与实数之上。
-rel:0164,def_077,def_094,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ℚ → ℝ 的完备化构造给出完备实数系。
-rel:0165,def_077,def_095,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ℝ → ℂ 是实数系之后的代数闭包扩张。
-rel:0166,def_077,def_096,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五层数系把实数完备性放进整个数系扩张链。
-rel:0167,def_078,def_069,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二元一次方程组是线性方程组解的结构的 2×2 情形。
-rel:0168,def_078,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,线性方程组解的结构用矩阵的秩刻画。
-rel:0169,def_079,def_063,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,空间解析几何用坐标表示点与曲面。
-rel:0170,def_079,def_010,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,空间解析几何用二次型分类二次曲面。
-rel:0171,def_080,def_071,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,级数建立在数列的部分和极限上。
-rel:0172,def_080,def_077,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,极限理论需要实数的完备性。
-rel:0173,def_080,def_161,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,牛顿–莱布尼茨微积分是极限主干的经典来源。
-rel:0174,def_081,def_078,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,线性代数从线性方程组解的结构抽象出向量空间。
-rel:0175,def_081,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵是线性映射在基下的坐标表示。
-rel:0176,def_081,def_011,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二次型是线性代数中的对称双线性型理论。
-rel:0177,def_082,def_076,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,概率论与数理统计以分布列与期望为离散情形基础。
-rel:0178,def_082,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,连续概率分布与统计极限用积分和极限。
-rel:0179,def_091,def_073,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,离心率是圆锥曲线的形状参数。
-rel:0180,def_092,def_068,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,对称互换对应反函数图像，讨论对象是一次与二次函数。
-rel:0181,def_093,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,复数求逆在复数域与复平面中进行。
-rel:0182,def_094,def_077,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,ℚ → ℝ 的两种构造给出完备有序域。
-rel:0183,def_095,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,ℝ → ℂ 通过添加 i 构造复数域。
-rel:0184,def_096,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五层数系的最上层是复数域。
-rel:0185,def_096,def_077,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五层数系的 ℝ 层由完备性刻画。
-rel:0186,def_097,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,x² − 1 → x² + 1 是二次方程判别式变号的例子。
-rel:0187,def_098,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,b 变号考察一元二次方程根的对称变化。
-rel:0188,def_099,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,sin 与 cos 只差一个相位平移。
-rel:0189,def_105,def_061,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ax + b 是用字母表示数的基本代数式。
-rel:0190,def_105,def_083,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ax + b 是一次多项式的标准形式。
-rel:0191,def_140,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,一次型是线性映射 x ↦ a·x。
-rel:0192,def_140,def_141,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,一次型是 d 次型在 d = 1 时的特例。
-rel:0193,def_141,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,d 次型是向量空间上的齐次多项式。
-rel:0194,def_141,def_011,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,d = 2 时 d 次型就是二次型。
-rel:0195,def_141,def_032,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,d 次型的系数是 d 阶对称张量；三次型对应三阶张量。
-rel:0196,def_014,def_141,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,三次型是 d 次型在 d = 3 时的特例。
-rel:0197,def_014,def_032,represented_by,,表示,represented by,,,curated:v1.26,,human_reviewed,,三次型的系数是三阶对称张量。
-rel:0198,def_142,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Rⁿ 中的开球是光滑流形的局部模型。
-rel:0199,def_142,def_128,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,双曲流形局部双曲空间，与 Rⁿ 开球的欧氏局部模型相对照。
-rel:0200,def_143,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面与环面是二维闭曲面的基本例子。
-rel:0201,def_158,def_060,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,测量把长度、面积对应到实数。
-rel:0202,def_158,def_059,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,计数与测量是自然数、有理数的最初来源。
-rel:0203,def_159,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,欧几里得几何是欧氏几何的历史形态。
-rel:0204,def_160,def_063,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,笛卡尔坐标系把数对与坐标系的初等想法系统化。
-rel:0205,def_160,def_079,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,空间解析几何是笛卡尔坐标系在高维的展开。
-rel:0206,def_161,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,牛顿–莱布尼茨微积分是数学分析主干的经典表述。
-rel:0207,def_020,def_024,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,双纽线是平面四次代数曲线。
-rel:0208,def_021,def_019,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,六次曲线是高次曲线在 d = 6 时的情形。
-rel:0209,def_024,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数曲线是代数几何的研究对象。
-rel:0210,def_025,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数曲面是代数几何的研究对象。
-rel:0211,def_026,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,K3 曲面是代数曲面（Calabi–Yau 二维情形）。
-rel:0212,def_026,def_031,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次曲面中的光滑成员给出 K3 曲面的模型。
-rel:0213,def_030,def_014,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,三次曲面由三次齐次多项式定义。
-rel:0214,def_031,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,高次曲面是代数曲面。
-rel:0215,def_031,def_026,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次曲面与 K3 曲面有模型关系；一般高次曲面不等同 K3。
-rel:0216,def_039,def_040,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,尖点三次曲线是尖点 y² = x³ 的整体曲线。
-rel:0217,def_027,def_028,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,概型局部同构于仿射概型 Spec R。
-rel:0218,def_027,def_165,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,格罗滕迪克概型是概型理论的现代体系。
-rel:0219,def_028,def_189,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Spec R 的局部环空间结构由层给出。
-rel:0220,def_029,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,流形 → 概型把局部欧氏模型替换为局部环谱模型。
-rel:0221,def_029,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,流形概念是微分拓扑的对象，替换后的对象进入概型范畴。
-rel:0222,def_049,def_035,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面 S² 是微分拓扑中的基本二维流形。
-rel:0223,def_049,def_036,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,环面 T² 是微分拓扑中的基本二维流形。
-rel:0224,def_049,def_037,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,莫比乌斯带是带边不可定向曲面的基本例子。
-rel:0225,def_049,def_058,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,纤维丛是微分拓扑与代数拓扑的交叉对象。
-rel:0226,def_035,def_038,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,球面是三条半轴相等的椭球。
-rel:0227,def_035,def_142,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面是 R³ 中开球的边界。
-rel:0228,def_036,def_143,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,环面是复合节点「球面 S² / 环面 T²」的成员。
-rel:0229,def_036,def_035,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面与环面是二维紧致无边曲面的两个基本例子。
-rel:0230,def_037,def_143,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,莫比乌斯带是不可定向曲面的基本例子。
-rel:0231,def_042,def_043,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,欧氏等距群 E(2) 是相似群 Sim(2) 的子群。
-rel:0232,def_043,def_044,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,相似变换是可逆线性变换加平移的特例。
-rel:0233,def_044,def_045,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,仿射变换是射影变换保持无穷远超平面的特例。
-rel:0234,def_046,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,共形几何与欧氏几何都研究角度，但共形允许局部缩放。
-rel:0235,def_046,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,R² 上的共形变换就是全纯或反全纯函数。
-rel:0236,def_047,def_056,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Hamilton 系统的相空间带有自然辛结构。
-rel:0237,def_051,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,梯度由偏导数定义。
-rel:0238,def_052,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,散度是偏导数的组合。
-rel:0239,def_053,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,旋度由偏导数与 Levi-Civita 符号定义。
-rel:0240,def_053,def_032,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,旋度用三阶 Levi-Civita 符号写成行列式形式。
-rel:0241,def_054,def_012,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,应力张量的主应力是矩阵的特征值。
-rel:0242,def_054,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,应力是二阶张量，与四阶张量同属张量概念族。
-rel:0243,def_055,def_081,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,两自由度模态由广义特征值问题刻画。
-rel:0244,def_055,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,两模态叠加拍频是三角函数的和差化积。
-rel:0245,def_056,def_101,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,相空间轨道是 Hamilton 方程（常微分方程）的积分曲线。
-rel:0246,def_057,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,李代数是配 Lie 括号的向量空间。
-rel:0247,def_058,def_190,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,纤维丛的扭转由 G-值 Čech 上同调类刻画。
-rel:0248,def_058,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,纤维丛是微分拓扑的几何对象。
-rel:0249,def_101,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,常微分方程的解曲线用导数定义。
-rel:0250,def_102,def_101,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,偏微分方程是常微分方程的高维推广。
-rel:0251,def_102,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,PDE 的定解与正则性用多元微积分。
-rel:0252,def_103,def_102,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Maxwell 与 Navier–Stokes 都是偏微分方程组。
-rel:0253,def_103,def_052,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Maxwell 方程用散度与旋度书写。
-rel:0254,def_104,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分法用积分与导数求泛函极值。
-rel:0255,def_106,def_105,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,有理函数是两个多项式之商。
-rel:0256,def_107,def_108,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,连分式嵌套与无理数的连分式展开是同一形式。
-rel:0257,def_107,def_106,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,连分式是嵌套的有理函数表达式。
-rel:0258,def_108,def_107,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,无理数的连分式展开用连分式嵌套定义。
-rel:0259,def_108,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,连分式展开的对象是无理数与实数。
-rel:0260,def_109,def_112,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√x 的取值为代数数，代数数可由根式表示。
-rel:0261,def_109,def_105,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√x 是超出一元一次/多项式运算的代数函数。
-rel:0262,def_110,def_109,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√(x²+1) 是平方根函数的复合。
-rel:0263,def_110,def_073,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,y = √(x²+1) 的图像是双曲线的上半支。
-rel:0264,def_111,def_066,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,迭代根式的不动点满足 x² − x − 1 = 0。
-rel:0265,def_111,def_107,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,迭代根式与连分式都是无限嵌套结构。
-rel:0266,def_112,def_065,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数数是实数/复数中的可数子集，与无理数相对照。
-rel:0267,def_112,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数数的数值逼近用牛顿迭代（微分与极限）。
-rel:0268,def_113,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,eˣ、sin x、ln x 是基本初等超越函数。
-rel:0269,def_113,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,初等超越函数的分析性质由极限与级数给出。
-rel:0270,def_114,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,e^{sin x} 是初等超越函数的复合。
-rel:0271,def_115,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ln(cos(eˣ)) 是 ln、cos、eˣ 的复合。
-rel:0272,def_116,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,泰勒与傅里叶级数是函数项级数。
-rel:0273,def_116,def_022,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,泰勒级数是幂级数，傅里叶级数是三角级数。
-rel:0274,def_116,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,泰勒与傅里叶展开的对象是基本初等函数。
-rel:0275,def_117,def_101,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Airy 函数是 y″ = xy 的解。
-rel:0276,def_117,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Airy 函数有幂级数展开与渐近展开。
-rel:0277,def_118,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ζ(s) 的 Dirichlet 级数定义是函数项级数。
-rel:0278,def_118,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ζ(s) 经解析延拓成为复平面上的亚纯函数。
-rel:0279,def_119,def_134,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模函数 j 给出模形式理论中的基本域参数化。
-rel:0280,def_119,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模形式是上半平面（复数域）上的全纯函数。
-rel:0281,def_120,def_022,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,₂F₁ 超几何函数由幂级数定义。
-rel:0282,def_120,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,超几何函数是 Taylor 级数的一类推广。
-rel:0283,def_121,def_034,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Dirac δ 是分布，作用在测试函数上给出泛函。
-rel:0284,def_121,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,δ 的定义用积分 ∫δ(x)φ(x)dx = φ(0)。
-rel:0285,def_122,def_104,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分导数是变分法中泛函的导数。
-rel:0286,def_122,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分导数用极限定义。
-rel:0287,def_123,def_103,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Navier–Stokes 弱解是 Navier–Stokes 方程的弱形式。
-rel:0288,def_123,def_126,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,弱解需要在 Sobolev 空间中取测试函数。
-rel:0289,def_123,def_121,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,弱导数与分布导数同源，Dirac δ 是典型分布。
-rel:0290,def_124,def_104,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径积分与变分法共享作用量 S[y]。
-rel:0291,def_124,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径积分是积分概念的推广。
-rel:0292,def_125,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Hilbert 空间是完备的内积向量空间。
-rel:0293,def_125,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,完备性用 Cauchy 列与极限刻画。
-rel:0294,def_125,def_034,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Hilbert 空间上的有界算子与泛函是泛函分析核心。
-rel:0295,def_126,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Sobolev 空间用弱导数定义。
-rel:0296,def_126,def_125,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Sobolev 空间是 Banach 空间，p = 2 的情形是 Hilbert 空间。
-rel:0297,def_127,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,算术曲面是紧合平坦态射到 Spec ℤ 的整概型。
-rel:0298,def_127,def_028,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,算术曲面的底是 Spec ℤ。
-rel:0299,def_127,def_130,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,算术曲面与椭圆纤维化曲面是数论/复几何中的对应对象。
-rel:0300,def_128,def_163,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,双曲流形是截面曲率恒等于 −1 的黎曼流形。
-rel:0301,def_129,def_102,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,整体吸引子是耗散 PDE 的半群对象。
-rel:0302,def_129,def_125,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,整体吸引子定义在 Banach 空间（如 Hilbert 空间）上。
-rel:0303,def_129,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,整体吸引子是奇怪吸引子在 PDE 中的类比。
-rel:0304,def_130,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,椭圆纤维化曲面是一类代数曲面。
-rel:0305,def_131,def_058,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,路径纤维化是纤维丛/纤维化的具体例子。
-rel:0306,def_131,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径纤维化是代数拓扑中的同伦构造。
-rel:0307,def_132,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,代数叠是概型范畴上的群胚纤维范畴。
-rel:0308,def_132,def_136,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数叠的模空间是其粗化对象。
-rel:0309,def_133,def_024,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,黎曼面模空间分类紧黎曼面，即光滑复代数曲线。
-rel:0310,def_133,def_132,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,M_g 作为 Deligne–Mumford 叠是代数叠的典型例子。
-rel:0311,def_133,def_036,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,g = 1 的模空间对应环面/椭圆曲线的复结构参数。
-rel:0312,def_134,def_015,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,j-不变量分类椭圆曲线的同构类。
-rel:0313,def_134,def_119,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,"j 是 SL(2,ℤ) 的模函数，作用在上半平面基本域上。"
-rel:0314,def_135,def_058,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Yang–Mills 场是主丛上的联络，瞬子是自对偶联络。
-rel:0315,def_135,def_103,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Yang–Mills 方程是 Maxwell 方程的非交换推广。
-rel:0316,def_135,def_053,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,曲率 F_A 的局部表达用外微分/旋度类比。
-rel:0317,def_136,def_132,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,代数叠的粗模空间由代数叠粗化得到。
-rel:0318,def_136,def_133,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模空间的粗化与黎曼面模空间 M_g 的叠结构相呼应。
-rel:0319,def_139,def_061,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,多项式定理展开 (x₁ + ⋯ + x_m)ⁿ，用字母表示变量。
-rel:0320,def_137,def_084,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,n = 2 时二项式定理给出完全平方公式。
-rel:0321,def_137,def_139,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,二项式定理是 m = 2 的多项式定理。
-rel:0322,def_138,def_139,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,三项式定理是 m = 3 的多项式定理。
-rel:0323,def_139,def_196,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,多项式定理的系数来自对称代数/多项式环的乘法。
-rel:0324,def_148,def_153,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,C₄ 与 V₄ 同阶但不同构，是群分类的第一个反例。
-rel:0325,def_147,def_149,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,C₃ 是 C₆ 的真子群（C₆ 中 r² 生成 C₃）。
-rel:0326,def_147,def_150,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₃ 的旋转子群是 C₃（C₃ 由 120° 旋转生成，是 D₃ 的正规子群）。
-rel:0327,def_150,def_151,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₃ 与 D₄ 是二面体群族的成员。
-rel:0328,def_148,def_151,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₄ 的旋转子群是 C₄（C₄ 由 90° 旋转生成，是 D₄ 的正规子群）。
-rel:0329,def_151,def_155,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₄ 是 S₄ 的子群（正方形对称嵌入四个体对角线的置换）。
-rel:0330,def_149,def_152,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₆ 的旋转子群是 C₆（C₆ 由 60° 旋转生成，是 D₆ 的正规子群）。
-rel:0331,def_152,def_154,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₆ 与 A₄ 同阶但不同构。
-rel:0332,def_153,def_154,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,V₄ 是 A₄ 的正规子群（Klein 四元群由 A₄ 的两个 2 阶元生成）。
-rel:0333,def_154,def_155,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,A₄ 是 S₄ 的偶置换子群。
-rel:0334,def_156,def_150,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Cayley 表是群 D₃ 的乘法表。
-rel:0335,def_157,def_149,equivalent_to,,等价,equivalent to,,,curated:v1.26,,human_reviewed,,单位根乘群 μ₆ 与循环群 C₆ 同构。
-rel:0336,def_162,def_150,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三次方程的分裂域伽罗瓦群是 S₃ ≅ D₃。
-rel:0337,def_162,def_155,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次方程的伽罗瓦群是 S₄。
-rel:0338,def_168,def_169,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,命题逻辑是一阶逻辑去掉量词与变元后的片段。
-rel:0339,def_169,def_168,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,一阶逻辑的公式构造建立在命题联结词基础上。
-rel:0340,def_170,def_169,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,完备性与紧致性是一阶逻辑的元定理。
-rel:0341,def_171,def_174,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,可判定性用图灵机在有限步内判定定义。
-rel:0342,def_171,def_169,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,可判定性讨论一阶理论句子集是否可判定。
-rel:0343,def_172,def_169,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,哥德尔不完备定理的表述用一阶理论。
-rel:0344,def_172,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,可递归公理化与可表示性用递归函数/图灵机语言刻画，两者属于同一可计算性范式。
-rel:0345,def_173,def_168,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Curry–Howard 对应把命题与证明对应到类型与项。
-rel:0346,def_173,def_169,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Curry–Howard 对应在直觉主义自然演绎中陈述。
-rel:0347,def_174,def_173,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,λ 演算与图灵机是等价的计算模型，Curry–Howard 连接两者。
-rel:0348,def_176,def_174,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,多一归约中的可计算函数由图灵机定义。
-rel:0349,def_177,def_178,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,NP 完全性是 P 与 NP 问题的核心对象。
-rel:0350,def_178,def_177,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,NP 完全性基于 NP 类，NP 与 P 一起定义。
-rel:0351,def_179,def_177,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,复杂度层级包含 P 与 NP。
-rel:0352,def_179,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,复杂度类用图灵机的时间/空间界定义。
-rel:0353,def_041,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Mandelbrot 集在复平面 ℂ 上迭代 z ↦ z² + c。
-rel:0354,def_041,def_166,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Mandelbrot 集是芒德勃罗分形的核心对象。
-rel:0355,def_145,def_041,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,边界 ∂M 是 Mandelbrot 集的边界。
-rel:0356,def_145,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,∂M 的 Hausdorff 维数为 2，是盒维数/Hausdorff 维数的极端例子。
-rel:0357,def_166,def_180,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,分形典型来自自相似迭代函数系统的吸引子。
-rel:0358,def_166,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,分形用 Hausdorff 维数大于拓扑维数定义。
-rel:0359,def_180,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,自相似集的维数由 Hausdorff/盒计数维数计算。
-rel:0360,def_180,def_182,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Koch 曲线与 Cantor 集是自相似集的经典例子。
-rel:0361,def_181,def_182,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Cantor 集与 Koch 曲线的维数是盒维数/Hausdorff 维数的标准计算。
-rel:0362,def_183,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Logistic 映射的倍周期分岔用导数判断稳定性。
-rel:0363,def_183,def_184,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,倍周期分岔通向混沌区。
-rel:0364,def_183,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Logistic 映射的混沌区对应奇怪吸引子与正 Lyapunov 指数。
-rel:0365,def_184,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,混沌定义中的敏感依赖由 Lyapunov 指数度量。
-rel:0366,def_185,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,奇怪吸引子具有非整数 Hausdorff 维数。
-rel:0367,def_187,def_186,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,单纯/奇异同调是链复形的同调群。
-rel:0368,def_188,def_187,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,上同调由链群取 Hom 对偶得到。
-rel:0369,def_189,def_058,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,纤维丛的转移函数用层/Čech 语言表述。
-rel:0370,def_190,def_189,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,层上同调以层的截面与茎为基础。
-rel:0371,def_190,def_188,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Čech 上同调是上同调理论的一种具体构造。
-rel:0372,def_191,def_186,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,局部—整体原则把局部数据串成链复形，再取同调。
-rel:0373,def_191,def_188,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,de Rham 定理连接微分形式（上同调）与整体拓扑。
-rel:0374,def_192,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵代数研究矩阵的乘法与线性映射复合。
-rel:0375,def_192,def_081,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,矩阵代数 M_n(K) 是 End_K(Kⁿ) 的坐标形式。
-rel:0376,def_193,def_157,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,单位根乘群 μ₆ 是群代数 K[μ₆] 的具体群。
-rel:0377,def_193,def_150,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₃ 的群代数是有限群线性表示的例子。
-rel:0378,def_193,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,群代数是群上的自由向量空间。
-rel:0379,def_194,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,张量代数是向量空间 V 生成的自由结合代数。
-rel:0380,def_194,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四阶张量是 V^{⊗4} 的元素，张量代数把各阶张量放在一起。
-rel:0381,def_195,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,外代数是张量代数对 v⊗v 生成理想的商。
-rel:0382,def_195,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,微分形式与外代数用四阶张量/交错张量表述。
-rel:0383,def_196,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,对称代数是张量代数对交换关系 v⊗w − w⊗v 的商。
-rel:0384,def_197,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Clifford 代数是张量代数对 v⊗v − q(v)·1 的商。
-rel:0385,def_198,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,"泛包络代数是张量代数对 xy − yx − [x,y] 的商。"
-rel:0386,def_198,def_057,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,包络代数把李代数 g 的括号关系写进结合代数。
-rel:0387,def_199,def_186,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出范畴由复形范畴局部化得到。
-rel:0388,def_199,def_188,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Ext 与上同调是导出范畴中 Hom 的推广。
-rel:0389,def_200,def_199,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,A∞-代数用高次乘法精化复形上的结合结构，与导出范畴同源。
-rel:0390,def_200,def_194,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,A∞-代数的高次乘法 m_k 是张量代数上的运算族。
-rel:0391,def_201,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出代数几何把经典概型替换为导出概型。
-rel:0392,def_201,def_199,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出代数几何用导出范畴/∞-范畴表述。
-rel:0393,def_202,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚代数重建带拓扑的环与模，与概型理论平行。
-rel:0394,def_202,def_189,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚集是 profinite 集上的层，方法与层论同源。
-rel:0395,def_202,def_199,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚张量积与导出函子理论建立在同调/导出语言上。
-rel:0396,res_001,def_067,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,成果表中的勾股定理对应定义节点「勾股定理」。
-rel:0397,res_002,def_161,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,微积分基本定理是牛顿–莱布尼茨微积分的核心。
-rel:0398,res_003,def_162,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,伽罗瓦理论成果对应伽罗瓦理论定义。
-rel:0399,res_004,def_172,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,哥德尔不完备定理成果对应同名定义。
-rel:0400,res_005,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,图灵机与停机问题成果对应图灵机/停机问题。
-rel:0401,res_005,def_175,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,图灵机与停机问题成果对应停机问题定义。
-rel:0402,res_006,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,格罗滕迪克概型成果对应概型定义。
-rel:0403,res_007,def_135,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Atiyah–Singer 指标定理与 Yang–Mills 瞬子的拓扑荷相关。
-rel:0404,res_008,def_015,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,费马大定理对应椭圆曲线与模形式。
-rel:0405,res_009,def_158,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四色定理属于离散计数/图论，与计数测量相对照。
-rel:0406,res_011,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,庞加莱猜想属于微分拓扑/几何拓扑。
-rel:0407,res_014,def_038,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,8 维与 24 维球堆积与椭球/球面几何相关。
-rel:0408,res_017,def_177,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,P 与 NP 成果对应 P 与 NP 定义。
-rel:0409,res_018,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Hodge 猜想属于代数几何。
-rel:0410,res_019,def_135,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Yang–Mills 质量间隙对应 Yang–Mills 瞬子/规范场。
-rel:0411,res_020,def_103,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Navier–Stokes 存在与光滑性对应 Navier–Stokes 方程。
-rel:0412,res_021,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Erdős 单位距离猜想属于欧氏距离几何。
-rel:0413,res_033,def_125,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,KLS 猜想与高维凸几何/Hilbert 空间方法相关。
-rel:0414,def_016,def_015,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,椭圆曲线的 −P 运算定义在椭圆曲线 y² = x³ + ax + b 上。
-rel:0415,def_144,def_015,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,光滑椭圆曲线与椭圆曲线是同一对象的两种表述；标准定义已包含非奇异条件。
-rel:0416,def_164,def_163,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,广义相对论把时空建模为弯曲的黎曼/伪黎曼流形。
-rel:0417,def_167,def_026,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,弦论紧化用到 Calabi–Yau 流形，K3 曲面是其中二维情形。
-rel:0418,res_023,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三维雅可比猜想反例是代数几何与多项式映射领域的成果。
-rel:0419,res_032,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Nesterov 加速梯度法的收敛性分析用极限与导数。
-rel:0420,def_012,b_linalg,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,矩阵是线性映射在给定基下的坐标表示，属于线性代数课程格的「线性变换与矩阵表示」。
-rel:0421,def_022,b_calc,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,幂级数是极限·导数·积分·级数课程格中「级数与收敛判别」的内容。
-rel:0422,def_003,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,空间中的点是空间解析几何课程格「空间直角坐标系」的坐标对象。
-rel:0423,def_006,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,直线是空间解析几何课程格「平面与直线方程」的对象。
-rel:0424,def_007,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,平面是空间解析几何课程格「平面与直线方程」的对象。
-rel:0425,def_099,g_trig,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,sin 与 cos 只差一个相位平移，属于三角函数课程格「诱导公式、正弦型函数的图像变换」。
-rel:0426,def_161,b_calc,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,微积分以极限定义导数与定积分，是极限·导数·积分·级数课程格的核心内容。
-rel:0427,def_195,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,外代数 Λ(V) = T(V)/I，I 是由全体 v⊗v 生成的理想。
-rel:0428,def_196,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,对称代数 S(V) = T(V)/⟨v⊗w − w⊗v⟩，是张量代数对交换关系的商。
-rel:0429,def_197,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，是张量代数的商。"
-rel:0430,def_198,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,"泛包络代数 U(g) = T(g)/⟨x⊗y − y⊗x − [x,y]⟩，是张量代数的商。"
-rel:0431,def_195,def_197,special_case_of,,特例,special case of,,,curated:v1.29,,human_reviewed,q ≡ 0,"二次型 q = 0 时 v² = 0、uv + vu = 0，外代数 Λ(V) 是 Clifford 代数 Cl(V, q) 在 q = 0 时的特例。"
-rel:0432,def_009,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0001,,human_reviewed,,一元二次方程
-rel:0433,def_010,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0002,,human_reviewed,,二次曲面
-rel:0434,def_010,def_011,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0003,,human_reviewed,,"以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
-rel:0435,def_011,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0004,,human_reviewed,,二次型与正定性
-rel:0436,def_014,def_050,related_to,,相关,related to,,,candidate:cand:0006,,human_reviewed,,光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。
-rel:0437,def_015,def_024,special_case_of,,特例,special case of,,,candidate:cand:0007,,human_reviewed,,域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。
-rel:0438,def_019,def_024,special_case_of,,特例,special case of,,,candidate:cand:0008,,human_reviewed,,"由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
-rel:0439,def_023,def_022,requires,,先修,prerequisite,,,candidate:cand:0009,,human_reviewed,,设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。
-rel:0440,def_027,def_050,related_to,,相关,related to,,,candidate:cand:0010,,human_reviewed,,它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。
-rel:0441,def_030,def_025,special_case_of,,特例,special case of,,,candidate:cand:0011,,human_reviewed,,P³ 中由不可约三次齐次多项式定义的光滑代数曲面。
-rel:0442,def_030,def_050,related_to,,相关,related to,,,candidate:cand:0012,,human_reviewed,,27 条直线的构型是 19 世纪代数几何的起点之一；
-rel:0443,def_038,def_010,special_case_of,,特例,special case of,,,candidate:cand:0015,,human_reviewed,,它是 R³ 中唯一的紧致无边二次曲面。
-rel:0444,def_039,def_024,special_case_of,,特例,special case of,,,candidate:cand:0016,,human_reviewed,,"尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
-rel:0445,def_047,def_163,related_to,,相关,related to,,,candidate:cand:0018,,human_reviewed,,辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。
-rel:0446,def_048,def_008,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0019,,human_reviewed,,切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。
-rel:0447,def_048,def_047,related_to,,相关,related to,,,candidate:cand:0020,,human_reviewed,,与辛几何一样，没有局部不变量。
-rel:0448,def_037,def_058,instance_of,,实例,instance of,,,candidate:cand:0021,,human_reviewed,,莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；
-rel:0449,def_059,s_frac,part_of,,归属课程格,part of course cell,,,candidate:cand:0022,,human_reviewed,,分数与小数
-rel:0450,def_060,s_area,part_of,,归属课程格,part of course cell,,,candidate:cand:0023,,human_reviewed,,周长与面积
-rel:0451,def_061,s_letter,part_of,,归属课程格,part of course cell,,,candidate:cand:0024,,human_reviewed,,用字母表示数
-rel:0452,def_062,s_prop,part_of,,归属课程格,part of course cell,,,candidate:cand:0025,,human_reviewed,,找规律与正比例
-rel:0453,def_063,s_coord,part_of,,归属课程格,part of course cell,,,candidate:cand:0026,,human_reviewed,,数对与坐标系
-rel:0454,def_064,s_stat,part_of,,归属课程格,part of course cell,,,candidate:cand:0027,,human_reviewed,,统计三中心
-rel:0455,def_065,j_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0028,,human_reviewed,,无理数与实数
-rel:0456,def_066,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0029,,human_reviewed,,一元二次方程
-rel:0457,def_067,j_pyth,part_of,,归属课程格,part of course cell,,,candidate:cand:0030,,human_reviewed,,勾股定理
-rel:0458,def_068,j_func,part_of,,归属课程格,part of course cell,,,candidate:cand:0032,,human_reviewed,,一次与二次函数
-rel:0459,def_069,j_sys,part_of,,归属课程格,part of course cell,,,candidate:cand:0033,,human_reviewed,,二元一次方程组
-rel:0460,def_070,j_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0034,,human_reviewed,,频率与概率
-rel:0461,def_071,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0035,,human_reviewed,,数列
-rel:0462,def_072,g_trig,part_of,,归属课程格,part of course cell,,,candidate:cand:0036,,human_reviewed,,三角函数
-rel:0463,def_073,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0037,,human_reviewed,,圆锥曲线
-rel:0464,def_074,g_cplx,part_of,,归属课程格,part of course cell,,,candidate:cand:0038,,human_reviewed,,复数与复平面
-rel:0465,def_075,g_mat,part_of,,归属课程格,part of course cell,,,candidate:cand:0039,,human_reviewed,,矩阵与行列式初步
-rel:0466,def_076,g_dist,part_of,,归属课程格,part of course cell,,,candidate:cand:0040,,human_reviewed,,分布列与期望
-rel:0467,def_077,b_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0041,,human_reviewed,,实数完备与数系结构
-rel:0468,def_078,b_linsys,part_of,,归属课程格,part of course cell,,,candidate:cand:0042,,human_reviewed,,线性方程组解的结构
-rel:0469,def_079,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0043,,human_reviewed,,空间解析几何
-rel:0470,def_079,def_011,related_to,,相关,related to,,,candidate:cand:0045,,human_reviewed,,二次曲面则由二次型分类。
-rel:0471,def_080,b_calc,part_of,,归属课程格,part of course cell,,,candidate:cand:0046,,human_reviewed,,极限 · 导数 · 积分 · 级数
-rel:0472,def_081,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0047,,human_reviewed,,线性代数
-rel:0473,def_082,b_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0048,,human_reviewed,,概率论与数理统计
-rel:0474,def_089,def_008,related_to,,相关,related to,,,candidate:cand:0049,,human_reviewed,,从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。
-rel:0475,def_090,def_081,related_to,,相关,related to,,,candidate:cand:0051,,human_reviewed,,维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。
-rel:0476,def_091,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0052,,human_reviewed,,离心率与准线
-rel:0477,def_100,def_011,related_to,,相关,related to,,,candidate:cand:0054,,human_reviewed,,这会使二次型的交叉项反号，从而改变主轴方向。
-rel:0478,def_102,def_011,related_to,,相关,related to,,,candidate:cand:0055,,human_reviewed,,分类依据是主符号的二次型：退化、不定、定。
-rel:0479,def_104,def_124,related_to,,相关,related to,,,candidate:cand:0056,,human_reviewed,,路径积分把 e^{iS/ħ} 对所有路径求和。
-rel:0480,def_116,def_072,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0057,,human_reviewed,,泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。
-rel:0481,def_130,def_015,requires,,先修,prerequisite,,,candidate:cand:0058,,human_reviewed,,椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。
-rel:0482,def_137,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0059,,human_reviewed,,二项式定理
-rel:0483,def_011,def_141,special_case_of,,特例,special case of,,,candidate:cand:0062,,human_reviewed,,d = 2 时即二次型与对称矩阵的对应。
-rel:0484,def_143,def_035,related_to,,相关,related to,,,candidate:cand:0063,,human_reviewed,,球面 S²：χ = 2，单连通；
-rel:0485,def_143,def_036,related_to,,相关,related to,,,candidate:cand:0064,,human_reviewed,,环面 T² = R²/Z²：χ = 0，基本群 Z²。
-rel:0486,def_146,def_037,related_to,,相关,related to,,,candidate:cand:0066,,human_reviewed,,莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。
-rel:0487,def_160,def_073,related_to,,相关,related to,,,candidate:cand:0068,,human_reviewed,,在该对应下直线对应一次方程、圆锥曲线对应二次方程；
-rel:0488,def_171,def_175,related_to,,相关,related to,,,candidate:cand:0070,,human_reviewed,,停机问题不可判定（Turing 1936）；
-rel:0489,def_175,def_174,requires,,先修,prerequisite,,,candidate:cand:0071,,human_reviewed,,停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。
-rel:0490,def_176,def_171,related_to,,相关,related to,,,candidate:cand:0072,,human_reviewed,,B 可判定蕴含 A 可判定，故不可判定性反向传递；
-rel:0491,def_177,def_174,requires,,先修,prerequisite,,,candidate:cand:0073,,human_reviewed,,P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。
-rel:0492,def_178,def_174,related_to,,相关,related to,,,candidate:cand:0074,,human_reviewed,,Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。
-rel:0493,def_178,def_176,requires,,先修,prerequisite,,,candidate:cand:0075,,human_reviewed,,B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。
-rel:0494,def_196,def_050,related_to,,相关,related to,,,candidate:cand:0076,,human_reviewed,,它也是代数几何坐标环的来源（多项式环即对称代数）。
-rel:0495,def_197,def_011,requires,,先修,prerequisite,,,candidate:cand:0077,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
-rel:0496,def_050,def_201,special_case_of,,特例,special case of,,,candidate:cand:0078,,human_reviewed,,导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。
+rel:0137,def_085,def_162,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三次方程的根式解由三次多项式的伽罗瓦群 S₃ 解释。
+rel:0138,def_086,def_018,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五次方程是一般高次方程不可根式解的第一个次数。
+rel:0139,def_060,def_059,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,周长与面积的计算要用到分数与小数。
+rel:0140,def_062,def_068,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,正比例函数是截距为零的一次函数。
+rel:0141,def_063,def_160,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,有序数对坐标系是笛卡尔坐标系的初等形态。
+rel:0142,def_064,def_076,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,平均数就是离散分布的期望。
+rel:0143,def_065,def_059,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,无理数定义为不能写成分数之比的实数。
+rel:0144,def_065,def_094,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,无理数与实数是 ℚ → ℝ 完备化的对象。
+rel:0145,def_066,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,一元二次方程与「一元二次」是同一主题的两种表述。
+rel:0146,def_067,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,勾股定理是欧氏几何的核心度量恒等式。
+rel:0147,def_068,def_062,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,学习一次与二次函数前先理解正比例关系。
+rel:0148,def_068,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二次函数的零点由一元二次方程给出。
+rel:0149,def_069,def_005,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,解二元一次方程组要会解一元一次方程。
+rel:0150,def_069,def_078,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,2×2 线性方程组是线性方程组解的结构的最小实例。
+rel:0151,def_071,def_068,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,数列把项看作下标 n 的函数，一次/二次函数是基础。
+rel:0152,def_072,def_067,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,单位圆上的 sin²θ + cos²θ = 1 就是勾股定理。
+rel:0153,def_073,def_009,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,圆锥曲线的一般方程是二次方程。
+rel:0154,def_074,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,"复数 a + bi 以实数 a, b 为基础。"
+rel:0155,def_074,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,复数域使一元二次方程总有根。
+rel:0156,def_075,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵与行列式初步是矩阵概念的入门。
+rel:0157,def_076,def_070,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,分布列与期望以概率为基础。
+rel:0158,def_077,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,实数完备性建立在无理数与实数之上。
+rel:0159,def_077,def_095,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ℝ → ℂ 是实数系之后的代数闭包扩张。
+rel:0160,def_077,def_096,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五层数系把实数完备性放进整个数系扩张链。
+rel:0161,def_078,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,线性方程组解的结构用矩阵的秩刻画。
+rel:0162,def_079,def_063,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,空间解析几何用坐标表示点与曲面。
+rel:0163,def_079,def_010,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,空间解析几何用二次型分类二次曲面。
+rel:0164,def_080,def_071,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,级数建立在数列的部分和极限上。
+rel:0165,def_080,def_077,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,极限理论需要实数的完备性。
+rel:0166,def_080,def_161,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,牛顿–莱布尼茨微积分是极限主干的经典来源。
+rel:0167,def_081,def_078,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,线性代数从线性方程组解的结构抽象出向量空间。
+rel:0168,def_081,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵是线性映射在基下的坐标表示。
+rel:0169,def_081,def_011,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,二次型是线性代数中的对称双线性型理论。
+rel:0170,def_082,def_076,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,概率论与数理统计以分布列与期望为离散情形基础。
+rel:0171,def_082,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,连续概率分布与统计极限用积分和极限。
+rel:0172,def_091,def_073,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,离心率是圆锥曲线的形状参数。
+rel:0173,def_092,def_068,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,对称互换对应反函数图像，讨论对象是一次与二次函数。
+rel:0174,def_093,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,复数求逆在复数域与复平面中进行。
+rel:0175,def_094,def_077,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,ℚ → ℝ 的两种构造给出完备有序域。
+rel:0176,def_095,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,ℝ → ℂ 通过添加 i 构造复数域。
+rel:0177,def_096,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,五层数系的最上层是复数域。
+rel:0178,def_097,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,x² − 1 → x² + 1 是二次方程判别式变号的例子。
+rel:0179,def_098,def_009,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,b 变号考察一元二次方程根的对称变化。
+rel:0180,def_099,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,sin 与 cos 只差一个相位平移。
+rel:0181,def_105,def_061,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ax + b 是用字母表示数的基本代数式。
+rel:0182,def_140,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,一次型是线性映射 x ↦ a·x。
+rel:0183,def_140,def_141,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,一次型是 d 次型在 d = 1 时的特例。
+rel:0184,def_141,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,d 次型是向量空间上的齐次多项式。
+rel:0185,def_141,def_032,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,d 次型的系数是 d 阶对称张量；三次型对应三阶张量。
+rel:0186,def_014,def_141,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,三次型是 d 次型在 d = 3 时的特例。
+rel:0187,def_014,def_032,represented_by,,表示,represented by,,,curated:v1.26,,human_reviewed,,三次型的系数是三阶对称张量。
+rel:0188,def_142,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Rⁿ 中的开球是光滑流形的局部模型。
+rel:0189,def_142,def_128,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,双曲流形局部双曲空间，与 Rⁿ 开球的欧氏局部模型相对照。
+rel:0190,def_143,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面与环面是二维闭曲面的基本例子。
+rel:0191,def_158,def_060,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,测量把长度、面积对应到实数。
+rel:0192,def_158,def_059,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,计数与测量是自然数、有理数的最初来源。
+rel:0193,def_159,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,欧几里得几何是欧氏几何的历史形态。
+rel:0194,def_160,def_079,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,空间解析几何是笛卡尔坐标系在高维的展开。
+rel:0195,def_020,def_024,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,双纽线是平面四次代数曲线。
+rel:0196,def_021,def_019,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,六次曲线是高次曲线在 d = 6 时的情形。
+rel:0197,def_024,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数曲线是代数几何的研究对象。
+rel:0198,def_025,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数曲面是代数几何的研究对象。
+rel:0199,def_026,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,K3 曲面是代数曲面（Calabi–Yau 二维情形）。
+rel:0200,def_026,def_031,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次曲面中的光滑成员给出 K3 曲面的模型。
+rel:0201,def_030,def_014,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,三次曲面由三次齐次多项式定义。
+rel:0202,def_031,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,高次曲面是代数曲面。
+rel:0203,def_039,def_040,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,尖点三次曲线是尖点 y² = x³ 的整体曲线。
+rel:0204,def_027,def_028,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,概型局部同构于仿射概型 Spec R。
+rel:0205,def_027,def_165,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,格罗滕迪克概型是概型理论的现代体系。
+rel:0206,def_028,def_189,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Spec R 的局部环空间结构由层给出。
+rel:0207,def_029,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,流形 → 概型把局部欧氏模型替换为局部环谱模型。
+rel:0208,def_029,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,流形概念是微分拓扑的对象，替换后的对象进入概型范畴。
+rel:0209,def_049,def_035,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面 S² 是微分拓扑中的基本二维流形。
+rel:0210,def_049,def_036,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,环面 T² 是微分拓扑中的基本二维流形。
+rel:0211,def_049,def_037,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,莫比乌斯带是带边不可定向曲面的基本例子。
+rel:0212,def_049,def_058,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,纤维丛是微分拓扑与代数拓扑的交叉对象。
+rel:0213,def_035,def_038,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,球面是三条半轴相等的椭球。
+rel:0214,def_035,def_142,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面是 R³ 中开球的边界。
+rel:0215,def_036,def_143,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,环面是复合节点「球面 S² / 环面 T²」的成员。
+rel:0216,def_036,def_035,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,球面与环面是二维紧致无边曲面的两个基本例子。
+rel:0217,def_037,def_143,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,莫比乌斯带是不可定向曲面的基本例子。
+rel:0218,def_042,def_043,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,欧氏等距群 E(2) 是相似群 Sim(2) 的子群。
+rel:0219,def_043,def_044,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,相似变换是可逆线性变换加平移的特例。
+rel:0220,def_044,def_045,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,仿射变换是射影变换保持无穷远超平面的特例。
+rel:0221,def_046,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,共形几何与欧氏几何都研究角度，但共形允许局部缩放。
+rel:0222,def_046,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,R² 上的共形变换就是全纯或反全纯函数。
+rel:0223,def_047,def_056,applies_to,,应用于,applies to,,,curated:v1.30,,human_reviewed,,辛几何应用于 Hamilton 系统的相空间轨道（相空间带自然辛结构）。
+rel:0224,def_051,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,梯度由偏导数定义。
+rel:0225,def_052,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,散度是偏导数的组合。
+rel:0226,def_053,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,旋度由偏导数与 Levi-Civita 符号定义。
+rel:0227,def_053,def_032,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,旋度用三阶 Levi-Civita 符号写成行列式形式。
+rel:0228,def_054,def_012,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,应力张量的主应力是矩阵的特征值。
+rel:0229,def_054,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,应力是二阶张量，与四阶张量同属张量概念族。
+rel:0230,def_055,def_081,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,两自由度模态由广义特征值问题刻画。
+rel:0231,def_055,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,两模态叠加拍频是三角函数的和差化积。
+rel:0232,def_056,def_101,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,相空间轨道是 Hamilton 方程（常微分方程）的积分曲线。
+rel:0233,def_057,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,李代数是配 Lie 括号的向量空间。
+rel:0234,def_058,def_190,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,纤维丛的扭转由 G-值 Čech 上同调类刻画。
+rel:0235,def_101,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,常微分方程的解曲线用导数定义。
+rel:0236,def_102,def_101,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,偏微分方程是常微分方程的高维推广。
+rel:0237,def_102,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,PDE 的定解与正则性用多元微积分。
+rel:0238,def_103,def_102,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Maxwell 与 Navier–Stokes 都是偏微分方程组。
+rel:0239,def_103,def_052,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Maxwell 方程用散度与旋度书写。
+rel:0240,def_104,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分法用积分与导数求泛函极值。
+rel:0241,def_106,def_105,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,有理函数是两个多项式之商。
+rel:0242,def_107,def_106,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,连分式是嵌套的有理函数表达式。
+rel:0243,def_108,def_107,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,无理数的连分式展开用连分式嵌套定义。
+rel:0244,def_108,def_065,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,连分式展开的对象是无理数与实数。
+rel:0245,def_109,def_112,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√x 的取值为代数数，代数数可由根式表示。
+rel:0246,def_109,def_105,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√x 是超出一元一次/多项式运算的代数函数。
+rel:0247,def_110,def_109,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,√(x²+1) 是平方根函数的复合。
+rel:0248,def_110,def_073,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,y = √(x²+1) 的图像是双曲线的上半支。
+rel:0249,def_111,def_066,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,迭代根式的不动点满足 x² − x − 1 = 0。
+rel:0250,def_111,def_107,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,迭代根式与连分式都是无限嵌套结构。
+rel:0251,def_112,def_065,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数数是实数/复数中的可数子集，与无理数相对照。
+rel:0252,def_112,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,代数数的数值逼近用牛顿迭代（微分与极限）。
+rel:0253,def_113,def_072,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,eˣ、sin x、ln x 是基本初等超越函数。
+rel:0254,def_113,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,初等超越函数的分析性质由极限与级数给出。
+rel:0255,def_114,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,e^{sin x} 是初等超越函数的复合。
+rel:0256,def_115,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ln(cos(eˣ)) 是 ln、cos、eˣ 的复合。
+rel:0257,def_116,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,泰勒与傅里叶级数是函数项级数。
+rel:0258,def_116,def_022,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,泰勒级数是幂级数，傅里叶级数是三角级数。
+rel:0259,def_116,def_113,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,泰勒与傅里叶展开的对象是基本初等函数。
+rel:0260,def_117,def_101,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Airy 函数是 y″ = xy 的解。
+rel:0261,def_117,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Airy 函数有幂级数展开与渐近展开。
+rel:0262,def_118,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ζ(s) 的 Dirichlet 级数定义是函数项级数。
+rel:0263,def_118,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,ζ(s) 经解析延拓成为复平面上的亚纯函数。
+rel:0264,def_119,def_134,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模函数 j 给出模形式理论中的基本域参数化。
+rel:0265,def_119,def_074,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模形式是上半平面（复数域）上的全纯函数。
+rel:0266,def_120,def_022,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,₂F₁ 超几何函数由幂级数定义。
+rel:0267,def_120,def_116,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,超几何函数是 Taylor 级数的一类推广。
+rel:0268,def_121,def_034,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Dirac δ 是分布，作用在测试函数上给出泛函。
+rel:0269,def_121,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,δ 的定义用积分 ∫δ(x)φ(x)dx = φ(0)。
+rel:0270,def_122,def_104,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分导数是变分法中泛函的导数。
+rel:0271,def_122,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,变分导数用极限定义。
+rel:0272,def_123,def_103,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Navier–Stokes 弱解是 Navier–Stokes 方程的弱形式。
+rel:0273,def_123,def_126,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,弱解需要在 Sobolev 空间中取测试函数。
+rel:0274,def_123,def_121,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,弱导数与分布导数同源，Dirac δ 是典型分布。
+rel:0275,def_124,def_104,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径积分与变分法共享作用量 S[y]。
+rel:0276,def_124,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径积分是积分概念的推广。
+rel:0277,def_125,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Hilbert 空间是完备的内积向量空间。
+rel:0278,def_125,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,完备性用 Cauchy 列与极限刻画。
+rel:0279,def_125,def_034,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Hilbert 空间上的有界算子与泛函是泛函分析核心。
+rel:0280,def_126,def_080,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Sobolev 空间用弱导数定义。
+rel:0281,def_126,def_125,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Sobolev 空间是 Banach 空间，p = 2 的情形是 Hilbert 空间。
+rel:0282,def_127,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,算术曲面是紧合平坦态射到 Spec ℤ 的整概型。
+rel:0283,def_127,def_028,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,算术曲面的底是 Spec ℤ。
+rel:0284,def_127,def_130,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,算术曲面与椭圆纤维化曲面是数论/复几何中的对应对象。
+rel:0285,def_128,def_163,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,双曲流形是截面曲率恒等于 −1 的黎曼流形。
+rel:0286,def_129,def_102,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,整体吸引子是耗散 PDE 的半群对象。
+rel:0287,def_129,def_125,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,整体吸引子定义在 Banach 空间（如 Hilbert 空间）上。
+rel:0288,def_129,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,整体吸引子是奇怪吸引子在 PDE 中的类比。
+rel:0289,def_130,def_025,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,椭圆纤维化曲面是一类代数曲面。
+rel:0290,def_131,def_058,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,路径纤维化是纤维丛/纤维化的具体例子。
+rel:0291,def_131,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,路径纤维化是代数拓扑中的同伦构造。
+rel:0292,def_132,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,代数叠是概型范畴上的群胚纤维范畴。
+rel:0293,def_133,def_024,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,黎曼面模空间分类紧黎曼面，即光滑复代数曲线。
+rel:0294,def_133,def_132,instance_of,,实例,instance of,,,curated:v1.30,,human_reviewed,,黎曼面模空间 M_g 作为 Deligne–Mumford 叠是代数叠的典型实例。
+rel:0295,def_133,def_036,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,g = 1 的模空间对应环面/椭圆曲线的复结构参数。
+rel:0296,def_134,def_015,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,j-不变量分类椭圆曲线的同构类。
+rel:0297,def_135,def_058,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Yang–Mills 场是主丛上的联络，瞬子是自对偶联络。
+rel:0298,def_135,def_103,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Yang–Mills 方程是 Maxwell 方程的非交换推广。
+rel:0299,def_135,def_053,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,曲率 F_A 的局部表达用外微分/旋度类比。
+rel:0300,def_136,def_132,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,代数叠的粗模空间由代数叠粗化得到。
+rel:0301,def_136,def_133,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,模空间的粗化与黎曼面模空间 M_g 的叠结构相呼应。
+rel:0302,def_139,def_061,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,多项式定理展开 (x₁ + ⋯ + x_m)ⁿ，用字母表示变量。
+rel:0303,def_137,def_084,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,n = 2 时二项式定理给出完全平方公式。
+rel:0304,def_137,def_139,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,二项式定理是 m = 2 的多项式定理。
+rel:0305,def_138,def_139,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,三项式定理是 m = 3 的多项式定理。
+rel:0306,def_139,def_196,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,多项式定理的系数来自对称代数/多项式环的乘法。
+rel:0307,def_148,def_153,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,C₄ 与 V₄ 同阶但不同构，是群分类的第一个反例。
+rel:0308,def_147,def_149,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,C₃ 是 C₆ 的真子群（C₆ 中 r² 生成 C₃）。
+rel:0309,def_147,def_150,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₃ 的旋转子群是 C₃（C₃ 由 120° 旋转生成，是 D₃ 的正规子群）。
+rel:0310,def_150,def_151,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₃ 与 D₄ 是二面体群族的成员。
+rel:0311,def_148,def_151,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₄ 的旋转子群是 C₄（C₄ 由 90° 旋转生成，是 D₄ 的正规子群）。
+rel:0312,def_151,def_155,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₄ 是 S₄ 的子群（正方形对称嵌入四个体对角线的置换）。
+rel:0313,def_149,def_152,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,D₆ 的旋转子群是 C₆（C₆ 由 60° 旋转生成，是 D₆ 的正规子群）。
+rel:0314,def_152,def_154,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₆ 与 A₄ 同阶但不同构。
+rel:0315,def_153,def_154,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,V₄ 是 A₄ 的正规子群（Klein 四元群由 A₄ 的两个 2 阶元生成）。
+rel:0316,def_154,def_155,subgroup_of,,子群,subgroup of,,,curated:v1.29,,human_reviewed,,A₄ 是 S₄ 的偶置换子群。
+rel:0317,def_156,def_150,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Cayley 表是群 D₃ 的乘法表。
+rel:0318,def_157,def_149,equivalent_to,,等价,equivalent to,,,curated:v1.26,,human_reviewed,,单位根乘群 μ₆ 与循环群 C₆ 同构。
+rel:0319,def_162,def_150,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三次方程的分裂域伽罗瓦群是 S₃ ≅ D₃。
+rel:0320,def_162,def_155,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四次方程的伽罗瓦群是 S₄。
+rel:0321,def_168,def_169,special_case_of,,特例,special case of,,,curated:v1.26,,human_reviewed,,命题逻辑是一阶逻辑去掉量词与变元后的片段。
+rel:0322,def_169,def_168,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,一阶逻辑的公式构造建立在命题联结词基础上。
+rel:0323,def_170,def_169,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,完备性与紧致性是一阶逻辑的元定理。
+rel:0324,def_171,def_174,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,可判定性用图灵机在有限步内判定定义。
+rel:0325,def_171,def_169,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,可判定性讨论一阶理论句子集是否可判定。
+rel:0326,def_172,def_169,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,哥德尔不完备定理的表述用一阶理论。
+rel:0327,def_172,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,可递归公理化与可表示性用递归函数/图灵机语言刻画，两者属于同一可计算性范式。
+rel:0328,def_173,def_168,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Curry–Howard 对应把命题与证明对应到类型与项。
+rel:0329,def_173,def_169,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Curry–Howard 对应在直觉主义自然演绎中陈述。
+rel:0330,def_174,def_173,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,λ 演算与图灵机是等价的计算模型，Curry–Howard 连接两者。
+rel:0331,def_176,def_174,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,多一归约中的可计算函数由图灵机定义。
+rel:0332,def_178,def_177,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,NP 完全性基于 NP 类，NP 与 P 一起定义。
+rel:0333,def_179,def_177,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,复杂度层级包含 P 与 NP。
+rel:0334,def_179,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,复杂度类用图灵机的时间/空间界定义。
+rel:0335,def_041,def_074,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Mandelbrot 集在复平面 ℂ 上迭代 z ↦ z² + c。
+rel:0336,def_041,def_166,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Mandelbrot 集是芒德勃罗分形的核心对象。
+rel:0337,def_145,def_041,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,边界 ∂M 是 Mandelbrot 集的边界。
+rel:0338,def_145,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,∂M 的 Hausdorff 维数为 2，是盒维数/Hausdorff 维数的极端例子。
+rel:0339,def_166,def_180,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,分形典型来自自相似迭代函数系统的吸引子。
+rel:0340,def_166,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,分形用 Hausdorff 维数大于拓扑维数定义。
+rel:0341,def_180,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,自相似集的维数由 Hausdorff/盒计数维数计算。
+rel:0342,def_180,def_182,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Koch 曲线与 Cantor 集是自相似集的经典例子。
+rel:0343,def_181,def_182,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Cantor 集与 Koch 曲线的维数是盒维数/Hausdorff 维数的标准计算。
+rel:0344,def_183,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Logistic 映射的倍周期分岔用导数判断稳定性。
+rel:0345,def_183,def_184,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,倍周期分岔通向混沌区。
+rel:0346,def_183,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Logistic 映射的混沌区对应奇怪吸引子与正 Lyapunov 指数。
+rel:0347,def_184,def_185,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,混沌定义中的敏感依赖由 Lyapunov 指数度量。
+rel:0348,def_185,def_181,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,奇怪吸引子具有非整数 Hausdorff 维数。
+rel:0349,def_187,def_186,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,单纯/奇异同调是链复形的同调群。
+rel:0350,def_188,def_187,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,上同调由链群取 Hom 对偶得到。
+rel:0351,def_189,def_058,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,纤维丛的转移函数用层/Čech 语言表述。
+rel:0352,def_190,def_189,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,层上同调以层的截面与茎为基础。
+rel:0353,def_190,def_188,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Čech 上同调是上同调理论的一种具体构造。
+rel:0354,def_191,def_186,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,局部—整体原则把局部数据串成链复形，再取同调。
+rel:0355,def_191,def_188,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,de Rham 定理连接微分形式（上同调）与整体拓扑。
+rel:0356,def_192,def_012,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,矩阵代数研究矩阵的乘法与线性映射复合。
+rel:0357,def_192,def_081,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,矩阵代数 M_n(K) 是 End_K(Kⁿ) 的坐标形式。
+rel:0358,def_193,def_157,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,单位根乘群 μ₆ 是群代数 K[μ₆] 的具体群。
+rel:0359,def_193,def_150,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,D₃ 的群代数是有限群线性表示的例子。
+rel:0360,def_193,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,群代数是群上的自由向量空间。
+rel:0361,def_194,def_081,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,张量代数是向量空间 V 生成的自由结合代数。
+rel:0362,def_194,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四阶张量是 V^{⊗4} 的元素，张量代数把各阶张量放在一起。
+rel:0363,def_195,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,外代数是张量代数对 v⊗v 生成理想的商。
+rel:0364,def_195,def_033,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,微分形式与外代数用四阶张量/交错张量表述。
+rel:0365,def_196,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,对称代数是张量代数对交换关系 v⊗w − w⊗v 的商。
+rel:0366,def_197,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,Clifford 代数是张量代数对 v⊗v − q(v)·1 的商。
+rel:0367,def_198,def_194,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,"泛包络代数是张量代数对 xy − yx − [x,y] 的商。"
+rel:0368,def_198,def_057,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,包络代数把李代数 g 的括号关系写进结合代数。
+rel:0369,def_199,def_186,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出范畴由复形范畴局部化得到。
+rel:0370,def_199,def_188,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Ext 与上同调是导出范畴中 Hom 的推广。
+rel:0371,def_200,def_199,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,A∞-代数用高次乘法精化复形上的结合结构，与导出范畴同源。
+rel:0372,def_200,def_194,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,A∞-代数的高次乘法 m_k 是张量代数上的运算族。
+rel:0373,def_201,def_027,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出代数几何把经典概型替换为导出概型。
+rel:0374,def_201,def_199,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,导出代数几何用导出范畴/∞-范畴表述。
+rel:0375,def_202,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚代数重建带拓扑的环与模，与概型理论平行。
+rel:0376,def_202,def_189,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚集是 profinite 集上的层，方法与层论同源。
+rel:0377,def_202,def_199,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,凝聚张量积与导出函子理论建立在同调/导出语言上。
+rel:0378,res_001,def_067,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,成果表中的勾股定理对应定义节点「勾股定理」。
+rel:0379,res_002,def_161,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,微积分基本定理是牛顿–莱布尼茨微积分的核心。
+rel:0380,res_003,def_162,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,伽罗瓦理论成果对应伽罗瓦理论定义。
+rel:0381,res_004,def_172,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,哥德尔不完备定理成果对应同名定义。
+rel:0382,res_005,def_174,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,图灵机与停机问题成果对应图灵机/停机问题。
+rel:0383,res_005,def_175,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,图灵机与停机问题成果对应停机问题定义。
+rel:0384,res_006,def_027,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,格罗滕迪克概型成果对应概型定义。
+rel:0385,res_007,def_135,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Atiyah–Singer 指标定理与 Yang–Mills 瞬子的拓扑荷相关。
+rel:0386,res_008,def_015,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,费马大定理对应椭圆曲线与模形式。
+rel:0387,res_009,def_158,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,四色定理属于离散计数/图论，与计数测量相对照。
+rel:0388,res_011,def_049,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,庞加莱猜想属于微分拓扑/几何拓扑。
+rel:0389,res_014,def_038,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,8 维与 24 维球堆积与椭球/球面几何相关。
+rel:0390,res_017,def_177,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,P 与 NP 成果对应 P 与 NP 定义。
+rel:0391,res_018,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Hodge 猜想属于代数几何。
+rel:0392,res_019,def_135,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Yang–Mills 质量间隙对应 Yang–Mills 瞬子/规范场。
+rel:0393,res_020,def_103,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Navier–Stokes 存在与光滑性对应 Navier–Stokes 方程。
+rel:0394,res_021,def_042,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Erdős 单位距离猜想属于欧氏距离几何。
+rel:0395,res_033,def_125,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,KLS 猜想与高维凸几何/Hilbert 空间方法相关。
+rel:0396,def_016,def_015,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,椭圆曲线的 −P 运算定义在椭圆曲线 y² = x³ + ax + b 上。
+rel:0397,def_144,def_015,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,光滑椭圆曲线与椭圆曲线是同一对象的两种表述；标准定义已包含非奇异条件。
+rel:0398,def_164,def_163,requires,,先修,prerequisite,,,curated:v1.26,,human_reviewed,,广义相对论把时空建模为弯曲的黎曼/伪黎曼流形。
+rel:0399,def_167,def_026,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,弦论紧化用到 Calabi–Yau 流形，K3 曲面是其中二维情形。
+rel:0400,res_023,def_050,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,三维雅可比猜想反例是代数几何与多项式映射领域的成果。
+rel:0401,res_032,def_080,related_to,,相关,related to,,,curated:v1.26,,human_reviewed,,Nesterov 加速梯度法的收敛性分析用极限与导数。
+rel:0402,def_012,b_linalg,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,矩阵是线性映射在给定基下的坐标表示，属于线性代数课程格的「线性变换与矩阵表示」。
+rel:0403,def_022,b_calc,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,幂级数是极限·导数·积分·级数课程格中「级数与收敛判别」的内容。
+rel:0404,def_003,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,空间中的点是空间解析几何课程格「空间直角坐标系」的坐标对象。
+rel:0405,def_006,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,直线是空间解析几何课程格「平面与直线方程」的对象。
+rel:0406,def_007,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,平面是空间解析几何课程格「平面与直线方程」的对象。
+rel:0407,def_099,g_trig,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,sin 与 cos 只差一个相位平移，属于三角函数课程格「诱导公式、正弦型函数的图像变换」。
+rel:0408,def_161,b_calc,part_of,,归属课程格,part of course cell,,,curated:v1.29,,human_reviewed,,微积分以极限定义导数与定积分，是极限·导数·积分·级数课程格的核心内容。
+rel:0409,def_195,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,外代数 Λ(V) = T(V)/I，I 是由全体 v⊗v 生成的理想。
+rel:0410,def_196,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,对称代数 S(V) = T(V)/⟨v⊗w − w⊗v⟩，是张量代数对交换关系的商。
+rel:0411,def_197,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，是张量代数的商。"
+rel:0412,def_198,def_194,quotient_of,,商代数,quotient of,,,curated:v1.29,,human_reviewed,,"泛包络代数 U(g) = T(g)/⟨x⊗y − y⊗x − [x,y]⟩，是张量代数的商。"
+rel:0413,def_195,def_197,special_case_of,,特例,special case of,,,curated:v1.29,,human_reviewed,q ≡ 0,"二次型 q = 0 时 v² = 0、uv + vu = 0，外代数 Λ(V) 是 Clifford 代数 Cl(V, q) 在 q = 0 时的特例。"
+rel:0414,def_009,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0001,,human_reviewed,,一元二次方程
+rel:0415,def_010,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0002,,human_reviewed,,二次曲面
+rel:0416,def_010,def_011,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0003,,human_reviewed,,"以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
+rel:0417,def_011,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0004,,human_reviewed,,二次型与正定性
+rel:0418,def_014,def_050,related_to,,相关,related to,,,candidate:cand:0006,,human_reviewed,,光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。
+rel:0419,def_015,def_024,special_case_of,,特例,special case of,,,candidate:cand:0007,,human_reviewed,,域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。
+rel:0420,def_019,def_024,special_case_of,,特例,special case of,,,candidate:cand:0008,,human_reviewed,,"由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
+rel:0421,def_023,def_022,requires,,先修,prerequisite,,,candidate:cand:0009,,human_reviewed,,设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。
+rel:0422,def_027,def_050,related_to,,相关,related to,,,candidate:cand:0010,,human_reviewed,,它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。
+rel:0423,def_030,def_025,special_case_of,,特例,special case of,,,candidate:cand:0011,,human_reviewed,,P³ 中由不可约三次齐次多项式定义的光滑代数曲面。
+rel:0424,def_030,def_050,related_to,,相关,related to,,,candidate:cand:0012,,human_reviewed,,27 条直线的构型是 19 世纪代数几何的起点之一；
+rel:0425,def_038,def_010,special_case_of,,特例,special case of,,,candidate:cand:0015,,human_reviewed,,它是 R³ 中唯一的紧致无边二次曲面。
+rel:0426,def_039,def_024,special_case_of,,特例,special case of,,,candidate:cand:0016,,human_reviewed,,"尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
+rel:0427,def_047,def_163,related_to,,相关,related to,,,candidate:cand:0018,,human_reviewed,,辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。
+rel:0428,def_048,def_008,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0019,,human_reviewed,,切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。
+rel:0429,def_048,def_047,related_to,,相关,related to,,,candidate:cand:0020,,human_reviewed,,与辛几何一样，没有局部不变量。
+rel:0430,def_037,def_058,instance_of,,实例,instance of,,,candidate:cand:0021,,human_reviewed,,莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；
+rel:0431,def_059,s_frac,part_of,,归属课程格,part of course cell,,,candidate:cand:0022,,human_reviewed,,分数与小数
+rel:0432,def_060,s_area,part_of,,归属课程格,part of course cell,,,candidate:cand:0023,,human_reviewed,,周长与面积
+rel:0433,def_061,s_letter,part_of,,归属课程格,part of course cell,,,candidate:cand:0024,,human_reviewed,,用字母表示数
+rel:0434,def_062,s_prop,part_of,,归属课程格,part of course cell,,,candidate:cand:0025,,human_reviewed,,找规律与正比例
+rel:0435,def_063,s_coord,part_of,,归属课程格,part of course cell,,,candidate:cand:0026,,human_reviewed,,数对与坐标系
+rel:0436,def_064,s_stat,part_of,,归属课程格,part of course cell,,,candidate:cand:0027,,human_reviewed,,统计三中心
+rel:0437,def_065,j_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0028,,human_reviewed,,无理数与实数
+rel:0438,def_066,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0029,,human_reviewed,,一元二次方程
+rel:0439,def_067,j_pyth,part_of,,归属课程格,part of course cell,,,candidate:cand:0030,,human_reviewed,,勾股定理
+rel:0440,def_068,j_func,part_of,,归属课程格,part of course cell,,,candidate:cand:0032,,human_reviewed,,一次与二次函数
+rel:0441,def_069,j_sys,part_of,,归属课程格,part of course cell,,,candidate:cand:0033,,human_reviewed,,二元一次方程组
+rel:0442,def_070,j_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0034,,human_reviewed,,频率与概率
+rel:0443,def_071,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0035,,human_reviewed,,数列
+rel:0444,def_072,g_trig,part_of,,归属课程格,part of course cell,,,candidate:cand:0036,,human_reviewed,,三角函数
+rel:0445,def_073,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0037,,human_reviewed,,圆锥曲线
+rel:0446,def_074,g_cplx,part_of,,归属课程格,part of course cell,,,candidate:cand:0038,,human_reviewed,,复数与复平面
+rel:0447,def_075,g_mat,part_of,,归属课程格,part of course cell,,,candidate:cand:0039,,human_reviewed,,矩阵与行列式初步
+rel:0448,def_076,g_dist,part_of,,归属课程格,part of course cell,,,candidate:cand:0040,,human_reviewed,,分布列与期望
+rel:0449,def_077,b_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0041,,human_reviewed,,实数完备与数系结构
+rel:0450,def_078,b_linsys,part_of,,归属课程格,part of course cell,,,candidate:cand:0042,,human_reviewed,,线性方程组解的结构
+rel:0451,def_079,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0043,,human_reviewed,,空间解析几何
+rel:0452,def_079,def_011,related_to,,相关,related to,,,candidate:cand:0045,,human_reviewed,,二次曲面则由二次型分类。
+rel:0453,def_080,b_calc,part_of,,归属课程格,part of course cell,,,candidate:cand:0046,,human_reviewed,,极限 · 导数 · 积分 · 级数
+rel:0454,def_081,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0047,,human_reviewed,,线性代数
+rel:0455,def_082,b_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0048,,human_reviewed,,概率论与数理统计
+rel:0456,def_089,def_008,related_to,,相关,related to,,,candidate:cand:0049,,human_reviewed,,从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。
+rel:0457,def_090,def_081,related_to,,相关,related to,,,candidate:cand:0051,,human_reviewed,,维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。
+rel:0458,def_091,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0052,,human_reviewed,,离心率与准线
+rel:0459,def_100,def_011,related_to,,相关,related to,,,candidate:cand:0054,,human_reviewed,,这会使二次型的交叉项反号，从而改变主轴方向。
+rel:0460,def_102,def_011,related_to,,相关,related to,,,candidate:cand:0055,,human_reviewed,,分类依据是主符号的二次型：退化、不定、定。
+rel:0461,def_116,def_072,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0057,,human_reviewed,,泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。
+rel:0462,def_130,def_015,requires,,先修,prerequisite,,,candidate:cand:0058,,human_reviewed,,椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。
+rel:0463,def_137,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0059,,human_reviewed,,二项式定理
+rel:0464,def_011,def_141,special_case_of,,特例,special case of,,,candidate:cand:0062,,human_reviewed,,d = 2 时即二次型与对称矩阵的对应。
+rel:0465,def_143,def_035,related_to,,相关,related to,,,candidate:cand:0063,,human_reviewed,,球面 S²：χ = 2，单连通；
+rel:0466,def_146,def_037,related_to,,相关,related to,,,candidate:cand:0066,,human_reviewed,,莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。
+rel:0467,def_160,def_073,related_to,,相关,related to,,,candidate:cand:0068,,human_reviewed,,在该对应下直线对应一次方程、圆锥曲线对应二次方程；
+rel:0468,def_171,def_175,related_to,,相关,related to,,,candidate:cand:0070,,human_reviewed,,停机问题不可判定（Turing 1936）；
+rel:0469,def_175,def_174,requires,,先修,prerequisite,,,candidate:cand:0071,,human_reviewed,,停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。
+rel:0470,def_176,def_171,related_to,,相关,related to,,,candidate:cand:0072,,human_reviewed,,B 可判定蕴含 A 可判定，故不可判定性反向传递；
+rel:0471,def_177,def_174,requires,,先修,prerequisite,,,candidate:cand:0073,,human_reviewed,,P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。
+rel:0472,def_178,def_174,related_to,,相关,related to,,,candidate:cand:0074,,human_reviewed,,Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。
+rel:0473,def_178,def_176,requires,,先修,prerequisite,,,candidate:cand:0075,,human_reviewed,,B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。
+rel:0474,def_196,def_050,related_to,,相关,related to,,,candidate:cand:0076,,human_reviewed,,它也是代数几何坐标环的来源（多项式环即对称代数）。
+rel:0475,def_197,def_011,requires,,先修,prerequisite,,,candidate:cand:0077,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
+rel:0476,def_050,def_201,special_case_of,,特例,special case of,,,candidate:cand:0078,,human_reviewed,,导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。

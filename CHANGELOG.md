@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,16 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.30 · 2026-12-23 关系卫生：related_to 无序对去重 + 两条改型
+
+接 v1.29，只做数据清理与一致性，不新增课程格/定义/表、不改数学定义：
+
+- **去重规则**：`build_dataset.py` 第 6 步——`related_to` 语义上无方向，同一无序对最多保留一条（保留先出现者，目前均为 curated:v1.26 边）；若同一无序对已被任何具体关系覆盖（含方向相反），删掉泛边。共删 20 条（11 条 A↔B 重复 + 9 条被具体关系覆盖），未删任何具体关系，孤立节点仍 0。
+- **计数**：`relations.json` **496 → 476**；`related_to` 195 → **173**；`applies_to` 0 → 1；`instance_of` 4 → 5；`review_status: human_reviewed` 366；`search.json` 483 条边；`data_audit.json` 同步。
+- **两条精细化**：`def_047 辛几何 → def_056 相空间轨道` 改判 `applies_to`；`def_133 黎曼面模空间 M_g → def_132 代数叠` 改判 `instance_of`（`curated:v1.30`）。
+- **测试**：新增 `test_v130_relation_hygiene`；更新基线计数断言；**36 项通过**。`sync_defs.py --check` 202/202、`verify_closure.js` PASS。
+- 版本 1.30：页面标题/页眉/页脚、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、`build_dataset.py`、数据 `_meta.version`、测试；`localStorage` 键 `mm_path_v130`。
 
 ### v1.29 · 2026-12-23 结构关系（subgroup_of / quotient_of）与 10 个新可解析定义
 

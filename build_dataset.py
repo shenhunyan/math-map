@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.29"
+VERSION = "1.30"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -830,6 +830,25 @@ def main() -> None:
     # the same ordered pair (different types on a pair are redundant).
     specific = {(e["from"], e["to"]) for e in unique if e["type"] != "related_to"}
     unique = [e for e in unique if not (e["type"] == "related_to" and (e["from"], e["to"]) in specific)]
+
+    # 6) v1.30 relation hygiene: related_to is undirected in meaning.  Keep one
+    #    edge per unordered pair and drop it when a specific relation already
+    #    describes the same pair in either direction.
+    undirected_specific = {
+        frozenset((e["from"], e["to"])) for e in unique if e["type"] != "related_to"
+    }
+    seen_related: set[frozenset[str]] = set()
+    kept: list[dict[str, Any]] = []
+    removed_related: list[str] = []
+    for rel in unique:
+        if rel["type"] == "related_to":
+            u = frozenset((rel["from"], rel["to"]))
+            if u in undirected_specific or u in seen_related:
+                removed_related.append(rel["id"])
+                continue
+            seen_related.add(u)
+        kept.append(rel)
+    unique = kept
     for i, rel in enumerate(unique, 1):
         rel["id"] = f"rel:{i:04d}"
 
