@@ -36,6 +36,13 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.28 adds: a learning path that actually ends at the goal
+
+- **Mastered means mastered.** Ticking a cell as mastered now drops its own required prerequisites from the path (shown separately as "covered by a mastered cell"), so 「微积分已掌握」 yields zero steps instead of asking for fractions again. The panel has an opt-in "keep prerequisites of mastered cells" switch for reviewing gaps.
+- **Definition layer in the plan.** Goal-related definitions not already covered by a required cell (or presupposed by a covered concept) become concept steps after the course cells, so a definition goal such as Clifford algebra now ends at the concept itself: 4 cells + 张量代数 + Clifford 代数. Concept steps can be ticked as mastered and persist separately.
+- **Honest multi-goal status.** `status` is `complete`, `partial` (with `omitted_goals` listed) or `no_home` (`ok=false`); a partly unresolvable goal set is labelled as partial instead of silently dropping one goal.
+- **Python and page in step**: `learning_path(..., prune_known=True)` returns `status`, `omitted_goals`, `pruned`, `concept_steps`, `plan`; `KM.path()` returns the same fields; `localStorage` key is now `mm_path_v128`. 34 unittest cases.
+
 ## What v1.27 adds: personalised learning paths
 
 - **Several goals at once.** The learning-path panel accepts a set of goals (course cells, definitions, results) instead of one; shared prerequisite cells appear once and each step is tagged with the goal(s) it serves.
@@ -179,7 +186,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.27       # writes 数学地图_v1.27.html one level up (the repo folder is math-map/)
+python build_single.py 1.28       # writes 数学地图_v1.28.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -253,6 +260,13 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.28 新增：学习路径真正走到目标**
+
+- **已掌握即截断**：勾选某课程格为「已掌握」后，它的上游必修先修默认不再要求补（单独列为「已掌握覆盖的先修」）——「微积分已掌握」的结果是 0 步，而不是又把分数与小数排回来。面板提供可选开关「保留已掌握节点的上游先修」，用于查漏补缺。
+- **定义层进入计划**：未被必修课程格覆盖（也未被已覆盖概念蕴含）的定义成为课程格之后的概念步骤，定义目标因此真正落到概念本身：Clifford 代数 = 4 个课程格 + 张量代数 + Clifford 代数。概念步骤可单独勾选已掌握并持久化。
+- **多目标完整度如实报告**：`status` 为 `complete` / `partial`（列出 `omitted_goals`）/ `no_home`（`ok=false`）；部分目标无法解析时标为部分成功，而不是悄悄只给另一个目标的路径。
+- **Python 与页面同步**：`learning_path(..., prune_known=True)` 返回 `status`、`omitted_goals`、`pruned`、`concept_steps`、`plan`；`KM.path()` 返回同名字段；`localStorage` 键改为 `mm_path_v128`。34 项 unittest。
+
 **v1.27 新增：个性化学习路径**
 
 - **多目标**：学习路径面板可一次添加多个目标（课程格 / 定义 / 成果）；共享的先修课程格只出现一次，每步标出它服务的目标。
@@ -296,13 +310,14 @@ mathmap.search("傅里叶")                       # 名称 / 英文名 / ID / �
 mathmap.prerequisites("b_calc", recursive=True)
 mathmap.neighborhood("b_calc", depth=2)      # 局部关系图（已确认 + 候选）
 mathmap.learning_path("b_calc", "初中")      # 学习路径
-mathmap.learning_path(["b_linalg", "b_prob"]) # v1.27 多目标
+mathmap.learning_path(["b_linalg", "b_prob"]) # 多目标
+mathmap.learning_path("b_calc", known=["b_calc"]) # v1.28：已掌握即截断上游先修
 mathmap.concepts_for("def_197")               # 定义级概念先修
 ```
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.24.1` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.28` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 

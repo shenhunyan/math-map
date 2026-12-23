@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.27",
+    "version": "1.28",
     "count": 484,
     "license": "CC BY 4.0",
     "note": "Confirmed edges extracted only from existing source fields; no new mathematical claims. Machine candidates live in candidates.json. See data_audit.json."

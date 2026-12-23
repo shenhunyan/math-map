@@ -21,7 +21,7 @@ v1.24 query layer (ID-aware, bilingual, symbol-tolerant):
     recommended(node_id)                direct suggested-before prerequisites
     neighbours_by_type(node_id, type)   confirmed in/out neighbours of one relation type
     neighborhood(node_id, depth=1)      local confirmed + candidate graph around a node
-    learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.27 concepts)
+    learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.28 concepts)
 
 Legacy functions keep their historical return shapes.
 """
@@ -37,7 +37,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.27"
+__version__ = "1.28"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
@@ -652,12 +652,69 @@ def _concept_order(targets: list[str]) -> list[str]:
     return ordered
 
 
+def _concept_steps(concepts: Sequence[str],
+                   concept_homes: Mapping[str, Sequence[str]],
+                   required_cells: set[str],
+                   known_cells: set[str] | None = None) -> list[dict[str, Any]]:
+    """v1.28: definition-layer steps not already covered by the cell path.
+
+    A concept is covered when one of its direct course-cell homes is required
+    by the cell path, when a required cell directly requires the concept as a
+    definition (the concept is studied inside that cell), or when a concept
+    in that position presupposes it (definition-level ``requires`` closure).
+    Concepts whose home cell is already known (mastered / prior stage) count
+    as covered together with everything they presuppose.  The remaining
+    concepts become steps in prerequisite order (``_concept_order``).
+    """
+    _, by_id, _, _ = _index()
+    studied_cells = set(required_cells) | set(known_cells or ())
+    cell_req_pairs = set()
+    for edge in _edge_pairs():
+        if edge.get("status") == "confirmed" and edge["type"] == "requires" \
+                and edge["to"] in studied_cells:
+            cell_req_pairs.add((edge["from"], edge["to"]))
+    covered: set[str] = set()
+    for cid in concepts:
+        homes = concept_homes.get(cid, ())
+        if any(h in studied_cells for h in homes) or any(src == cid for src, _ in cell_req_pairs):
+            covered.add(cid)
+    def_graph = _definition_requires_map()
+    stack = list(covered)
+    while stack:
+        cur = stack.pop()
+        for pre in def_graph.get(cur, ()):
+            if pre not in covered:
+                covered.add(pre)
+                stack.append(pre)
+    out: list[dict[str, Any]] = []
+    for cid in concepts:
+        homes = concept_homes.get(cid, ())
+        if cid in covered:
+            continue
+        node = by_id[cid]
+        out.append({
+            "id": cid, "name": node["name_zh"], "name_zh": node["name_zh"],
+            "name_en": node.get("name_en"), "kind": "concept",
+            "home_cells": list(homes),
+        })
+    return out
+
+
+def _merge_plan(steps: Sequence[Mapping[str, Any]],
+                concept_steps: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Course-cell steps in order, then uncovered definition concepts."""
+    plan = [dict(s, kind="cell") for s in steps]
+    plan.extend(dict(cs) for cs in concept_steps)
+    return plan
+
+
 def learning_path(target: Any, known: Any = None,
-                  include_soft: bool = False) -> dict[str, Any]:
+                  include_soft: bool = False,
+                  prune_known: bool = True) -> dict[str, Any]:
     """Ordered course cells that lead from what is known to one or more goals.
 
     ``target`` may be a single node reference or an iterable of references
-    (node ID, legacy key, Chinese or English name; v1.27 personal goal set).
+    (node ID, legacy key, Chinese or English name; v1.28 personal goal set).
     A course cell maps to itself, a definition maps through confirmed
     ``part_of``, and a result maps through its placement target.  When a
     definition has no direct course-cell home, every confirmed ``requires``
@@ -667,16 +724,31 @@ def learning_path(target: Any, known: Any = None,
     ``known`` may be ``None``, a stage name (``"小学"`` / ``"初中"`` /
     ``"高中"`` / ``"本科"``, English equivalents accepted), or an iterable of
     node references (cell IDs, names).  Stage names mean "everything up to and
-    including this stage".  Already-known cells are skipped.
+    including this stage".
+
+    v1.28 personalisation rules:
+
+    * A known cell subsumes its own required prerequisites.  With
+      ``prune_known=True`` (default) the required ancestors of a known cell
+      are dropped from the path as well; ``prune_known=False`` keeps them so
+      the learner can review gaps.
+    * A definition layer follows the course cells: every goal-related
+      definition that is not already covered by a course cell in the path
+      (or directly required by one) becomes a ``concept_steps`` entry, and
+      ``plan`` merges course cells and uncovered concept steps in order.  A
+      definition goal therefore always appears in ``plan`` as its last step.
+    * ``status`` reports goal coverage: ``"complete"`` (every goal resolved
+      and present in the plan), ``"partial"`` (some goals omitted, listed in
+      ``omitted_goals``) or ``"no_home"`` (nothing resolved, ``ok=False``).
 
     Only confirmed ``requires`` edges drive the cell order unless
     ``include_soft=True``; ``recommended_before`` edges are the suggested layer
     and are reported in ``suggested`` when not requested.  The order is a valid
     topological order (prerequisites first), ties broken by curriculum order.
 
-    v1.27 fields: ``targets`` (per-goal resolution), ``goals`` (id/name),
-    ``concepts`` (definition-level goals and prerequisites, prerequisites first),
-    per-step ``concepts`` and ``goals`` tags.
+    Returned fields (v1.28): ``targets`` (per-goal resolution), ``goals``
+    (id/name), ``concepts`` (definition-level goals and prerequisites,
+    prerequisites first), per-step ``concepts`` and ``goals`` tags.
     """
     warnings: list[str] = []
     if isinstance(target, str):
@@ -722,8 +794,10 @@ def learning_path(target: Any, known: Any = None,
         "targets": target_info, "goals": list(resolved),
         "home_cells": home_all,
         "resolved_via": target_info[0]["resolved_via"] if len(target_info) == 1 else "multi",
+        "status": "no_home", "omitted_goals": [],
         "known": [], "steps": [], "skipped": [], "suggested": [], "warnings": warnings,
         "concepts": [], "concept_count": 0,
+        "concept_steps": [], "plan": [],
     }
     if not home_all:
         if len(target_info) == 1:
@@ -736,6 +810,7 @@ def learning_path(target: Any, known: Any = None,
                 "no learning path can be derived without guessing")
         result["known"] = sorted(_known_cells(known, warnings),
                                  key=lambda cid: cur_order.get(cid, 10 ** 6))
+        result["omitted_goals"] = list(resolved)
         result["concepts"] = _concept_order(resolved)
         result["concept_count"] = len(result["concepts"])
         return result
@@ -811,10 +886,21 @@ def learning_path(target: Any, known: Any = None,
         goal_cells_map[info["id"]] = gset
 
     missing = required - known_set
-    skipped = sorted(required & known_set, key=lambda cid: cur_order.get(cid, 10 ** 6))
+    subsumed: set[str] = set()
+    if prune_known:
+        # v1.28: a known cell subsumes its own required prerequisites
+        for k in known_set:
+            subsumed |= ancestors(k, req)
+        subsumed &= required
+        subsumed -= known_set
+        missing = required - known_set - subsumed
+    skipped = sorted(required - missing, key=lambda cid: cur_order.get(cid, 10 ** 6))
     result["known"] = sorted(known_set, key=lambda cid: cur_order.get(cid, 10 ** 6))
     result["skipped"] = skipped
+    result["pruned"] = sorted(subsumed, key=lambda cid: cur_order.get(cid, 10 ** 6))
     result["suggested"] = sorted(suggested, key=lambda cid: cur_order.get(cid, 10 ** 6))
+    result["omitted_goals"] = [info["id"] for info in target_info if not info["home_cells"]]
+    result["status"] = "partial" if result["omitted_goals"] else "complete"
 
     concepts = _concept_order(resolved)
     result["concepts"] = concepts
@@ -824,9 +910,14 @@ def learning_path(target: Any, known: Any = None,
         cells, _ = _direct_home(cid)
         concept_homes[cid] = cells
 
+    concept_steps = _concept_steps(concepts, concept_homes, required, known_set)
+    result["concept_steps"] = concept_steps
+
     if not missing:
         result["ok"] = True
         result["warnings"] = warnings
+        result["steps"] = []
+        result["plan"] = [dict(cs, kind="concept") for cs in concept_steps]
         return result
 
     # Kahn topological sort on the induced subgraph of missing cells.
@@ -865,6 +956,7 @@ def learning_path(target: Any, known: Any = None,
             warnings.append("the cycle was probably introduced by include_soft=True")
 
     steps = []
+    home_set = set(home_all)
     for cid in order:
         row = cur_by_id.get(cid, {})
         steps.append({
@@ -873,7 +965,8 @@ def learning_path(target: Any, known: Any = None,
             "stage": row.get("stage"), "stage_en": row.get("stage_en"),
             "strand": row.get("strand"), "strand_en": row.get("strand_en"),
             "depth": depth.get(cid, 0),
-            "status": "target" if cid in home_all else "learn",
+            "status": "target" if cid in home_set else "learn",
+            "kind": "cell",
             "goals": sorted(gid for gid, gset in goal_cells_map.items() if cid in gset),
             "concepts": [d for d in concepts if cid in concept_homes.get(d, ())
                          or any(e.get("status") == "confirmed" and e.get("type") == "requires"
@@ -881,12 +974,13 @@ def learning_path(target: Any, known: Any = None,
         })
     result.update({"ok": True, "steps": steps, "edges": edges_out,
                    "missing_count": len(missing), "warnings": warnings})
+    result["plan"] = _merge_plan(steps, concept_steps)
     return result
 
 
 
 def concepts_for(target: Any) -> list[dict[str, Any]]:
-    """Definition concepts relevant to one or more goals (v1.27)."""
+    """Definition concepts relevant to one or more goals (v1.28)."""
     refs = [target] if isinstance(target, str) else list(target)
     ids = []
     for ref in refs:

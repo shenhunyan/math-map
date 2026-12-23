@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,16 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.28 · 2026-12-23 学习路径修复：已掌握截断 · 概念层进入计划 · 多目标状态
+
+按对上轮实测三项问题的诊断，修学习路径算法本身，不新增表、不改数学定义：
+
+- **已掌握截断上游先修**：`learning_path(..., prune_known=True)` 与页面 `KM.path(..., keepKnownAncestors)` 默认把已掌握课程格的全部必修先修从待学中移除，记入 `pruned`；实测 `b_calc` 已掌握由 9 步降为 0 步。页面新增开关「保留已掌握节点的上游先修」（默认关）用于查漏补缺，打开后恢复 8 步。
+- **定义层概念进入计划**：`_concept_steps`（Python）/ `conceptSteps`（页面）把未被覆盖的定义列为概念步骤，排在课程格之后；已学课程格（含已掌握/前置学段）承载的概念及其 `requires` 闭包视为已覆盖。`def_197` 计划结尾为「矩阵 / 张量代数 / Clifford 代数」，课程格目标 `b_calc`、`b_linalg` 概念步骤为空。概念步骤可单独勾选已掌握并持久化。
+- **多目标完整度**：返回 `status`（`complete`/`partial`/`no_home`）、`omitted_goals`、`plan`（含 `kind: cell|concept`）、`concept_steps`、`pruned`；`["b_calc","def_201"]` 标为 `partial` 并列出 `def_201`，页面显示「部分成功」。
+- **Python / 页面同步**：`KM.path()` 增加 `masteredConcepts`、`keepKnownAncestors` 参数与同名字段；`localStorage` 键改为 `mm_path_v128`（含 `concepts` 列表）；概念步骤蓝底样式 `.km-step.concept`。
+- **测试与验证**：34 项 unittest 通过（新增 `test_v128_path_truncation_and_concept_layer`）；`sync_defs.py --check` 202/202；`verify_closure.js` PASS；159 个演示回归 0 异常/0 空白；英文画布 CJK 0；无头 Chrome `audit_128.js`：`b_calc` 已掌握 9→0 步且 pruned 8、开关恢复 8 步、`def_197` 4 格+2 概念、12→11 概念、部分成功、英文无 CJK、0 异常。
 
 ### v1.27 · 2026-12-23 个性化学习路径（多目标 · 定义级概念 · 本机掌握记录）
 

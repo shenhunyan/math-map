@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.27</title>
+<title>数学地图 · v1.28</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -663,6 +663,8 @@
 .km-step.target .km-stepname{color:#b3541e;font-weight:700}
 .km-no{flex:0 0 22px;height:22px;border-radius:50%;background:#f2eee4;color:#6a6155;font-size:11.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .km-step.target .km-no{background:#b3541e;color:#fff}
+.km-step.concept .km-stepname{color:#2b4f81}
+.km-step.concept .km-no{background:#2b4f81;color:#fff}
 .km-stepmain{min-width:0}
 .km-stepname{font:inherit;font-size:12.5px;color:#2b4f81;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline dotted #c9d4e5}
 .km-stepname:hover{color:#b3541e}
@@ -739,9 +741,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.27 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 484 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.28 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 484 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.27 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 484 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.28 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 484 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -835,7 +837,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.27 · 2026-12-23</span><span class="en">Version v1.27 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.28 · 2026-12-23</span><span class="en">Version v1.28 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -3961,7 +3963,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.27\n' : '\n\n所在格：' + nm + '\n版本：v1.27\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.28\n' : '\n\n所在格：' + nm + '\n版本：v1.28\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -9202,23 +9204,24 @@ const KM = (function () {
     });
   }
 
-  /* ---------- 学习路径（v1.27：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v127';
-  var pathState = { goals: [], mastered: [] };
+  /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
+  var PATH_LS = 'mm_path_v128';
+  var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {
       var raw = window.localStorage ? localStorage.getItem(PATH_LS) : null;
-      if (!raw) return { goals: [], mastered: [] };
+      if (!raw) return { goals: [], mastered: [], concepts: [] };
       var o = JSON.parse(raw);
       var gs = (o.goals || []).filter(function (x) { return byId[x]; });
       var ms = (o.mastered || []).filter(function (x) { return cellSet[x]; });
-      return { goals: gs, mastered: ms };
-    } catch (e) { return { goals: [], mastered: [] }; }
+      var cs = (o.concepts || []).filter(function (x) { return byId[x] && byId[x].type === 'definition'; });
+      return { goals: gs, mastered: ms, concepts: cs };
+    } catch (e) { return { goals: [], mastered: [], concepts: [] }; }
   }
   function savePathStore() {
     try {
       if (window.localStorage) localStorage.setItem(PATH_LS, JSON.stringify({
-        goals: pathState.goals, mastered: pathState.mastered
+        goals: pathState.goals, mastered: pathState.mastered, concepts: pathState.concepts
       }));
     } catch (e) {}
   }
@@ -9349,7 +9352,7 @@ const KM = (function () {
     }
     return out;
   }
-  function path(target, knownStage, includeSoft, masteredExtra) {
+  function path(target, knownStage, includeSoft, masteredExtra, keepKnownAncestors, masteredConcepts) {
     var all = {}; S.nodes.forEach(function (x) { all[x.id] = x; });
     var refs = typeof target === 'string' ? [target] : (target || []);
     if (!refs.length) return { ok: false, warnings: [{ code: 'unknown_target' }] };
@@ -9372,7 +9375,8 @@ const KM = (function () {
       ok: false, target: primary, homeCells: homeAll,
       via: targetInfo.length === 1 ? targetInfo[0].resolved_via : 'multi',
       knownStage: knownStage, known: [], steps: [], skipped: [], suggested: [], warnings: [], edges: [], near: [],
-      targets: targetInfo, goals: resolved.slice(), concepts: [], concept_count: 0
+      targets: targetInfo, goals: resolved.slice(), concepts: [], concept_count: 0,
+      status: 'no_home', omitted_goals: [], pruned: [], concept_steps: [], plan: []
     };
     var warns = function (code, extra) { result.warnings.push({ code: code, extra: extra }); };
     if (!homeAll.length) {
@@ -9391,6 +9395,7 @@ const KM = (function () {
       result.near = Object.keys(nearById).map(function (k) { return nearById[k]; }).sort(function (a, b) { return cellOrder[a.id] - cellOrder[b.id]; });
       result.concepts = conceptOrder(resolved);
       result.concept_count = result.concepts.length;
+      result.omitted_goals = resolved.slice();
       return result;
     }
     targetInfo.forEach(function (info) {
@@ -9436,7 +9441,18 @@ const KM = (function () {
     });
 
     var skipped = [], missing = {};
-    Object.keys(required).forEach(function (cid) { if (known[cid]) skipped.push(cid); else missing[cid] = 1; });
+    Object.keys(required).forEach(function (cid) { if (known[cid]) missing[cid] = 0; else missing[cid] = 1; });
+    result.omitted_goals = targetInfo.filter(function (x) { return !x.home_cells.length; }).map(function (x) { return x.id; });
+    result.status = result.omitted_goals.length ? 'partial' : 'complete';
+    if (!keepKnownAncestors) {
+      var subsumed = {};
+      Object.keys(known).forEach(function (k) {
+        var a = cellAncestors(reqMap, k);
+        Object.keys(a).forEach(function (p) { if (required[p] && !known[p]) { subsumed[p] = 1; delete missing[p]; } });
+      });
+      result.pruned = Object.keys(subsumed).sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
+    }
+    Object.keys(missing).forEach(function (cid) { if (!missing[cid]) { delete missing[cid]; skipped.push(cid); } });
     skipped.sort(function (a, b) { return cellOrder[a] - cellOrder[b]; });
     result.skipped = skipped;
     result.known = skipped.slice();
@@ -9446,9 +9462,45 @@ const KM = (function () {
     result.concept_count = concepts.length;
     var conceptHomes = {};
     concepts.forEach(function (cid) { conceptHomes[cid] = directHome(cid).cells; });
+    var studied = {};
+    Object.keys(required).forEach(function (k) { studied[k] = 1; });
+    Object.keys(known).forEach(function (k) { studied[k] = 1; });
+    var cellRequires = {};
+    S.edges.forEach(function (e) {
+      if (e.status === 'confirmed' && e.type === 'requires' && studied[e.to] && e.from.indexOf('def_') === 0) cellRequires[e.from] = 1;
+    });
+    var covered = {};
+    concepts.forEach(function (cid) {
+      if ((conceptHomes[cid] || []).some(function (h) { return studied[h]; }) || cellRequires[cid]) covered[cid] = 1;
+    });
+    var defReq = {};
+    S.edges.forEach(function (e) {
+      if (e.status !== 'confirmed' || e.type !== 'requires') return;
+      if (all[e.from] && all[e.to] && all[e.from].type === 'definition' && all[e.to].type === 'definition') (defReq[e.from] = defReq[e.from] || []).push(e.to);
+    });
+    var cstack = Object.keys(covered);
+    while (cstack.length) {
+      var ccur = cstack.pop();
+      (defReq[ccur] || []).forEach(function (pre) { if (!covered[pre]) { covered[pre] = 1; cstack.push(pre); } });
+    }
+    var conceptSteps = [];
+    concepts.forEach(function (cid) {
+      if (covered[cid]) return;
+      var n = all[cid];
+      conceptSteps.push({ id: cid, name: n.name_zh, name_en: n.name_en, kind: 'concept', home_cells: (conceptHomes[cid] || []).slice() });
+    });
+    if (masteredConcepts && masteredConcepts.length) {
+      var mc = {}; masteredConcepts.forEach(function (x) { mc[x] = 1; });
+      conceptSteps = conceptSteps.filter(function (cs) { return !mc[cs.id]; });
+    }
+    result.concept_steps = conceptSteps;
 
     var missingIds = Object.keys(missing);
-    if (!missingIds.length) { result.ok = true; result.steps = []; result.missing_count = 0; return result; }
+    if (!missingIds.length) {
+      result.ok = true; result.steps = []; result.missing_count = 0;
+      result.plan = conceptSteps.map(function (cs) { return Object.assign({}, cs, { kind: 'concept' }); });
+      return result;
+    }
 
     var indeg = {}, children = {}, outEdges = [];
     missingIds.forEach(function (cid) { indeg[cid] = 0; children[cid] = []; });
@@ -9493,6 +9545,7 @@ const KM = (function () {
     result.edges = outEdges;
     result.missing_count = missingIds.length;
     result.next = result.steps.length ? result.steps[0].id : null;
+    result.plan = result.steps.map(function (s) { return Object.assign({}, s, { kind: 'cell' }); }).concat(conceptSteps.map(function (cs) { return Object.assign({}, cs, { kind: 'concept' }); }));
     return result;
   }
 
@@ -9506,6 +9559,7 @@ const KM = (function () {
       + '<div class="km-formrow" id="pGoalRow"><label id="pL3"></label><div class="km-goals" id="pGoals"></div></div>'
       + '<label for="pKnown" id="pL2"></label><select id="pKnown"></select>'
       + '<label class="km-chk"><input type="checkbox" id="pSoft"> <span id="pL4"></span></label>'
+      + '<label class="km-chk" id="pKeepRow"><input type="checkbox" id="pKeepAnc"> <span id="pL5"></span></label>'
       + '<div class="km-pathbtns"><button type="button" id="pGo" class="km-primary"></button><button type="button" id="pClearMastered" class="km-btn"></button></div></div>'
       + '<div id="pOut" class="km-pout"></div><div class="km-quick" id="pQuick"></div></div>';
     document.body.appendChild(d);
@@ -9553,8 +9607,9 @@ const KM = (function () {
     });
     d.querySelector('#pKnown').addEventListener('change', function () { runPath(); });
     d.querySelector('#pSoft').addEventListener('click', function () { runPath(); });
+    d.querySelector('#pKeepAnc').addEventListener('click', function () { runPath(); });
     d.querySelector('#pClearMastered').addEventListener('click', function () {
-      pathState.mastered = []; savePathStore(); renderGoals(); runPath();
+      pathState.mastered = []; pathState.concepts = []; savePathStore(); renderGoals(); runPath();
     });
     d.querySelector('#pGoals').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-goal-rm]') : null;
@@ -9594,6 +9649,7 @@ const KM = (function () {
     d.querySelector('#pL3').textContent = t('我的目标', 'My goals');
     d.querySelector('#pL2').textContent = t('我已经会', 'I already know');
     d.querySelector('#pL4').textContent = t('把建议先修也排进路径（默认只用必修）', 'Include suggested prerequisites (off = required only)');
+    d.querySelector('#pL5').textContent = t('保留已掌握节点的上游先修（默认不保留，用于查漏补缺）', 'Keep prerequisites of mastered cells (off by default; use to review gaps)');
     d.querySelector('#pGo').textContent = t('生成路径', 'Build path');
     d.querySelector('#pClearMastered').textContent = t('清空「已掌握」记录', 'Clear mastered record');
     d.querySelector('#pTarget').setAttribute('placeholder', t('输入名称或别名：概率论与数理统计 / 线性代数 / 勾股定理', 'Type a name or alias: probability / linear algebra / Pythagorean'));
@@ -9615,6 +9671,7 @@ const KM = (function () {
       var store = loadPathStore();
       pathState.goals = store.goals.slice();
       if (!pathState.mastered.length) pathState.mastered = store.mastered.slice();
+      if (!pathState.concepts.length) pathState.concepts = (store.concepts || []).slice();
     }
     if (prefillId && byId[prefillId]) {
       pathState.goals = [prefillId];
@@ -9665,7 +9722,8 @@ const KM = (function () {
     }
     var knownStage = d.querySelector('#pKnown').value || 'none';
     var includeSoft = d.querySelector('#pSoft').checked;
-    var r = path(pathState.goals.slice(), knownStage, includeSoft, pathState.mastered);
+    var keepAnc = d.querySelector('#pKeepAnc') && d.querySelector('#pKeepAnc').checked;
+    var r = path(pathState.goals.slice(), knownStage, includeSoft, pathState.mastered, keepAnc, pathState.concepts);
     var out = d.querySelector('#pOut');
     var html = '';
     if (approx) html += '<div class="km-note">' + t('没有完全同名的节点，下面按最接近的搜索结果「', 'No exact match; using the closest search hit “') + esc(approx) + t('」添加。', '” as the goal.') + '</div>';
@@ -9675,10 +9733,9 @@ const KM = (function () {
     }).join(' + ');
     var warnText = {
       no_home: t('这个目标暂时没有可验证的课程格归属（没有直接归属，也没有经先修关系闭包到有归属的定义），所以不硬造一条路径。', 'This target has no verifiable course-cell home in the data (no direct binding and no prerequisite ancestor with a home), so no path is forced.'),
-      target_definition: t('目标是定义，路径按它归属的课程格（或先修闭包中的课程格）计算。', 'The target is a definition; the path is computed to its course cell(s) (direct or through prerequisite closure).'),
+      target_definition: t('目标是定义，路径按它归属的课程格（或先修闭包中的课程格）计算，概念层会在最后单独列出。', 'The target is a definition; the path is computed to its course cell(s) (direct or through prerequisite closure), and the concept layer is listed at the end.'),
       requires_closure: t('目标经由定义级先修关系闭包解析到课程格：', 'The goal resolved to course cells through its prerequisite closure: '),
       goal_dropped: t('某个目标没有可解析的课程格归属，已忽略：', 'One goal has no resolvable course-cell home and was omitted: '),
-      candidate_home: t('目标所在课程格来自自动提取的候选归属，尚未人工复核，请把它当作提示。', 'The target’s course-cell home is an extracted candidate, not yet reviewed; treat it as a hint.'),
       cycle: t('依赖图里检测到环，受影响的格子已附在末尾；请核对先修关系。', 'A cycle was detected; affected cells are appended at the end — check the prerequisite edges.'),
       unknown_target: t('没找到这个目标。', 'Target not found.')
     };
@@ -9703,29 +9760,49 @@ const KM = (function () {
       return;
     }
     var steps = r.steps || [];
+    var plan = r.plan || [];
     var mastered = {};
     pathState.mastered.forEach(function (cid) { mastered[cid] = 1; });
+    var statusLine = r.status === 'partial'
+      ? t('部分成功：', 'Partial: ') + (r.omitted_goals || []).map(function (gid) { return esc(disp(byId[gid])); }).join(isEn() ? ', ' : '、') + t(' 无法解析到课程格（未省略其他目标）。', ' could not be resolved to a course cell (the other goals are kept).')
+      : '';
     var counts = t('还需 ', 'Still needed: ') + '<b>' + steps.length + '</b>' + t(' 个课程格', ' course cells')
+      + (r.concept_steps && r.concept_steps.length ? t(' + ', ' + ') + '<b>' + r.concept_steps.length + '</b>' + t(' 个概念', ' concepts') : '')
       + (r.skipped.length ? t(' · 已跳过/已掌握 ', ' · skipped/mastered ') + r.skipped.length : '')
-      + (pathState.mastered.length ? t(' · 已掌握记录 ', ' · mastered ') + pathState.mastered.length : '');
+      + ((r.pruned || []).length ? t(' · 已掌握覆盖的先修 ', ' · covered by mastered ') + r.pruned.length : '');
     html += '<div class="km-pathhead">' + want + '<span class="km-count">' + counts + '</span></div>' + warns;
+    if (statusLine) html += '<div class="km-note">' + statusLine + '</div>';
     if (r.concepts && r.concepts.length) html += renderConcepts(r.concepts);
-    if (!steps.length) {
+    if (!plan.length) {
       html += '<div class="km-empty">' + t('按当前已知范围，不需要再学新的课程格；可以直接打开目标查看。', 'Nothing new is needed under the current known level; open the target directly.') + '</div>';
     } else {
+      var cellIdx = 0, conIdx = 0;
+      html += '<div class="km-sh">' + t('学习路径（课程格在前，定义层概念在后）', 'Learning plan (course cells first, definition-layer concepts after)') + '</div>';
       html += '<ol class="km-steps">';
-      steps.forEach(function (s, i) {
-        var nm = isEn() ? (s.name_en || s.name) : s.name;
-        var stg = isEn() ? (s.stage_en || s.stage) : s.stage;
-        var strand = isEn() ? (s.strand_en || s.strand) : s.strand;
-        var goalTags = (s.goals || []).map(function (gid) { return esc(disp(byId[gid])); }).join('、');
-        var conceptTags = (s.concepts || []).map(function (cid) { return esc(disp(byId[cid])); }).join('、');
-        var meta = esc(stg) + ' · ' + esc(strand)
-          + (s.status === 'target' ? ' · ' + t('目标', 'goal') : '')
-          + (goalTags && r.goals.length > 1 ? ' · ' + t('服务目标：', 'serves: ') + goalTags : '')
-          + (conceptTags ? ' · ' + t('概念：', 'concept: ') + conceptTags : '');
-        html += '<li class="km-step' + (s.status === 'target' ? ' target' : '') + '"><span class="km-no">' + (i + 1) + '</span><div class="km-stepmain"><button type="button" class="km-stepname" data-path-node="' + esc(s.id) + '">' + esc(nm) + '</button><span class="km-stepmeta">' + meta + '</span></div>'
-          + '<label class="km-stepchk"><input type="checkbox" data-master="' + esc(s.id) + '"> <span>' + t('已掌握', 'mastered') + '</span></label></li>';
+      plan.forEach(function (p) {
+        if (p.kind === 'concept') {
+          conIdx++;
+          var cn = byId[p.id];
+          var cnm = isEn() ? (cn.name_en || p.name) : p.name;
+          var chomes = (p.home_cells || []).map(function (cid) { return disp(byId[cid]); }).join(isEn() ? ', ' : '、');
+          var cmeta = t('概念层', 'Concept layer') + (chomes ? ' · ' + t('相关课程格：', 'in cell: ') + esc(chomes) : '');
+          html += '<li class="km-step concept" data-concept-step="' + esc(p.id) + '"><span class="km-no">' + conIdx + '</span><div class="km-stepmain"><button type="button" class="km-stepname" data-path-node="' + esc(p.id) + '">' + esc(cnm) + '</button><span class="km-stepmeta">' + cmeta + '</span></div>'
+            + '<label class="km-stepchk"><input type="checkbox" data-concept-master="' + esc(p.id) + '"> <span>' + t('已掌握', 'mastered') + '</span></label></li>';
+        } else {
+          cellIdx++;
+          var s = p;
+          var nm = isEn() ? (s.name_en || s.name) : s.name;
+          var stg = isEn() ? (s.stage_en || s.stage) : s.stage;
+          var strand = isEn() ? (s.strand_en || s.strand) : s.strand;
+          var goalTags = (s.goals || []).map(function (gid) { return esc(disp(byId[gid])); }).join(isEn() ? ', ' : '、');
+          var conceptTags = (s.concepts || []).map(function (cid) { return esc(disp(byId[cid])); }).join(isEn() ? ', ' : '、');
+          var meta = esc(stg) + ' · ' + esc(strand)
+            + (s.status === 'target' ? ' · ' + t('目标', 'goal') : '')
+            + (goalTags && r.goals.length > 1 ? ' · ' + t('服务目标：', 'serves: ') + goalTags : '')
+            + (conceptTags ? ' · ' + t('概念：', 'concept: ') + conceptTags : '');
+          html += '<li class="km-step' + (s.status === 'target' ? ' target' : '') + '" data-cell-step="' + esc(s.id) + '"><span class="km-no">' + cellIdx + '</span><div class="km-stepmain"><button type="button" class="km-stepname" data-path-node="' + esc(s.id) + '">' + esc(nm) + '</button><span class="km-stepmeta">' + meta + '</span></div>'
+            + '<label class="km-stepchk"><input type="checkbox" data-master="' + esc(s.id) + '"> <span>' + t('已掌握', 'mastered') + '</span></label></li>';
+        }
       });
       html += '</ol>';
     }
@@ -9734,12 +9811,13 @@ const KM = (function () {
       var m = mastered[id] ? '<button type="button" class="km-chip km-chip-mastered" data-master="' + esc(id) + '">' + esc(disp(byId[id])) + ' ' + t('已掌握 ×', 'mastered ×') + '</button>' : '<button type="button" class="km-chip" data-path-node="' + esc(id) + '">' + esc(disp(byId[id])) + '</button>';
       return m;
     }).join('') + '</div></details>';
-    if (pathState.mastered.length) {
-      html += '<div class="km-masterlist"><span>' + t('已掌握记录（本机浏览器）：', 'Mastered record (this browser): ') + '</span>' + pathState.mastered.map(function (cid) {
+    if ((r.pruned || []).length) html += '<details class="km-skip km-pruned"><summary>' + t('已掌握节点覆盖的先修（默认不再要求补）', 'Prerequisites covered by a mastered cell (not required again)') + ' <b>' + r.pruned.length + '</b></summary><div class="km-chips">' + r.pruned.map(function (id) { return '<button type="button" class="km-chip" data-path-node="' + esc(id) + '">' + esc(disp(byId[id])) + '</button>'; }).join('') + '</div></details>';
+    if (pathState.mastered.length || (pathState.concepts || []).length) {
+      html += '<div class="km-masterlist"><span>' + t('已掌握记录（本机浏览器）：', 'Mastered record (this browser): ') + '</span>' + pathState.mastered.concat(pathState.concepts || []).map(function (cid) {
         return '<button type="button" class="km-chip km-chip-mastered" data-master="' + esc(cid) + '">' + esc(disp(byId[cid])) + ' ×</button>';
       }).join('') + '</div>';
     }
-    html += '<div class="km-pathfoot">' + t('依据：已确认的必修先修边；排序按学段与分支，同层可互换。「已掌握」只保存在本机浏览器，不做上传。', 'Basis: confirmed required-prerequisite edges; ordered by stage and strand, interchangeable within a layer. “Mastered” is stored only in this browser and never uploaded.') + '</div>';
+    html += '<div class="km-pathfoot">' + t('依据：已确认的必修先修边；排序按学段与分支，同层可互换；已掌握节点默认截断其上游先修。「已掌握」只保存在本机浏览器，不做上传。', 'Basis: confirmed required-prerequisite edges; ordered by stage and strand, interchangeable within a layer; a mastered cell subsumes its own prerequisites. “Mastered” is stored only in this browser and never uploaded.') + '</div>';
     out.innerHTML = html;
     bindPathOut(out, r);
   }
@@ -9769,6 +9847,8 @@ const KM = (function () {
         var cid = b.getAttribute('data-master');
         var i = pathState.mastered.indexOf(cid);
         if (i >= 0) pathState.mastered.splice(i, 1);
+        var j = (pathState.concepts || []).indexOf(cid);
+        if (j >= 0) pathState.concepts.splice(j, 1);
         savePathStore();
         runPath();
       });
@@ -9776,6 +9856,17 @@ const KM = (function () {
     out.querySelectorAll('input[data-master]').forEach(function (b) {
       var cid = b.getAttribute('data-master');
       b.checked = pathState.mastered.indexOf(cid) >= 0;
+    });
+    out.querySelectorAll('input[data-concept-master]').forEach(function (b) {
+      var cid = b.getAttribute('data-concept-master');
+      b.checked = pathState.concepts.indexOf(cid) >= 0;
+      b.addEventListener('change', function () {
+        var i = pathState.concepts.indexOf(cid);
+        if (b.checked && i < 0) pathState.concepts.push(cid);
+        if (!b.checked && i >= 0) pathState.concepts.splice(i, 1);
+        savePathStore();
+        runPath();
+      });
     });
     var gb = out.querySelector('#pGraph');
     if (gb) gb.addEventListener('click', function () { closePath(); openGraph(r.target.id); });

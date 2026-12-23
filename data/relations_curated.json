@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.27",
+    "version": "1.28",
     "license": "CC BY 4.0",
     "count": 308,
     "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately.",
