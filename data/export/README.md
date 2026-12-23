@@ -2,8 +2,8 @@
 
 A static, read-only mathematical knowledge network. License: **CC BY 4.0**.
 
-- `nodes.json` — 264 identity records for course cells, definitions and placed results
-- `relations.json` — 476 confirmed directed relations (v1.29 vocabulary; legacy edges, promoted candidates, curated definition-layer links, structural relations)
+- `nodes.json` — 269 identity records for course cells, definitions and placed results
+- `relations.json` — 482 confirmed directed relations (v1.31 vocabulary; legacy edges, promoted candidates, curated definition-layer links, structural relations)
 - `candidate_reviews.json` — 78 review decisions (71 accepted, 7 deferred) with rationale
 - `candidates.json` — 78 machine-extracted relation proposals with their v1.26 review status
 - `relations_curated.json` — curated relation source and legacy-edge reclassifications

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.28",
+    "version": "1.31",
     "note": "English display names for definitions. Authored to fill gaps and correct name-vs-key-result confusions; keys are legacy definition keys. Cell names come from i18n.js NAMES and result names from results.json ne."
   },
   "names": {
@@ -52,6 +52,11 @@
     "A∞-代数": "A∞-algebra",
     "导出代数几何": "Derived algebraic geometry",
     "凝聚代数": "Condensed algebra",
-    "连分式嵌套": "Continued fraction nesting"
+    "连分式嵌套": "Continued fraction nesting",
+    "关系": "Relation",
+    "映射": "Map",
+    "群": "Group",
+    "同态": "Homomorphism",
+    "群作用": "Group action"
   }
 }

@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.30",
-    "count": 264,
+    "version": "1.31",
+    "count": 269,
     "id_scheme": "course cells keep their short stage ID; definitions are def_NNN; results are res_NNN; see data/ids.json",
     "license": "CC BY 4.0",
     "note": "name_en for definitions is a display name, never a key result; aliases are curated search terms (see data/aliases.json)."
@@ -2658,6 +2658,96 @@
       ],
       "source": "data/defs.json",
       "source_key": "凝聚代数"
+    },
+    {
+      "id": "def_203",
+      "type": "definition",
+      "name_zh": "关系",
+      "name_en": "Relation",
+      "aliases": [
+        "relation",
+        "binary relation",
+        "二元关系",
+        "等价关系",
+        "equivalence relation",
+        "商集"
+      ],
+      "source": "data/defs.json",
+      "source_key": "关系"
+    },
+    {
+      "id": "def_204",
+      "type": "definition",
+      "name_zh": "映射",
+      "name_en": "Map",
+      "aliases": [
+        "map",
+        "mapping",
+        "function",
+        "bijection",
+        "injection",
+        "surjection",
+        "映射",
+        "单射",
+        "满射",
+        "双射"
+      ],
+      "source": "data/defs.json",
+      "source_key": "映射"
+    },
+    {
+      "id": "def_205",
+      "type": "definition",
+      "name_zh": "群",
+      "name_en": "Group",
+      "aliases": [
+        "group",
+        "subgroup",
+        "abelian group",
+        "群",
+        "群论",
+        "Abel 群",
+        "子群"
+      ],
+      "source": "data/defs.json",
+      "source_key": "群"
+    },
+    {
+      "id": "def_206",
+      "type": "definition",
+      "name_zh": "同态",
+      "name_en": "Homomorphism",
+      "aliases": [
+        "homomorphism",
+        "hom",
+        "group homomorphism",
+        "kernel",
+        "image",
+        "同态",
+        "核",
+        "像"
+      ],
+      "source": "data/defs.json",
+      "source_key": "同态"
+    },
+    {
+      "id": "def_207",
+      "type": "definition",
+      "name_zh": "群作用",
+      "name_en": "Group action",
+      "aliases": [
+        "group action",
+        "orbit",
+        "stabiliser",
+        "stabilizer",
+        "Burnside lemma",
+        "群作用",
+        "轨道",
+        "稳定子",
+        "Burnside 引理"
+      ],
+      "source": "data/defs.json",
+      "source_key": "群作用"
     },
     {
       "id": "res_001",

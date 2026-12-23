@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.30",
+    "version": "1.31",
     "note": "Stable node identities. Keys are legacy display keys; never edit an existing ID. Keep a record's id when renaming it; old keys go to aliases."
   },
   "cells": {
@@ -231,7 +231,12 @@
     "A∞-代数": "def_200",
     "导出代数几何": "def_201",
     "凝聚代数": "def_202",
-    "定点": "def_001"
+    "定点": "def_001",
+    "关系": "def_203",
+    "映射": "def_204",
+    "群": "def_205",
+    "同态": "def_206",
+    "群作用": "def_207"
   },
   "results": {
     "勾股定理": "res_001",
@@ -274,7 +279,7 @@
     "批量手稿：722 篇 / 372 个成果族": "res_038"
   },
   "next": {
-    "definition": 203,
+    "definition": 208,
     "result": 39
   },
   "aliases": {

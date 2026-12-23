@@ -5,20 +5,20 @@ Source of truth for the atlas. License: **CC BY 4.0** (attribution only).
 | File | Count | What it holds |
 |---|---:|---|
 | `cells.json` | 24 | Course cells, prerequisites, items |
-| `defs.json` | 202 | Definitions, key conclusions, layers, sources |
+| `defs.json` | 207 | Definitions, key conclusions, layers, sources |
 | `results.json` | 38 | Table 16 placements grouped by status tier |
-| `nodes.json` | 264 | Stable identities for all three node types, with aliases |
-| `relations.json` | 476 | Confirmed directed edges (v1.26 review + v1.29 structural relations) |
+| `nodes.json` | 269 | Stable identities for all three node types, with aliases |
+| `relations.json` | 482 | Confirmed directed edges (v1.26 review + v1.29 structural relations) |
 | `candidates.json` | 78 | Machine-extracted, **unreviewed** relation proposals with quoted evidence |
-| `aliases.json` | 177 nodes / 581 terms | Curated search aliases (synonyms, acronyms, symbols) |
+| `aliases.json` | 182 nodes / 621 terms | Curated search aliases (synonyms, acronyms, symbols) |
 | `curriculum.json` | 24 | Stage / strand coordinates used for learning-path ordering |
 | `names_en.json` | 49 | English display names supplied where the string dictionary had none |
-| `search.json` | 264 nodes / 503 edges | Offline search + local-graph index (mirrored as `search_data.js`) |
+| `search.json` | 269 nodes / 489 edges | Offline search + local-graph index (mirrored as `search_data.js`) |
 | `data_audit.json` | — | Baseline and unresolved/ambiguous references |
 | `schema/*.schema.json` | 8 | JSON Schema 2020-12 contracts |
-| `export/nodes.csv` | 264 | Tabular node index (UTF-8 BOM) |
-| `export/relations.csv` | 476 | Tabular directed edges (UTF-8 BOM) |
-| `export/relations.graphml` | 476 | Confirmed directed graph for network software |
+| `export/nodes.csv` | 269 | Tabular node index (UTF-8 BOM) |
+| `export/relations.csv` | 482 | Tabular directed edges (UTF-8 BOM) |
+| `export/relations.graphml` | 482 | Confirmed directed graph for network software |
 | `export/candidates.csv` | 78 | Review queue: machine candidates with status, confidence, quoted evidence |
 | `export/math-map-data.zip` | — | Self-contained data bundle with manifest |
 

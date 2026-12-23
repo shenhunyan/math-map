@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "1.30",
+    "version": "1.31",
     "license": "CC BY 4.0",
-    "count": 320,
+    "count": 326,
     "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately; subgroup_of goes from subgroup to ambient group (condition-free, injective homomorphism); quotient_of goes from quotient algebra to the algebra it quotients.",
     "type_labels": {
       "requires": {
@@ -3322,6 +3322,66 @@
       "review_status": "human_reviewed",
       "evidence": "二次型 q = 0 时 v² = 0、uv + vu = 0，外代数 Λ(V) 是 Clifford 代数 Cl(V, q) 在 q = 0 时的特例。",
       "condition": "q ≡ 0"
+    },
+    {
+      "from": "def_203",
+      "to": "s_prop",
+      "type": "part_of",
+      "evidence": "「找规律与正比例」把量与量的对应写成 y = kx，是关系的初等形态。",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_204",
+      "to": "j_func",
+      "type": "part_of",
+      "evidence": "函数是映射的特例：一次与二次函数课程格从 y = kx + b 开始讲「对应关系」。",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_068",
+      "to": "def_204",
+      "type": "special_case_of",
+      "evidence": "一次与二次函数是映射的特例（定义域与陪域都取实数）。",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_205",
+      "to": "def_204",
+      "type": "requires",
+      "evidence": "群的定义用到映射：二元运算 ·: G × G → G 是一个映射。",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_206",
+      "to": "def_205",
+      "type": "requires",
+      "evidence": "同态是群与群之间保持运算的映射。",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_207",
+      "to": "def_205",
+      "type": "requires",
+      "evidence": "群作用是群在集合上的作用，先有群再谈作用。",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed"
     }
   ]
 }

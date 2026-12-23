@@ -225,6 +225,11 @@ def_199,definition,导出范畴,Derived category,derived category|导出范畴|D
 def_200,definition,A∞-代数,A∞-algebra,A-infinity|A∞|A∞-代数,data/defs.json,A∞-代数
 def_201,definition,导出代数几何,Derived algebraic geometry,derived algebraic geometry|DAG|导出代数几何,data/defs.json,导出代数几何
 def_202,definition,凝聚代数,Condensed algebra,condensed mathematics|condensed algebra|凝聚数学|solid 模,data/defs.json,凝聚代数
+def_203,definition,关系,Relation,relation|binary relation|二元关系|等价关系|equivalence relation|商集,data/defs.json,关系
+def_204,definition,映射,Map,map|mapping|function|bijection|injection|surjection|映射|单射|满射|双射,data/defs.json,映射
+def_205,definition,群,Group,group|subgroup|abelian group|群|群论|Abel 群|子群,data/defs.json,群
+def_206,definition,同态,Homomorphism,homomorphism|hom|group homomorphism|kernel|image|同态|核|像,data/defs.json,同态
+def_207,definition,群作用,Group action,group action|orbit|stabiliser|stabilizer|Burnside lemma|群作用|轨道|稳定子|Burnside 引理,data/defs.json,群作用
 res_001,result,勾股定理,Pythagorean theorem,Pythagorean|勾股|Pythagoras theorem,data/results.json,勾股定理
 res_002,result,微积分基本定理,Fundamental theorem of calculus,FTC|Newton–Leibniz|Newton-Leibniz|微积分基本定理,data/results.json,微积分基本定理
 res_003,result,伽罗瓦理论,Galois theory,Galois|伽罗瓦,data/results.json,伽罗瓦理论

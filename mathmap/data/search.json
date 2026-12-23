@@ -1,13 +1,13 @@
 {
   "_meta": {
-    "version": "1.30",
+    "version": "1.31",
     "as_of": "2026-12-22",
     "license": "CC BY 4.0",
     "counts": {
-      "nodes": 264,
-      "aliases": 581,
-      "edges": 483,
-      "confirmed_relations": 476,
+      "nodes": 269,
+      "aliases": 621,
+      "edges": 489,
+      "confirmed_relations": 482,
       "candidates": 78,
       "pending_candidates": 7,
       "placements": 14
@@ -3440,6 +3440,111 @@
       "sub_en": "",
       "extra_zh": "F3 · 前沿（尚未教材化） 用「有限集上的层」重建拓扑环与拓扑模的代数。",
       "extra_en": "Rebuilding topological rings and modules as sheaves on profinite sets. Topological modules fail to form an abelian category; condensing restores algebra and derived functors."
+    },
+    {
+      "id": "def_203",
+      "type": "definition",
+      "name_zh": "关系",
+      "name_en": "Relation",
+      "aliases": [
+        "relation",
+        "binary relation",
+        "二元关系",
+        "等价关系",
+        "equivalence relation",
+        "商集"
+      ],
+      "source_key": "关系",
+      "sub_zh": "二元关系 · 有序对的集合",
+      "sub_en": "",
+      "extra_zh": "二元关系 · 有序对的集合 关系就是一批有序对，说明哪些元素和哪些元素搭在一起。",
+      "extra_en": "A relation is just a set of ordered pairs: which elements go together with which. Turning 'there is a link' into a set makes every relation an object of study."
+    },
+    {
+      "id": "def_204",
+      "type": "definition",
+      "name_zh": "映射",
+      "name_en": "Map",
+      "aliases": [
+        "map",
+        "mapping",
+        "function",
+        "bijection",
+        "injection",
+        "surjection",
+        "映射",
+        "单射",
+        "满射",
+        "双射"
+      ],
+      "source_key": "映射",
+      "sub_zh": "集合间的对应 · 函数的推广",
+      "sub_en": "",
+      "extra_zh": "集合间的对应 · 函数的推广 给每个输入恰好指定一个输出的规则；函数就是把输入输出都限定成数的映射。",
+      "extra_en": "A rule assigning each input exactly one output; a function is the numeric special case. 'Function' is only the case where domain and codomain are numbers; maps allow any sets."
+    },
+    {
+      "id": "def_205",
+      "type": "definition",
+      "name_zh": "群",
+      "name_en": "Group",
+      "aliases": [
+        "group",
+        "subgroup",
+        "abelian group",
+        "群",
+        "群论",
+        "Abel 群",
+        "子群"
+      ],
+      "source_key": "群",
+      "sub_zh": "一种运算 · 四条公理",
+      "sub_en": "",
+      "extra_zh": "一种运算 · 四条公理 有单位元、每个元素可逆、乘法满足结合律的集合。",
+      "extra_en": "A set with one operation that is associative, has an identity, and has inverses. Pulling out the shared structure of rotations, permutations and congruences."
+    },
+    {
+      "id": "def_206",
+      "type": "definition",
+      "name_zh": "同态",
+      "name_en": "Homomorphism",
+      "aliases": [
+        "homomorphism",
+        "hom",
+        "group homomorphism",
+        "kernel",
+        "image",
+        "同态",
+        "核",
+        "像"
+      ],
+      "source_key": "同态",
+      "sub_zh": "保持运算的映射 · 群同态",
+      "sub_en": "",
+      "extra_zh": "保持运算的映射 · 群同态 只要求先算后映与先映后算结果相同的映射。",
+      "extra_en": "A map that keeps the operation: map first then multiply equals multiply first then map. To compare two groups you need structure-preserving maps; homomorphisms are those maps."
+    },
+    {
+      "id": "def_207",
+      "type": "definition",
+      "name_zh": "群作用",
+      "name_en": "Group action",
+      "aliases": [
+        "group action",
+        "orbit",
+        "stabiliser",
+        "stabilizer",
+        "Burnside lemma",
+        "群作用",
+        "轨道",
+        "稳定子",
+        "Burnside 引理"
+      ],
+      "source_key": "群作用",
+      "sub_zh": "群在集合上的运动 · 轨道与稳定子",
+      "sub_en": "",
+      "extra_zh": "群在集合上的运动 · 轨道与稳定子 把群里的对称动作送到一个集合上，看元素被搬到哪里。",
+      "extra_en": "The symmetries of a group moving the elements of a set around. A group stops being an isolated multiplication table and becomes a symmetry of something."
     },
     {
       "id": "res_001",
@@ -8996,6 +9101,78 @@
     },
     {
       "id": "rel:0414",
+      "from": "def_203",
+      "to": "s_prop",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "「找规律与正比例」把量与量的对应写成 y = kx，是关系的初等形态。"
+    },
+    {
+      "id": "rel:0415",
+      "from": "def_204",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "函数是映射的特例：一次与二次函数课程格从 y = kx + b 开始讲「对应关系」。"
+    },
+    {
+      "id": "rel:0416",
+      "from": "def_068",
+      "to": "def_204",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "一次与二次函数是映射的特例（定义域与陪域都取实数）。"
+    },
+    {
+      "id": "rel:0417",
+      "from": "def_205",
+      "to": "def_204",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "群的定义用到映射：二元运算 ·: G × G → G 是一个映射。"
+    },
+    {
+      "id": "rel:0418",
+      "from": "def_206",
+      "to": "def_205",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "同态是群与群之间保持运算的映射。"
+    },
+    {
+      "id": "rel:0419",
+      "from": "def_207",
+      "to": "def_205",
+      "type": "requires",
+      "label_zh": "先修",
+      "label_en": "prerequisite",
+      "status": "confirmed",
+      "provenance": "curated:v1.31",
+      "review_status": "human_reviewed",
+      "evidence": "群作用是群在集合上的作用，先有群再谈作用。"
+    },
+    {
+      "id": "rel:0420",
       "from": "def_009",
       "to": "j_quad",
       "type": "part_of",
@@ -9008,7 +9185,7 @@
       "rationale": "定义「一元二次」的归属格就是「一元二次方程」。"
     },
     {
-      "id": "rel:0415",
+      "id": "rel:0421",
       "from": "def_010",
       "to": "b_vec3",
       "type": "part_of",
@@ -9021,7 +9198,7 @@
       "rationale": "二次曲面是空间解析几何课程格中的明确条目。"
     },
     {
-      "id": "rel:0416",
+      "id": "rel:0422",
       "from": "def_010",
       "to": "def_011",
       "type": "recommended_before",
@@ -9034,7 +9211,7 @@
       "rationale": "二次曲面的标准型分类以二次型的惯性指数为工具；建议先学二次型。"
     },
     {
-      "id": "rel:0417",
+      "id": "rel:0423",
       "from": "def_011",
       "to": "b_linalg",
       "type": "part_of",
@@ -9047,7 +9224,7 @@
       "rationale": "二次型与正定性是线性代数课程格的内容。"
     },
     {
-      "id": "rel:0418",
+      "id": "rel:0424",
       "from": "def_014",
       "to": "def_050",
       "type": "related_to",
@@ -9060,7 +9237,7 @@
       "rationale": "三次型与计数代数几何有直接联系。"
     },
     {
-      "id": "rel:0419",
+      "id": "rel:0425",
       "from": "def_015",
       "to": "def_024",
       "type": "special_case_of",
@@ -9073,7 +9250,7 @@
       "rationale": "椭圆曲线是亏格 1 的非奇异射影代数曲线，是代数曲线的特例。"
     },
     {
-      "id": "rel:0420",
+      "id": "rel:0426",
       "from": "def_019",
       "to": "def_024",
       "type": "special_case_of",
@@ -9086,7 +9263,7 @@
       "rationale": "高次曲线（d ≥ 5）是平面代数曲线的子类。"
     },
     {
-      "id": "rel:0421",
+      "id": "rel:0427",
       "from": "def_023",
       "to": "def_022",
       "type": "requires",
@@ -9099,7 +9276,7 @@
       "rationale": "级数反演研究的是形式幂级数的复合逆，先修幂级数。"
     },
     {
-      "id": "rel:0422",
+      "id": "rel:0428",
       "from": "def_027",
       "to": "def_050",
       "type": "related_to",
@@ -9112,7 +9289,7 @@
       "rationale": "概型把方程解集换成环的素谱，是代数几何的语言。"
     },
     {
-      "id": "rel:0423",
+      "id": "rel:0429",
       "from": "def_030",
       "to": "def_025",
       "type": "special_case_of",
@@ -9125,7 +9302,7 @@
       "rationale": "三次曲面是代数曲面的一种。"
     },
     {
-      "id": "rel:0424",
+      "id": "rel:0430",
       "from": "def_030",
       "to": "def_050",
       "type": "related_to",
@@ -9138,7 +9315,7 @@
       "rationale": "三次曲面上的 27 条直线是代数几何的经典对象。"
     },
     {
-      "id": "rel:0425",
+      "id": "rel:0431",
       "from": "def_038",
       "to": "def_010",
       "type": "special_case_of",
@@ -9151,7 +9328,7 @@
       "rationale": "椭球是紧致二次曲面，属于二次曲面的特例。"
     },
     {
-      "id": "rel:0426",
+      "id": "rel:0432",
       "from": "def_039",
       "to": "def_024",
       "type": "special_case_of",
@@ -9164,7 +9341,7 @@
       "rationale": "尖点三次曲线是平面代数曲线 y² = x³。"
     },
     {
-      "id": "rel:0427",
+      "id": "rel:0433",
       "from": "def_047",
       "to": "def_163",
       "type": "related_to",
@@ -9177,7 +9354,7 @@
       "rationale": "辛几何与黎曼几何的对照说明了局部不变量的有无。"
     },
     {
-      "id": "rel:0428",
+      "id": "rel:0434",
       "from": "def_048",
       "to": "def_008",
       "type": "recommended_before",
@@ -9190,7 +9367,7 @@
       "rationale": "切触几何研究超平面场，建议先了解超平面。"
     },
     {
-      "id": "rel:0429",
+      "id": "rel:0435",
       "from": "def_048",
       "to": "def_047",
       "type": "related_to",
@@ -9203,7 +9380,7 @@
       "rationale": "切触几何是辛几何在奇数维的类比。"
     },
     {
-      "id": "rel:0430",
+      "id": "rel:0436",
       "from": "def_037",
       "to": "def_058",
       "type": "instance_of",
@@ -9216,7 +9393,7 @@
       "rationale": "莫比乌斯带是底为 S¹、纤维为区间的非平凡纤维丛实例；方向改为实例 → 类。"
     },
     {
-      "id": "rel:0431",
+      "id": "rel:0437",
       "from": "def_059",
       "to": "s_frac",
       "type": "part_of",
@@ -9229,7 +9406,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0432",
+      "id": "rel:0438",
       "from": "def_060",
       "to": "s_area",
       "type": "part_of",
@@ -9242,7 +9419,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0433",
+      "id": "rel:0439",
       "from": "def_061",
       "to": "s_letter",
       "type": "part_of",
@@ -9255,7 +9432,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0434",
+      "id": "rel:0440",
       "from": "def_062",
       "to": "s_prop",
       "type": "part_of",
@@ -9268,7 +9445,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0435",
+      "id": "rel:0441",
       "from": "def_063",
       "to": "s_coord",
       "type": "part_of",
@@ -9281,7 +9458,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0436",
+      "id": "rel:0442",
       "from": "def_064",
       "to": "s_stat",
       "type": "part_of",
@@ -9294,7 +9471,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0437",
+      "id": "rel:0443",
       "from": "def_065",
       "to": "j_real",
       "type": "part_of",
@@ -9307,7 +9484,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0438",
+      "id": "rel:0444",
       "from": "def_066",
       "to": "j_quad",
       "type": "part_of",
@@ -9320,7 +9497,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0439",
+      "id": "rel:0445",
       "from": "def_067",
       "to": "j_pyth",
       "type": "part_of",
@@ -9333,7 +9510,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0440",
+      "id": "rel:0446",
       "from": "def_068",
       "to": "j_func",
       "type": "part_of",
@@ -9346,7 +9523,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0441",
+      "id": "rel:0447",
       "from": "def_069",
       "to": "j_sys",
       "type": "part_of",
@@ -9359,7 +9536,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0442",
+      "id": "rel:0448",
       "from": "def_070",
       "to": "j_prob",
       "type": "part_of",
@@ -9372,7 +9549,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0443",
+      "id": "rel:0449",
       "from": "def_071",
       "to": "g_seq",
       "type": "part_of",
@@ -9385,7 +9562,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0444",
+      "id": "rel:0450",
       "from": "def_072",
       "to": "g_trig",
       "type": "part_of",
@@ -9398,7 +9575,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0445",
+      "id": "rel:0451",
       "from": "def_073",
       "to": "g_conic",
       "type": "part_of",
@@ -9411,7 +9588,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0446",
+      "id": "rel:0452",
       "from": "def_074",
       "to": "g_cplx",
       "type": "part_of",
@@ -9424,7 +9601,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0447",
+      "id": "rel:0453",
       "from": "def_075",
       "to": "g_mat",
       "type": "part_of",
@@ -9437,7 +9614,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0448",
+      "id": "rel:0454",
       "from": "def_076",
       "to": "g_dist",
       "type": "part_of",
@@ -9450,7 +9627,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0449",
+      "id": "rel:0455",
       "from": "def_077",
       "to": "b_real",
       "type": "part_of",
@@ -9463,7 +9640,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0450",
+      "id": "rel:0456",
       "from": "def_078",
       "to": "b_linsys",
       "type": "part_of",
@@ -9476,7 +9653,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0451",
+      "id": "rel:0457",
       "from": "def_079",
       "to": "b_vec3",
       "type": "part_of",
@@ -9489,7 +9666,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0452",
+      "id": "rel:0458",
       "from": "def_079",
       "to": "def_011",
       "type": "related_to",
@@ -9502,7 +9679,7 @@
       "rationale": "空间解析几何把二次曲面归结为二次型。"
     },
     {
-      "id": "rel:0453",
+      "id": "rel:0459",
       "from": "def_080",
       "to": "b_calc",
       "type": "part_of",
@@ -9515,7 +9692,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0454",
+      "id": "rel:0460",
       "from": "def_081",
       "to": "b_linalg",
       "type": "part_of",
@@ -9528,7 +9705,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0455",
+      "id": "rel:0461",
       "from": "def_082",
       "to": "b_prob",
       "type": "part_of",
@@ -9541,7 +9718,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0456",
+      "id": "rel:0462",
       "from": "def_089",
       "to": "def_008",
       "type": "related_to",
@@ -9554,7 +9731,7 @@
       "rationale": "三元一次方程的解集是 R³ 中的平面（超平面）。"
     },
     {
-      "id": "rel:0457",
+      "id": "rel:0463",
       "from": "def_090",
       "to": "def_081",
       "type": "related_to",
@@ -9567,7 +9744,7 @@
       "rationale": "高维线性方程的解集由线性代数描述。"
     },
     {
-      "id": "rel:0458",
+      "id": "rel:0464",
       "from": "def_091",
       "to": "g_conic",
       "type": "part_of",
@@ -9580,7 +9757,7 @@
       "rationale": "离心率与准线是圆锥曲线课程格中的条目。"
     },
     {
-      "id": "rel:0459",
+      "id": "rel:0465",
       "from": "def_100",
       "to": "def_011",
       "type": "related_to",
@@ -9593,7 +9770,7 @@
       "rationale": "交叉项变号会改变二次型的主轴方向。"
     },
     {
-      "id": "rel:0460",
+      "id": "rel:0466",
       "from": "def_102",
       "to": "def_011",
       "type": "related_to",
@@ -9606,7 +9783,7 @@
       "rationale": "二阶线性 PDE 按主符号的二次型分类。"
     },
     {
-      "id": "rel:0461",
+      "id": "rel:0467",
       "from": "def_116",
       "to": "def_072",
       "type": "recommended_before",
@@ -9619,7 +9796,7 @@
       "rationale": "傅里叶级数部分需要三角函数；节点合并泰勒与傅里叶，故只作推荐先修。"
     },
     {
-      "id": "rel:0462",
+      "id": "rel:0468",
       "from": "def_130",
       "to": "def_015",
       "type": "requires",
@@ -9632,7 +9809,7 @@
       "rationale": "椭圆纤维化曲面的一般纤维是椭圆曲线。"
     },
     {
-      "id": "rel:0463",
+      "id": "rel:0469",
       "from": "def_137",
       "to": "g_seq",
       "type": "part_of",
@@ -9645,7 +9822,7 @@
       "rationale": "二项式定理列在数列课程格的条目中。"
     },
     {
-      "id": "rel:0464",
+      "id": "rel:0470",
       "from": "def_011",
       "to": "def_141",
       "type": "special_case_of",
@@ -9658,7 +9835,7 @@
       "rationale": "二次型是 d 次型在 d = 2 时的特例；方向改为特例 → 一般。"
     },
     {
-      "id": "rel:0465",
+      "id": "rel:0471",
       "from": "def_143",
       "to": "def_035",
       "type": "related_to",
@@ -9671,7 +9848,7 @@
       "rationale": "复合节点「球面 S² / 环面 T²」包含球面 S²。"
     },
     {
-      "id": "rel:0466",
+      "id": "rel:0472",
       "from": "def_146",
       "to": "def_037",
       "type": "related_to",
@@ -9684,7 +9861,7 @@
       "rationale": "复合节点「莫比乌斯带 / Hopf 纤维化」包含莫比乌斯带。"
     },
     {
-      "id": "rel:0467",
+      "id": "rel:0473",
       "from": "def_160",
       "to": "def_073",
       "type": "related_to",
@@ -9697,7 +9874,7 @@
       "rationale": "笛卡尔坐标系把圆锥曲线翻译成二次方程。"
     },
     {
-      "id": "rel:0468",
+      "id": "rel:0474",
       "from": "def_171",
       "to": "def_175",
       "type": "related_to",
@@ -9710,7 +9887,7 @@
       "rationale": "停机问题是不可判定性的标准实例。"
     },
     {
-      "id": "rel:0469",
+      "id": "rel:0475",
       "from": "def_175",
       "to": "def_174",
       "type": "requires",
@@ -9723,7 +9900,7 @@
       "rationale": "停机问题问的是给定图灵机在输入上是否停机。"
     },
     {
-      "id": "rel:0470",
+      "id": "rel:0476",
       "from": "def_176",
       "to": "def_171",
       "type": "related_to",
@@ -9736,7 +9913,7 @@
       "rationale": "多一归约用于传递可判定性与不可判定性。"
     },
     {
-      "id": "rel:0471",
+      "id": "rel:0477",
       "from": "def_177",
       "to": "def_174",
       "type": "requires",
@@ -9749,7 +9926,7 @@
       "rationale": "P 用确定型图灵机的多项式时间定义。"
     },
     {
-      "id": "rel:0472",
+      "id": "rel:0478",
       "from": "def_178",
       "to": "def_174",
       "type": "related_to",
@@ -9762,7 +9939,7 @@
       "rationale": "Cook–Levin 定理用非确定图灵机刻画 NP。"
     },
     {
-      "id": "rel:0473",
+      "id": "rel:0479",
       "from": "def_178",
       "to": "def_176",
       "type": "requires",
@@ -9775,7 +9952,7 @@
       "rationale": "NP 完全性由多项式多一归约定义。"
     },
     {
-      "id": "rel:0474",
+      "id": "rel:0480",
       "from": "def_196",
       "to": "def_050",
       "type": "related_to",
@@ -9788,7 +9965,7 @@
       "rationale": "对称代数是多项式环，也是代数几何坐标环的来源。"
     },
     {
-      "id": "rel:0475",
+      "id": "rel:0481",
       "from": "def_197",
       "to": "def_011",
       "type": "requires",
@@ -9801,7 +9978,7 @@
       "rationale": "Clifford 代数 Cl(V, q) 由二次型 q 构造。"
     },
     {
-      "id": "rel:0476",
+      "id": "rel:0482",
       "from": "def_050",
       "to": "def_201",
       "type": "special_case_of",

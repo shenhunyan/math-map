@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.30</title>
-<meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
+<title>数学地图 · v1.31</title>
+<meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。207 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
 <meta property="og:description" content="Find where a mathematical idea belongs — what it depends on, what it unlocks, and where human knowledge ends.">
@@ -741,9 +741,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.30 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 476 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.31 · 十六张表 · 207 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 482 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.30 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 476 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.31 · sixteen tables · 207 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 482 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -837,7 +837,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.30 · 2026-12-23</span><span class="en">Version v1.30 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.31 · 2026-12-23</span><span class="en">Version v1.31 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -3963,7 +3963,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.30\n' : '\n\n所在格：' + nm + '\n版本：v1.30\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.31\n' : '\n\n所在格：' + nm + '\n版本：v1.31\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -6452,7 +6452,7 @@ function buildSearch() {
     if (!cur) { close(); return; }
     const res = KM.search(cur, 12);
     if (!res.length) {
-      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。可试：椭圆 / 积分 / 矩阵 / RH / zeta / Fourier / 中文或英文名、缩写、别名、公式</span><span class="en">No match. Try: ellipse / integral / matrix / RH / zeta / Fourier — names, acronyms, aliases or formulas</span></div><div class="srFoot"><span class="zh">搜索覆盖 264 个节点：24 课程格 · 202 定义 · 38 成果</span><span class="en">Search covers 264 nodes: 24 cells · 202 definitions · 38 results</span></div>';
+      r.innerHTML = '<div class="sr0"><span class="zh">没有匹配。可试：椭圆 / 积分 / 矩阵 / RH / zeta / Fourier / 中文或英文名、缩写、别名、公式</span><span class="en">No match. Try: ellipse / integral / matrix / RH / zeta / Fourier — names, acronyms, aliases or formulas</span></div><div class="srFoot"><span class="zh">搜索覆盖 269 个节点：24 课程格 · 207 定义 · 38 成果</span><span class="en">Search covers 264 nodes: 24 cells · 207 definitions · 38 results</span></div>';
       r.style.display = 'block'; q.setAttribute('aria-expanded', 'true'); flat = []; active = -1; return;
     }
     flat = res; active = 0;
@@ -7595,6 +7595,11 @@ const DEF6 = {
   "A∞-代数": { k: "F1 · 前沿（尚未教材化）", d: "A∞-代数是一个 Z-分次向量空间 A 连同次数 |m_k| = 2 − k 的线性映射 m_k: A^{⊗k} → A（k ≥ 1），满足 Stasheff 高次结合关系：对每个 n，Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0（符号按 Koszul 约定）。m₁² = 0；m₂ 在同调上诱导乘法，m_k（k ≥ 3）度量结合律的「同伦故障」。", t: "Kadeishvili：H*(A) 可继承 A∞ 结构；H*(m₂) 是结合代数，而高阶 m_k 精化它。dg 代数是 m_{k≥3} = 0 的特例。", s: ["Keller, Introduction to A∞-algebras and modules, Homology Homotopy Appl. 3 (2001) 1–35", "Stasheff, Homotopy associativity of H-spaces I, Trans. AMS 108 (1963) 275–292"], st: "frontier", as: "2026-12-20" },
   "导出代数几何": { k: "F2 · 前沿（尚未教材化）", d: "导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。主要来源：Toën–Vezzosi 的 HAG（dg 概型）与 Lurie 的《Derived Algebraic Geometry》系列 / 《Higher Algebra》。", t: "在任意特征（尤其特征 p）与任意基上重建形变理论与交叠理论；经典代数几何是取 π₀（0-截断）后的影子。", s: ["Toën–Vezzosi, Homotopical Algebraic Geometry II, Mem. AMS 193 (2008), no. 902", "Lurie, Higher Algebra (2017 定稿) / Derived Algebraic Geometry I–VI (2009–)"], st: "frontier", as: "2026-12-20" },
   "凝聚代数": { k: "F3 · 前沿（尚未教材化）", d: "凝聚代数（Clausen–Scholze）把带拓扑的环、模、群重建为「有限性集（profinite set）」上的层：一个凝聚集是函子 {有限离散集}^op → Set 满足层条件，按基数取余极限延拓到 profinite 集；凝聚交换群构成 Abel 范畴，凝聚张量积使其成为对称单闭范畴。", t: "凝聚交换群范畴是 Abel 范畴（有紧投射生成元 R[S]），导出函子理论成立；「固态」（solid）模是其完备化，实数的离散拓扑与通常拓扑的差异在凝聚范畴中不再退化。", s: ["Clausen–Scholze, Lectures on Condensed Mathematics (2019 讲授，2026 修订)", "Scholze 讲义 Lecture I–V（凝聚集 / 凝聚交换群 / 固态模）"], st: "frontier", as: "2026-12-20" },
+  "关系": { k: "二元关系 · 有序对的集合", d: "集合 X 与 Y 上的二元关系 R 是笛卡尔积 X × Y 的一个子集；x R y 记作 (x, y) ∈ R。当 X = Y 时称 X 上的关系。关系有逆 R⁻¹、复合 S∘R 与闭包等运算；自反、对称且传递的关系称为等价关系，它把集合分成互不相交的等价类；商集 X/R 是这些类的集合。", t: "等价关系与集合的划分一一对应：每个等价关系给出唯一的商集 X/R，每个划分也唯一确定「同块」这个等价关系。序关系（自反、反对称、传递）给出另一种基本结构。", s: ["Halmos《Naive Set Theory》§6–7", "Rosen《Discrete Mathematics and Its Applications》§9.1"] },
+  "映射": { k: "集合间的对应 · 函数的推广", d: "映射 f: X → Y 是对每个 x ∈ X 指定唯一元素 f(x) ∈ Y 的对应。X 称定义域，Y 称陪域，f(X) = {f(x) : x ∈ X} 称值域。f 为单射若 f(x₁) = f(x₂) ⇒ x₁ = x₂；为满射若 f(X) = Y；为双射若既单又满，此时存在唯一逆映射 f⁻¹: Y → X。映射的复合满足结合律。", t: "两个有限集之间存在双射当且仅当它们基数相等；无限集的基数比较也用单射/双射定义（Cantor–Bernstein–Schröder 定理）。函数、线性变换、群同态都是附加了保结构条件的映射。", s: ["Halmos《Naive Set Theory》§8", "Munkres《Topology》§2"] },
+  "群": { k: "一种运算 · 四条公理", d: "群是集合 G 连同二元运算 ·: G × G → G，满足：结合律 (ab)c = a(bc)；存在单位元 e 使 ea = ae = a 对一切 a 成立；每个 a ∈ G 有逆元 a⁻¹ 使 aa⁻¹ = a⁻¹a = e。若还满足交换律 ab = ba，称 G 为交换群（Abel 群）。", t: "拉格朗日定理：有限群 G 的子群 H 的阶整除 |G|，故素数阶群必为循环群；由此得费马小定理 a^{p−1} ≡ 1 (mod p)。群同态与作用把不同的群和集合连在一起。", s: ["Dummit & Foote《Abstract Algebra》§1.1", "Artin《Algebra》Ch.2"] },
+  "同态": { k: "保持运算的映射 · 群同态", d: "群同态 φ: (G, ·) → (H, ∗) 是满足 φ(ab) = φ(a) ∗ φ(b)（对一切 a, b ∈ G）的映射。它必把单位元映到单位元、逆元映到逆元：φ(e_G) = e_H，φ(a⁻¹) = φ(a)⁻¹。核 ker φ = {a ∈ G : φ(a) = e_H} 是 G 的正规子群；像 im φ = φ(G) 是 H 的子群。", t: "同态基本定理（第一同构定理）：G / ker φ ≅ im φ。核度量被压掉的部分，像度量保留下来的部分；同态单射当且仅当 ker φ = {e_G}，满射当且仅当 im φ = H。", s: ["Dummit & Foote《Abstract Algebra》§10.1", "Artin《Algebra》Ch.2 §8"] },
+  "群作用": { k: "群在集合上的运动 · 轨道与稳定子", d: "群 G 在集合 X 上的作用指映射 G × X → X，(g, x) ↦ g·x，满足 e·x = x 与 (gh)·x = g·(h·x)。等价地，它是群同态 ρ: G → S_X（X 的对称群）。对 x ∈ X，轨道是 G·x = {g·x : g ∈ G}，稳定子是 G_x = {g ∈ G : g·x = x}；轨道构成 X 的划分。", t: "轨道—稳定子定理：|G·x| = [G : G_x]，故 |G| = |G·x|·|G_x|；轨道大小整除 |G|。Burnside 引理：轨道个数 = (1/|G|) Σ_{g∈G} |Fix(g)|，用来数项链、图着色等对称计数问题。", s: ["Dummit & Foote《Abstract Algebra》§1.7", "Artin《Algebra》Ch.6"] },
 };
 /* ==DEF6:SYNC:END== */
 
@@ -7802,6 +7807,11 @@ const DEF_LAYER = {
   "A∞-代数": { e: "结合律只到同伦意义成立的代数，高阶乘法 m_k 度量偏离结合律的程度。", w: "很多同调代数结构只在同伦下结合；A∞ 把「不结合」本身组织成一个代数。", l: "只在特征允许的域上（常取特征 0）；需要整套 Stasheff 关系，不能只保留 m₂。" },
   "导出代数几何": { e: "把交换环升级成「谱」、把概型升级成带同伦信息的几何。", w: "经典几何丢掉了幂零与同伦信息；导数与形变理论在导出世界里才完整。", l: "需要谱代数与 ∞-范畴语言；构造复杂，尚未教材化。" },
   "凝聚代数": { e: "用「有限集上的层」重建拓扑环与拓扑模的代数。", w: "原本拓扑模不成 Abel 范畴；凝聚化让它重新变成代数，可以算导出函子。", l: "2018 年后才出现的前沿；依赖凝聚集（profinite 集上的层）等新工具。" },
+  "关系": { e: "关系就是一批有序对，说明哪些元素和哪些元素搭在一起。", w: "把「有联系」写成集合、把联系当成对象，才能研究一切关系共有的运算与分类。", l: "关系只记录成立与否，不带强度或权重；有序对的方向不能随便交换（R⁻¹ 是另一个关系）。" },
+  "映射": { e: "给每个输入恰好指定一个输出的规则；函数就是把输入输出都限定成数的映射。", w: "「函数」只是映射的特例；把定义域、陪域从数推广到任意集合，才能谈集合的等势、线性变换与群同态。", l: "每个输入必须有唯一输出，且所有输出在陪域里；多对一允许，一对多不允许。单射、满射、双射是三种互相独立（双射除外）的条件；去掉「唯一」只剩关系。" },
+  "群": { e: "有单位元、每个元素可逆、乘法满足结合律的集合。", w: "把旋转、置换、同余乘法里共有的结构抽出来，只留四条运算规则，就能一次讨论所有对称。", l: "乘法不要求交换；群只有一个运算，没有加法与数乘；结合律失效时不能称群，只能退到半群或 magma。" },
+  "同态": { e: "只要求先算后映与先映后算结果相同的映射。", w: "比较两个群是否同一个结构，靠的正是保持运算的映射；同态把群论的问题翻译成核与像。", l: "同态只保证保运算，不保证单射或满射；不同元素可以被压成同一个，因此不能由同态像倒推原群。" },
+  "群作用": { e: "把群里的对称动作送到一个集合上，看元素被搬到哪里。", w: "群不再是孤立的乘法表，而是对称本身：正方形的旋转作用在四个顶点上，置换群作用在字母上。", l: "必须先给定群和集合；不是任意 G × X → X 都是作用，必须与群乘法相容（结合律）并保持单位元；作用的核可以非平凡。" },
 };
 /* ==DEF_LAYER:SYNC:END== */
 
@@ -9211,7 +9221,7 @@ const KM = (function () {
   }
 
   /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v130';
+  var PATH_LS = 'mm_path_v131';
   var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {

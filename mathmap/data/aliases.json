@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.28",
+    "version": "1.31",
     "note": "Curated search aliases (synonyms, abbreviations, symbols, English variants). Node display names remain authoritative; aliases only help retrieval. Scalar/vector symbols may map to several nodes."
   },
   "aliases": {
@@ -938,6 +938,56 @@
       "722",
       "openai/math",
       "批量手稿"
+    ],
+    "def_203": [
+      "relation",
+      "binary relation",
+      "二元关系",
+      "等价关系",
+      "equivalence relation",
+      "商集"
+    ],
+    "def_204": [
+      "map",
+      "mapping",
+      "function",
+      "bijection",
+      "injection",
+      "surjection",
+      "映射",
+      "单射",
+      "满射",
+      "双射"
+    ],
+    "def_205": [
+      "group",
+      "subgroup",
+      "abelian group",
+      "群",
+      "群论",
+      "Abel 群",
+      "子群"
+    ],
+    "def_206": [
+      "homomorphism",
+      "hom",
+      "group homomorphism",
+      "kernel",
+      "image",
+      "同态",
+      "核",
+      "像"
+    ],
+    "def_207": [
+      "group action",
+      "orbit",
+      "stabiliser",
+      "stabilizer",
+      "Burnside lemma",
+      "群作用",
+      "轨道",
+      "稳定子",
+      "Burnside 引理"
     ]
   }
 }

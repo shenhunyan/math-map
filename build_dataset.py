@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.30"
+VERSION = "1.31"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -831,7 +831,7 @@ def main() -> None:
     specific = {(e["from"], e["to"]) for e in unique if e["type"] != "related_to"}
     unique = [e for e in unique if not (e["type"] == "related_to" and (e["from"], e["to"]) in specific)]
 
-    # 6) v1.30 relation hygiene: related_to is undirected in meaning.  Keep one
+    # 6) v1.31 relation hygiene: related_to is undirected in meaning.  Keep one
     #    edge per unordered pair and drop it when a specific relation already
     #    describes the same pair in either direction.
     undirected_specific = {
