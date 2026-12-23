@@ -3,7 +3,7 @@
 A static, read-only mathematical knowledge network. License: **CC BY 4.0**.
 
 - `nodes.json` — 264 identity records for course cells, definitions and placed results
-- `relations.json` — 484 confirmed directed relations (v1.26 reviewed vocabulary; legacy edges, promoted candidates, curated definition-layer links)
+- `relations.json` — 496 confirmed directed relations (v1.29 vocabulary; legacy edges, promoted candidates, curated definition-layer links, structural relations)
 - `candidate_reviews.json` — 78 review decisions (71 accepted, 7 deferred) with rationale
 - `candidates.json` — 78 machine-extracted relation proposals with their v1.26 review status
 - `relations_curated.json` — curated relation source and legacy-edge reclassifications
@@ -22,7 +22,7 @@ is in `ids.json`; existing IDs are never renumbered.
 Old URL fragments (`#c/…`, `#d/…`, `#r/…`) keep using the original display
 names; they do not change when a node gets a permanent numeric ID.
 
-The bundle contains reviewed relations. v1.26 promotes 71 accepted machine candidates and adds evidence-bearing curated definition-layer links; every reviewed edge carries a rationale and review status. Read
+The bundle contains reviewed relations. v1.26 promoted 71 accepted machine candidates and added evidence-bearing curated definition-layer links; v1.29 adds 12 curated edges (part_of, quotient_of, special_case_of) and refines 7 generic edges into subgroup_of; every reviewed edge carries a rationale and review status. Read
 `relations.json` edge fields (`resolution`, `review_status`) before using
 `placement_reference` edges; 12 point at definition keys and 2 involve a
 same-title cell/definition collision — since v1.24 the page opens both by

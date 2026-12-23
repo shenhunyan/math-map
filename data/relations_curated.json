@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "version": "1.28",
+    "version": "1.29",
     "license": "CC BY 4.0",
-    "count": 308,
-    "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately.",
+    "count": 320,
+    "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately; subgroup_of goes from subgroup to ambient group (condition-free, injective homomorphism); quotient_of goes from quotient algebra to the algebra it quotients.",
     "type_labels": {
       "requires": {
         "zh": "先修",
@@ -48,6 +48,18 @@
       "related_to": {
         "zh": "相关",
         "en": "related to"
+      },
+      "subgroup_of": {
+        "zh": "子群",
+        "en": "subgroup of"
+      },
+      "quotient_of": {
+        "zh": "商代数",
+        "en": "quotient of"
+      },
+      "specializes_to": {
+        "zh": "特化",
+        "en": "specialises to"
       }
     }
   },
@@ -2203,21 +2215,21 @@
     {
       "from": "def_147",
       "to": "def_149",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "C₃ 是 C₆ 的真子群。",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "C₃ 是 C₆ 的真子群（C₆ 中 r² 生成 C₃）。",
       "review_status": "human_reviewed"
     },
     {
-      "from": "def_150",
-      "to": "def_147",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "D₃ 的旋转子群是 C₃。",
+      "from": "def_147",
+      "to": "def_150",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "D₃ 的旋转子群是 C₃（C₃ 由 120° 旋转生成，是 D₃ 的正规子群）。",
       "review_status": "human_reviewed"
     },
     {
@@ -2231,33 +2243,33 @@
       "review_status": "human_reviewed"
     },
     {
-      "from": "def_151",
-      "to": "def_148",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "D₄ 的旋转子群是 C₄。",
+      "from": "def_148",
+      "to": "def_151",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "D₄ 的旋转子群是 C₄（C₄ 由 90° 旋转生成，是 D₄ 的正规子群）。",
       "review_status": "human_reviewed"
     },
     {
       "from": "def_151",
       "to": "def_155",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "D₄ 是正八面体旋转群 S₄ 的子群。",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "D₄ 是 S₄ 的子群（正方形对称嵌入四个体对角线的置换）。",
       "review_status": "human_reviewed"
     },
     {
-      "from": "def_152",
-      "to": "def_149",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "D₆ 的旋转子群是 C₆。",
+      "from": "def_149",
+      "to": "def_152",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "D₆ 的旋转子群是 C₆（C₆ 由 60° 旋转生成，是 D₆ 的正规子群）。",
       "review_status": "human_reviewed"
     },
     {
@@ -2273,20 +2285,20 @@
     {
       "from": "def_153",
       "to": "def_154",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
-      "evidence": "V₄ 是 A₄ 的正规子群。",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
+      "evidence": "V₄ 是 A₄ 的正规子群（Klein 四元群由 A₄ 的两个 2 阶元生成）。",
       "review_status": "human_reviewed"
     },
     {
       "from": "def_154",
       "to": "def_155",
-      "type": "related_to",
-      "label_zh": "相关",
-      "label_en": "related to",
-      "provenance": "curated:v1.26",
+      "type": "subgroup_of",
+      "label_zh": "子群",
+      "label_en": "subgroup of",
+      "provenance": "curated:v1.29",
       "evidence": "A₄ 是 S₄ 的偶置换子群。",
       "review_status": "human_reviewed"
     },
@@ -3189,6 +3201,127 @@
       "provenance": "curated:v1.26",
       "evidence": "Nesterov 加速梯度法的收敛性分析用极限与导数。",
       "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_012",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "矩阵是线性映射在给定基下的坐标表示，属于线性代数课程格的「线性变换与矩阵表示」。"
+    },
+    {
+      "from": "def_022",
+      "to": "b_calc",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "幂级数是极限·导数·积分·级数课程格中「级数与收敛判别」的内容。"
+    },
+    {
+      "from": "def_003",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "空间中的点是空间解析几何课程格「空间直角坐标系」的坐标对象。"
+    },
+    {
+      "from": "def_006",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "直线是空间解析几何课程格「平面与直线方程」的对象。"
+    },
+    {
+      "from": "def_007",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "平面是空间解析几何课程格「平面与直线方程」的对象。"
+    },
+    {
+      "from": "def_099",
+      "to": "g_trig",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "sin 与 cos 只差一个相位平移，属于三角函数课程格「诱导公式、正弦型函数的图像变换」。"
+    },
+    {
+      "from": "def_161",
+      "to": "b_calc",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "微积分以极限定义导数与定积分，是极限·导数·积分·级数课程格的核心内容。"
+    },
+    {
+      "from": "def_195",
+      "to": "def_194",
+      "type": "quotient_of",
+      "label_zh": "商代数",
+      "label_en": "quotient of",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "外代数 Λ(V) = T(V)/I，I 是由全体 v⊗v 生成的理想。"
+    },
+    {
+      "from": "def_196",
+      "to": "def_194",
+      "type": "quotient_of",
+      "label_zh": "商代数",
+      "label_en": "quotient of",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "对称代数 S(V) = T(V)/⟨v⊗w − w⊗v⟩，是张量代数对交换关系的商。"
+    },
+    {
+      "from": "def_197",
+      "to": "def_194",
+      "type": "quotient_of",
+      "label_zh": "商代数",
+      "label_en": "quotient of",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，是张量代数的商。"
+    },
+    {
+      "from": "def_198",
+      "to": "def_194",
+      "type": "quotient_of",
+      "label_zh": "商代数",
+      "label_en": "quotient of",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "泛包络代数 U(g) = T(g)/⟨x⊗y − y⊗x − [x,y]⟩，是张量代数的商。"
+    },
+    {
+      "from": "def_195",
+      "to": "def_197",
+      "type": "special_case_of",
+      "label_zh": "特例",
+      "label_en": "special case of",
+      "provenance": "curated:v1.29",
+      "review_status": "human_reviewed",
+      "evidence": "二次型 q = 0 时 v² = 0、uv + vu = 0，外代数 Λ(V) 是 Clifford 代数 Cl(V, q) 在 q = 0 时的特例。",
+      "condition": "q ≡ 0"
     }
   ]
 }

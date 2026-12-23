@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.28</title>
+<title>数学地图 · v1.29</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。202 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -741,9 +741,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.28 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 484 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.29 · 十六张表 · 202 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 496 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.28 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 484 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.29 · sixteen tables · 202 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 496 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -837,7 +837,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.28 · 2026-12-23</span><span class="en">Version v1.28 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.29 · 2026-12-23</span><span class="en">Version v1.29 · 2026-12-23</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -3963,7 +3963,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.28\n' : '\n\n所在格：' + nm + '\n版本：v1.28\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.29\n' : '\n\n所在格：' + nm + '\n版本：v1.29\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -8833,14 +8833,14 @@ const KM = (function () {
     generalizes: '推广', special_case_of: '特例', instance_of: '实例',
     equivalent_to: '等价', applies_to: '应用于', proved_by: '证明工具',
     represented_by: '表示', related_to: '相关', result_relation: '成果关系',
-    placement_reference: '落点指向'
+    placement_reference: '落点指向', subgroup_of: '子群', quotient_of: '商代数'
   };
   var EDGE_EN = {
     requires: 'prerequisite', recommended_before: 'suggested prerequisite', part_of: 'part of course cell',
     generalizes: 'generalizes', special_case_of: 'special case of', instance_of: 'instance of',
     equivalent_to: 'equivalent to', applies_to: 'applies to', proved_by: 'proved by',
     represented_by: 'represented by', related_to: 'related to', result_relation: 'result relation',
-    placement_reference: 'placement target'
+    placement_reference: 'placement target', subgroup_of: 'subgroup of', quotient_of: 'quotient of'
   };
   function edgeLabel(e, reverse) {
     var zh = EDGE_ZH[e.type] || e.label_zh || e.type;
@@ -8855,6 +8855,8 @@ const KM = (function () {
       else if (e.type === 'applies_to') { zh = '应用到此'; en = 'applied to'; }
       else if (e.type === 'proved_by') { zh = '用于证明'; en = 'proves'; }
       else if (e.type === 'equivalent_to') { zh = '等价'; en = 'equivalent'; }
+      else if (e.type === 'subgroup_of') { zh = '包含子群'; en = 'has subgroup'; }
+      else if (e.type === 'quotient_of') { zh = '被商得'; en = 'quotiented from'; }
     }
     return isEn() ? en : zh;
   }
@@ -9125,6 +9127,10 @@ const KM = (function () {
       relGroup(t('实例', 'Instances'), ['instance_of'], true, t('实例', 'instance'));
       relGroup(t('属于', 'Instance of'), ['instance_of'], false, t('上位概念', 'class'));
       relGroup(t('等价表述', 'Equivalent to'), ['equivalent_to'], false, t('等价', 'equivalent'));
+      relGroup(t('是其子群', 'Subgroup of'), ['subgroup_of'], false, t('子群', 'subgroup of'));
+      relGroup(t('包含子群', 'Has subgroup'), ['subgroup_of'], true, t('包含子群', 'has subgroup'));
+      relGroup(t('是其商代数', 'Quotient of'), ['quotient_of'], false, t('商代数', 'quotient of'));
+      relGroup(t('有商代数', 'Has quotient'), ['quotient_of'], true, t('有商代数', 'has quotient'));
       relGroup(t('表示方式', 'Represented by'), ['represented_by'], false, t('表示', 'represented by'));
       relGroup(t('被表示', 'Represents'), ['represented_by'], true, t('被表示', 'represents'));
       relGroup(t('应用方向', 'Applies to'), ['applies_to'], false, t('应用', 'applies to'));
@@ -9205,7 +9211,7 @@ const KM = (function () {
   }
 
   /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v128';
+  var PATH_LS = 'mm_path_v129';
   var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {
@@ -9901,12 +9907,12 @@ const KM = (function () {
     d.querySelector('#gTitle2').textContent = t('局部关系图', 'Local relation graph');
     d.querySelector('#gBack').textContent = t('返回原来的数学表格', 'Back to the map');
     d.querySelector('#gLdepth').textContent = t('关系深度', 'Depth');
-    d.querySelector('#gLcore').textContent = t('特例 / 归属 / 推广 / 相关（已确认）', 'Special case, part-of, generalisation, related (confirmed)');
+    d.querySelector('#gLcore').textContent = t('特例 / 归属 / 推广 / 结构 / 相关（已确认）', 'Special case, part-of, generalisation, structural, related (confirmed)');
     d.querySelector('#gLreq').textContent = t('前置 / 归属 / 推广（已确认）', 'Prerequisites, membership, generalisation (confirmed)');
     d.querySelector('#gLres').textContent = t('成果 / 落点（已确认）', 'Results (confirmed)');
     d.querySelector('#gLcand').textContent = t('暂缓候选（待复核）', 'Deferred candidates (pending review)');
     d.querySelector('#gTip').textContent = t('点击任意节点切换中心；悬停看关系标签', 'Click a node to recentre; hover to read edge labels');
-    d.querySelector('#gLeg').innerHTML = '<span><i style="background:#2b4f81"></i>' + t('先修 / 建议先修', 'prerequisite / suggested') + '</span><span><i style="background:#3f6b4a"></i>' + t('特例 / 归属 / 推广', 'special case / part-of / generalises') + '</span><span><i style="background:#8a7f68"></i>' + t('相关 / 表示 / 等价', 'related / represented / equivalent') + '</span><span><i style="background:#b3541e"></i>' + t('成果关系 / 落点', 'results') + '</span><span><i class="dash"></i>' + t('虚线 = 建议 / 暂缓候选', 'dashed = suggested / deferred') + '</span><span><b class="o">' + t('格', 'C') + '</b>' + t('课程格', 'cell') + '</span><span><b class="o" style="color:#8a6a3a">' + t('定', 'D') + '</b>' + t('定义', 'definition') + '</span><span><b class="o" style="color:#b3541e">' + t('果', 'R') + '</b>' + t('成果', 'result') + '</span>';
+    d.querySelector('#gLeg').innerHTML = '<span><i style="background:#2b4f81"></i>' + t('先修 / 建议先修', 'prerequisite / suggested') + '</span><span><i style="background:#3f6b4a"></i>' + t('特例 / 归属 / 推广 / 结构', 'special case / part-of / generalises / structural') + '</span><span><i style="background:#8a7f68"></i>' + t('相关 / 表示 / 等价', 'related / represented / equivalent') + '</span><span><i style="background:#b3541e"></i>' + t('成果关系 / 落点', 'results') + '</span><span><i class="dash"></i>' + t('虚线 = 建议 / 暂缓候选', 'dashed = suggested / deferred') + '</span><span><b class="o">' + t('格', 'C') + '</b>' + t('课程格', 'cell') + '</span><span><b class="o" style="color:#8a6a3a">' + t('定', 'D') + '</b>' + t('定义', 'definition') + '</span><span><b class="o" style="color:#b3541e">' + t('果', 'R') + '</b>' + t('成果', 'result') + '</span>';
   }
   function edgeCat(e) {
     if (e.status !== 'confirmed') return 'cand';
@@ -10001,7 +10007,7 @@ const KM = (function () {
       var a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
       var hot = !!(G.hover && (e.from === G.hover || e.to === G.hover));
       var cat = edgeCat(e);
-      var color = cat === 'req' ? '#2b4f81' : cat === 'res' ? '#b3541e' : (e.type === 'part_of' || e.type === 'special_case_of' || e.type === 'instance_of' || e.type === 'generalizes' ? '#3f6b4a' : '#8a7f68');
+      var color = cat === 'req' ? '#2b4f81' : cat === 'res' ? '#b3541e' : (e.type === 'part_of' || e.type === 'special_case_of' || e.type === 'instance_of' || e.type === 'generalizes' || e.type === 'subgroup_of' || e.type === 'quotient_of' ? '#3f6b4a' : '#8a7f68');
       var dash = e.status !== 'confirmed' ? [3, 4] : (e.type === 'recommended_before' ? [5, 4] : []);
       var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
       var off = (e.from < e.to ? 1 : -1) * Math.min(11, len * 0.07);

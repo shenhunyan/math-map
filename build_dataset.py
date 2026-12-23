@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.28"
+VERSION = "1.29"
 AS_OF = "2026-12-22"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -58,6 +58,8 @@ RELATION_LABELS = {
     "proved_by": ("证明工具", "proved by"),
     "represented_by": ("表示", "represented by"),
     "related_to": ("相关", "related to"),
+    "quotient_of": ("商代数", "quotient of"),
+    "subgroup_of": ("子群", "subgroup of"),
     "result_relation": ("成果关系", "result relation"),
     "placement_reference": ("落点指向", "placement target"),
 }
@@ -717,12 +719,19 @@ def main() -> None:
         rel["review_rationale"] = why
         rel.pop("strength", None)
 
-    # 1) reclassify legacy edges whose type was only a teaching order
+    # 1) reclassify legacy edges whose type was only a teaching order or a
+    #    generic related_to that can now be stated precisely
     reclass_map = {(r["from"], r["to"], r["old_type"]): r for r in curated_doc.get("reclassify", [])}
     for rel in unique:
         key = (rel["from"], rel["to"], rel["type"])
         if key in reclass_map:
-            set_type(rel, reclass_map[key]["new_type"], reclass_map[key]["rationale"])
+            item = reclass_map[key]
+            set_type(rel, item["new_type"], item["rationale"])
+            if item.get("provenance"):
+                rel["provenance"] = item["provenance"]
+            if item.get("flip"):
+                rel["from"], rel["to"] = rel["to"], rel["from"]
+                rel["label_zh"], rel["label_en"] = RELATION_LABELS[item["new_type"]]
 
     # 2) promote accepted candidates (direction may be flipped for canonical form)
     candidates_raw = build_candidates(cells, defs, nodes)

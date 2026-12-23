@@ -1,5 +1,5 @@
 {
-  "version": "1.28",
+  "version": "1.29",
   "as_of": "2026-12-22",
   "baseline": {
     "cells": 24,
@@ -11,7 +11,7 @@
     "result_relations": 64,
     "placement_references": 14,
     "nodes": 264,
-    "relations": 484,
+    "relations": 496,
     "candidates": 78
   },
   "relations_by_type": {
@@ -19,12 +19,14 @@
     "recommended_before": 10,
     "result_relation": 64,
     "placement_reference": 14,
-    "special_case_of": 29,
+    "special_case_of": 30,
     "represented_by": 4,
-    "related_to": 202,
+    "related_to": 195,
     "equivalent_to": 2,
     "instance_of": 4,
-    "part_of": 29
+    "subgroup_of": 7,
+    "part_of": 36,
+    "quotient_of": 4
   },
   "candidates_by_type": {
     "part_of": 29,
@@ -45,7 +47,7 @@
   },
   "relations_by_provenance": {
     "legacy": 110,
-    "curated": 374
+    "curated": 386
   },
   "isolated_nodes": 0,
   "deferred_candidates": [
@@ -163,7 +165,7 @@
   ],
   "graph_audit": {
     "confirmed": {
-      "edges": 484,
+      "edges": 496,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],
@@ -177,7 +179,7 @@
       ]
     },
     "with_candidates": {
-      "edges": 562,
+      "edges": 574,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],
@@ -246,6 +248,14 @@
       "related_to": {
         "zh": "相关",
         "en": "related to"
+      },
+      "quotient_of": {
+        "zh": "商代数",
+        "en": "quotient of"
+      },
+      "subgroup_of": {
+        "zh": "子群",
+        "en": "subgroup of"
       },
       "result_relation": {
         "zh": "成果关系",

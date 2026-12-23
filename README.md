@@ -36,6 +36,12 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.29 adds: structural relations and 10 more resolvable definitions
+
+- **Structural relation types.** `subgroup_of` (subgroup → ambient group, 7 edges replacing generic `related_to`, 3 of them flipped to correct direction: C₃⊂D₃, C₄⊂D₄, C₆⊂D₆) and `quotient_of` (quotient algebra → algebra it quotients, 4 edges: exterior / symmetric / Clifford / enveloping algebra → tensor algebra). A conditional `special_case_of` records that the exterior algebra is the `q = 0` case of the Clifford algebra. Both directions get UI labels and a dedicated knowledge-panel group.
+- **10 more definitions get a learning path.** `part_of` homes were added with quoted evidence for `矩阵` (矩阵与行列式初步 + 线性代数), `幂级数`, `空间中的点`, `直线`, `平面` (空间解析几何), `sin 与 cos` (三角函数) and `牛顿–莱布尼茨微积分` (极限·导数·积分·级数), plus the `part_of` for `幂级数` feeds `级数反演` and `₂F₁ 超几何`; `矩阵代数` now resolves as well. Resolvable definitions rise from 60 to **70 of 202** (132 remain, mostly research-level objects with no `requires` chain yet).
+- **Vocabulary and contracts.** `relations.schema.json` accepts `subgroup_of` / `quotient_of`; `build_dataset.py` gained the labels and supports direction-flipping reclassifications; `data/relations.json` is now 496 edges / 0 isolated nodes; `search.json` 503 edges. 35 unittest cases (+ `test_v129_structural_relations`).
+
 ## What v1.28 adds: a learning path that actually ends at the goal
 
 - **Mastered means mastered.** Ticking a cell as mastered now drops its own required prerequisites from the path (shown separately as "covered by a mastered cell"), so 「微积分已掌握」 yields zero steps instead of asking for fractions again. The panel has an opt-in "keep prerequisites of mastered cells" switch for reviewing gaps.
@@ -126,7 +132,7 @@ mathmap.defs()         # 202 definitions: statement, key result, textbook source
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
 mathmap.nodes()        # 264 stable identities across all three node types, with aliases
-mathmap.relations()    # 484 reviewed directed relations (v1.26 vocabulary)
+mathmap.relations()    # 496 reviewed directed relations (v1.29 vocabulary)
 mathmap.candidates()   # 78 machine-extracted candidates with v1.26 review status (71 accepted, 7 deferred)
 mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
@@ -160,7 +166,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/defs.json` | 202 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
 | `data/nodes.json` | 264 unified identities (cells + definitions + results) |
-| `data/relations.json` | 484 reviewed directed edges (legacy, promoted candidates, curated definition-layer links) |
+| `data/relations.json` | 496 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
 | `data/candidates.json` | 78 machine-extracted candidates with quoted evidence and v1.26 review status |
 | `data/candidate_reviews.json` | 78 review decisions with rationale (71 accepted, 7 deferred) |
 | `data/relations_curated.json` | curated definition-layer relation source and 8 legacy-edge reclassifications |
@@ -186,7 +192,7 @@ git clone https://github.com/shenhunyan/math-map.git && cd math-map
 #    https://github.com/shenhunyan/math-map/releases/latest
 
 # 3) build the single-file version yourself
-python build_single.py 1.28       # writes 数学地图_v1.28.html one level up (the repo folder is math-map/)
+python build_single.py 1.29       # writes 数学地图_v1.29.html one level up (the repo folder is math-map/)
 ```
 
 All pages are static: open the `.html` files in a browser, or serve the folder with `python -m http.server`. The single-file build inlines every script and works from a USB stick.
@@ -260,6 +266,12 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
 
+**v1.29 新增：结构关系与 10 个新可解析定义**
+
+- **两种结构关系**：`subgroup_of`（子群 → 母群，7 条替换原来的泛 `related_to`，其中 3 条翻转方向纠正为 C₃⊂D₃、C₄⊂D₄、C₆⊂D₆）；`quotient_of`（商代数 → 被商的代数，4 条：外代数 / 对称代数 / Clifford 代数 / 泛包络代数 → 张量代数）。外加一条带条件 `q ≡ 0` 的 `special_case_of`：外代数是 Clifford 代数在二次型为零时的特例。
+- **10 个定义新获得学习路径**：矩阵（矩阵与行列式初步 + 线性代数）、幂级数（极限·导数·积分·级数）、空间中的点 / 直线 / 平面（空间解析几何）、sin 与 cos（三角函数）、牛顿–莱布尼茨微积分（极限·导数·积分·级数）补了带证据句的 `part_of`；幂级数的归属使级数反演、₂F₁ 超几何随之可解析，矩阵代数也可解析了。可解析定义从 60 个升到 **70 / 202**（剩 132 个，多为研究级对象，尚无 `requires` 链）。
+- **词表与契约**：`relations.schema.json` 接受 `subgroup_of` / `quotient_of`；`build_dataset.py` 增加对应标签并支持翻转方向的改判；`data/relations.json` 现 496 条 / 0 孤立节点；`search.json` 503 条。35 项 unittest（新增 `test_v129_structural_relations`）。
+
 **v1.28 新增：学习路径真正走到目标**
 
 - **已掌握即截断**：勾选某课程格为「已掌握」后，它的上游必修先修默认不再要求补（单独列为「已掌握覆盖的先修」）——「微积分已掌握」的结果是 0 步，而不是又把分数与小数排回来。面板提供可选开关「保留已掌握节点的上游先修」，用于查漏补缺。
@@ -311,13 +323,13 @@ mathmap.prerequisites("b_calc", recursive=True)
 mathmap.neighborhood("b_calc", depth=2)      # 局部关系图（已确认 + 候选）
 mathmap.learning_path("b_calc", "初中")      # 学习路径
 mathmap.learning_path(["b_linalg", "b_prob"]) # 多目标
-mathmap.learning_path("b_calc", known=["b_calc"]) # v1.28：已掌握即截断上游先修
+mathmap.learning_path("b_calc", known=["b_calc"]) # v1.28 起：已掌握即截断上游先修
 mathmap.concepts_for("def_197")               # 定义级概念先修
 ```
 
 数据（`data/*.json` 与 `data/export/`）为 CC BY 4.0，可自由使用（含商用），只需署名。离线数据包见 [`data/export/math-map-data.zip`](data/export/math-map-data.zip)，字段说明见 [`data/README.md`](data/README.md)。永久 id 在 `data/ids.json`：课程格保留短 id，定义为 `def_001`–`def_202`，成果为 `res_001`–`res_038`。
 
-**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.28` 自行构建。
+**下载与运行** `git clone` 后直接打开 `index.html` 或 `math-map.html`；或到 [Releases](https://github.com/shenhunyan/math-map/releases/latest) 下载单文件版；或 `python build_single.py 1.29` 自行构建。
 
 **每条知识都有自己的链接**　课程格 `#c/b_calc`、定义 `#d/勾股定理`、成果 `#r/黎曼猜想`——打开地图后点开任一格，弹窗底部有「复制链接」，表 16 每行也有「复制链接」；把链接发给别人，会直接落在那一格或那一行。
 

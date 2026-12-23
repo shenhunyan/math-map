@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,20 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.29 · 2026-12-23 结构关系（subgroup_of / quotient_of）与 10 个新可解析定义
+
+在 v1.28 学习路径之上，按「先建立关系的数学语义规范，再扩规模」的思路只做一层：带证据地细化结构关系、把能确定归属的定义接进课程格。仍不新增表、不改数学定义、不引入第三方库、离线可用。
+
+- **两种结构关系加入词表与数据**：
+  - `subgroup_of`（子群 → 母群）7 条：`C₃ ⊂ C₆`、`C₃ ⊂ D₃`、`C₄ ⊂ D₄`、`C₆ ⊂ D₆`、`D₄ ⊂ S₄`、`V₄ ⊂ A₄`（正规子群）、`A₄ ⊂ S₄`（偶置换子群）。这 7 条原是 curated 源里的泛 `related_to`，并改正 3 条被记反的方向（原记为母群→子群）。
+  - `quotient_of`（商代数 → 被商的代数）4 条：`外代数 Λ(V) → 张量代数 T(V)`、`对称代数 S(V) → T(V)`、`Clifford 代数 Cl(V,q) → T(V)`、`泛包络代数 U(g) → T(g)`。
+  - 一条带 `condition: "q ≡ 0"` 的 `special_case_of`：外代数是 Clifford 代数在二次型为零时的特例（注意不另存 `specializes_to`，避免重复含义）。
+  - 页面 `EDGE_ZH` / `EDGE_EN` 增加 `subgroup_of`「子群」/`quotient_of`「商代数」；`edgeLabel` 增加反向「包含子群 / has subgroup」「被商得 / quotiented from」；知识面板新增「是其子群 / 包含子群」「是其商代数 / 有商代数」四组；局部关系图把两类并入绿色「结构」类别和图例。
+- **10 个定义补齐 `part_of` 归属（带证据句）**：矩阵（→ 线性代数；并已另有高中矩阵与行列式初步归属）、幂级数（→ 极限·导数·积分·级数）、空间中的点 / 直线 / 平面（→ 空间解析几何）、sin 与 cos（→ 三角函数）、牛顿–莱布尼茨微积分（→ 极限·导数·积分·级数）。幂级数归属使 `级数反演`、`₂F₁ 超几何` 经 `requires_closure` 可解析，`矩阵代数` 也随之可解析：可解析定义 **60 → 70 / 202**，无路径定义 142 → **132**。
+- **数据层与契约**：`build_dataset.py` 的 `RELATION_LABELS` / `relations.schema.json` 增加 `subgroup_of`、`quotient_of`；`reclassify` 支持 `provenance` 与 `flip`（方向翻转时同步刷新标签）。`relations.json` **496 条**（+12），`search.json` 503 条（+12），孤立节点仍 **0**；`data_audit.json` 同步计数。`data/export/README.md` 口径更新。
+- **版本**：页面标题/页眉/页脚/Issue 预填 `v1.29`，`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`（`__version__`）、`build_dataset.py`、数据 `_meta.version`、测试全部升至 1.29；`localStorage` 键改 `mm_path_v129`。
+- **验证**：`python -m unittest discover -s tests` **35 项通过**（新增 `test_v129_structural_relations`：结构关系计数、方向、旧泛边清除、新可解析定义、132 个无路径定义）；`sync_defs.py --check` 202/202；`node verify_closure.js` PASS（三性质全 PASS）；待跑：单文件构建与无头浏览器验收。
 
 ### v1.28 · 2026-12-23 学习路径修复：已掌握截断 · 概念层进入计划 · 多目标状态
 

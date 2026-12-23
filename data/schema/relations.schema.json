@@ -77,6 +77,8 @@
               "applies_to",
               "proved_by",
               "represented_by",
+              "subgroup_of",
+              "quotient_of",
               "related_to",
               "result_relation",
               "placement_reference"
