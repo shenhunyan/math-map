@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.33"
+VERSION = "1.34"
 AS_OF = "2026-12-24"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -551,7 +551,7 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
 
 
 def build_english_mirror(cells, en_cells, en_items, en_notes, curriculum, en_defs, en_layers, mm_str, names_en):
-    """v1.33: one read-only English mirror for the Python tool layer."""
+    """English mirror for the Python tool layer (v1.33, kept in v1.34)."""
     cell_rows = {}
     cur_by_id = {c["id"]: c for c in curriculum["cells"]}
     for row in cells:
@@ -1102,7 +1102,7 @@ def main() -> None:
             "candidate_relations_rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
             "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") not in ("accepted", "rejected")),
             "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
-            "note": "v1.33 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+            "note": "v1.34 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
         },
         "relation_vocabulary": {
             "version": "1.26",

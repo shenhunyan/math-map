@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,19 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.34 · 2026-12-24 MCP stdio 服务器：8 个工具接入任意 AI 客户端
+
+在 v1.33 工具层之上加一层协议适配，不改任何数学内容、不新增定义 / 关系 / 数据表，仍零依赖：
+
+- **`mathmap/mcp_server.py`（新）**：纯标准库的 MCP（Model Context Protocol）服务器，stdio 传输（一行一条 JSON-RPC 2.0，UTF-8，不嵌换行），只把 JSON-RPC 写 stdout、诊断写 stderr。方法：`initialize`（协议版本协商 `2025-06-18` / `2025-03-26` / `2024-11-05`，不支持时回落最新并回显；`capabilities.tools = {listChanged:false}`；`serverInfo = {name:"math-map", title:"Math Map", version}`；中文使用说明 `instructions`，提示优先用永久 ID、必须展示警告）、`notifications/initialized`（不回复）、`ping`、`tools/list`、`tools/call`。
+- **工具原样暴露**：8 个工具名、说明与 `inputSchema` 逐字取自 `mathmap.tools.list_tools()`；`tools/call` 返回单个 `text` 内容块（格式化 JSON 信封）。领域错误（`not_found` / `invalid_argument`）按 MCP 约定作为工具结果返回 `isError:true`；协议级错误用 JSON-RPC 码（`-32700` 解析 / `-32600` 非法请求 / `-32601` 未知方法 / `-32602` 未知工具或参数非对象）；通知（无 `id`）不回复；批量数组逐元素回复（含通知时只回请求项）。
+- **命令行**：`python -m mathmap.mcp_server`（启动）、`--selftest`（进程内握手并打印工具清单与一次 `plan_learning_path` 结果）、`--help`（含客户端配置示例）。
+- **Windows 编码坑（实测修复）**：真实 SDK 客户端运行时发现 Windows 的 stdio 默认 ANSI 代码页（本机 cp936），中文参数 `高中` 到服务器变成乱码导致 `invalid_argument`；`serve()` 现在在读写前把 stdin/stdout `reconfigure(encoding="utf-8")`，并加回归测试（`PYTHONIOENCODING=cp1252` 强制 ANSI 下仍正确）。
+- **客户端配置**：`{"mcpServers": {"math-map": {"command": "python", "args": ["-m", "mathmap.mcp_server"], "cwd": "<仓库路径>"}}}`。
+- **测试**：新增 `tests/test_mcp.py` 15 项——以子进程走真实 stdio：握手字段、版本协商（旧版回显 / 未知回落）、ping、`tools/list` 与 `list_tools()` 全等、8 个工具逐个 `tools/call` 结果、领域错误与协议错误的分界、非对象 arguments、未知方法/工具/缺 name/params 非对象、通知不回复、坏 JSON 后仍存活、`jsonrpc` 非 2.0 / 缺 method、stdout 只含 JSON-RPC、批量数组与空数组、`--selftest`、`--help`。unittest 55 → 70 项。
+- **互通冒烟**：在临时目录安装官方 `@modelcontextprotocol/sdk` 1.32.3 作为真实 MCP Client 连接本服务器（不进仓库依赖），完成 initialize → tools/list → tools/call 往返。
+- **版本**：页面标题/页眉/页脚/Issue 预填、`build_dataset.py`、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、数据 `_meta.version`、测试断言全部 1.34；`localStorage` 键 `mm_path_v134`；数据包换 `math-map-data-v1.34.zip`（v1.33 zip 删除）；未 push / Release / Zenodo。
 
 ### v1.33 · 2026-12-24 工具层：8 个只读接口 · 统一信封 · 63 问基准 · 跨端一致性
 

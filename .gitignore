@@ -15,3 +15,5 @@ _*.json
 !mathmap/data/aliases.json
 !mathmap/data/curriculum.json
 !mathmap/data/names_en.json
+__pycache__/
+*.pyc

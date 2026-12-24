@@ -36,6 +36,22 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.34 adds: an MCP server — any AI client can use the graph
+
+- **`python -m mathmap.mcp_server`** is a dependency-free **MCP (Model Context Protocol) server over stdio**. It exposes the eight read-only tool-layer endpoints as MCP tools, with `inputSchema` taken verbatim from `mathmap.tools.list_tools()`, so Cursor / Claude Desktop / IDE agents / MCP Inspector can call the map without writing code.
+- **Protocol**: JSON-RPC 2.0, one message per line, UTF-8; `initialize` (protocol negotiation across `2025-06-18`, `2025-03-26`, `2024-11-05`, capabilities `{tools:{listChanged:false}}`, server instructions), `notifications/initialized` (no reply), `ping`, `tools/list`, `tools/call`. Only JSON-RPC goes to stdout; diagnostics go to stderr.
+- **Error semantics**: malformed JSON→`-32700`; wrong `jsonrpc`/no method→`-32600`; unknown method→`-32601`; unknown tool / bad params→`-32602`. Domain errors are **tool results** with `isError: true` and the tool envelope inside (`not_found`, `invalid_argument`); warnings such as `ambiguous`, `no_home`, `no_visualization`, `no_match` stay in the envelope with `isError: false` and must be surfaced by the client.
+- **Client config**:
+  ```json
+  {"mcpServers": {"math-map": {
+    "command": "python",
+    "args": ["-m", "mathmap.mcp_server"],
+    "cwd": "<path to the math-map repository>"}}}
+  ```
+- **Windows encoding**: MCP mandates UTF-8 on the wire, but Windows stdio defaults to the ANSI code page; `serve()` reconfigures stdin/stdout to UTF-8 before reading (found by the real-client smoke test, covered by a regression test).
+- **Tests**: `tests/test_mcp.py` (15 cases) drives the server as a subprocess over real stdio (handshake, version negotiation, all eight tools through `tools/call`, domain vs protocol errors, notifications never answered, malformed lines, batch arrays, stdout purity, `--selftest`, `--help`). A smoke test with the official `@modelcontextprotocol/sdk` 1.32.3 client (installed in a scratch directory, not a repository dependency) confirms interoperability. unittest 55 → 70 cases.
+- Data unchanged: 216 definitions, 278 nodes, 525 relations, 114 candidates.
+
 ## What v1.33 adds: a tool layer (8 read-only endpoints for AI and code)
 
 - **`mathmap.tools` — one call surface, eight tools.** `search_concepts`, `get_concept`, `get_prerequisites`, `get_dependents`, `get_relations`, `find_connection`, `plan_learning_path`, `get_visualization`. Every call returns the same envelope: `{"ok", "tool", "data_version", "data", "warnings", "error"}`; errors are structured (`unknown_tool` / `invalid_argument` / `not_found`) and never raise. Descriptions plus JSON-Schema parameters are exported by `list_tools()`.
@@ -199,6 +215,9 @@ v1.33 tool-layer smoke check (no third-party packages, no browser):
 python -m mathmap.tools --list
 python -m mathmap.tools plan_learning_path --target def_216 --known 高中
 python -m mathmap.tools get_relations '{"ref": "def_215", "types": ["requires"]}'
+
+# v1.34 MCP server smoke check (no client needed)
+python -m mathmap.mcp_server --selftest
 ```
 
 
@@ -223,6 +242,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/ids.json` | Permanent ID registry; never renumber existing nodes |
 | `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
 | `data/export/math-map-data.zip` | Nodes, relations, CSV, GraphML, schemas and manifest |
+| `mathmap/mcp_server.py` | MCP stdio server (v1.34): the eight tools for any MCP client |
 | `mathmap/data/tables.json` | axes and question of each of the sixteen tables |
 
 ## Get a copy
@@ -311,6 +331,22 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.34 新增：MCP 服务器（任何 AI 客户端可直接调用）**
+
+- **`python -m mathmap.mcp_server`**：零依赖的 **MCP（Model Context Protocol）stdio 服务器**，把工具层的 8 个只读接口暴露成 MCP 工具，`inputSchema` 直接取自 `mathmap.tools.list_tools()`；Cursor / Claude Desktop / IDE 智能体 / MCP Inspector 配置一行即可调用。
+- **协议**：JSON-RPC 2.0，一行一条 JSON、UTF-8；`initialize`（在 `2025-06-18` / `2025-03-26` / `2024-11-05` 之间协商，能力 `{tools:{listChanged:false}}`，附 server instructions）、`notifications/initialized`（不回复）、`ping`、`tools/list`、`tools/call`。stdout 只输出 JSON-RPC，诊断信息走 stderr。
+- **错误语义**：非法 JSON→`-32700`；`jsonrpc` 不对/缺 `method`→`-32600`；未知方法→`-32601`；未知工具或参数形状不对→`-32602`。领域错误是**工具结果**（`isError: true`，信封里是 `not_found` / `invalid_argument`）；`ambiguous`、`no_home`、`no_visualization`、`no_match` 等警告保持 `isError: false`，客户端应当展示而不是藏起来。
+- **客户端配置**：
+  ```json
+  {"mcpServers": {"math-map": {
+    "command": "python",
+    "args": ["-m", "mathmap.mcp_server"],
+    "cwd": "<math-map 仓库路径>"}}}
+  ```
+- **测试**：`tests/test_mcp.py` 以子进程方式走真实 stdio（握手、版本协商、8 个工具全量 `tools/call`、领域错误与协议错误的分界、通知不回复、坏行、批量数组、stdout 纯净、`--selftest`、`--help`）；另用官方 `@modelcontextprotocol/sdk` 客户端在临时目录做互通冒烟（不进入仓库依赖）。unittest 55 → 70 项。
+- **Windows 编码**：MCP 规定线上是 UTF-8，Windows 的 stdio 默认 ANSI 代码页；`serve()` 在读写前把 stdin/stdout 切成 UTF-8（真实 SDK 冒烟发现，已有回归测试）。
+- 数据口径不变：216 条定义、278 个节点、525 条关系、114 条候选。
 
 **v1.33 新增：只读工具层（8 个接口）**
 

@@ -60,6 +60,29 @@ python -m mathmap.tools get_concept '{"ref": "def_215", "lang": "en"}'
 - 英文模式读 `mathmap/data/english.json`（由 `build_dataset.py` 从 `i18n.js` / `defs_en.js` / `layers_en.js` 汇总）；无英文来源的字段列入 `fallback_fields`。
 - 基准：仓库 `tests/tool_benchmark.json`（63 问）由 `tests/test_tools.py` 全量执行，并与页面 `KM.search` / `KM.path` 做跨端一致性比对。
 
+## v1.34 MCP 服务器（`mathmap.mcp_server`）
+
+把上面 8 个工具原样暴露给 MCP 客户端（Cursor、Claude Desktop、IDE 智能体等），零依赖、走 stdio：
+
+```bash
+python -m mathmap.mcp_server            # 启动 stdio 服务（一行一条 JSON-RPC 2.0）
+python -m mathmap.mcp_server --selftest # 进程内握手冒烟，打印摘要
+python -m mathmap.mcp_server --help
+```
+
+客户端配置（`cwd` 指向仓库根目录，或先 `pip install` 后再去掉 `cwd`）：
+
+```json
+{"mcpServers": {"math-map": {
+  "command": "python",
+  "args": ["-m", "mathmap.mcp_server"],
+  "cwd": "<math-map 仓库路径>"}}}
+```
+
+- 方法：`initialize`（协议版本协商 `2025-06-18` / `2025-03-26` / `2024-11-05`，`capabilities.tools = {listChanged:false}`，`serverInfo.name = "math-map"`，附 `instructions`）、`notifications/initialized`（不回复）、`ping`、`tools/list`、`tools/call`。
+- `tools/call` 返回一个 `text` 内容块（格式化 JSON 信封）；领域错误（`not_found` / `invalid_argument`）返回 `isError: true`；警告（`ambiguous` / `no_home` / `no_visualization` / `no_match`）保持 `isError: false`，应在回答里展示。
+- 协议错误：`-32700` 解析、`-32600` 非法请求、`-32601` 未知方法、`-32602` 未知工具 / 参数形状不对。通知（无 `id`）一律不回复；批量数组按元素逐个回复。
+
 ## 身份与关系
 
 - 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_216`，成果是 `res_001`–`res_038`。
