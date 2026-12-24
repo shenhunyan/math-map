@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,18 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.33 · 2026-12-24 工具层：8 个只读接口 · 统一信封 · 63 问基准 · 跨端一致性
+
+打磨「别人怎么用」：不新增定义/课程格/关系，把已有的数据与查询能力收成一个 AI 与外部程序可直接调用的只读工具层。
+
+- **`mathmap/tools.py`（新）**：8 个工具——`search_concepts`、`get_concept`、`get_prerequisites`、`get_dependents`、`get_relations`、`find_connection`、`plan_learning_path`、`get_visualization`；每次调用返回同一个信封 `{ok, tool, data_version, data, warnings, error}`，错误不抛异常（`unknown_tool` / `invalid_argument` / `not_found`）；`list_tools()` 导出说明与 JSON Schema 参数；`python -m mathmap.tools` 提供命令行（`--list`、`--key value` 或单个 JSON 对象；`ok=false` 退出码 1，用法错误退出码 2）。
+- **契约**：每条关系带 `edge_id` / `provenance` / `evidence` / `review_status`；同名歧义返回主节点 + `ambiguous` 警告（含 `alternatives`，可用 `type` 指定）；无课程格归属的目标返回 `status: "no_home"` + `no_home` 警告，不猜路径；无演示返回 `no_visualization`；无匹配返回 `no_match`；连接缺口返回 `no_connection`；多目标部分成功返回 `partial_goals` + `omitted_goals`；未知 `known` 节点/学段返回 `invalid_argument` / `not_found`。
+- **英文镜像**：`build_dataset.py` 新增 `data/english.json`（24 课程格 + 216 定义的英文陈述、分层、条目、说明，由 `i18n.js` / `defs_en.js` / `layers_en.js` 汇总）及 `mathmap/data/english.json` 镜像；英文模式用它，无英文来源的字段列入 `fallback_fields`；纳入 `math-map-data.zip` 与 manifest。
+- **跨端一致性修复**：页面 `KM.search` 的同分排序改为码点比较（去掉 `localeCompare` 的区域差异）、`conceptOrder` 的定义邻接表排序并去重。在 Node 沙箱中直接执行页面 `KM` 代码与工具层比对：固定 34 条查询的搜索结果全等；278 个节点 × 3 个已知学段（none / 高中 / 本科）共 834 组学习路径的 `ok/status/steps/concept_steps/plan/concepts/via/home` 全等（修复前有 62 处概念序、4 处概念步骤差异）。
+- **基准与测试**：`tests/tool_benchmark.json` 63 个真实用户问题（8 个工具全覆盖 + 正常、歧义、未知概念、路径缺失、部分成功、无匹配、非法参数、连接缺口）；新增 `tests/test_tools.py` 17 项（信封形状、16 类错误、不污染缓存、63 问、英文镜像、关系证据、先修/后继互逆、连接对称、路径自洽、演示不编造、歧义与 `type` 覆盖、跨端一致性、CLI 退出码）；unittest 38 → 55 项。测试中的跨端比对用 Node 直接执行 `math-map.html` 内的 `KM` 代码（不启浏览器）。
+- **版本**：全部升至 1.33（`build_dataset.py`、`mathmap/__init__.py`、`pyproject.toml`、`CITATION.cff`、`tools_cfg.json`、页面标题/页眉/页脚/Issue 预填、候选说明、数据 `_meta.version`、测试）；`localStorage` 键 `mm_path_v133`；`data_audit.json` 的候选说明修正为真实的 104 转正 / 7 暂缓 / 3 退回。数据包换为 `math-map-data-v1.33.zip`（v1.32 zip 删除）。
+- **未改**：定义 216、课程格 24、成果 38、表 16、节点 278、关系 525、候选 114（104 / 7 / 3）均不变；未 push / Release / Zenodo。
 
 ### v1.32 · 2026-12-23 线性空间基础概念层
 

@@ -35,8 +35,8 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.32"
-AS_OF = "2026-12-22"
+VERSION = "1.33"
+AS_OF = "2026-12-24"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
 # Relation kinds reserved for future human-confirmed multi-type relations.
@@ -90,6 +90,20 @@ def cell_names_en(path: Path) -> dict[str, str]:
     start = text.index("{", start) + 1
     end = text.index("};", start)
     return dict(re.findall(r"(\w+):\s*'([^']*)'", text[start:end]))
+
+
+def read_js_single_quoted(path: Path, prefix: str) -> dict[str, str]:
+    """Parse a JS object literal of ``key: 'single-quoted string'`` entries."""
+    text = path.read_text(encoding="utf-8")
+    pos = text.find(prefix)
+    if pos < 0:
+        raise ValueError(f"{prefix!r} not found in {path.name}")
+    start = text.index("{", pos) + 1
+    end = text.index("};", start)
+    out: dict[str, str] = {}
+    for m in re.finditer(r"(\w+):\s*'((?:[^'\\]|\\.)*)'", text[start:end]):
+        out[m.group(1)] = m.group(2).replace("\\'", "'")
+    return out
 
 
 def load_or_create_ids(cells: list[dict[str, Any]], defs: dict[str, Any],
@@ -536,6 +550,49 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
     }
 
 
+def build_english_mirror(cells, en_cells, en_items, en_notes, curriculum, en_defs, en_layers, mm_str, names_en):
+    """v1.33: one read-only English mirror for the Python tool layer."""
+    cell_rows = {}
+    cur_by_id = {c["id"]: c for c in curriculum["cells"]}
+    for row in cells:
+        cur = cur_by_id[row["id"]]
+        note = en_notes.get(row["id"])
+        if not note:
+            raise ValueError(f"missing English note for {row['id']}")
+        cell_rows[row["id"]] = {
+            "stage": cur["stage_en"], "strand": cur["strand_en"],
+            "items": list(en_items.get(row["id"], [])),
+            "note": note,
+        }
+    def_rows = {}
+    for key in en_defs:
+        d = en_defs.get(key) or {}
+        lay = en_layers.get(key) or {}
+        rec = {}
+        for src, dst in (("k", "k"), ("d", "d"), ("t", "t"), ("s", "s"),
+                         ("e", "e"), ("w", "w"), ("l", "l")):
+            if d.get(src) not in (None, "", []):
+                rec[dst] = d[src]
+            elif lay.get(src) not in (None, "", []):
+                rec[dst] = lay[src]
+        if not rec:
+            continue
+        name = mm_str.get(key) or names_en.get(key)
+        if name:
+            rec["name"] = name
+        def_rows[key] = rec
+    return {
+        "_meta": {
+            "version": VERSION,
+            "license": "CC BY-SA 4.0",
+            "note": "English mirror assembled from i18n.js (cells), defs_en.js and layers_en.js (definitions) by build_dataset.py; read-only, for the Python tool layer.",
+            "counts": {"cells": len(cell_rows), "definitions": len(def_rows)},
+        },
+        "cells": cell_rows,
+        "definitions": def_rows,
+    }
+
+
 def main() -> None:
     cells_raw = read(DATA / "cells.json")
     defs_raw = read(DATA / "defs.json")
@@ -551,6 +608,7 @@ def main() -> None:
     en_layers = read_js_object(HERE / "layers_en.js", "window.MM_LAYERS =")
     mm_str = read_js_object(HERE / "mm_strings.js", "window.MM_STR =")
     names_en_doc = read(DATA / "names_en.json")
+    en_notes = read_js_single_quoted(HERE / "i18n.js", "var NOTES =")
     curriculum = read(DATA / "curriculum.json")
     aliases_doc = read(DATA / "aliases.json")
     aliases_map: dict[str, list[str]] = aliases_doc["aliases"]
@@ -918,7 +976,12 @@ def main() -> None:
     search_doc = build_search_doc(nodes, cells, defs, rows, unique, candidates,
                                   curriculum, en_items, en_layers)
 
+    english_doc = build_english_mirror(
+        cells, en_cells, en_items, en_notes, curriculum, en_defs, en_layers,
+        mm_str, names_en_doc.get("names", {}))
+
     # ---- write source-of-truth / derived files ----
+    write(DATA / "english.json", english_doc)
     write(DATA / "nodes.json", nodes_doc)
     write(DATA / "relations.json", relations_doc)
     write(DATA / "candidates.json", candidates_doc)
@@ -936,7 +999,7 @@ def main() -> None:
                  "window.MM_SEARCH = " + json.dumps(search_doc, ensure_ascii=False, separators=(",", ":")) + ";\n")
     mirror = ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json",
               "candidates.json", "candidate_reviews.json", "relations_curated.json",
-              "aliases.json", "search.json", "curriculum.json", "names_en.json"]
+              "aliases.json", "search.json", "curriculum.json", "names_en.json", "english.json"]
     for name in mirror:
         obj = read(DATA / name)
         write(PKG / name, obj, 1 if name == "defs.json" else 2)
@@ -1038,7 +1101,8 @@ def main() -> None:
             "candidate_relations_deferred": sum(1 for c in candidates if c.get("review_status") == "deferred"),
             "candidate_relations_rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
             "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") not in ("accepted", "rejected")),
-            "note": "v1.32 reviewed all 114 machine candidates: 106 accepted and promoted, 7 deferred and 1 rejected. Earlier candidates were reviewed in v1.26 (71 accepted, 7 deferred). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+            "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
+            "note": "v1.33 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
         },
         "relation_vocabulary": {
             "version": "1.26",
@@ -1073,6 +1137,7 @@ def main() -> None:
         "search.json": (DATA / "search.json").read_bytes(),
         "curriculum.json": (DATA / "curriculum.json").read_bytes(),
         "ids.json": (DATA / "ids.json").read_bytes(),
+        "english.json": (DATA / "english.json").read_bytes(),
         "nodes.csv": (EXPORT / "nodes.csv").read_bytes(),
         "relations.csv": (EXPORT / "relations.csv").read_bytes(),
         "candidates.csv": (EXPORT / "candidates.csv").read_bytes(),

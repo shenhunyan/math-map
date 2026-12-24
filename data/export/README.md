@@ -8,6 +8,7 @@ A static, read-only mathematical knowledge network. License: **CC BY 4.0**.
 - `candidates.json` — 114 machine-extracted relation proposals with their v1.26 review status
 - `relations_curated.json` — curated relation source and legacy-edge reclassifications
 - `aliases.json`, `curriculum.json`, `search.json` — aliases, stage/strand order and the offline search index
+- `english.json` — English mirror for the Python tool layer (v1.33)
 - `ids.json` — ID registry plus historical display-key aliases
 - `schema/*.schema.json` — JSON Schema 2020-12 contracts
 - `nodes.csv`, `relations.csv`, `candidates.csv` — UTF-8 tables (BOM included for Excel)

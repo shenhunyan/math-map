@@ -6,13 +6,13 @@
 import mathmap
 
 mathmap.cells()       # 24 个课程格：学段 / 分支 / 前置 / 知识点清单 / 稳定 id
-mathmap.defs()        # 202 条定义：定义 / 关键结论 / 教材出处 / 分层解释 e·w·l
+mathmap.defs()        # 216 条定义：定义 / 关键结论 / 教材出处 / 分层解释 e·w·l
 mathmap.tables()      # 十六张表的行列语义，以及每张表回答什么问题
 mathmap.results()     # 表 16 成果定位 38 条：落点 / 地位 / 状态 / 七坐标 / 出处
-mathmap.nodes()       # 264 条统一知识身份（课程格 + 定义 + 成果），带别名
-mathmap.relations()   # 117 条已确认、从现有字段抽取的有向关系
-mathmap.candidates()  # 78 条机器提取、待复核的候选关系（与已确认层分开）
-mathmap.aliases()     # 177 个节点的 581 个检索别名（同义、缩写、符号）
+mathmap.nodes()       # 278 条统一知识身份（课程格 + 定义 + 成果），带别名
+mathmap.relations()   # 525 条已确认有向关系（含证据与复核状态）
+mathmap.candidates()  # 114 条机器提取候选（104 转正 / 7 暂缓 / 3 退回）
+mathmap.aliases()     # 191 个节点的 661 个检索别名（同义、缩写、符号）
 ```
 
 ## 查询与导出
@@ -24,16 +24,45 @@ mathmap.prerequisites("b_calc", recursive=True) # 先修闭包（不包含软先
 mathmap.successors("j_func")                 # 直接依赖它的课程格
 mathmap.neighborhood("b_calc", depth=2)      # 局部关系图：已确认 + 候选（按 status 区分）
 mathmap.learning_path("b_calc", "初中")      # 从已知学段到目标的缺失课程格（拓扑排序）
-mathmap.learning_path("def_116")             # 目标没有归属课程格 → ok=False，不猜路径
+mathmap.learning_path("def_201")             # 目标没有归属课程格 → ok=False，不猜路径
 mathmap.export("json")                       # json / csv / graphml 字符串
 mathmap.export("graphml", "out/relations.graphml")
 mathmap.export("csv", "out/mathmap-csv")     # 生成 nodes.csv 与 relations.csv
 mathmap.frame("relations")                   # 需要 pandas
 ```
 
+## v1.33 工具层（`mathmap.tools`）
+
+给 AI 与外部程序用的只读调用层：8 个工具、统一信封 `{ok, tool, data_version, data, warnings, error}`、不抛异常。
+
+```python
+from mathmap.tools import call_tool, list_tools
+
+list_tools()                                        # 8 个工具的名称、说明与 JSON Schema 参数
+call_tool("search_concepts", {"query": "向量空间", "limit": 3})
+call_tool("get_concept", {"ref": "def_215", "lang": "en"})
+call_tool("get_prerequisites", {"ref": "def_012", "recursive": True})
+call_tool("get_dependents", {"ref": "def_205"})
+call_tool("get_relations", {"ref": "def_215", "types": ["requires"]})
+call_tool("find_connection", {"source": "def_012", "target": "def_197"})
+call_tool("plan_learning_path", {"target": "def_216", "known": "高中"})
+call_tool("get_visualization", {"ref": "def_215"})
+```
+
+```bash
+python -m mathmap.tools --list
+python -m mathmap.tools plan_learning_path --target def_216 --known 高中
+python -m mathmap.tools get_concept '{"ref": "def_215", "lang": "en"}'
+```
+
+- 错误码：`unknown_tool` / `invalid_argument` / `not_found`；`ok=false` 时退出码 1，命令行用法错误退出码 2。
+- 警告码：`ambiguous`、`no_match`、`no_home`、`partial_goals`、`requires_closure`、`definition_target`、`cycle`、`no_connection`、`no_visualization`、`unknown_known_node`。
+- 英文模式读 `mathmap/data/english.json`（由 `build_dataset.py` 从 `i18n.js` / `defs_en.js` / `layers_en.js` 汇总）；无英文来源的字段列入 `fallback_fields`。
+- 基准：仓库 `tests/tool_benchmark.json`（63 问）由 `tests/test_tools.py` 全量执行，并与页面 `KM.search` / `KM.path` 做跨端一致性比对。
+
 ## 身份与关系
 
-- 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_202`，成果是 `res_001`–`res_038`。
+- 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_216`，成果是 `res_001`–`res_038`。
 - 旧函数 `cells()` / `defs()` / `results()` / `cell()` / `definition()` / `result()` 保持原有返回形状，只是每条记录增加 `id`；原来的名字键与 `#c/ #d/ #r/` 链接不变。
 - `data/relations.json` 只抽取已有的 `pre`、`soft`、`rel`、`go`，没有新增数学断言。`data/data_audit.json` 列出两处同名歧义和十二处指向定义、原界面却只搜课程格的落点。
 - `mathmap.frame("defs")` 的输出列名在 v1.23 明确定义为 `id / name / object / definition / key_result / sources / idea / why / limits / status / as_of`。

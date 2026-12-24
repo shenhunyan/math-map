@@ -1,0 +1,2142 @@
+{
+  "_meta": {
+    "version": "1.33",
+    "license": "CC BY-SA 4.0",
+    "note": "English mirror assembled from i18n.js (cells), defs_en.js and layers_en.js (definitions) by build_dataset.py; read-only, for the Python tool layer.",
+    "counts": {
+      "cells": 24,
+      "definitions": 216
+    }
+  },
+  "cells": {
+    "s_frac": {
+      "stage": "Primary",
+      "strand": "Number and operation",
+      "items": [
+        "Natural numbers, integers, fractions, decimals",
+        "Position on the number line",
+        "Adding fractions with the same denominator / with different denominators",
+        "Fractions and division",
+        "Percent, first pass"
+      ],
+      "note": "What matters in primary school is not speed. It is knowing that every number has one fixed place on the number line, and that a fraction and a decimal are two spellings of that place."
+    },
+    "s_letter": {
+      "stage": "Primary",
+      "strand": "Algebra and equations",
+      "items": [
+        "Letters for unknowns",
+        "Properties of equalities",
+        "Simple equations",
+        "Using equations on word problems",
+        "Chickens and rabbits in one cage"
+      ],
+      "note": "A balance is the original picture of an equation: add the same thing to both sides and it stays level. The chickens-and-rabbits trick and a system of equations are the same move written two ways — both count the extra legs."
+    },
+    "s_area": {
+      "stage": "Primary",
+      "strand": "Geometry and shape",
+      "items": [
+        "Rectangles and squares",
+        "Triangles and parallelograms",
+        "Circumference and area of a circle",
+        "Composite figures",
+        "Unit conversion"
+      ],
+      "note": "Area is not a formula. It is how many unit squares it takes to cover the shape. The formula is only a fast way of counting them."
+    },
+    "s_prop": {
+      "stage": "Primary",
+      "strand": "Functions and analysis",
+      "items": [
+        "Patterns in number sequences",
+        "Direct and inverse proportion",
+        "Table → graph",
+        "First look at coordinates",
+        "Reading a relation off a graph"
+      ],
+      "note": "Direct proportion is a straight line through the origin. It is the first function graph a child can actually read."
+    },
+    "s_coord": {
+      "stage": "Primary",
+      "strand": "Linear algebra and matrices",
+      "items": [
+        "Rows and columns",
+        "Number pairs",
+        "The Cartesian plane",
+        "Translating a point",
+        "Direction and distance"
+      ],
+      "note": "Coordinates are the foundation of the whole map. Linear algebra, analytic geometry, function graphs — all of it grows from here."
+    },
+    "s_stat": {
+      "stage": "Primary",
+      "strand": "Probability and statistics",
+      "items": [
+        "Tables and bar charts",
+        "Mean, median and mode",
+        "When to use which",
+        "The effect of an outlier",
+        "Grouping and reading data"
+      ],
+      "note": "One set of numbers, three kinds of middle: the mean reads the total, the median reads the position, the mode reads the frequency. They agree only on symmetric data."
+    },
+    "j_real": {
+      "stage": "Middle school",
+      "strand": "Number and operation",
+      "items": [
+        "Rational and irrational numbers",
+        "Dense but not complete",
+        "Countable vs uncountable",
+        "Reals and the number line, one to one",
+        "Approximation and significant figures"
+      ],
+      "note": "The gap between the rationals and the reals is not simply that there are holes. It is three separate facts: a cut with no point at it, an uncountable set, an approximation that never arrives."
+    },
+    "j_quad": {
+      "stage": "Middle school",
+      "strand": "Algebra and equations",
+      "items": [
+        "Factoring",
+        "Completing the square",
+        "The quadratic formula",
+        "Discriminant Δ = b²−4ac",
+        "Vieta's formulas"
+      ],
+      "note": "Solving the equation means finding where the curve meets the x-axis. The moment those crossings vanish, real roots become complex ones."
+    },
+    "j_pyth": {
+      "stage": "Middle school",
+      "strand": "Geometry and shape",
+      "items": [
+        "Congruent triangles",
+        "Similar triangles",
+        "Proof by rearranging areas",
+        "Pythagorean triples",
+        "Properties of circles"
+      ],
+      "note": "One theorem, four ways to see it: conservation of area, similar triangles, a rearranged trapezium, numerical search. Knowing two of them is what understanding means here."
+    },
+    "j_func": {
+      "stage": "Middle school",
+      "strand": "Functions and analysis",
+      "items": [
+        "Linear functions",
+        "Inverse proportion",
+        "Quadratic functions",
+        "Opening, vertex, axis of symmetry",
+        "Solving equations and inequalities graphically"
+      ],
+      "note": "Functions are the dividing line of middle school: before it you study numbers, after it you study relations."
+    },
+    "j_sys": {
+      "stage": "Middle school",
+      "strand": "Linear algebra and matrices",
+      "items": [
+        "Substitution",
+        "Elimination",
+        "The solution is where two lines meet",
+        "No solution and infinitely many",
+        "Word problems"
+      ],
+      "note": "\"No solution\" is not a mistake in the arithmetic. It is two parallel lines. The structure of the system decides whether a solution exists — this is where linear algebra starts."
+    },
+    "j_prob": {
+      "stage": "Middle school",
+      "strand": "Probability and statistics",
+      "items": [
+        "Random events",
+        "Estimating probability from frequency",
+        "Equally likely outcomes",
+        "Tree diagrams and tables",
+        "Probability of simple events"
+      ],
+      "note": "Toss enough times and the frequency settles near the probability. That settling is not proved until university, under the law of large numbers."
+    },
+    "g_cplx": {
+      "stage": "High school",
+      "strand": "Number and operation",
+      "items": [
+        "The imaginary unit i² = −1",
+        "What a complex number means geometrically",
+        "Arithmetic on complex numbers",
+        "Modulus and conjugate",
+        "Trigonometric form"
+      ],
+      "note": "A complex number is not imaginary. It is a point on the plane. The price of i² = −1 is that you can no longer compare two of them."
+    },
+    "g_seq": {
+      "stage": "High school",
+      "strand": "Algebra and equations",
+      "items": [
+        "Arithmetic and geometric sequences",
+        "General term and sum",
+        "Levels of difference",
+        "Mathematical induction",
+        "Binomial theorem"
+      ],
+      "note": "Arithmetic sequences are read by the first difference, geometric ones by the ratio, polynomial ones by how many differences it takes to reach a constant. That sentence is the whole classification."
+    },
+    "g_conic": {
+      "stage": "High school",
+      "strand": "Geometry and shape",
+      "items": [
+        "Ellipse",
+        "Hyperbola",
+        "Parabola",
+        "Eccentricity and directrix",
+        "Standard form and general form",
+        "Parametric equations"
+      ],
+      "note": "One family of curves, four languages: eccentricity gives the shape, the general form carries the discriminant, the standard form gives the position after completing the square, the parametric form shows how it moves."
+    },
+    "g_trig": {
+      "stage": "High school",
+      "strand": "Functions and analysis",
+      "items": [
+        "Radians",
+        "Unit circle definition",
+        "Reduction formulas",
+        "Sum-to-product formulas",
+        "Transforming the sine curve"
+      ],
+      "note": "Trigonometric functions are circular motion projected onto a line. Every periodic phenomenon is described with them."
+    },
+    "g_mat": {
+      "stage": "High school",
+      "strand": "Linear algebra and matrices",
+      "items": [
+        "2×2 determinants",
+        "Matrix addition and multiplication",
+        "Matrices as linear transformations",
+        "Inverse matrices",
+        "(optional in some textbooks)"
+      ],
+      "note": "A matrix is not a table of numbers. It is an action: it takes the whole plane and pulls it somewhere."
+    },
+    "g_dist": {
+      "stage": "High school",
+      "strand": "Probability and statistics",
+      "items": [
+        "Discrete random variables",
+        "Distribution tables",
+        "Expectation and variance",
+        "Binomial distribution",
+        "First look at the normal"
+      ],
+      "note": "Expectation is not the most likely value. It is the long-run average. The two get confused constantly."
+    },
+    "b_real": {
+      "stage": "Undergraduate",
+      "strand": "Number and operation",
+      "items": [
+        "Completeness (least upper bound)",
+        "Dedekind cuts",
+        "Cauchy sequences",
+        "The complex field and algebraic closure",
+        "Cardinality and countability",
+        "Ordered fields and the loss of order"
+      ],
+      "note": "Every extension has a price. The rationals to the reals loses countability; the reals to the complex numbers loses order. That line of prices is the hidden axis of the whole map."
+    },
+    "b_linsys": {
+      "stage": "Undergraduate",
+      "strand": "Algebra and equations",
+      "items": [
+        "Gaussian elimination",
+        "Rank and existence of solutions",
+        "Fundamental system and general solution",
+        "Homogeneous and inhomogeneous",
+        "Dimension of the solution space"
+      ],
+      "note": "Whether a solution exists, and how many, is decided by rank rather than by the particular numbers. This is the step from solving problems to seeing structure."
+    },
+    "b_vec3": {
+      "stage": "Undergraduate",
+      "strand": "Geometry and shape",
+      "items": [
+        "Coordinates in space",
+        "Equations of planes and lines",
+        "Dot, cross and scalar triple product",
+        "Surfaces and curves",
+        "Quadric surfaces"
+      ],
+      "note": "The cross product exists only in three dimensions. That is a privilege of 3D, and the reason it does not generalise."
+    },
+    "b_calc": {
+      "stage": "Undergraduate",
+      "strand": "Functions and analysis",
+      "items": [
+        "Limits and continuity",
+        "Derivatives and differentials",
+        "Mean value theorems",
+        "Indefinite and definite integrals",
+        "Multivariable calculus and multiple integrals",
+        "Series and convergence tests",
+        "Ordinary differential equations"
+      ],
+      "note": "A definite integral is infinitely many infinitely thin rectangles added up. The more rectangles, the closer they hug the curve — that is what a limit looks like."
+    },
+    "b_linalg": {
+      "stage": "Undergraduate",
+      "strand": "Linear algebra and matrices",
+      "items": [
+        "Vector spaces and subspaces",
+        "Linear dependence and bases",
+        "Linear maps and matrix representation",
+        "Eigenvalues and eigenvectors",
+        "Diagonalisation",
+        "Quadratic forms and definiteness"
+      ],
+      "note": "Eigenvectors are the directions a transformation does not turn. Find them and a complicated transformation becomes a few simple stretches."
+    },
+    "b_prob": {
+      "stage": "Undergraduate",
+      "strand": "Probability and statistics",
+      "items": [
+        "Random variables and distribution functions",
+        "Expectation, variance, covariance",
+        "Law of large numbers and the central limit theorem",
+        "Parameter estimation",
+        "Hypothesis testing",
+        "Regression"
+      ],
+      "note": "Central limit theorem: whatever the original distribution, adding many independent copies approaches the normal. This is why statistics works at all."
+    }
+  },
+  "definitions": {
+    "定点": {
+      "d": "A point is a 0-dimensional affine space without direction. In coordinates it is the unique solution of the system x₁=a₁, …, xₙ=aₙ — n linear equations, zero free variables.",
+      "t": "The codimension of a point equals the dimension of the ambient space: a point in Rⁿ is an affine subspace of codimension n.",
+      "e": "A single location in space, with no direction and no size.",
+      "w": "Separating “where” from “which way” — every solution set later on is counted from points.",
+      "l": "A point has no internal structure; its coordinates depend on the frame you chose.",
+      "name": "Fixed point"
+    },
+    "平面上的点": {
+      "d": "A point in the plane is an element (x, y) of R². R² is at the same time a 2-dimensional real vector space and a 2-dimensional Euclidean space — length and angle exist only after the standard inner product is added.",
+      "t": "R² and R are equinumerous as sets (Cantor), but their dimensions differ: dimension is a notion of linear structure, not of cardinality.",
+      "e": "A location in the plane, written as an ordered pair of reals (x, y).",
+      "w": "Translating position into two numbers is what turns geometry into algebra.",
+      "l": "Coordinates are not unique: moving the origin or the axes changes the numbers.",
+      "name": "Points in the plane"
+    },
+    "空间中的点": {
+      "d": "A point in space is an element (x, y, z) of R³; three real numbers are needed to locate it. Adding the standard inner product gives 3-dimensional Euclidean space.",
+      "t": "A right-handed and a left-handed system in R³ cannot be transformed into each other by rotation, only by reflection — this is decided by the sign of det.",
+      "e": "A location in space, written as three reals (x, y, z).",
+      "w": "Three numbers are needed to pin down a place in physical space.",
+      "l": "Right-handed and left-handed frames cannot be rotated into each other, only reflected.",
+      "name": "Points in space"
+    },
+    "四维点": {
+      "d": "A four-dimensional point is an element (x, y, z, w) of R⁴. It cannot be drawn directly; the figure here is a two-stage projection: first a rotation in four dimensions, then projection to R³, then orthogonal projection to the plane.",
+      "t": "Projection preserves neither distance nor angle, but it preserves which points are connected — the combinatorial structure is invariant under projection.",
+      "e": "A location given by four reals; it cannot be drawn, only projected.",
+      "w": "Any object described by four independent parameters (spacetime, for one) lives here.",
+      "l": "Projection loses distance and angle; only combinatorial facts such as incidence survive.",
+      "name": "Four-dimensional point"
+    },
+    "一元一次": {
+      "d": "An equation of the form ax + b = 0 (a ≠ 0). Its solution set is the single point {−b/a}; geometrically it is the intersection of a 1-dimensional affine subspace with the coordinate axis.",
+      "t": "For a ≠ 0 the solution is unique; for a = 0 and b ≠ 0 there is no solution; for a = b = 0 the solution set is the whole space — the three cases exhaust all possibilities for rank and consistency.",
+      "e": "An equation in one unknown of degree one: ax + b = 0.",
+      "w": "It is the simplest model of working backwards from a condition to an unknown.",
+      "l": "When a = 0 it degenerates: no solution if b ≠ 0, every number if b = 0.",
+      "name": "Linear in one unknown"
+    },
+    "直线": {
+      "d": "The set of points in the plane determined by a linear equation Ax + By + C = 0 (A and B not both zero), that is, a 1-dimensional affine subspace; the direction vector and the normal vector (A, B) are perpendicular.",
+      "t": "The relative position of two lines (intersecting, parallel, coincident) is determined entirely by the rank of the coefficient matrix, with no case distinction needed.",
+      "e": "The straight, unbounded one-dimensional point set in the plane.",
+      "w": "Two points fix a direction; stretching it gives the most basic object of Euclidean geometry.",
+      "l": "“Straight line” means this only in the Euclidean plane; spheres and projective planes behave differently.",
+      "name": "Straight line"
+    },
+    "平面": {
+      "d": "The set of points in R³ determined by Ax + By + Cz + D = 0 (normal vector (A,B,C) ≠ 0); it is a 2-dimensional affine subspace. The normal vector determines the plane, and any two non-collinear vectors in the plane determine its direction.",
+      "t": "The distance from a point to a plane is |Ax₀+By₀+Cz₀+D| / √(A²+B²+C²); two planes are parallel iff their normal vectors are proportional.",
+      "e": "An unbounded flat sheet of two dimensions inside three-dimensional space.",
+      "w": "One linear constraint removes one direction and leaves two free — that is a plane.",
+      "l": "One plane has infinitely many equations (any nonzero multiple); a normal vector plus one point fixes it.",
+      "name": "Plane"
+    },
+    "超平面": {
+      "d": "The n−1 dimensional affine subspace of Rⁿ determined by a single linear equation a₁x₁ + ⋯ + aₙxₙ = b (coefficients not all zero), with normal vector a.",
+      "t": "A hyperplane divides Rⁿ into two half-spaces; the decision boundary of a linear classifier (perceptron, SVM) is a hyperplane, which is the geometric meaning of linear separability.",
+      "e": "The (n−1)-dimensional flat cut out by one linear equation in n-space.",
+      "w": "No everyday picture exists in high dimensions, but one linear constraint still removes one dimension.",
+      "l": "Defined only where there is a linear structure (vector or affine space).",
+      "name": "Hyperplane"
+    },
+    "一元二次": {
+      "d": "ax² + bx + c = 0 (a ≠ 0). Over the complex numbers there are always two roots (counted with multiplicity); the number of real roots is decided by the sign of the discriminant Δ = b² − 4ac: Δ>0 two real roots, Δ=0 a double root, Δ<0 a conjugate pair of complex roots.",
+      "t": "Vieta's formulas: x₁ + x₂ = −b/a, x₁x₂ = c/a. The fundamental theorem of algebra guarantees that a polynomial of degree n over C has exactly n roots (counted with multiplicity), so a quadratic equation is always solvable over C.",
+      "e": "An equation in one unknown of degree two: ax² + bx + c = 0.",
+      "w": "Squares appear as soon as there is motion, area or optimisation; this is the first equation where solvability itself must be decided.",
+      "l": "There may be no real solution; guaranteeing one forces complex numbers.",
+      "name": "Quadratic in one unknown"
+    },
+    "二次曲面": {
+      "d": "The zero set in R³ of an equation F(x,y,z) = 0 of degree two in three unknowns. With the inertia index (p, q, r) of the quadratic part as a complete invariant, there are 17 normal forms under orthogonal transformations: 9 non-degenerate (ellipsoid, hyperboloid of one sheet, hyperboloid of two sheets, cone, elliptic paraboloid, hyperbolic paraboloid, elliptic cylinder, hyperbolic cylinder, parabolic cylinder) + 8 degenerate types (a point, a line, two intersecting lines, a plane, two parallel planes, the empty set, and so on).",
+      "t": "Sylvester's law of inertia: the normal form of a real quadratic form under invertible linear substitution is determined uniquely by the positive and negative inertia indices, so the classification of quadric surfaces is finite and exhaustive.",
+      "e": "Surfaces in 3-space cut out by a quadratic equation: ellipsoids, hyperboloids, paraboloids.",
+      "w": "Orbits, lenses and the geometry of quadratic forms all live in this family.",
+      "l": "The 17 standard types classify real quadrics; over the complex projective plane the list is shorter.",
+      "name": "Quadric surfaces"
+    },
+    "二次型": {
+      "d": "A quadratic form in n unknowns over a number field K is a homogeneous polynomial of degree two, Q(x) = xᵀAx, with A a symmetric matrix. Congruence A ↦ PᵀAP (P invertible) preserves the rank and, in the real case, the inertia index.",
+      "t": "Sylvester's law of inertia: the normal form of a real quadratic form under invertible linear substitution is determined uniquely by the positive and negative inertia indices (p, q), with p + q = rank A. Positive definiteness is equivalent to all leading principal minors being positive (Hurwitz criterion).",
+      "e": "A homogeneous quadratic polynomial in several variables, written xᵀAx.",
+      "w": "Distance, energy and curvature to first approximation are quadratic forms — the simplest curved quantity.",
+      "l": "Over ℝ the classification is by inertia; over ℂ only the rank matters; over general rings it is different again.",
+      "name": "Quadratic form"
+    },
+    "矩阵": {
+      "d": "An m×n matrix is the coordinate representation of a linear map A: Kⁿ → Kᵐ with respect to given bases; matrix multiplication corresponds to composition of maps. The determinant det A is the signed volume scaling factor.",
+      "t": "Invertible ⇔ det A ≠ 0 ⇔ rank n ⇔ the null space contains only the zero vector. Similarity A ↦ P⁻¹AP does not change the characteristic polynomial.",
+      "e": "A table of numbers holding the coefficients of a system of linear relations.",
+      "w": "Handling many equations at once is clumsy; arranging the coefficients turns solving into arithmetic on the table.",
+      "l": "A matrix is not the linear map; it is the map's coordinates in a chosen basis. Change basis and the matrix changes, the map does not.",
+      "name": "Matrix"
+    },
+    "三次方程": {
+      "d": "ax³ + bx² + cx + d = 0 (a ≠ 0). Over C there are always three roots (counted with multiplicity); the number of real roots is decided by the sign of the discriminant Δ = 18abcd − 4b³d + b²c² − 4ac³ − 27a²d².",
+      "t": "Cardano's formula gives a solution by radicals. But the Galois group of the general cubic is S₃, whose derived series contains A₃, so cube roots must appear in the solution — this is the root cause of why the cubic forces complex numbers into view (casus irreducibilis).",
+      "e": "A cubic equation; Cardano's formula solves it by radicals.",
+      "w": "Raised by volume problems, it is the first equation solvable by radicals only by passing through complex numbers.",
+      "l": "In the three-real-root case the formula must transit through complex numbers; real arithmetic alone cannot get there.",
+      "name": "Cubic equations"
+    },
+    "三次型": {
+      "d": "A cubic form is F(x) = Σ_{i,j,k=1}^{n} t_{ijk}·x_i·x_j·x_k, where t is a symmetric tensor of order three; symmetry makes different orderings of the indices give the same monomial, so the number of independent coefficients is C(n+2, 3). For n = 3 its zero set is a plane cubic curve.",
+      "t": "A smooth cubic surface contains exactly 27 lines (Cayley–Salmon theorem), and the configuration of these 27 lines is invariant under birational equivalence; this is the starting point of enumerative algebraic geometry.",
+      "e": "A homogeneous cubic in three variables whose coefficients form a symmetric third-order tensor.",
+      "w": "Curvature, cubic-symmetric forces and the cubics of enumerative geometry all use it.",
+      "l": "The name requires fully symmetric coefficients; a general third-order tensor gives a non-symmetric polynomial.",
+      "name": "Cubic form"
+    },
+    "椭圆曲线": {
+      "d": "An elliptic curve over a field K is a nonsingular projective algebraic curve of genus 1 together with a K-rational point O. When char K ≠ 2, 3 it can be given by the short Weierstrass equation y² = x³ + ax + b, with nonsingularity condition 4a³ + 27b² ≠ 0. For K = C it is at the same time the complex manifold C/Λ (Λ a rank 2 lattice), that is, a compact Riemann surface of genus 1.",
+      "t": "Mordell–Weil theorem: E(K) is a finitely generated abelian group, E(K) ≅ Z^r ⊕ E(K)_tors. The integer r is called the rank; whether it can be arbitrarily large is still an open problem.",
+      "e": "A curve y² = x³ + ax + b; its points add up to form a group.",
+      "w": "It is at once an algebraic curve, a complex torus and a number-theoretic object — the crossroads of modern number theory.",
+      "l": "It must be non-singular (4a³ + 27b² ≠ 0); a degenerate one is rational and the group structure collapses.",
+      "name": "Elliptic curves"
+    },
+    "椭圆曲线的 −P": {
+      "d": "On y² = x³ + ax + b, the inverse −P of a point P is its reflection in the x-axis. Define P + Q as the inverse of the third intersection point of the line through P and Q with the curve; then O (the point at infinity) is the identity element.",
+      "t": "This operation makes E an abelian variety; geometrically, three points are collinear ⇔ P+Q+R = O, which compresses all the group axioms into a single collinearity condition.",
+      "e": "The reflection of P across the x-axis; it serves as the additive inverse.",
+      "w": "Without inverses the points on the curve cannot be subtracted, and the group axioms fail.",
+      "l": "The addition depends on the chosen identity O (the point at infinity); change O and the addition changes.",
+      "name": "−P on an elliptic curve"
+    },
+    "四次方程": {
+      "d": "ax⁴ + bx³ + cx² + dx + e = 0. Ferrari's method reduces it to a product of two quadratic equations, so a quartic equation is always solvable by radicals.",
+      "t": "The Galois group of the general quartic is S₄, and S₄ is solvable — this is precisely the group-theoretic reason why a solution by radicals exists. Degree five is the boundary: S₅ is not solvable.",
+      "e": "A quartic equation; it always factors into two quadratics, hence is solvable by radicals.",
+      "w": "It marks the edge of solvability by radicals: quartics work, quintics do not.",
+      "l": "The formula is long and numerically unstable; in practice one uses numerical methods.",
+      "name": "Quartic equations"
+    },
+    "五次及以上": {
+      "d": "The general equation of degree n (n ≥ 5) has no solution by radicals. The reason is that its Galois group is Sₙ, and Sₙ is not solvable for n ≥ 5.",
+      "t": "Galois criterion: an equation is solvable by radicals ⇔ its Galois group is solvable. Note that the general equation having no universal formula does not mean that every quintic is unsolvable — x⁵ − 2 = 0 is obviously solvable.",
+      "e": "A general equation of degree five or more has no solution by radicals.",
+      "w": "It forced group theory into existence: solvability is decided by the symmetry group of the roots.",
+      "l": "No general formula does not mean every quintic is unsolvable; x⁵ = 2 is. It depends on the Galois group.",
+      "name": "Degree five and above"
+    },
+    "高次曲线": {
+      "d": "A plane algebraic curve defined by an irreducible polynomial F(x, y) = 0 of degree d ≥ 5. Genus and singularities are related by the formula g = (d−1)(d−2)/2 − Σ δ_P.",
+      "t": "Higher degree allows more singularities, so the genus does not increase monotonically with the degree — this is the central phenomenon of resolution of singularities and of Riemann–Roch theory.",
+      "e": "A plane algebraic curve of degree d ≥ 5.",
+      "w": "Once the degree is high the interplay of singularities and genus becomes rich and many phenomena of algebraic geometry appear.",
+      "l": "A singular curve needs its singularities subtracted from the genus; the degree alone gives the wrong answer.",
+      "name": "Higher curves"
+    },
+    "双纽线": {
+      "d": "The lemniscate of Bernoulli is the locus of points whose distances to two fixed points have a constant product: (x²+y²)² = 2a²(x² − y²), or r² = 2a²cos 2θ in polar coordinates. It is the graph of the inverse function of the elliptic integral ∫dx/√(1−x⁴).",
+      "t": "It is the critical member of the Cassini oval family at a = c: slightly larger than c gives one connected oval (pinched at the waist but unbroken), slightly smaller than c gives two separate ovals. The family undergoes a topological change at the critical point.",
+      "e": "The figure-eight curve whose points have a constant product of distances to two fixed points.",
+      "w": "It is the prototype of the inverse of an elliptic integral — the first hint that an integral need not be elementary.",
+      "l": "At the critical parameter the two lobes form one pinched oval; beyond it they split into two separate ovals.",
+      "name": "Lemniscate"
+    },
+    "六次曲线": {
+      "d": "A plane curve defined by an irreducible polynomial of degree six. Degree six is the degree matching the genus formula g = (d−1)(d−2)/2 = 10 for plane curves (smooth case).",
+      "t": "A smooth sextic curve has genus 10; the upper bound on the number of allowed singularities comes from the constraint that the genus be non-negative.",
+      "e": "A plane algebraic curve of degree 6; a smooth one has genus 10.",
+      "w": "High-degree curves cannot be drawn; what they test is the theory of genus and singularities.",
+      "l": "Only a small real slice is visible in a plot; the complex points are invisible.",
+      "name": "Sextic curves"
+    },
+    "幂级数": {
+      "d": "A series of functions of the form Σ aₙ(x − x₀)ⁿ. A radius of convergence R exists (Cauchy–Hadamard: 1/R = limsup |aₙ|^{1/n}); the series converges absolutely for |x−x₀| < R and uniformly on every compact subset.",
+      "t": "Inside the circle of convergence the series may be differentiated and integrated term by term, and its sum is analytic; conversely every analytic function is locally a power series (Taylor expansion) — this is the watershed between complex and real analysis.",
+      "e": "An infinite polynomial series Σ aₙ(x − x₀)ⁿ.",
+      "w": "Many functions are locally limits of polynomials; solutions of ODEs and numerical computation rest on this.",
+      "l": "Valid only inside the radius of convergence; behaviour on the boundary must be checked separately.",
+      "name": "Power series"
+    },
+    "级数反演": {
+      "d": "Let f(x) = a₁x + a₂x² + ⋯ (a₁ ≠ 0). Then there is a unique formal power series g with f(g(x)) = x. The coefficients of g are given by the Lagrange inversion formula.",
+      "t": "Lagrange inversion: [xⁿ] g(x) = (1/n)[x^{n−1}] (x/f(x))ⁿ. It is a standard tool for combinatorial enumeration and asymptotic expansion.",
+      "e": "Given f, find the power series g with f(g(x)) = x.",
+      "w": "Inverse functions, asymptotic expansion of solutions and combinatorial counting all reduce to inversion.",
+      "l": "Requires f(0) = 0 with nonzero linear coefficient; otherwise direct inversion is impossible.",
+      "name": "Series reversion"
+    },
+    "代数曲线": {
+      "d": "The 1-dimensional algebraic variety defined by a polynomial in two variables F(x, y) = 0 (or by a homogeneous F(X,Y,Z) = 0 in the projective plane). If F is irreducible the curve is irreducible; if the gradient vanishes nowhere the curve is smooth.",
+      "t": "Smooth projective algebraic curves and compact Riemann surfaces form the same category; the genus is the only birational invariant, so the birational classification of curves is given entirely by the genus.",
+      "e": "A curve defined by one polynomial equation in two variables.",
+      "w": "Lifting “curve” from a drawing to an equation lets algebraic tools study its topology and classification.",
+      "l": "By definition it lives over an algebraically closed field (ℂ); the real plane shows only a slice.",
+      "name": "Algebraic curves"
+    },
+    "代数曲面": {
+      "d": "The 2-dimensional algebraic variety defined by a polynomial in three variables. Birational classification is given by the Kodaira dimension κ and the geometric genus p_g: κ = −∞ (rational, ruled), κ = 0 (K3, abelian, Enriques), κ = 1 (elliptic surfaces), κ = 2 (general type).",
+      "t": "Enriques–Kodaira classification: complex algebraic surfaces fall into ten classes according to Kodaira dimension; this is the prototype of higher-dimensional birational classification (the Mori program).",
+      "e": "A two-dimensional algebraic variety cut out by a polynomial in three variables.",
+      "w": "Dimension two is where birational classification is most complete (Enriques–Kodaira).",
+      "l": "In dimension three and up (the Mori programme) classification is far from complete and does not transfer.",
+      "name": "Algebraic surfaces"
+    },
+    "K3 曲面": {
+      "d": "A simply connected compact complex surface with H⁰(X, Ω²) spanned by a nonzero holomorphic 2-form (that is, irregularity q = 0 and geometric genus p_g = 1). All K3 surfaces are diffeomorphic to one another, and diffeomorphic to a quartic surface in P³.",
+      "t": "The Hodge numbers are fixed as (h⁰⁰, h¹⁰, h¹¹, h²⁰, h²²) = (1, 0, 20, 0, 1); as a Calabi–Yau manifold it is a central object in string compactification.",
+      "e": "A simply connected compact complex surface carrying a holomorphic 2-form.",
+      "w": "It is the standard building block of string compactifications and a central example of Hodge structure.",
+      "l": "All K3 surfaces are diffeomorphic, yet their complex structures differ (a 20-dimensional moduli space).",
+      "name": "K3 surface"
+    },
+    "概型": {
+      "d": "A scheme is a locally ringed space locally isomorphic to an affine scheme Spec R, where R is a commutative ring and Spec R is its set of prime ideals equipped with the Zariski topology and the structure sheaf. It replaces the solution set of equations by the prime spectrum of a ring, thereby unifying algebraic geometry and number theory in one language.",
+      "t": "Spec gives a contravariant equivalence: the category of affine schemes ≃ (the category of commutative rings)^op. A scheme is determined by its functor of points Hom(−, X) (Yoneda lemma).",
+      "e": "A space locally modelled on the prime spectrum of a commutative ring; it generalises varieties to arbitrary rings.",
+      "w": "Grothendieck used it to do geometry over ℤ and over rings with nilpotents, fusing arithmetic and geometry into one language.",
+      "l": "Points are prime ideals, not geometric points; much Euclidean intuition has to be given up.",
+      "name": "Schemes"
+    },
+    "Spec(R)": {
+      "d": "Spec R is the set of all prime ideals of R, equipped with the Zariski topology defined by the closed sets V(I) = {𝔭 : 𝔭 ⊇ I} and with the structure sheaf O. The residue field at a point 𝔭 is k(𝔭) = Frac(R/𝔭); the generic point corresponds to the zero ideal and records an entire subvariety, while a closed point records only a single point.",
+      "t": "Spec gives a contravariant equivalence between the category of rings and the category of affine schemes: a ring homomorphism R → S corresponds to a morphism Spec S → Spec R, so the direction of arrows is reversed here; this is the foundation of scheme theory.",
+      "e": "The set of prime ideals of a commutative ring R with the Zariski topology and structure sheaf.",
+      "w": "The ring operations become the geometry of the space; algebra and geometry are dual here.",
+      "l": "The Zariski topology is very coarse: few open sets, little Euclidean intuition survives.",
+      "name": "Spec(R)"
+    },
+    "流形 → 概型": {
+      "d": "Replacing the condition locally isomorphic to Rⁿ by the condition locally isomorphic to Spec R moves one from the naive category of manifolds into the category of schemes. The cost is the intuition of points (points become prime ideals); the gain is that geometry can be done over an arbitrary ring, including arithmetic geometry over Z.",
+      "t": "This replacement turns integer solutions into sections of schemes over Z, and Fermat's last theorem thereby becomes a statement about schemes.",
+      "e": "The replacement of “locally ℝⁿ” by “locally Spec R”.",
+      "w": "It allows geometry over any ring, ℤ included, so integer equations can be translated into geometry.",
+      "l": "Real-point intuition is lost; prime ideals need not correspond to visible points.",
+      "name": "Manifolds → schemes"
+    },
+    "三次曲面": {
+      "d": "A smooth algebraic surface in P³ defined by an irreducible homogeneous polynomial of degree three. A smooth cubic surface contains exactly 27 lines (Cayley–Salmon theorem).",
+      "t": "The configuration of the 27 lines is one of the starting points of 19th-century algebraic geometry; a smooth cubic surface is rational and birationally equivalent to the blow-up of P² at six points.",
+      "e": "A surface cut out by a cubic in 3-dimensional projective space; a smooth one contains exactly 27 lines.",
+      "w": "It is the first handshake between the two hands of algebraic geometry: equations and configurations.",
+      "l": "Exactly 27 only when it is smooth; singular cubics contain a different number.",
+      "name": "Cubic surfaces"
+    },
+    "高次曲面": {
+      "d": "The zero set in P³ of an irreducible homogeneous polynomial of degree d ≥ 4; it is a 2-dimensional projective algebraic variety. The degree determines its Hilbert polynomial and arithmetic genus.",
+      "t": "For d ≥ 5 a smooth surface is of general type; the quartic surface (d = 4) is special — it is exactly the model of a K3 surface.",
+      "e": "A projective algebraic surface in 3-space of degree d ≥ 4.",
+      "w": "Higher degree splits surfaces into different types; quartic surfaces are exactly the K3 model.",
+      "l": "Smooth surfaces of degree ≥ 5 are usually of general type with almost no drawable structure.",
+      "name": "Higher surfaces"
+    },
+    "三阶张量": {
+      "d": "A tensor of order three is a multilinear map T: V*×V*×V → K, written T^{ij}_k in coordinates, with three indices. Its order is defined by the number of indices, not by the dimension of the array.",
+      "t": "The Levi-Civita symbol ε_{ijk} is a tensor of order three (a tensor density); it writes the cross product and the determinant as one and the same thing: (a×b)_i = ε_{ijk}a_jb_k.",
+      "e": "An object taking three vectors linearly to a number, written with three indices.",
+      "w": "Stress, curvature and the cross product all need a linear machine that eats three directions at once.",
+      "l": "Order counts indices, not array dimensions; it is a tensor only if indices transform covariantly/contravariantly under basis change.",
+      "name": "Tensor of order three"
+    },
+    "四阶张量": {
+      "d": "A tensor of order four is a multilinear map T: V*×V*×V×V → K, written T^{ij}_{kl} in coordinates, with four indices. It is not a four-dimensional array — only objects that transform by the covariant/contravariant rules under a change of basis are tensors.",
+      "t": "The Riemann curvature tensor R^{i}_{jkl} is a tensor of order four; for n = 4 its number of independent components is 20, obtained from 256 components by the Bianchi identities.",
+      "e": "A tensor with four indices; the Riemann curvature tensor is the famous one.",
+      "w": "Curvature compares parallel transport around two directions in two more — four directions by nature.",
+      "l": "Raw n⁴ components drop by symmetries and Bianchi to n²(n²−1)/12.",
+      "name": "Fourth-order tensor"
+    },
+    "泛函 / 算子": {
+      "d": "A functional is a map from a vector space to the scalar field; an operator is a linear map between vector spaces. The set B(X) of bounded operators on a normed space X forms a Banach algebra under the operator norm.",
+      "t": "The four fundamental theorems: Hahn–Banach (extension), open mapping, closed graph, uniform boundedness (Banach–Steinhaus). All of them depend on completeness and all fail in a general metric space.",
+      "e": "A functional eats a function and returns a number; an operator eats a function and returns a function.",
+      "w": "Variational methods, quantum mechanics and PDEs all treat a whole function as a single point.",
+      "l": "In infinite dimensions compactness and boundedness are no longer automatic; finite-dimensional intuition fails.",
+      "name": "Functionals / operators"
+    },
+    "球面 S²": {
+      "d": "S² = {(x, y, z) ∈ R³ : x² + y² + z² = 1}, a 2-dimensional compact smooth manifold without boundary, with Euler characteristic χ = 2, simply connected.",
+      "t": "Gauss–Bonnet: ∮_S K dA = 2πχ(S²) = 4π. Total curvature is a topological invariant, independent of how the surface is bent.",
+      "e": "The surface of points at distance 1 from the origin in 3-space.",
+      "w": "It is the standard compact, boundaryless, simply connected surface — the geometry of Earth and of the sky.",
+      "l": "It cannot be flattened: no distance-preserving global planar map exists; total curvature 4π is topological.",
+      "name": "Sphere S²"
+    },
+    "环面 T²": {
+      "d": "T² = R²/Z², a compact surface without boundary of genus 1, with χ = 0 and fundamental group Z². Equipped with a complex structure it is an elliptic curve.",
+      "t": "The complex structure of the torus is given by the modulus τ taking values in the upper half-plane, and the moduli space is H/SL(2, Z) — the most classical moduli space and the starting point of the theory of modular forms.",
+      "e": "The doughnut surface made by gluing opposite sides of a square.",
+      "w": "It is the first compact surface with a hole and the stage for elliptic curves and modular forms.",
+      "l": "Closed curves on it come in two kinds (winding or not); loops that cannot shrink show simple connectivity fails.",
+      "name": "Torus T²"
+    },
+    "莫比乌斯带": {
+      "d": "M = [0,1]×[0,1] / (0, y) ~ (1, 1−y). It is a non-orientable 2-dimensional manifold with boundary, and its boundary is a single circle, not two edges.",
+      "t": "Orientable ⇔ the first Stiefel–Whitney class w₁ = 0. The Möbius band is the smallest example with w₁ ≠ 0; its twist is exactly the transition function taking the nontrivial value in Z₂.",
+      "e": "A strip with a half twist glued end to end: one side, one edge.",
+      "w": "It first showed that looking ordinary locally does not mean being orientable globally.",
+      "l": "It has boundary and is non-orientable; inside and outside are meaningless on it.",
+      "name": "Möbius strip"
+    },
+    "椭球": {
+      "d": "The closed surface defined by x²/a² + y²/b² + z²/c² = 1 (a, b, c > 0). It is the only compact quadric surface without boundary in R³.",
+      "t": "Its volume is 4πabc/3. When a, b, c are pairwise distinct, its isometry group is the finite group Z₂×Z₂×Z₂ — continuous symmetry occurs only in the sphere case (a=b=c).",
+      "e": "The closed surface x²/a² + y²/b² + z²/c² = 1.",
+      "w": "The roundest quadratic surface; planets, orbitals and error ellipsoids use it as model.",
+      "l": "With three unequal axes only finitely many reflections remain; continuous rotational symmetry occurs only for the sphere.",
+      "name": "Ellipsoid"
+    },
+    "尖点三次曲线": {
+      "d": "The cuspidal cubic is the plane algebraic curve y² = x³, also the image of the map t ↦ (t², t³). At the origin both partial derivatives vanish simultaneously and the tangent cone degenerates to a double line; it is the standard model of a cusp singularity. The normalization map ℙ¹ → C is a continuous bijection, so its geometric genus is 0.",
+      "t": "The δ-invariant is δ = 1, and the genus formula g = (d−1)(d−2)/2 − Σδ gives g = 0: the singularity lowers the genus of the cubic from 1 to 0.",
+      "e": "The curve y² = x³, with a cusp at the origin.",
+      "w": "It is the smallest case of a singularity lowering the genus: a cubic should have genus 1, the cusp presses it to 0.",
+      "l": "The tangent at the cusp is unique yet the curve is not smooth; the parametrisation is a continuous bijection whose inverse is not continuous.",
+      "name": "Cuspidal cubic curve"
+    },
+    "尖点 y² = x³": {
+      "d": "The curve y² = x³ has two branches that become tangent and merge at the origin, forming a cusp. There ∂F/∂x = ∂F/∂y = 0 and the gradient vanishes.",
+      "t": "At a cusp the tangent is unique but not smooth: the parametrization t ↦ (t², t³) is a bijection and continuous, but its inverse is not continuous — this is the analytic meaning of a singularity.",
+      "e": "A singularity where two branches meet tangentially at the origin.",
+      "w": "It shows that where the gradient vanishes the equation stops looking like a line, requiring a theory of singularities.",
+      "l": "At the singularity the implicit function theorem fails; slope cannot describe the curve.",
+      "name": "Cusp y² = x³"
+    },
+    "曼德勃罗集": {
+      "d": "M = {c ∈ C : the iteration z ↦ z² + c starting from z₀ = 0 stays bounded}. M is compact and connected, and its boundary is not a curve: Shishikura proved that the boundary has Hausdorff dimension 2.",
+      "t": "c ∈ M ⇔ the corresponding Julia set J_c is connected. This correspondence ties parameter space to dynamical system and is the central fact of complex dynamics.",
+      "e": "The set of parameters c for which iterating z ↦ z² + c from 0 stays bounded.",
+      "w": "A trivial rule yielding an infinitely complicated boundary: the emblem of fractals and chaos.",
+      "l": "The boundary is not a curve: its Hausdorff dimension is 2, as “large” as the interior.",
+      "name": "Mandelbrot set"
+    },
+    "欧氏几何": {
+      "d": "The transformation group is the isometry group E(2) = R² ⋊ O(2) generated by translations and orthogonal transformations. Euclidean geometry studies the invariants under the action of E(2).",
+      "t": "Isometries preserve distance, angle and area; conversely, a map preserving distance must be an isometry (Mazur–Ulam theorem). The invariants determine the classification completely.",
+      "e": "Geometry allowing only translations, rotations and reflections.",
+      "w": "It is the first answer to “what stays unchanged under motion”: distances and angles.",
+      "l": "Valid only in flat space; in curved space congruence and parallelism must be rewritten.",
+      "name": "Euclidean geometry"
+    },
+    "相似几何": {
+      "d": "The similarity group Sim(2) = R² ⋊ (R₊ × O(2)), generated by translations, rotations and uniform scaling. The invariants are angles and ratios of lengths.",
+      "t": "A similarity multiplies every length by the same factor k, so absolute length loses meaning while ratios survive — this is the group-theoretic explanation of why similar triangles determine shape only.",
+      "e": "Geometry allowing translations, rotations, reflections and uniform scaling.",
+      "w": "With scaling allowed absolute length loses meaning; angles and ratios remain — that is “shape”.",
+      "l": "Similarity preserves neither area nor length, only ratios and angles; areas scale by the square.",
+      "name": "Similarity geometry"
+    },
+    "仿射几何": {
+      "d": "The affine group A(2) = R² ⋊ GL(2, R), generated by translations and invertible linear transformations. The invariants are collinearity, parallelism and ratios of lengths along a single line.",
+      "t": "In affine geometry any triangle is equivalent to any other triangle, and any ellipse to a circle — enlarging the group coarsens the classification. Areas scale by |det|.",
+      "e": "Geometry allowing translations and any invertible linear map.",
+      "w": "It keeps lines straight and parallels parallel, so all triangles are handled at once.",
+      "l": "Circles and ellipses are indistinguishable; angles and lengths are no longer invariants.",
+      "name": "Affine geometry"
+    },
+    "射影几何": {
+      "d": "The projective plane RP² = (R³ \\ {0}) / R*, with transformation group PGL(3, R). Projective geometry studies the properties that preserve the incidence relation of a point lying on a line.",
+      "t": "All non-degenerate conics are equivalent to one another under projective transformations; parallel lines meet at a point at infinity, so being parallel is no longer a projective invariant. The cross ratio is the fundamental invariant.",
+      "e": "Geometry in which parallel lines meet, at points at infinity.",
+      "w": "Adding points at infinity makes all conics one class, so classification gets simpler.",
+      "l": "Parallelism is no longer projective; distance is meaningless, only the cross ratio remains.",
+      "name": "Projective geometry"
+    },
+    "共形几何": {
+      "d": "A conformal transformation is one that preserves angles (that is, preserves the metric up to a positive function factor). On R² the conformal transformations are exactly the holomorphic or antiholomorphic functions; for n ≥ 3, Liouville's theorem leaves only Möbius transformations.",
+      "t": "A dimension dichotomy: for n = 2 the conformal group is infinite-dimensional, for n ≥ 3 it is finite-dimensional. Two-dimensional conformal field theory is possible precisely because of this infinite-dimensional symmetry.",
+      "e": "Geometry preserving angles while lengths may stretch point by point.",
+      "w": "Angles are sturdier than lengths: maps, fluids and complex analysis rely on angle preservation.",
+      "l": "In dimension 2 conformal maps are infinite (holomorphic); in 3 and up only Möbius maps remain.",
+      "name": "Conformal geometry"
+    },
+    "辛几何": {
+      "d": "A symplectic manifold is a smooth manifold (M, ω) equipped with a closed, non-degenerate 2-form ω; its dimension must be even. A symplectomorphism is a diffeomorphism preserving ω.",
+      "t": "Darboux's theorem: locally every symplectic manifold is equivalent to (R²ⁿ, Σ dqᵢ ∧ dpᵢ). Symplectic geometry has no local invariants — a sharp contrast with Riemannian geometry, where curvature is a local invariant.",
+      "e": "Geometry with a closed non-degenerate 2-form, the language of Hamiltonian mechanics.",
+      "w": "Phase-space area is conserved in evolution, and the symplectic form is the natural language for that law.",
+      "l": "The dimension must be even; there are no local invariants — locally all symplectic manifolds agree.",
+      "name": "Symplectic geometry"
+    },
+    "切触几何": {
+      "d": "A contact manifold is an odd-dimensional manifold equipped with a hyperplane field ξ = ker α satisfying α ∧ (dα)ⁿ ≠ 0 (completely non-integrable). A contact transformation is a diffeomorphism preserving ξ.",
+      "t": "The contact Darboux theorem: locally every contact structure is equivalent to the standard form dz − Σ yᵢdxᵢ = 0. As in symplectic geometry, there are no local invariants.",
+      "e": "A field of hyperplanes in odd dimensions that can never be “turned flat”.",
+      "w": "It encodes constraints in thermodynamics, optics and control where one cannot stay in a direction.",
+      "l": "One dimension below symplectic, also locally rigid, yet globally far richer.",
+      "name": "Contact geometry"
+    },
+    "微分拓扑": {
+      "d": "The discipline studying invariants of smooth manifolds under diffeomorphism. Its core tools are transversality, Morse theory and cobordism.",
+      "t": "Milnor's exotic 7-spheres (1956) show that there exist manifolds that are homeomorphic but not diffeomorphic — topologically the same, smoothly different; this is the point where differential topology becomes independent of topology. The h-cobordism theorem (Smale) then gives the higher-dimensional classification.",
+      "e": "The study of what smooth manifolds preserve under diffeomorphism.",
+      "w": "It found that the same topology can carry different smooth structures, changing how dimension is understood.",
+      "l": "Classification is settled only for n ≠ 4 (n ≥ 5); dimension four is the notorious exception.",
+      "name": "Differential topology"
+    },
+    "代数几何": {
+      "d": "The geometry of algebraic varieties and schemes studied by the methods of commutative algebra. The basic correspondence is Hilbert's Nullstellensatz: algebraic varieties over k ↔ reduced finitely generated k-algebras.",
+      "t": "Three pillars: Nullstellensatz (the dictionary between algebra and geometry), Bézout (degree and intersection counting), Riemann–Roch (genus and divisors).",
+      "e": "Geometry of varieties and schemes studied with commutative algebra.",
+      "w": "Equations and pictures become two languages, unifying integer solutions, curves and surfaces.",
+      "l": "Its “points” may be prime ideals or non-closed points; drawing intuition works only for real points.",
+      "name": "Algebraic geometry"
+    },
+    "梯度 ∇φ": {
+      "d": "For a scalar field φ: Rⁿ → R, the gradient is the vector field ∇φ = (∂φ/∂x₁, …, ∂φ/∂xₙ). Its direction is that of fastest increase of φ, and its modulus equals the directional derivative in that direction.",
+      "t": "∇φ is everywhere perpendicular to the level surface φ = const. This is the geometric basis of Lagrange multipliers: at a constrained extremum the gradient of the objective must be parallel to the gradient of the constraint.",
+      "e": "The direction in which a scalar field grows fastest, with magnitude equal to the rate.",
+      "w": "“Which way is steepest” exists on any landscape; the gradient turns it into a vector.",
+      "l": "The gradient depends on the inner product; change coordinates or the metric and it changes.",
+      "name": "Gradient ∇φ"
+    },
+    "散度 ∇·F": {
+      "d": "The divergence of a vector field F is ∇·F = Σ ∂Fᵢ/∂xᵢ, equal to the volume density of flux: ∇·F = lim_{V→0} (1/V) ∮_{∂V} F·n dS.",
+      "t": "Gauss divergence theorem: ∭_V ∇·F dV = ∬_{∂V} F·n dS. ∇·F = 0 means no sources and no sinks, equivalent to incompressibility.",
+      "e": "The strength of sources at each point: outflow or inflow.",
+      "w": "Whether a fluid compresses or a field has charge reduces to net outflow at a point.",
+      "l": "Divergence is a scalar tied to the volume measure; without coordinates it is meaningless.",
+      "name": "Divergence ∇·F"
+    },
+    "旋度 ∇×F": {
+      "d": "The curl of a three-dimensional vector field F is the vector field ∇×F whose i-th component is ε_{ijk} ∂_j F_k. Its direction is the local axis of rotation and its modulus is twice the areal density of circulation.",
+      "t": "Stokes' theorem: ∬_S (∇×F)·n dS = ∮_{∂S} F·dr. ∇×F = 0 ⇔ locally a gradient field (conservative field).",
+      "e": "The axis and strength of local rotation of a vector field.",
+      "w": "Whether a tiny paddle wheel spins is the direct test for vorticity.",
+      "l": "The curl is a vector only in three dimensions (or where a Hodge star exists); in general it is a 2-form.",
+      "name": "Curl ∇×F"
+    },
+    "应力张量与莫尔圆": {
+      "d": "The Cauchy stress tensor σ is a symmetric tensor of order two; σ(n) = σ·n gives the surface force on the section with normal n. The principal stresses are the eigenvalues of σ and the principal directions its eigenvectors.",
+      "t": "The three invariants I₁ = tr σ, I₂, I₃ = det σ are independent of the coordinate system. Mohr's circle is the graphical method for a two-dimensional stress state: centre (σ₁+σ₂)/2, radius (σ₁−σ₂)/2, and σ₁+σ₂ is identically the trace — this is what invariance under rotation of axes means.",
+      "e": "A symmetric table of internal forces in all directions; Mohr's circle draws the 2D case.",
+      "w": "Whether and where a material yields depends on face forces in every direction; the stress tensor records them all.",
+      "l": "Valid for continua and small deformation; large deformation needs richer measures than Cauchy stress.",
+      "name": "Stress tensor and Mohr's circle"
+    },
+    "两自由度模态与拍": {
+      "d": "The equation of motion of a two-degree-of-freedom linear system is Mq̈ + Kq = 0, and its solution is given by the generalized eigenvalue problem Kφ = ω²Mφ: the ωᵢ are the natural frequencies and the φᵢ the modes (eigenvectors).",
+      "t": "When M and K are symmetric positive definite, the ωᵢ² are real and the φᵢ are orthogonal with respect to M — modal decomposition is decoupling by eigenbasis coordinates. When the two modal frequencies are close, their superposition produces beats with envelope frequency |ω₁ − ω₂|/2.",
+      "e": "The two natural frequencies and two vibration shapes of a coupled two-oscillator system.",
+      "w": "Once coupled the oscillators are no longer independent; modal decomposition decouples the equations.",
+      "l": "Requires symmetric positive mass and stiffness; strong damping destroys real modes.",
+      "name": "Modes and beats of a two-degree-of-freedom system"
+    },
+    "相空间轨道": {
+      "d": "Phase space is the space of positions and momenta (q, p) ∈ R^{2n}. The Hamilton equations q̇ = ∂H/∂p, ṗ = −∂H/∂q define a vector field on it, and the orbits are integral curves.",
+      "t": "Liouville's theorem: Hamiltonian flow preserves phase volume, so orbits can neither converge nor diverge — this is the dynamical version of incompressibility and the foundation of statistical mechanics.",
+      "e": "The curve a system traces in position–momentum space over time.",
+      "w": "Viewing position and momentum together turns a second-order equation into a first-order flow.",
+      "l": "Phase-space volume is conserved (Liouville); with dissipation orbits shrink to attractors.",
+      "name": "Orbits in phase space"
+    },
+    "李代数与指数映射": {
+      "d": "A Lie algebra g is a vector space equipped with a Lie bracket [·,·] (antisymmetric and satisfying the Jacobi identity). The Lie algebra of a Lie group G is g = T_eG; the exponential map exp: g → G sends generators back to group elements.",
+      "t": "Baker–Campbell–Hausdorff formula: exp X · exp Y = exp(X + Y + ½[X,Y] + ⋯). The non-commutativity of the group is encoded entirely by the bracket (that is, by the correction of first order).",
+      "e": "The first-order approximation of a group near the identity, plus the bridge back to finite transformations.",
+      "w": "Global transformations are hard, local generators are easy; the exponential links them.",
+      "l": "The exponential need not be surjective or injective; global topology interferes.",
+      "name": "Lie algebras and the exponential map"
+    },
+    "纤维丛与扭转": {
+      "d": "A fibre bundle is a map π: E → B that is locally trivial (π⁻¹(U) ≅ U × F) and whose transition functions take values in the structure group G. The twist is described by the G-valued Čech cohomology class of the transition functions.",
+      "t": "The Möbius band is a nontrivial bundle with base S¹, fibre an interval and structure group Z₂; its nontriviality is exactly w₁ ≠ 0, and it is the topological reason why one full twist returns to the starting point only after two turns.",
+      "e": "A copy of one fibre attached to each base point, glued together possibly with a twist.",
+      "w": "Gauge fields, vector bundles and tangent bundles all share this shape; the twist decides global difference.",
+      "l": "Locally trivial, so local study never detects the twist; global data sit in cohomology classes.",
+      "name": "Fiber bundles and twisting"
+    },
+    "分数与小数": {
+      "d": "The fraction a/b (a, b ∈ Z, b ≠ 0) and a decimal are two notations for the same rational number. Criterion: if the denominator of the fraction in lowest terms has only the prime factors 2 and 5, it can be written as a finite decimal; otherwise it must be an infinite repeating decimal.",
+      "t": "Rational ⇔ finite decimal or infinite repeating decimal. This criterion exposes the necessity of extending the number system: the gap occupied by the infinite non-repeating decimals is exactly where the irrational numbers sit.",
+      "e": "Two spellings of the same number: a/b and 0.375.",
+      "w": "A number has many names; agreeing what counts as the same number comes before arithmetic.",
+      "l": "A reduced fraction gives a finite decimal only if 2 and 5 divide its denominator; otherwise it repeats forever.",
+      "name": "Fractions and decimals"
+    },
+    "周长与面积": {
+      "d": "The perimeter is the length of the boundary curve, and the area is the Lebesgue measure of the enclosed region (in the elementary case, the additive extension of rectangle area). The two have different dimensions, and there is no general relation between them.",
+      "t": "Isoperimetric inequality: for fixed perimeter the circle has the largest area, L² ≥ 4πS, with equality only for the circle. This shows that the only universal constraint between perimeter and area is an inequality, not an equation.",
+      "e": "The length of a boundary and the size of the region it encloses.",
+      "w": "The two are habitually confused; defining them separately shows they measure different things.",
+      "l": "Different dimensions: doubling lengths quadruples area; between them only an inequality holds (isoperimetric).",
+      "name": "Perimeter and area"
+    },
+    "用字母表示数": {
+      "d": "Abstracting concrete numbers into variables yields algebraic expressions. The laws of operation (commutative, associative, distributive) are the legitimate basis for identical transformations; a letter does not stand for an unknown but for an arbitrary number.",
+      "t": "Once letters stand for numbers, algorithm and result separate: ax + b is a program, and only substituting a, b, x gives a number. This is the dividing line between algebra and arithmetic.",
+      "e": "Replacing specific numbers by letters so one law holds for all inputs at once.",
+      "w": "No letters, no formulas; letters let the solution of a whole class of problems be written down.",
+      "l": "A letter means “arbitrary”, not “unknown”; within one expression the same letter must be the same number.",
+      "name": "Using letters to represent numbers"
+    },
+    "找规律与正比例": {
+      "d": "A direct proportion is y = kx (k ≠ 0): the ratio of the two quantities is constant. Geometrically its graph is a line through the origin, and k is the slope.",
+      "t": "Direct proportion is the special case of a linear function with zero intercept; once an intercept is allowed, y = kx + b no longer preserves ratios and preserves only difference quotients — this is the difference between linear and proportional.",
+      "e": "A relation y = kx in which two quantities change by the same factor.",
+      "w": "The earliest form of a function: not computing a value but watching how two quantities move together.",
+      "l": "Proportionality passes through the origin; adding a constant y = kx + b kills the constant ratio and leaves only slopes.",
+      "name": "Patterns and direct proportion"
+    },
+    "数对与坐标系": {
+      "d": "The rectangular coordinate system in the plane sets up a one-to-one correspondence between R² and points: point ↔ ordered pair (x, y). Ordered is the key — (1, 2) and (2, 1) are different points.",
+      "t": "Coordinates translate geometry into equations; this is the entire premise of analytic geometry. Descartes' core contribution is not drawing figures but this translation rule.",
+      "e": "Naming every point of the plane by an ordered pair (x, y).",
+      "w": "Once points are named, pictures can be rewritten as equations.",
+      "l": "(1, 2) and (2, 1) are different points; order is part of the definition.",
+      "name": "Number pairs and coordinate systems"
+    },
+    "统计三中心": {
+      "d": "The mean is x̄ = Σxᵢ/n; the median is the middle value after sorting (for an even number of values, the average of the two middle ones); the mode is the value occurring most often. The three are defined differently and answer different questions.",
+      "t": "Σ(xᵢ − x̄) = 0: the deviations sum to zero, a property unique to the mean, satisfied by neither the median nor the mode. The mean is sensitive to outliers (it is not a robust statistic), while the median is robust.",
+      "e": "Mean, median, mode: three kinds of “typical value”.",
+      "w": "Summarising data by one representative admits at least three reasonable choices.",
+      "l": "The mean is sensitive to outliers, the median robust but discards detail, the mode is only useful for categorical or repeated data; when they differ they are not interchangeable.",
+      "name": "Mean, median and mode"
+    },
+    "无理数与实数": {
+      "d": "An irrational number is a real number that cannot be written as a/b, equivalently one whose decimal expansion is infinite and non-repeating. The classical proof of the irrationality of √2 is by contradiction: if √2 = p/q in lowest terms, then p² = 2q², which forces p and q both even, contradicting lowest terms.",
+      "t": "The reals = rationals + irrationals, and the irrationals are uncountable (Cantor's diagonal argument) while the rationals are countable. In terms of quantity, almost all real numbers are irrational.",
+      "e": "Numbers that cannot be a ratio of integers, like √2 and π; they fill the gaps on the number line.",
+      "w": "Rationals leave gaps (√2 falls in one); limits and geometric measurement need a gapless line.",
+      "l": "Irrationals far outnumber rationals (uncountably many); almost every real is irrational.",
+      "name": "Irrational numbers and real numbers"
+    },
+    "一元二次方程": {
+      "d": "ax² + bx + c = 0 (a ≠ 0). There are three routes to the solution — factoring, completing the square, the quadratic formula — and they are algebraically equivalent: completing the square turns the general form into (x + b/2a)² = (b²−4ac)/4a², and the quadratic formula is its solution.",
+      "t": "The discriminant Δ = b² − 4ac decides the number of real roots; Vieta's formulas x₁ + x₂ = −b/a, x₁x₂ = c/a connect the solutions directly with the coefficients and are the tool for all later symmetric polynomial problems.",
+      "e": "ax² + bx + c = 0; completing the square or the quadratic formula yields the two roots.",
+      "w": "The formula solves every case at once: the coefficients fix the roots through the discriminant.",
+      "l": "If Δ < 0 there is no real root; if a = 0 it degenerates to a linear equation and the formula fails.",
+      "name": "Quadratic equations in one unknown"
+    },
+    "勾股定理": {
+      "d": "In the Euclidean plane, the two legs a, b and the hypotenuse c of a right triangle satisfy a² + b² = c². It is the source of the distance formula: for orthogonal vectors u, v one has ‖u+v‖² = ‖u‖² + ‖v‖², the general form of Pythagoras in inner-product spaces.",
+      "t": "The converse holds: a² + b² = c² ⇒ right angle. It sits at the core of Euclidean geometry because the coordinate distance formula comes from it — on a sphere or in hyperbolic space the same relation involves cosh or cos. Requiring integer sides opens a different problem: Pythagorean triples (also the starting point of Fermat’s Last Theorem).",
+      "e": "In a right triangle the squares of the two legs add up to the square of the hypotenuse.",
+      "w": "It links length to squares, letting distance be computed from coordinates — without it there is no analytic geometry.",
+      "l": "True only in Euclidean geometry; on a sphere or in hyperbolic space cos or cosh appears instead. Requiring integer sides is a separate number-theoretic problem.",
+      "name": "The Pythagorean theorem"
+    },
+    "一次与二次函数": {
+      "d": "The first-degree function y = kx + b (graph a line, k the slope, b the intercept); the second-degree function y = ax² + bx + c (a ≠ 0, graph a parabola, axis of symmetry x = −b/2a, vertex form y = a(x + b/2a)² + (4ac−b²)/4a).",
+      "t": "The three forms of a quadratic function (general, vertex, intercept) each expose different information: the general form shows the coefficients, the vertex form the extremum, the intercept form the zeros. One object, three coordinate systems.",
+      "e": "The graphs of y = kx + b and y = ax² + bx + c: lines and parabolas.",
+      "w": "The simplest kinds of change: constant rate (line) and constant acceleration (parabola).",
+      "l": "The three forms of a quadratic expose different information (coefficients, vertex, roots); keep a ≠ 0 when converting.",
+      "name": "First- and second-degree functions"
+    },
+    "二元一次方程组": {
+      "d": "Two linear equations taken together. Geometrically it is the intersection point of two lines. Elimination and substitution are essentially the same: both perform invertible row operations.",
+      "t": "The number of solutions is decided by the rank of the coefficient matrix and the rank of the augmented matrix: equal ranks equal to the number of unknowns gives a unique solution, equal but smaller gives infinitely many, unequal gives none. This criterion is exactly the same for n unknowns.",
+      "e": "Two linear equations solved together; geometrically an intersection of two lines.",
+      "w": "Two conditions fix two unknowns; elimination turns intersecting lines into one equation.",
+      "l": "Unique, no solution (parallel) or infinitely many (coincident); rank decides which.",
+      "name": "Systems of linear equations in two unknowns"
+    },
+    "频率与概率": {
+      "d": "Frequency is the ratio of the number of occurrences of an event in an experiment to the total number of trials, and it varies with the experiment; probability is a measure P defined on a σ-algebra of events satisfying P(Ω) = 1 and countable additivity. Frequency converges to probability by the law of large numbers.",
+      "t": "Law of large numbers (Bernoulli): as n → ∞ the frequency converges in probability to p. This theorem is the only basis for saying that probability can be measured.",
+      "e": "Repeat an experiment many times and the proportion of an event settles near a number — its probability.",
+      "w": "Many real events have no unique outcome and can only be described by long-run frequency.",
+      "l": "Frequency depends on the number of trials; probability is a model quantity, and the law of large numbers says “tends to”, not “equals”.",
+      "name": "Frequency and probability"
+    },
+    "数列": {
+      "d": "A sequence is a function a: N* → R defined on the positive integers, written {aₙ}. Arithmetic: aₙ₊₁ − aₙ = d; geometric: aₙ₊₁/aₙ = q.",
+      "t": "Sₙ is a quadratic function of n with zero constant term ⇔ {aₙ} is arithmetic; aₙ = Sₙ − Sₙ₋₁ is the basic bridge between a sequence and its sum. The general solution of the first-order linear recurrence aₙ₊₁ = paₙ + q is determined by the fixed point q/(1−p).",
+      "e": "An ordered list of numbers, viewed as a function on the positive integers.",
+      "w": "Change happening in discrete steps (years, rounds) is naturally described by sequences.",
+      "l": "Arithmetic and geometric are two special cases; a general sequence may have no closed formula, only a recursion.",
+      "name": "Number sequences"
+    },
+    "三角函数": {
+      "d": "On the unit circle, the terminal side of the angle θ meets the circle at (cos θ, sin θ). Hence sin²θ + cos²θ = 1; in general form y = A sin(ωx + φ) + k, with amplitude |A|, angular frequency ω, period 2π/|ω| and initial phase φ.",
+      "t": "The addition formula sin(α ± β) = sin α cos β ± cos α sin β is the source of all trigonometric identities: setting β = α gives the double-angle formula, dividing gives the tan form, adding and subtracting gives sum-to-product.",
+      "e": "Periodic functions sin, cos, … read off from a point moving on the unit circle.",
+      "w": "Rotation, waves and periodicity all need a translator from angle to ratio.",
+      "l": "Radians and degrees cannot be mixed; tan is undefined at 90°.",
+      "name": "Trigonometric functions"
+    },
+    "圆锥曲线": {
+      "d": "The set of points in the plane determined by the general quadratic equation Ax² + Bxy + Cy² + Dx + Ey + F = 0. According to the sign of B² − 4AC the conic is of elliptic (<0), parabolic (=0) or hyperbolic (>0) type; when non-degenerate these are respectively an ellipse, a parabola and a hyperbola. The unified description is: the ratio of the distance to the focus to the distance to the directrix equals e, with e<1 ellipse, e=1 parabola, e>1 hyperbola.",
+      "t": "In the projective plane all non-degenerate conics are equivalent to one another — they are the same object seen in different affine slices. This is the exact meaning of the statement that circles, ellipses, parabolas and hyperbolas belong to one family.",
+      "e": "Curves cut from a cone by a plane: circle, ellipse, parabola, hyperbola.",
+      "w": "Planetary orbits, projectiles and mirrors all take these shapes, all covered by one quadratic equation.",
+      "l": "Classify by the sign of B² − 4AC; degenerate cases (point, line, two lines) also satisfy a quadratic.",
+      "name": "Conic sections"
+    },
+    "复数与复平面": {
+      "d": "C = {a + bi : a, b ∈ R}, i² = −1. Geometrically a complex number is a plane vector, and multiplication is multiply the moduli and add the arguments — multiplying by i is a counterclockwise rotation through 90°.",
+      "t": "Fundamental theorem of algebra: every polynomial of degree n over C has exactly n roots (counted with multiplicity), so C is algebraically closed while R is not. The price is that no total order compatible with the field structure can be defined on C.",
+      "e": "Numbers obtained by adjoining i with i² = −1; drawn as points of a plane.",
+      "w": "Some equations have no real root (x² + 1 = 0); adding i makes every polynomial equation solvable.",
+      "l": "Complex numbers cannot be ordered; the price is order, the gain is algebraic closure.",
+      "name": "Complex numbers and the complex plane"
+    },
+    "矩阵与行列式初步": {
+      "d": "A matrix is the coordinate representation of a linear transformation with respect to a basis; the determinant is its signed volume scaling factor: |det A| equals the volume of the image of the unit cube, and the sign says whether orientation is reversed.",
+      "t": "det(AB) = det A · det B shows that the determinant is a homomorphism from multiplication to multiplication; invertible ⇔ det ≠ 0. The 2×2 determinant ad − bc is exactly the area of a parallelogram.",
+      "e": "A number table representing a linear map; its determinant is the volume scaling factor.",
+      "w": "One number from the table answers “invertible or not, orientation flipped or not”.",
+      "l": "The determinant is defined only for square matrices; |det| is the volume factor, the sign records orientation.",
+      "name": "Matrices and determinants (introductory)"
+    },
+    "分布列与期望": {
+      "d": "The distribution table of a discrete random variable X is pₖ = P(X = xₖ), satisfying pₖ ≥ 0 and Σpₖ = 1. The expectation is E[X] = Σ xₖpₖ and the variance Var X = E[(X − EX)²] = E[X²] − (EX)².",
+      "t": "Linearity of expectation E[X + Y] = EX + EY holds unconditionally (independence is not needed), whereas Var(X + Y) = Var X + Var Y requires uncorrelatedness. This distinction is the most frequently misused point in probability theory.",
+      "e": "A table of the values of a random variable with their probabilities; expectation is the probability-weighted mean.",
+      "w": "To compare average outcomes one must weight by probability, not average plainly.",
+      "l": "Expectation is linear unconditionally, but variances add only when independent (or uncorrelated).",
+      "name": "Distribution tables and expectation"
+    },
+    "实数完备与数系结构": {
+      "d": "R is an ordered field satisfying the completeness axiom: every nonempty subset bounded above has a least upper bound. ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ is a layer-by-layer extension, and each extension gives up one property — ℚ → ℝ gives up countability, ℝ → ℂ gives up order.",
+      "t": "Equivalent characterizations of completeness: the least upper bound principle, the monotone bounded theorem, nested closed intervals, Bolzano–Weierstrass, convergence of Cauchy sequences — all are equivalent. R is the unique complete ordered field (up to isomorphism).",
+      "e": "The reals fill the number line with no gaps — what separates them from the rationals.",
+      "w": "Limits, calculus and continuity all require gaplessness.",
+      "l": "Completeness has many equivalent forms (supremum, monotone convergence, nested intervals…); ℝ is the unique complete ordered field.",
+      "name": "Completeness of the real numbers and the structure of number systems"
+    },
+    "线性方程组解的结构": {
+      "d": "The solution set of Ax = b is particular solution plus homogeneous solution space: x = x₀ + ker A. The dimension of ker A equals n − rank A (rank–nullity theorem).",
+      "t": "Rank–Nullity: dim ker A + rank A = n. Consistency criterion: rank A = rank [A|b]. Together these two statements describe the structure of the solution set completely, with no further case distinction.",
+      "e": "The solution set of a linear system = one particular solution + any vector in the null space.",
+      "w": "When there are many solutions one must describe the whole set, not just one.",
+      "l": "Solvable iff rank A = rank [A|b]; uniqueness iff the null space is zero.",
+      "name": "Structure of the solution set of linear systems"
+    },
+    "空间解析几何": {
+      "d": "The study by coordinates of points, lines, planes and surfaces in R³: a plane is given by a linear equation, a line by the intersection of two planes (or in parametric form), a surface by an implicit equation F(x,y,z) = 0.",
+      "t": "Normal vectors and direction vectors are the entry point of every computation: point-plane distance, line-plane angle, plane-plane angle all reduce to vector projection and angle. Quadric surfaces are then classified by quadratic forms.",
+      "e": "Studying points, lines, planes and surfaces in 3-space through coordinates (x, y, z).",
+      "w": "3D position problems (distance, angle, incidence) all reduce to vector arithmetic.",
+      "l": "Many formulas assume an orthogonal frame at the origin; in oblique coordinates dot and cross products change form.",
+      "name": "Analytic geometry in space"
+    },
+    "极限 · 导数 · 积分 · 级数": {
+      "d": "Limit: the ε-δ definition, lim_{x→a} f(x) = L means that for every ε>0 there is δ>0 such that 0<|x−a|<δ implies |f(x)−L|<ε. Derivative: f′(a) = lim_{h→0} (f(a+h)−f(a))/h. Definite integral: the limit of Riemann sums. Series: the limit of the sequence of partial sums.",
+      "t": "Fundamental theorem of calculus: if f is continuous, then F(x) = ∫ₐˣ f is differentiable and F′ = f — differentiation and integration are inverse operations. This single statement merges the tangent problem and the area problem into one theorem.",
+      "e": "Four tools of calculus: approximation, instantaneous rate, accumulation, infinite summation.",
+      "w": "Variable motion, area under a curve and infinite series forced the whole body of analysis into existence.",
+      "l": "The ε-δ definition is the strict baseline; differentiable-but-discontinuous, continuous-but-non-differentiable and uniform convergence are distinct boundary cases.",
+      "name": "Limits · Derivatives · Integrals · Series"
+    },
+    "线性代数": {
+      "d": "A vector space is a set equipped with addition and scalar multiplication satisfying eight axioms; a linear map preserves these two operations. Once a basis is chosen, a linear map corresponds to a matrix, and a change of basis corresponds to similarity.",
+      "t": "Spectral theorem: a real symmetric matrix can be orthogonally diagonalized, A = QΛQᵀ, and all its eigenvalues are real. The Jordan normal form gives the complete classification in the non-diagonalizable case. SVD factors an arbitrary matrix as rotation–scaling–rotation.",
+      "e": "The study of vector spaces and linear maps; matrices are its computational tool.",
+      "w": "Linear problems are the easiest to solve, and linearisation at a point answers many nonlinear ones first.",
+      "l": "Many finite-dimensional theorems (spectral theorem, Jordan form) fail in infinite dimensions and need functional analysis.",
+      "name": "Linear algebra"
+    },
+    "概率论与数理统计": {
+      "d": "A probability space is a triple (Ω, F, P), where F is a σ-algebra and P is a measure satisfying countable additivity with P(Ω) = 1. A random variable is a measurable function. Statistics goes the other way, from sample back to the population distribution, by means of estimators and test statistics.",
+      "t": "Central limit theorem: for independent identically distributed variables with finite variance, (S̄ₙ − μ)/(σ/√n) converges in distribution to N(0,1). This theorem is the answer to why the normal distribution is everywhere, and the basis of all interval estimation and hypothesis testing.",
+      "e": "Describing random phenomena with axiomatic probability and inferring population laws from samples.",
+      "w": "Uncertainty must be quantified, and finite data must be used to infer the distribution behind it.",
+      "l": "Probability is a measure — only measurable events have one; statistical inference rests on model assumptions, and wrong assumptions void the conclusions.",
+      "name": "Probability theory and mathematical statistics"
+    },
+    "一次": {
+      "d": "A polynomial of degree one: f(x) = ax + b (a ≠ 0). The zero is unique, the graph is a line, and the derivative is the constant a.",
+      "t": "Degree one is the starting point of solvability: every linear equation has a unique solution, and the solution can be written with the four operations.",
+      "e": "A polynomial of degree 1: f(x) = ax + b.",
+      "w": "The simplest kind of change: every step shifts the output by a fixed amount.",
+      "l": "When a = 0 it degenerates to a constant and is no longer degree one.",
+      "name": "Degree 1"
+    },
+    "二次": {
+      "d": "A polynomial of degree two: f(x) = ax² + bx + c (a ≠ 0). There are at most two zeros, the graph is a parabola, and the derivative is a function of degree one.",
+      "t": "Degree two is where the notion of discriminant is born: the number of solutions is decided by the sign of Δ, and this pattern continues in higher degree as the discriminant being a polynomial in the coefficients.",
+      "e": "A polynomial of degree 2: f(x) = ax² + bx + c.",
+      "w": "Curvature appears for the first time: the rate itself changes, giving extrema and discriminants.",
+      "l": "Degenerates if a = 0; the two roots may coincide or be non-real.",
+      "name": "Degree 2"
+    },
+    "三次": {
+      "d": "A cubic polynomial f(x) = ax³ + bx² + cx + d (a ≠ 0). It has at least one real root (an odd-degree polynomial must change sign), and the two ends of its graph tend to opposite infinities.",
+      "t": "The cubic is the boundary at which complex numbers become unavoidable: casus irreducibilis shows that in the case of three real roots the solution by radicals must still contain imaginary numbers.",
+      "e": "A polynomial of degree 3: f(x) = ax³ + bx² + cx + d.",
+      "w": "The first polynomial with a sigmoid turn, sitting right at the edge of solvability by radicals.",
+      "l": "Always has one real root, yet when all three roots are real the radical formula must pass through complex numbers.",
+      "name": "Degree 3"
+    },
+    "五次": {
+      "d": "The general equation of the fifth degree. Its Galois group is S₅, and S₅ is not solvable, so no general solution by radicals exists.",
+      "t": "Abel–Ruffini: the general equation of degree n ≥ 5 has no solution by radicals. Individual quintics may still be solvable, and the criterion is the solvability of their Galois group.",
+      "e": "A polynomial of degree 5; in general it has no solution by radicals.",
+      "w": "The first wall where radicals stop working, and what forced group theory into being.",
+      "l": "General quintics lack a radical formula, yet special ones (x⁵ − 2) are still solvable by radicals.",
+      "name": "Degree 5"
+    },
+    "1 元 1 次": {
+      "d": "One unknown, one first-degree equation: ax = b. The solution set is a single point, the empty set, or the whole space, according to whether a is zero.",
+      "t": "These three cases correspond exactly to the comparison of the rank of the coefficient matrix with the rank of the augmented matrix; this is the smallest model for the classification of linear systems.",
+      "e": "One unknown, one linear equation: ax = b.",
+      "w": "The smallest model of “one condition determines one unknown”.",
+      "l": "If a = 0: no solution when b ≠ 0, every number when b = 0.",
+      "name": "1 unknown, degree 1"
+    },
+    "2 元 1 次": {
+      "d": "Two unknowns, one first-degree equation: Ax + By = C. The solution set is a line in the plane — one equation cannot single out a point, only a 1-dimensional set.",
+      "t": "The dimension of the solution set = the number of unknowns − the number of independent equations. This rule holds for every n and every degree (the dimension of an algebraic variety).",
+      "e": "Two unknowns, one linear equation Ax + By = C: the solution set is a line.",
+      "w": "With one fewer condition than unknowns the answer is no longer a point but a line.",
+      "l": "One equation cannot pin down a point; a second equation is needed for two unknowns.",
+      "name": "2 unknowns, degree 1"
+    },
+    "3 元 1 次": {
+      "d": "Three unknowns, one first-degree equation: Ax + By + Cz = D. The solution set is a plane in R³, 2-dimensional.",
+      "t": "From 1 unknown to n unknowns, the solution set of a first-degree equation rises from a point to an (n−1)-dimensional hyperplane — adding one unknown raises the dimension of the solution set by exactly one.",
+      "e": "Three unknowns, one linear equation Ax + By + Cz = D: a plane in space.",
+      "w": "Each extra variable is one extra degree of freedom.",
+      "l": "Adding a variable raises the solution set's dimension by one; a point needs as many equations as variables.",
+      "name": "3 unknowns, degree 1"
+    },
+    "4 元 1 次": {
+      "d": "Four unknowns, one first-degree equation. The solution set is a 3-dimensional hyperplane in R⁴; it cannot be drawn directly and can only be projected.",
+      "t": "Beyond dimension 3 the solution set no longer has an intuitive picture, yet it is still described completely by linear algebra — this is precisely the value of the coordinate method.",
+      "e": "Four unknowns, one linear equation: a 3-dimensional hyperplane in 4-space.",
+      "w": "Past three dimensions one need not draw; the algebraic rules still speak clearly.",
+      "l": "Cannot be drawn directly; only projections or slices are visible.",
+      "name": "4 unknowns, degree 1"
+    },
+    "离心率": {
+      "d": "The eccentricity e of a conic section is the ratio of the distance to the focus to the distance to the directrix. In one and the same equation only e is changed: e = 0 a circle, 0 < e < 1 an ellipse, e = 1 a parabola, e > 1 a hyperbola.",
+      "t": "e is the only shape parameter of the family of conic sections (the other parameter is merely scale). One number varying continuously strings four different curves into a single orbit.",
+      "e": "The parameter e that fixes the shape of a conic.",
+      "w": "One continuously varying number strings circle, ellipse, parabola and hyperbola into one family.",
+      "l": "e = 0 is the circle (focus undefined); e ≥ 1 leaves the ellipse for parabola or hyperbola.",
+      "name": "Eccentricity"
+    },
+    "对称互换": {
+      "d": "Interchanging x and y, that is, reflecting in the line y = x. This transformation of the graph corresponds to finding the inverse function — if (a, b) lies on the original graph, then (b, a) lies on the graph of the inverse function.",
+      "t": "A function is invertible ⇔ it is strictly monotone (on an interval). After the interchange the domain and the range are interchanged as well, and this is where mistakes with inverse functions most often occur.",
+      "e": "Swapping x and y, a mirror reflection in y = x — the picture of taking an inverse.",
+      "w": "“Do A then B gives back the start” appears as a reflection in the diagram.",
+      "l": "The reflected curve need not be a function; an inverse exists only when the original is strictly monotone.",
+      "name": "Symmetry under swapping"
+    },
+    "复数求逆": {
+      "d": "1/z = z̄/|z|² (z ≠ 0). Geometrically, taking the reciprocal means taking the reciprocal of the modulus and the negative of the argument — it maps the inside of a circle to the outside, and is an inversion transformation.",
+      "t": "z ↦ 1/z is a special case of a Möbius transformation; it maps generalized circles (circles and lines) again to generalized circles. It is the basic building block of conformal mappings in complex analysis.",
+      "e": "1/z = z̄/|z|²: reciprocal of the modulus, negation of the argument.",
+      "w": "For multiplication to be undoable, every nonzero complex number needs a reciprocal.",
+      "l": "z = 0 has none; inversion maps the inside of the unit circle to the outside.",
+      "name": "Inverting a complex number"
+    },
+    "ℚ → ℝ": {
+      "d": "Two standard routes from ℚ to ℝ: the Dedekind cut (cutting ℚ into a left and a right half) and completion by Cauchy sequences (adjoining all limit points). The two routes give isomorphic fields.",
+      "t": "The price is uncountability: ℚ is countable, ℝ is not. At the same time something appears in ℝ that is absent from ℚ — the irrational numbers, and they are the overwhelming majority.",
+      "e": "Filling the rationals into the reals so that every sequence that should converge does.",
+      "w": "Rationals have gaps (√2 lies in one), and limits fall through them.",
+      "l": "The cost is uncountability; almost every real is not a ratio of integers.",
+      "name": "ℚ → ℝ"
+    },
+    "ℝ → ℂ": {
+      "d": "ℂ = ℝ[i]/(i² + 1), that is, adjoining to ℝ an element satisfying i² = −1. It is the algebraic closure of ℝ: every polynomial factors completely over ℂ.",
+      "t": "The price is the loss of order: no total order on ℂ is compatible with the field operations (otherwise −1 < 0 would contradict i² = −1). The gain is the fundamental theorem of algebra.",
+      "e": "Adjoining √(−1) to the reals so that every polynomial has a root.",
+      "w": "x² + 1 = 0 has no real root; with i every polynomial factors into linear factors.",
+      "l": "The price is order (complex numbers cannot be compared); the gain is algebraic closure.",
+      "name": "ℝ → ℂ"
+    },
+    "五层数系": {
+      "d": "ℕ → ℤ → ℚ → ℝ → ℂ; each layer solves one thing the layer below cannot do: subtraction, division, limits, root extraction. Each extension gives up one property.",
+      "t": "ℕ has no additive inverse → ℤ; ℤ has no division → ℚ; ℚ is not complete → ℝ; ℝ is not algebraically closed → ℂ. To extend beyond ℂ (to the quaternions) the price is the loss of commutativity of multiplication.",
+      "e": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ, each layer supplying one operation the previous could not do.",
+      "w": "Buying one ability at a time: subtraction, division, limits, roots and polynomial roots.",
+      "l": "Each extension gives up a property; extending past ℂ (quaternions) loses commutative multiplication.",
+      "name": "The five-layer number system"
+    },
+    "x²−1 → x²+1": {
+      "d": "Changing the constant term from −1 to +1: x² − 1 = 0 has two real roots ±1, while x² + 1 = 0 has none. The discriminant Δ = −4ac changes from positive to negative.",
+      "t": "The disappearance of the real roots does not mean there is no solution — the solutions have moved to the complex plane and become ±i. This step is where complex numbers are forced onto the scene.",
+      "e": "Flipping one constant turns two real roots into none.",
+      "w": "One sign in the discriminant changes the number of roots completely.",
+      "l": "No real root, but complex roots remain (±i); “no solution” is a statement about the reals only.",
+      "name": "x²−1 → x²+1"
+    },
+    "b 变号": {
+      "d": "Changing the sign of the coefficient b of the first-degree term: ax² + bx + c and ax² − bx + c. The sum of the two roots changes from −b/a to b/a, that is, the two roots exchange signs (the product is unchanged).",
+      "t": "b → −b corresponds to reflecting the graph in the y-axis. One sign change in a coefficient appears in the solutions as a single overall symmetry — this is the direct reading of Vieta's formulas.",
+      "e": "Flipping the sign of the linear coefficient negates the sum of the roots but not their product.",
+      "w": "A tiny change in coefficients moves or mirrors the root set wholesale — Vieta read directly.",
+      "l": "Only the sum changes, not the product; the graph reflects in the y-axis.",
+      "name": "change of sign of b"
+    },
+    "sin 与 cos": {
+      "d": "cos θ = sin(θ + π/2): the difference between the two is only a phase shift, not two different functions. On the graph, cos is sin shifted left by a quarter period.",
+      "t": "Every sinusoidal function can be written uniformly as A sin(ωx + φ); the statement that sin and cos are two curves is therefore an illusion produced by the choice of coordinates.",
+      "e": "cos θ = sin(θ + π/2): the same wave shifted sideways.",
+      "w": "They are one periodic function at different phases, not two things.",
+      "l": "A phase shift works only at equal frequency; waves of different frequency cannot be aligned by shifting.",
+      "name": "sin and cos"
+    },
+    "交叉项变号": {
+      "d": "In Ax² + Bxy + Cy², changing the sign of B is equivalent to replacing x by −x (or y by −y). This reverses the sign of the cross term of the quadratic form and thereby changes the direction of the principal axes.",
+      "t": "Whether a cross term is present is a question of how well the coordinates are chosen, not a property of the curve itself: every quadratic form can be freed of its cross term by a rotation (principal axis theorem).",
+      "e": "Changing the sign of the xy term flips one coordinate axis.",
+      "w": "The “tilt” of a conic is only the axes being misaligned, not a property of the curve.",
+      "l": "Flipping B leaves the sign of B² − 4AC unchanged, so the type (ellipse/hyperbola) stays; only the orientation turns.",
+      "name": "The sign of the cross term flips"
+    },
+    "ODE 解曲线": {
+      "d": "The solution of the first-order equation y′ = f(x, y) is an integral curve: each point is assigned a slope and the solution follows it. <b>Picard–Lindelöf theorem</b>: if f satisfies a Lipschitz condition in y, then for a given initial value (x₀,y₀) the solution exists and is unique on some interval.",
+      "t": "Uniqueness is only local: y′ = y² starting from y(0)=1 blows up at x=1 — the solution reaches infinity in finite time.",
+      "e": "A differential equation gives a slope at each point; its solution is the curve following them.",
+      "w": "Knowing how fast things change now, one asks what happens next — differential equations answer.",
+      "l": "Existence and uniqueness hold only locally (Lipschitz); solutions can blow up in finite time.",
+      "name": "ODE solution curves"
+    },
+    "PDE 热 · 波 · 拉普拉斯": {
+      "d": "Second-order linear PDEs fall into three classes according to the symbol of the principal part: parabolic (u_t = u_xx, heat equation), hyperbolic (u_tt = u_xx, wave equation), elliptic (Δu = 0, Laplace). The classification rests on the quadratic form of the principal symbol: degenerate, indefinite, definite.",
+      "t": "The three classes have entirely different properties: the heat equation smooths instantly (irreversible), the wave equation propagates along characteristics (reversible), and the Laplace equation has no time, its solution being determined uniquely by the boundary.",
+      "e": "Second-order linear PDEs split into three types by the sign of the principal symbol: heat (diffusion), wave (propagation), Laplace (equilibrium).",
+      "w": "In physics the same second-order equations fall into only three behavioural classes.",
+      "l": "Classification depends only on the highest-order part; lower-order terms change behaviour but not type.",
+      "name": "PDE heat · wave · Laplace"
+    },
+    "Maxwell · Navier–Stokes": {
+      "d": "Maxwell: ∇·E = ρ/ε₀, ∇·B = 0, ∇×E = −∂B/∂t, ∇×B = μ₀J + μ₀ε₀∂E/∂t. Navier–Stokes: ∂u/∂t + (u·∇)u = −∇p/ρ + νΔu, ∇·u = 0.",
+      "t": "Maxwell is linear and solvable; Navier–Stokes is nonlinear, and the existence and smoothness of solutions in three dimensions remain a Millennium Problem.",
+      "e": "Two systems: Maxwell for electromagnetism, Navier–Stokes for fluid flow.",
+      "w": "They write the continuous world as PDEs — where physics meets mathematics.",
+      "l": "Maxwell is linear and solvable; Navier–Stokes is nonlinear, and 3D smooth solutions remain open.",
+      "name": "Maxwell · Navier–Stokes"
+    },
+    "变分 · 路径积分": {
+      "d": "The calculus of variations seeks the extrema of a functional S[y] = ∫L(x, y, y′)dx; the necessary condition δS = 0 gives the Euler–Lagrange equation ∂L/∂y − d/dx(∂L/∂y′) = 0. The path integral sums e^{iS/ħ} over all paths.",
+      "t": "The Euler–Lagrange equation is the chain rule in its variational form; as ħ → 0 the phase oscillates violently, the contributions cancel one another, and only the classical path survives — this is the correspondence principle.",
+      "e": "Not “which x is best” but “which curve minimises the whole integral”.",
+      "w": "Least distance in mechanics and least time in optics treat a whole path as the variable.",
+      "l": "The path integral is a formal limit, not a Lebesgue integral; extremum conditions are necessary only.",
+      "name": "Variation · path integrals"
+    },
+    "ax + b": {
+      "d": "A first-degree polynomial. It is the basic object of the arithmetic layer: written with the four operations alone, with no radicals and no transcendental functions.",
+      "e": "A degree-one polynomial, the simplest elementary expression.",
+      "w": "Built from addition and multiplication alone — the starting point.",
+      "l": "No division, roots or exponentials, so it sits at the bottom of the operator hierarchy.",
+      "name": "ax + b"
+    },
+    "有理函数 P/Q": {
+      "d": "The quotient P(x)/Q(x) of two polynomials. At the zeros of Q the denominator vanishes, and the curve breaks or develops a vertical asymptote.",
+      "t": "The integral of a rational function can always be expressed in elementary functions (partial fraction decomposition); this is the fundamental difference between it and irrational functions.",
+      "e": "A quotient of two polynomials.",
+      "w": "Solutions of equations, ratios and fraction algebra all come back to this form.",
+      "l": "Undefined where the denominator vanishes, producing asymptotes or breaks.",
+      "name": "Rational function P/Q"
+    },
+    "连分式嵌套": {
+      "d": "An expression of the form a₀ + b₁/(a₁ + b₂/(a₂ + ⋯)). Each level is nested inside the one above; D = 2 refers to exactly this kind of two-level nesting.",
+      "e": "A fraction built layer inside layer: a₀ + b₁/(a₁ + b₂/(a₂ + ⋯)).",
+      "w": "Fractions can nest until some finite level stops — the smallest example of nesting depth.",
+      "l": "Finitely many layers give a rational; infinity is needed for irrationals.",
+      "name": "Continued fraction nesting"
+    },
+    "无理数的连分式": {
+      "d": "Every real number has a unique simple continued fraction expansion; it is finite for rationals and infinite for irrationals. The convergents 1/1, 3/2, 7/5, 17/12 of √2 = [1; 2, 2, 2, …] approach alternately and never arrive.",
+      "t": "The continued fraction of a quadratic irrational is necessarily periodic, and conversely (Lagrange) — this is the first example of periodicity in number theory.",
+      "e": "Expanding an irrational as an infinite continued fraction, e.g. √2 = [1; 2, 2, 2, …].",
+      "w": "Continued fractions give the best rational approximations and identify the number uniquely.",
+      "l": "The expansion never ends; quadratic irrationals give periodic expansions and conversely.",
+      "name": "Continued fractions of irrational numbers"
+    },
+    "√x": {
+      "d": "The square root, that is, the 1/2 power of x. It cannot be written with finitely many applications of the four operations, so it goes beyond L0 into L1 (the algebraic layer).",
+      "e": "The square root; x to the power 1/2.",
+      "w": "Finding a side length from an area forces an operation beyond arithmetic.",
+      "l": "Real only for x ≥ 0; over ℂ it is multivalued.",
+      "name": "√x"
+    },
+    "√(x²+1)": {
+      "d": "A quadratic expression inside a radical. Its graph is the upper branch of the hyperbola y² − x² = 1.",
+      "t": "This function is the integrand in ∫dx/√(x²+1) = arsinh x — algebraic functions and elementary transcendental functions join up here.",
+      "e": "A square root with a quadratic inside; its graph is the upper branch of a hyperbola.",
+      "w": "Putting an algebraic expression inside a root yields new shapes and new functions.",
+      "l": "Real for all x (since x² + 1 ≥ 0); it is even and bounded below by 1.",
+      "name": "√(x²+1)"
+    },
+    "迭代根式 √(1+√x)": {
+      "d": "A radical inside a radical, nesting depth D = 2. The iterated √(1+√(1+⋯)) converges to the golden ratio φ = (1+√5)/2.",
+      "t": "The infinite iterated radical is the fixed point of the equation x = √(1+x), and that equation is precisely x² − x − 1 = 0.",
+      "e": "A root inside a root; iterating forever tends to the golden ratio.",
+      "w": "Nesting is not just form: iterating forever often converges to a number fixed by an equation.",
+      "l": "The iteration must converge for a limit to exist; not every nesting does.",
+      "name": "Iterated radical √(1+√x)"
+    },
+    "代数数的收敛": {
+      "d": "An algebraic number is a root of some polynomial with integer coefficients. Newton iteration x ← (x + 2/x)/2 squares the error at each step and reaches the double precision limit in a few steps.",
+      "t": "Algebraic numbers are countable, transcendental numbers are not — so almost all numbers are roots of no equation.",
+      "e": "Newton iteration approaches a root of an equation, squaring the error each step.",
+      "w": "Even when an algebraic number has no radical form, iteration computes it to any precision.",
+      "l": "Convergence needs conditions (initial guess, nonzero derivative); some roots need another start.",
+      "name": "Convergence of algebraic numbers"
+    },
+    "eˣ · sin x · ln x": {
+      "d": "Three basic elementary transcendental functions. They cannot be expressed by the four operations + radicals, and they are the starting point of the L2 layer. Their domains differ: eˣ on the whole axis, sin on the whole axis, ln only for x > 0.",
+      "t": "The three are linked by Euler's formula e^{ix} = cos x + i sin x — the exponential and the trigonometric functions are originally two projections of one and the same function on the complex plane.",
+      "e": "The three basic transcendental functions: exponential, sine, logarithm.",
+      "w": "Some change cannot be written with arithmetic and roots: growth, periodicity, scale.",
+      "l": "Domains differ: ln needs positive input; eˣ is always positive.",
+      "name": "eˣ · sin x · ln x"
+    },
+    "e^{sin x}": {
+      "d": "An exponential over a trigonometric function: e^{sin x} keeps the period 2π, but its values are confined to [1/e, e].",
+      "e": "Exponential outside, sine inside: periodicity survives but values are squeezed into [1/e, e].",
+      "w": "In a composition, periodicity and boundedness are inherited — which tells you the limit behaviour.",
+      "l": "Exponential outside a periodic function keeps it periodic and bounded; the reverse order need not.",
+      "name": "e^{sin x}"
+    },
+    "ln(cos(eˣ))": {
+      "d": "A trigonometric function over an exponential: the frequency of cos(eˣ) grows exponentially with x, and the oscillations become denser to the right, so that no finite resolution can draw it.",
+      "t": "This is the smallest example of a composite in which the frequency changes itself — and also the form most prone to error in numerical integration.",
+      "e": "Sine outside exponential: oscillations get denser and denser, beyond any finite resolution.",
+      "w": "Composition can make frequency itself vary with x — the classic pitfall of numerical methods.",
+      "l": "Since cos(eˣ) ≤ 1, the logarithm exists only where cos(eˣ) > 0; the function is undefined on many intervals.",
+      "name": "ln(cos(eˣ))"
+    },
+    "泰勒 · 傅里叶级数": {
+      "d": "Taylor series approximate by polynomials (locally), Fourier series by trigonometric functions (globally, for periodic functions). Both are limiting forms of infinite nesting.",
+      "t": "Taylor demands analyticity, Fourier only integrability — so Fourier series apply to far more functions, but their convergence is more delicate (Gibbs phenomenon).",
+      "e": "Representing a function exactly by infinite sums of polynomials or trigonometric terms.",
+      "w": "Any “nice” function can be split into simple pieces — the basis of numerical approximation and signal processing.",
+      "l": "Taylor needs analyticity, Fourier only integrability; Fourier applies far more widely but shows Gibbs oscillations at jumps.",
+      "name": "Taylor · Fourier series"
+    },
+    "Ai(x)　Airy": {
+      "d": "The Airy function is a solution of y″ = x y, introduced by George Airy in his study of rainbow optics. It decays exponentially for x > 0 and oscillates for x < 0.",
+      "t": "It is the standard model of the turning point problem: on one and the same curve, oscillation on one side and decay on the other, with a smooth transition in between. The WKB approximation of quantum mechanics fails here.",
+      "e": "The solution of y″ = x y: decaying on one side, oscillating on the other.",
+      "w": "The transition from oscillation to decay needs a function of its own.",
+      "l": "Clear on the real line; in the complex plane it is an entire function of exponential type.",
+      "name": "Ai(x) · Airy"
+    },
+    "ζ(s)　Riemann": {
+      "d": "The Riemann ζ function: ζ(s) = Σ n^{−s} (Re s > 1), extended by analytic continuation to the whole complex plane, with a single pole at s = 1.",
+      "t": "The Euler product ζ(s) = ∏(1−p^{−s})^{−1} encodes the primes in a single complex function — this is the starting point of analytic number theory. The Riemann hypothesis states that all nontrivial zeros lie on Re s = 1/2.",
+      "e": "A complex function summing the powers of reciprocals of all integers.",
+      "w": "Primes show up as a pole at s = 1 and hide in the zeros — one formula linking analysis and number theory.",
+      "l": "The defining series converges only for Re s > 1; elsewhere it exists by analytic continuation.",
+      "name": "ζ(s) · Riemann"
+    },
+    "模形式的基本域": {
+      "d": "A modular form is a holomorphic function on the upper half-plane satisfying f((aτ+b)/(cτ+d)) = (cτ+d)^k f(τ). It is determined completely by its values on the fundamental domain {|Re τ| ≤ ½, |τ| ≥ 1} of SL(2,Z).",
+      "t": "The fundamental domain is a single brick: the whole upper half-plane is tiled by it under modular transformations. Studying modular forms therefore requires studying only this small piece — an extreme case of the local determining the global.",
+      "e": "A small piece of the upper half-plane tiled by modular transformations to cover the whole plane.",
+      "w": "Computing on one tile controls the whole plane — an extreme case of symmetry compressing information.",
+      "l": "The domain has a cusp and edge identifications; values are fixed at very few points but constrain the rest strongly.",
+      "name": "Fundamental domain of a modular form"
+    },
+    "₂F₁ 超几何": {
+      "d": "The hypergeometric function ₂F₁(a,b;c;z) = Σ (a)ₙ(b)ₙ/(c)ₙ · zⁿ/n! is the generating function of a large class of special functions. For a=b=1, c=2 it degenerates to −ln(1−z)/z.",
+      "t": "Almost all elementary and special functions are special cases of the hypergeometric function — it is the unifying framework of the special function layer.",
+      "e": "A two-parameter series with many classical functions as special cases.",
+      "w": "It gives the special-function layer one unifying name: not twenty unrelated creatures.",
+      "l": "The series converges directly only for |z| < 1; elsewhere continuation or transformation formulas are needed.",
+      "name": "₂F₁ hypergeometric"
+    },
+    "Dirac δ": {
+      "d": "δ is not a function but a distribution (generalized function): it satisfies ∫δ(x)φ(x)dx = φ(0). It is usually approximated by a family of peaks of constant area 1 whose width tends to 0.",
+      "t": "The derivative of δ is a dipole and the integral of δ is a step — the calculus of distributions gives a rigorous definition to such physical objects as point charges and instantaneous impulses.",
+      "e": "An object infinite at the origin with integral 1 — not a function.",
+      "w": "Point charges and instantaneous impulses need a symbol concentrated at a point.",
+      "l": "Strictly it is a distribution defined through its action on test functions; pointwise values do not exist.",
+      "name": "Dirac δ"
+    },
+    "变分导数 δF/δy": {
+      "d": "The variational derivative of a functional F[y] is defined as the derivative of F[y+εδy] with respect to ε at ε=0. It is the derivative obtained after treating the whole curve as a single variable.",
+      "t": "δF/δy = 0 is the Euler–Lagrange equation — everything in the calculus of variations comes from this one equation.",
+      "e": "The derivative taken with a whole curve as the variable.",
+      "w": "To ask “which path is best” one must differentiate in curves.",
+      "l": "Defined only on the allowed variation space; the extremum condition is necessary, not sufficient.",
+      "name": "Variational derivative δF/δy"
+    },
+    "Navier–Stokes 弱解": {
+      "d": "A weak solution is required to satisfy the equation only in the integral sense, not to be differentiable pointwise: for every test function φ, ∫(u·∇φ)u + ν∫∇u·∇φ = ∫fφ.",
+      "t": "Existence of weak solutions (Leray 1934) is settled, but whether solutions in three dimensions are smooth and unique is still open — one of the Millennium Problems.",
+      "e": "A solution that satisfies the equation only in an integrated sense, not pointwise.",
+      "w": "Classical solutions are too hard to find; integral form still defines a solution, and existence can be proved.",
+      "l": "Weak solutions exist (Leray 1934), but smoothness and uniqueness in 3D remain open.",
+      "name": "Navier–Stokes weak solution"
+    },
+    "路径积分": {
+      "d": "The path integral writes the propagator as an integral over all paths, ∫e^{iS[y]/ħ}𝒟y. It is not a Lebesgue integral but a formal limit.",
+      "t": "As ħ → 0 the phase oscillates violently and the non-extremal paths cancel one another, leaving only the classical path — this is the origin of the principle of least action.",
+      "e": "Summing over all possible paths weighted by e^{iS/ħ}.",
+      "w": "Quantum mechanics' “travel all ways at once” needs a notation for summing over paths.",
+      "l": "Formal, not a measure-theoretic integral; rigorous definitions exist only in special cases.",
+      "name": "Path integral"
+    },
+    "Hilbert 空间": {
+      "d": "A Hilbert space is a complete inner product space: every Cauchy sequence converges. In the separable case there is a countable orthonormal basis {eₙ}, every element expands uniquely as v = Σ⟨v,eₙ⟩eₙ, and Parseval's identity ‖v‖² = Σ|⟨v,eₙ⟩|² holds.",
+      "t": "All infinite-dimensional separable Hilbert spaces are isometrically isomorphic to one another; the closed unit ball is compact if and only if the space is finite-dimensional (Riesz's theorem), so in the infinite-dimensional case compactness must be replaced by weak compactness.",
+      "e": "A complete inner-product space able to hold infinitely many orthogonal directions.",
+      "w": "Quantum states, Fourier series and least squares all do inner products in infinite dimensions.",
+      "l": "In infinite dimensions the unit ball is no longer compact (Riesz); several finite-dimensional theorems change.",
+      "name": "Hilbert space"
+    },
+    "Sobolev 流形": {
+      "d": "The Sobolev space W^{k,p}(Ω) consists of all functions whose weak derivatives up to order k lie in Lᵖ(Ω), with the norm ‖u‖_{k,p} = (Σ_{|α|≤k}‖D^α u‖_p^p)^{1/p}. It is complete, and a space of maps modelled on it is an infinite-dimensional manifold.",
+      "t": "Sobolev embedding theorem: if k > n/p, then W^{k,p}(Ω) embeds continuously in C⁰(Ω); the larger k − n/p, the smoother the target space, and this is the basis for the regularization of weak solutions.",
+      "e": "A function space that measures derivatives together with the function in integrals.",
+      "w": "Weak solutions of PDEs need derivatives to be square-integrable too, or the equation cannot even be written.",
+      "l": "Spaces differ with p and k; compactness needs special conditions (embedding theorems) and is not automatic.",
+      "name": "Sobolev manifold"
+    },
+    "算术曲面": {
+      "d": "An arithmetic surface is an integral scheme X → Spec ℤ, proper and flat, of relative dimension 1. Its generic fibre is a smooth curve over ℚ, the fibre at a prime p is a curve over 𝔽_p, and the integral points of X correspond exactly to the sections of this fibration.",
+      "t": "If X → Spec ℤ has a section, its image gives infinitely many integral points; conversely, the existence of integral points can be read as the existence of a section over some open set — this is the basic translation that geometrizes Diophantine problems.",
+      "e": "A surface over the integers: a curve varying with the prime.",
+      "w": "It translates integer solutions into geometric intersections — number theory becomes geometry.",
+      "l": "No complex points: fibres degenerate at bad primes and need arithmetic-surface theory.",
+      "name": "Arithmetic surface"
+    },
+    "双曲紧流形": {
+      "d": "A hyperbolic manifold is a complete Riemannian manifold of constant sectional curvature −1, equivalently the quotient Γ\\ℍⁿ of hyperbolic space ℍⁿ by a discrete torsion-free subgroup Γ of isometries. In the Poincaré disk model of a compact hyperbolic surface the geodesics are exactly the circular arcs orthogonal to the boundary circle.",
+      "t": "Mostow rigidity: a complete finite-volume hyperbolic manifold of dimension n ≥ 3 is determined uniquely by its fundamental group — homotopy equivalence implies isometry — so its moduli space is discrete.",
+      "e": "A compact space curved like a saddle (curvature −1) in every section.",
+      "w": "In dimension 3 and up such manifolds are determined by their fundamental group: topology fixes geometry.",
+      "l": "Mostow rigidity holds only in dimension ≥ 3; surfaces admit continuous deformation spaces.",
+      "name": "Compact hyperbolic manifolds"
+    },
+    "PDE 的整体吸引子": {
+      "d": "Let {S(t)}_{t≥0} be a dissipative semigroup on a Banach space X. Its global attractor 𝒜 is a compact invariant set such that dist(S(t)B, 𝒜) → 0 for every bounded set B; equivalently, 𝒜 is the closure of the union of the values at t = 0 of all bounded complete orbits.",
+      "t": "If the semigroup has a bounded absorbing set and is asymptotically compact, then the global attractor exists and is invariant; for equations such as the two-dimensional Navier–Stokes both the Hausdorff and the fractal dimension of 𝒜 are finite.",
+      "e": "A compact set into which all orbits of a dissipative system eventually fall.",
+      "w": "Long-time behaviour is captured by a set absorbing every initial state.",
+      "l": "Existence depends on a bounded absorbing set (dissipation); conservative systems have none.",
+      "name": "Global attractor of a PDE"
+    },
+    "椭圆纤维化曲面": {
+      "d": "An elliptic surface is a compact complex surface X together with a surjective morphism π: X → B (B a smooth curve) such that the generic fibre is an elliptic curve and only finitely many fibres are degenerate. The degenerate fibres over the discriminant locus are classified by Kodaira into types I_n, II, III, IV, I_n*, etc., each class having a definite local equation.",
+      "t": "The Kodaira formula K_X = π*(K_B + Δ) writes the canonical class of the surface as the sum of the contribution of the base curve and that of the degenerate fibres; this is the entry point to the Enriques–Kodaira classification.",
+      "e": "A surface whose fibres are mostly elliptic curves, degenerating at finitely many points.",
+      "w": "Many surfaces are built from families of elliptic curves, and the degenerations fix the topology.",
+      "l": "The type of each singular fibre (Kodaira's list) is part of the global invariant; counting fibres is not enough.",
+      "name": "Elliptically fibered surface"
+    },
+    "路径纤维化 ΩM": {
+      "d": "Let M be a based topological space, PM the space of all paths γ: [0,1] → M, and ΩM the space of loops with γ(0) = γ(1) = x₀. The evaluation map PM → M, γ ↦ γ(1), is a fibration with fibre ΩM, and PM is contractible.",
+      "t": "The long exact homotopy sequence of the fibration gives π_n(ΩM) ≅ π_{n+1}(M); for n = 0 this gives π₀(ΩM) ≅ π₁(M), that is, the fundamental group is the set of connected components of the loop space.",
+      "e": "Building fibrations from paths in a space.",
+      "w": "The fundamental group and higher homotopy groups grow out of it: π₀(ΩM) is the fundamental group.",
+      "l": "Loop spaces fix a basepoint; changing it changes the group only up to isomorphism, not identically.",
+      "name": "Path fibration ΩM"
+    },
+    "代数叠（Artin stack）": {
+      "d": "An algebraic stack is a category fibred in groupoids X → (Sch/S)_{fppf} satisfying descent, whose diagonal is representable and for which there exists a smooth surjection U → X with U a scheme. Each of its points carries an automorphism group (stabilizer), so what it records is the whole moduli functor rather than a set of isomorphism classes.",
+      "t": "Artin's theorem: a moduli functor satisfying Schlessinger's deformation conditions is represented by an Artin stack; when the cover is taken étale the stack is called a Deligne–Mumford stack.",
+      "e": "A space more general than a scheme, every point carrying its own automorphism group.",
+      "w": "Some objects have no clean points: quotient points carry stabilisers, moduli spaces especially.",
+      "l": "It records the parametrisation itself; taking the coarse moduli space loses automorphism data.",
+      "name": "Algebraic stack (Artin stack)"
+    },
+    "黎曼面模空间 M_g": {
+      "d": "M_g is the space of equivalence classes of compact Riemann surfaces of genus g under biholomorphism; it is smooth as a Deligne–Mumford stack and a quasi-projective variety as a coarse moduli space. For g ≥ 2, dim_ℂ M_g = 3g − 3; for g = 1 it is 1, and for g = 0 it is a single point.",
+      "t": "Teichmüller space T_g is contractible and the modular subgroup Γ_g acts on it, with M_g = T_g/Γ_g; hence M_g is an orbifold and not a manifold.",
+      "e": "The space parametrising all compact Riemann surfaces of genus g up to isomorphism.",
+      "w": "Seeing all possible shapes at once — geometry studies spaces of shapes, not just shapes.",
+      "l": "It is a stack, not a manifold (curves with automorphisms give singularities); g = 0, 1 need separate handling.",
+      "name": "Moduli space of Riemann surfaces M_g"
+    },
+    "椭圆曲线的 j-线": {
+      "d": "For the lattice Λ_τ = ℤ + ℤτ, the j-invariant of E_τ = ℂ/Λ_τ is j(τ) = 1728·4a³/(4a³ + 27b²), with a, b coming from the Weierstrass equation. j is a modular function for SL(2,ℤ), and two curves are isomorphic if and only if their j are equal.",
+      "t": "j induces a biholomorphism ℍ/SL(2,ℤ) ≅ ℂ, with j(i) = 1728 and j(ρ) = 0, corresponding respectively to the two curves whose automorphism groups are ℤ/4 and ℤ/6.",
+      "e": "Labelling all elliptic curves by the j-invariant, laying their moduli space out as one line.",
+      "w": "Infinitely many elliptic curves differ by a single complex parameter — classification compressed to one number.",
+      "l": "j determines the curve up to isomorphism; curves sharing j are isomorphic over ℂ.",
+      "name": "The j-line of elliptic curves"
+    },
+    "Yang–Mills 瞬子": {
+      "d": "Let P → ℝ⁴ be a principal bundle with structure group a compact Lie group G, A a connection and F_A its curvature. An instanton is a connection satisfying the self-duality equation F_A = *F_A with finite energy ∫|F_A|² < ∞; its topological charge is k = −(1/8π²)∫ tr(F_A ∧ F_A).",
+      "t": "The ADHM construction identifies the moduli space of SU(2) k-instantons with the solutions of a system of matrix equations modulo the action of U(k); this moduli space is smooth of dimension 8k − 3.",
+      "e": "Self-dual solutions of the Yang–Mills equations, lumps of energy localised at a point.",
+      "w": "Solitons of gauge theory: nonlinear localised solutions whose space encodes much geometry.",
+      "l": "Self-duality is special to dimension four; the notion does not exist in general.",
+      "name": "Yang–Mills instanton"
+    },
+    "代数叠的模空间": {
+      "d": "Every algebraic stack X has a coarse moduli space π: X → X_coarse, where X_coarse is a scheme, π induces a one-to-one correspondence of connected components, and every morphism from X to a scheme factors uniquely through π. Coarsening amounts to forgetting the automorphism group at each point.",
+      "t": "Coarsening is not an isomorphism invariant of stacks: a nontrivial μ_n-gerbe has the same coarse moduli space as its base scheme, so the coarse space cannot recover the stack, and two different stacks may share one coarse space.",
+      "e": "Flattening a stack by forgetting automorphisms to get a coarse space.",
+      "w": "To draw it one needs an honest space while keeping the stack — hence both coarse and fine versions.",
+      "l": "Coarse spaces forget automorphisms; different stacks may share one; coarse space is not an invariant of the stack.",
+      "name": "Moduli space of algebraic stacks"
+    },
+    "二项式定理": {
+      "d": "For x, y in a commutative ring and n a positive integer, (x+y)ⁿ = Σ_{k=0}^{n} C(n,k)·xᵏ·y^{n−k}, where C(n,k) = n!/(k!(n−k)!) is the number of k-element subsets of an n-element set. The coefficients form the n-th row of Pascal's triangle.",
+      "t": "Pascal's identity C(n,k) = C(n−1,k) + C(n−1,k−1) follows by comparing coefficients in (1+x)ⁿ = (1+x)(1+x)^{n−1}.",
+      "e": "Expanding (x + y)ⁿ with coefficients C(n,k).",
+      "w": "Multiplying out is tedious; the theorem gives each coefficient directly.",
+      "l": "Requires n a positive integer and x, y commuting; for general exponents replace it by a series.",
+      "name": "Binomial theorem"
+    },
+    "三项式定理": {
+      "d": "For x, y, z in a commutative ring and n a positive integer, (x+y+z)ⁿ = Σ_{i+j+k=n} (n!/(i!j!k!))·xⁱ·yʲ·zᵏ, the sum running over all triples of non-negative integers with i + j + k = n. The coefficients form a three-dimensional Pascal pyramid.",
+      "t": "The coefficient n!/(i!j!k!) equals the number of ways of splitting n distinct elements into three groups of sizes i, j, k; setting x = y = z = 1 gives 3ⁿ as the sum of all coefficients.",
+      "e": "Expanding (x + y + z)ⁿ with multi-index coefficients n!/(i!j!k!).",
+      "w": "One more summand turns “choosing” into “grouping”.",
+      "l": "The sum runs over i + j + k = n; dropping the constraint corrupts the coefficients.",
+      "name": "Trinomial theorem"
+    },
+    "多项式定理": {
+      "d": "For x₁, …, x_m in a commutative ring and n a positive integer, (x₁+⋯+x_m)ⁿ = Σ (n!/(i₁!⋯i_m!))·x₁^{i₁}⋯x_m^{i_m}, the sum running over all tuples of non-negative integers with i₁ + ⋯ + i_m = n; the coefficients are the multinomial coefficients.",
+      "t": "Setting all x_j = 1 gives Σ n!/(i₁!⋯i_m!) = mⁿ; m = 2 and m = 3 give back the binomial and trinomial theorems, which are therefore special cases.",
+      "e": "Expanding a power of any number of summands, with multinomial coefficients.",
+      "w": "Binomial and trinomial are special cases; one formula covers them all.",
+      "l": "Requires m variables and integer n; the coefficients sum to mⁿ.",
+      "name": "Multinomial theorem"
+    },
+    "一次型": {
+      "d": "A linear form is a linear map f(x) = Σ aᵢxᵢ = a·x whose coefficients a = (a₁, …, a_n) form a vector, that is, a covariant tensor of order one. The zero set {x : a·x = 0} is a hyperplane through the origin and a is its normal vector, so linear forms correspond one-to-one with hyperplanes.",
+      "t": "The level sets f = c of a linear form are a family of mutually parallel hyperplanes; on an affine space the graph of a linear function is a hyperplane whose gradient equals the constant vector a everywhere.",
+      "e": "A linear function f(x) = a·x whose coefficients are a vector.",
+      "w": "A linear equation is the zero set of a linear form; planes and hyperplanes come from here.",
+      "l": "Coefficients form a vector (first-order covariant tensor); the value is a scalar.",
+      "name": "Linear form"
+    },
+    "d 次型": {
+      "d": "A form of degree d is F(x) = Σ t_{i₁⋯i_d}·x_{i₁}⋯x_{i_d}, its coefficients t being a symmetric tensor of order d. Over a field of characteristic 0 the polarization formula gives mutually inverse correspondences between forms of degree d and symmetric d-linear forms, so the two are two ways of writing the same object.",
+      "t": "When 0 < d < char k, the space of forms of degree d and the space of symmetric tensors of order d are isomorphic by polarization, both of dimension C(n+d−1, d); for d = 2 this is the correspondence between quadratic forms and symmetric matrices.",
+      "e": "A homogeneous polynomial of degree d whose coefficients form a symmetric d-th order tensor.",
+      "w": "It links degree to tensors: homogeneous forms are the diagonal restriction of symmetric multilinear forms.",
+      "l": "Polarisation recovers the tensor only when char 0 or d < char; otherwise it fails.",
+      "name": "degree-d form"
+    },
+    "Rⁿ · 开球": {
+      "d": "The open ball B(p, r) = {x : ‖x−p‖ < r} in Rⁿ is diffeomorphic to Rⁿ itself and is contractible to a point. It is the most trivial smooth manifold — the local model is exactly this.",
+      "t": "All open balls are diffeomorphic to one another, yet they differ from the sphere Sⁿ: Sⁿ is not contractible, and the difference lies in the boundary.",
+      "e": "All points closer than a given distance to a centre in n-space.",
+      "w": "Every small patch of a manifold looks like it — it is the model of the local model.",
+      "l": "The open ball has no boundary; the closed ball has a sphere and differs topologically.",
+      "name": "Rⁿ · open ball"
+    },
+    "球面 S² / 环面 T²": {
+      "d": "Sphere S²: χ = 2, simply connected; torus T² = R²/Z²: χ = 0, fundamental group Z². Both are compact boundaryless smooth surfaces, but their topology is entirely different.",
+      "t": "Classification of closed surfaces: every such surface is homeomorphic to the sphere of some genus g (orientable) or to the connected sum of k projective planes (non-orientable). The sphere is g=0 and the torus is g=1.",
+      "e": "The two standard compact surfaces: the hole-free sphere and the one-holed torus.",
+      "w": "The classification theorem says every compact surface is built from these and their multi-holed cousins.",
+      "l": "The sphere is simply connected with χ = 2; the torus is not, with χ = 0; neither deforms into the other.",
+      "name": "Sphere S² / torus T²"
+    },
+    "光滑椭圆曲线": {
+      "d": "A smooth (nonsingular) elliptic curve is, as a real surface, a torus: E(C) ≅ C/Λ ≅ T². Its singularities have been resolved, which is why it sits in C1 rather than C2.",
+      "t": "As a real manifold it is always a torus, but as a complex manifold there are infinitely many of them — the modulus τ distinguishes them. This is one topology with different complex structures.",
+      "e": "An elliptic curve without singular points; as a real surface it is a torus.",
+      "w": "With singularities resolved it can be computed as a complex torus.",
+      "l": "As a real manifold it is always the torus; as a complex manifold there are infinitely many (modulus τ).",
+      "name": "Smooth elliptic curve"
+    },
+    "曼德勃罗集边界": {
+      "d": "The boundary ∂M of M is a fractal: its Hausdorff dimension is 2 (Shishikura 1991), yet it is not any curve — it almost fills up the interior.",
+      "t": "The dimension of ∂M equals 2, and M itself is also 2-dimensional — the boundary is as large as the interior. This is the most extreme example of a fractal boundary.",
+      "e": "The dividing line between the parameter set and the escaping set.",
+      "w": "This dividing line is infinitely intricate: zooming anywhere reveals new branching.",
+      "l": "Its Hausdorff dimension is 2, as large as the interior — not a curve in the usual sense.",
+      "name": "Boundary of the Mandelbrot set"
+    },
+    "莫比乌斯带 / Hopf 纤维化": {
+      "d": "Möbius band: the nontrivial twist of an interval bundle over S¹; non-orientable, with boundary a single circle. Hopf fibration: S³ → S² with fibre S¹, the first nontrivial fibre bundle.",
+      "t": "Both are locally trivial but globally nontrivial: the twist of the Möbius band is w₁ ≠ 0, and the nontriviality of the Hopf fibration is measured by π₃(S²) = Z.",
+      "e": "Two classic examples of being locally trivial yet globally twisted.",
+      "w": "They first showed local triviality does not imply global triviality — the starting point of characteristic classes and bundle theory.",
+      "l": "The Möbius band has boundary and is non-orientable; the Hopf fibration has none and its base is a sphere.",
+      "name": "Möbius band / Hopf fibration"
+    },
+    "循环群 C₃": {
+      "d": "C₃ = {e, r, r²}, r³ = e. It is the cyclic group of order 3 and the only group of order 3 (a group of prime order is necessarily cyclic).",
+      "t": "Lagrange's theorem: the order of a subgroup divides the order of the group. Since 3 is prime, C₃ has no proper subgroup.",
+      "e": "The cyclic group of three elements: a 120° turn three times returns to start.",
+      "w": "The smallest odd-order group; it makes “cyclic” concrete as repeating one move.",
+      "l": "C₃ is the only group of order 3 (prime order forces cyclic); it has no proper subgroups.",
+      "name": "Cyclic group C₃"
+    },
+    "循环群 C₄": {
+      "d": "C₄ = {e, r, r², r³}, r⁴ = e. It has the proper subgroup {e, r²} ≅ C₂.",
+      "t": "C₄ and V₄ both have order 4 but are not isomorphic: C₄ has an element of order 4, whereas every non-identity element of V₄ has order 2. Same order, different isomorphism type — this is the first counterexample.",
+      "e": "The cyclic group of four elements: a 90° turn four times returns to start.",
+      "w": "Both order 4, yet C₄ and V₄ differ — the first example of same order, different structure.",
+      "l": "C₄ has an element of order 4 and a subgroup C₂; not every group of order 4 is cyclic.",
+      "name": "Cyclic group C₄"
+    },
+    "循环群 C₆": {
+      "d": "C₆ = {e, r, …, r⁵}, r⁶ = e. It has proper subgroups C₂ and C₃, and C₆ ≅ C₂ × C₃.",
+      "t": "The group-theoretic form of the Chinese remainder theorem: C_m × C_n ≅ C_{mn} if and only if gcd(m,n)=1.",
+      "e": "The cyclic group of six elements, also C₂ × C₃.",
+      "w": "It demonstrates the group-theoretic Chinese remainder theorem: coprime cyclic groups multiply.",
+      "l": "C₆ ≅ C₂ × C₃ since 2 and 3 are coprime; its structure is not that of a product of two 2-groups.",
+      "name": "Cyclic group C₆"
+    },
+    "二面体群 D₃": {
+      "d": "D₃ is the full symmetry group of the equilateral triangle: 3 rotations + 3 reflections, 6 elements in all. It is isomorphic to S₃ — every non-abelian group of order 6 is S₃.",
+      "t": "D₃ ≅ S₃ is the smallest non-abelian group. Its 3 reflections all have order 2, and the product of two reflections is a rotation — flipping twice equals rotating once.",
+      "e": "All symmetries of an equilateral triangle: three rotations and three reflections.",
+      "w": "The smallest non-commutative group: rotate-then-flip differs from flip-then-rotate.",
+      "l": "D₃ ≅ S₃; D_n is non-commutative only for n ≥ 3, and degenerates for n = 1, 2.",
+      "name": "Dihedral group D₃"
+    },
+    "二面体群 D₄": {
+      "d": "D₄ is the full symmetry group of the square: 4 rotations + 4 reflections, 8 elements in all. It is at the same time a subgroup of the rotation group of the regular octahedron (S₄).",
+      "t": "D₄ and the quaternion group Q₈ are both non-abelian of order 8 but are not isomorphic: D₄ has 5 elements of order 2, Q₈ only 1.",
+      "e": "All symmetries of the square: four rotations and four reflections.",
+      "w": "It is the order-8 group most easily confused with the quaternion group Q₈.",
+      "l": "D₄ has five elements of order 2, Q₈ only one — same order, not isomorphic.",
+      "name": "Dihedral group D₄"
+    },
+    "二面体群 D₆": {
+      "d": "D₆ is the full symmetry group of the regular hexagon: 6 rotations + 6 reflections, 12 elements in all. It is exactly the symmetry group of the snowflake.",
+      "t": "D₆ and A₄ both have order 12 but are not isomorphic: D₆ has a normal subgroup C₆ of order 2, A₄ has none.",
+      "e": "All symmetries of the regular hexagon, hence of the snowflake.",
+      "w": "The most visible symmetry in nature (snowflakes, hexagonal lattices) is exactly D₆.",
+      "l": "D₆ and A₄ both have order 12 but differ: D₆ has a normal subgroup of order 6, A₄ does not.",
+      "name": "Dihedral group D₆"
+    },
+    "Klein 四元群 V₄": {
+      "d": "V₄ = {e, a, b, c}, every non-identity element has order 2, and V₄ ≅ C₂ × C₂. It is the symmetry group of the rectangle (width and height unequal, so a rotation by 90° is not a symmetry).",
+      "t": "V₄ is the smallest non-cyclic group. It is a normal subgroup of A₄ and is also part of a Sylow 2-subgroup of S₄.",
+      "e": "A four-element group where every non-identity element squares to the identity.",
+      "w": "The symmetry group of a non-square rectangle; the simplest abelian group that is not cyclic.",
+      "l": "Every non-identity element has order 2; V₄ is not C₄ and is not isomorphic to it.",
+      "name": "Klein four-group V₄"
+    },
+    "正四面体群 A₄": {
+      "d": "A₄ is the group of even permutations of 4 letters, and also the rotation group of the regular tetrahedron: 8 rotations by 120° (about a vertex and the opposite face) + 3 rotations by 180° (about the midpoints of opposite edges) + 1 identity.",
+      "t": "A₄ is the key to the smallest counterexample among non-abelian simple groups: it has the normal subgroup V₄ and so is not simple. The smallest non-abelian simple group is A₅ (of order 60).",
+      "e": "The twelve rotations of a regular tetrahedron: eight 120° turns and three 180° turns.",
+      "w": "It is the even-permutation group and the smallest non-abelian group with a normal subgroup.",
+      "l": "A₄ contains the normal subgroup V₄, so it is not simple; the smallest non-abelian simple group is A₅.",
+      "name": "Tetrahedral group A₄"
+    },
+    "立方体旋转群 S₄": {
+      "d": "The 24 rotations of the cube form a group isomorphic to S₄ — because a rotation is determined completely by how it permutes the four space diagonals. It is at the same time the rotation group of the regular octahedron.",
+      "t": "Why 24: the cube has 6 faces; choose one to face up (6 ways), then rotate about the vertical axis (4 ways), 6×4 = 24.",
+      "e": "The 24 rotations of a cube, isomorphic to the permutations of its four diagonals.",
+      "w": "A rotation is determined by how it permutes the body diagonals, giving the abstract permutation group a geometric body.",
+      "l": "Rotations only (no reflections); the full symmetry group has order 48 and is not S₄.",
+      "name": "Rotation group of the cube S₄"
+    },
+    "D₃ 的 Cayley 表": {
+      "d": "The Cayley table lists once and for all what any two elements multiply to: the entry in row i and column j is gᵢgⱼ. Every row and every column contains each element exactly once — this is called a Latin square.",
+      "t": "The group table is symmetric ⇔ the group is abelian. The table of D₃ is not symmetric, and this is the direct evidence that it is non-abelian.",
+      "e": "A 6×6 table of all products of pairs of elements of D₃.",
+      "w": "The Cayley table makes “what a group is” concrete: each row and column lists every element once.",
+      "l": "The table is symmetric iff the group is abelian; D₃'s is not, proving it non-abelian.",
+      "name": "Cayley table of D₃"
+    },
+    "单位根乘群 μ₆": {
+      "d": "μ₆ = {ζ⁰, ζ¹, …, ζ⁵}, ζ = e^{2πi/6}. Multiplication corresponds to addition of angles, so μ₆ ≅ C₆.",
+      "t": "The same C₆ has two descriptions: written multiplicatively it is the group of roots of unity, written geometrically it is rotations. The core of abstract group theory is exactly this — regardless of what the elements are, look only at the structure of the operation.",
+      "e": "The six sixth roots of unity under multiplication.",
+      "w": "One group, two faces: roots under multiplication, angles under addition.",
+      "l": "μ₆ ≅ C₆ only over ℂ; over ℝ there are just ±1.",
+      "name": "Group of sixth roots of unity μ₆"
+    },
+    "计数与测量": {
+      "d": "Counting classifies finite sets up to equipotence and assigns them cardinalities; measurement assigns real numbers to the lengths of segments, to areas and to volumes. The two correspond respectively to the primitive lattice points d = 0 and d = 1, n = 1 and n = 2: the natural numbers and the rational numbers arise here, and commensurability is the earliest equivalence relation.",
+      "t": "Book V of Euclid's Elements treats measurement through commensurable and incommensurable magnitudes; only with the Dedekind cut in the 19th century was measurement made rigorous as the completeness of the real number system.",
+      "e": "The two earliest mathematical activities: counting things and measuring lengths and areas.",
+      "w": "Counting gives the integers, measuring gives fractions; the two lines later merge into number systems.",
+      "l": "Commensurable and incommensurable ratios were already the same problem in Greece; it waited until the 19th century for rigour.",
+      "name": "Counting and measurement"
+    },
+    "欧几里得几何": {
+      "d": "Euclidean geometry is the geometry of the plane and of space developed from five postulates and five axioms, with straightedge and compass construction as its means of construction. Its objects are points, lines and planes; congruence is characterized by superposition, and the fifth postulate (the parallel postulate) separates it from non-Euclidean geometry.",
+      "t": "Proposition 47 of Book I of the Elements gives the Pythagorean theorem, and its proof uses only the first four postulates; the independence of the fifth postulate was established only in the 19th century, through the models of Lobachevsky and Bolyai.",
+      "e": "Plane and solid geometry built by straightedge and compass from a handful of postulates.",
+      "w": "The first successful example of axiomatic deduction: conclusions from reasoning, not measurement.",
+      "l": "The fifth (parallel) postulate is independent of the others; denying it yields non-Euclidean geometry.",
+      "name": "Euclidean geometry"
+    },
+    "笛卡尔坐标系": {
+      "d": "A Cartesian coordinate system is the affine isomorphism obtained by choosing an origin and a basis in an affine space and sending a point P to the tuple of coordinates (x₁, …, xₙ). Under this correspondence a curve becomes the solution set of an equation F(x) = 0, geometric objects and algebraic equations translate into one another, and the contravariant correspondence between coordinate rings and point sets holds.",
+      "t": "Under this correspondence a line corresponds to a first-degree equation and a conic section to a second-degree equation; algebraic operations and geometric constructions are dual to each other, and the whole method of analytic geometry rests on this one isomorphism.",
+      "e": "Assigning a tuple of numbers to each point of the plane or of space.",
+      "w": "It translates figures into equations, so geometry becomes algebra.",
+      "l": "Coordinates depend on the chosen origin and axes; change the frame and equations change, objects do not.",
+      "name": "Cartesian coordinate system"
+    },
+    "牛顿–莱布尼茨微积分": {
+      "d": "Calculus takes the limit as its sole foundation: the derivative is defined as the limit of a difference quotient f′(x) = lim_{h→0}(f(x+h) − f(x))/h, and the definite integral as the limit of Riemann sums as the partition is refined, ∫_a^b f = lim Σ f(ξᵢ)Δxᵢ. The fundamental theorem of calculus links the two as mutually inverse operations.",
+      "t": "Fundamental theorem of calculus: if f is continuous on [a,b], then F(x) = ∫_a^x f is differentiable with F′ = f, hence ∫_a^b f = F(b) − F(a).",
+      "e": "The mathematics of instantaneous change and accumulation: derivatives and integrals.",
+      "w": "Variable motion, area under curves and series are unified into one set of tools.",
+      "l": "Rigour waited for ε-δ; infinitesimals in Newton and Leibniz had no logical foundation at the time.",
+      "name": "Newton–Leibniz calculus"
+    },
+    "伽罗瓦理论": {
+      "d": "Galois theory takes as its object the automorphism group of a field extension: for a finite Galois extension L/K, Gal(L/K) is the group of L-automorphisms fixing K, and its order equals the degree [L:K] of the extension. Solvability of a polynomial by radicals is thereby translated into solvability of a group over its splitting field.",
+      "t": "Galois correspondence: intermediate fields E and subgroups H of Gal(L/K) correspond one-to-one in reverse order, and E/K is normal if and only if H is normal; f is solvable by radicals if and only if Gal(f) is solvable.",
+      "e": "Deciding solvability by radicals through the symmetry group of the roots.",
+      "w": "Solving equations is translated into reading group structure — the turn from objects to structures.",
+      "l": "Valid for characteristic 0 (or coprime to the degree); finite and positive-characteristic fields need separate treatment.",
+      "name": "Galois theory"
+    },
+    "黎曼几何": {
+      "d": "Riemannian geometry is the geometry obtained by giving a smooth manifold M a Riemannian metric g: g assigns to each point a positive definite inner product on the tangent space, varying smoothly with the point. From g alone are determined the Levi-Civita connection, the geodesics, the Riemann curvature tensor and the volume measure; curvature measures the deviation from Euclidean space.",
+      "t": "The Riemann curvature tensor vanishes identically at a point if and only if the metric is isometric to the Euclidean metric on a neighbourhood of that point; a complete space of constant sectional curvature K is of one of only three kinds — Euclidean, spherical, hyperbolic.",
+      "e": "Geometry measuring length and angle on curved spaces.",
+      "w": "Earth, gravitational fields and surfaces are not flat; one needs a metric that is locally flat yet globally curved.",
+      "l": "Curvature is a tensor, not a single number; only three kinds of space have constant curvature.",
+      "name": "Riemannian geometry"
+    },
+    "广义相对论": {
+      "d": "General relativity models spacetime as a four-dimensional pseudo-Riemannian manifold (M, g), with g of Lorentzian signature (−, +, +, +). The distribution of matter is described by the energy-momentum tensor T; gravity is not a force but the curvature of the metric, and the field equation is Ric − ½Rg + Λg = 8πT.",
+      "t": "The spherically symmetric solution of the vacuum field equation R_{μν} = 0 is unique, namely the Schwarzschild solution (Birkhoff's theorem); r = 2M is a coordinate singularity, and the curvature invariants are finite there.",
+      "e": "The theory treating gravity as the curvature of spacetime.",
+      "w": "Gravity is no longer a force but the geometry of spacetime — physics becomes pure geometry.",
+      "l": "Reduces to Newton only in weak fields and slow motion; strong fields need full curved geometry.",
+      "name": "General relativity"
+    },
+    "格罗滕迪克概型": {
+      "d": "A scheme is a locally ringed space locally isomorphic to some Spec R; morphisms are morphisms of locally ringed spaces, and all of them together form the category Sch. It generalizes the points of a variety to prime ideals, so that nilpotent elements, equations over non-algebraically-closed fields and fibre products can all be discussed; geometric points are characterized by morphisms with values in an arbitrary field.",
+      "t": "In the category of schemes fibre products and base change always exist, and the geometric properties of morphisms (flat, smooth, proper) are preserved under base change, which makes it possible to treat a family of parameters uniformly.",
+      "e": "Generalising algebraic varieties to geometric objects over any commutative ring.",
+      "w": "Integer equations, nilpotents and families all become geometry; algebra and number theory merge.",
+      "l": "Points are prime ideals; one must use functors and sheaves, not just real points.",
+      "name": "Grothendieck schemes"
+    },
+    "芒德勃罗分形": {
+      "d": "A fractal is a set whose Hausdorff dimension is strictly greater than its topological dimension; a typical source is a self-similar compact set satisfying K = ∪ f_i(K), with f_i a similarity of ratio r_i, whose dimension s is determined by Moran's equation Σ r_i^s = 1.",
+      "t": "If a self-similar set satisfies the open set condition, its Hausdorff dimension equals the similarity dimension s, and 0 < H^s(K) < ∞; the boundary of the Mandelbrot set has dimension 2.",
+      "e": "Sets of non-integer dimension that show structure at every zoom level.",
+      "w": "A line can have dimension other than 1 — this changed what dimension means.",
+      "l": "Several definitions exist (Hausdorff, box); they agree only under self-similarity or open-set conditions.",
+      "name": "Mandelbrot fractals"
+    },
+    "弦论与几何": {
+      "d": "String theory replaces the point by a two-dimensional worldsheet Σ embedded in ten-dimensional spacetime as the fundamental object; its action is the Polyakov action, and quantization requires the background metric to satisfy a first-order correction of the Einstein equation. To agree with four-dimensional observation, the extra six dimensions are compactified on a Calabi–Yau threefold.",
+      "t": "The Hodge numbers (h^{1,1}, h^{2,1}) of a Calabi–Yau threefold determine the low-energy particle spectrum; mirror symmetry asserts that two families with interchanged Hodge numbers give the same theory.",
+      "e": "A framework describing fundamental particles through higher-dimensional curved spaces and mirror symmetry.",
+      "w": "It turned a geometric expectation — two unrelated-looking Calabi–Yau manifolds are equivalent — into testable conjectures.",
+      "l": "Extra dimensions must be compactified to fit observation; string theory still lacks direct experimental predictions.",
+      "name": "String theory and geometry"
+    },
+    "Curry–Howard 对应": {
+      "d": "In intuitionistic natural deduction, propositions correspond to types and proofs to terms: a proof of A → B is a function from a proof of A to a proof of B (λ abstraction), A ∧ B corresponds to a product type, A ∨ B to a sum type; simplification of a proof is β reduction of the term.",
+      "t": "Curry–Howard isomorphism: proofs of natural deduction correspond one-to-one with terms of the simply typed λ calculus, and β reduction corresponds to proof simplification, so type checking is proof checking.",
+      "s": [
+        "Sørensen &amp; Urzyczyn, Lectures on the Curry–Howard Isomorphism, Ch.1 (simply typed λ calculus and natural deduction)"
+      ],
+      "e": "Proofs and programs are two sides of the same thing.",
+      "w": "A type checker can serve as a proof checker — the theoretical basis of proof assistants like Lean.",
+      "l": "Holds inside simple (or dependent) type systems; recursion and effects in general languages need extra work.",
+      "name": "Curry–Howard correspondence"
+    },
+    "一阶逻辑与量词": {
+      "d": "A first-order language contains variables, function and relation symbols, connectives and the quantifiers ∀ ∃; terms are generated from variables and function symbols, and formulas from atomic formulas r(t₁,…,tₙ) via connectives and quantifiers. Semantics is given by a structure 𝔄 together with an assignment s: ∀x φ is true if and only if for every a ∈ A, φ is true under s(x↦a).",
+      "t": "Soundness theorem: if Γ ⊢ φ then Γ ⊨ φ — a formal proof never derives a false conclusion from true premises.",
+      "s": [
+        "Enderton, A Mathematical Introduction to Logic, Ch.2 (First-Order Logic: structures and satisfaction)"
+      ],
+      "e": "Adding ∀ and ∃ so one can say “every element…”.",
+      "w": "Analysis cannot write “for every ε there is δ” without quantifiers.",
+      "l": "Quantifiers range over individuals only, not over relations or sets; that is second-order logic, which is not complete.",
+      "name": "First-order logic and quantifiers"
+    },
+    "可判定性": {
+      "d": "A theory T is decidable if there is a Turing machine that decides φ ∈ T in finitely many steps for every sentence φ; if it halts and accepts when φ ∈ T and otherwise never halts, T is called semi-decidable (recursively enumerable). The decision problem is the question of the decidability of a theory.",
+      "t": "The halting problem is undecidable (Turing 1936); Church–Turing theorem: the set of valid formulas of first-order logic is recursively enumerable but undecidable, so Hilbert's Entscheidungsproblem has no solution.",
+      "s": [
+        "Enderton, A Mathematical Introduction to Logic, Ch.3 (the Church–Turing thesis and the undecidability of first-order logic)",
+        "Sipser, Introduction to the Theory of Computation, Ch.4"
+      ],
+      "e": "Whether a theory has an algorithm deciding every statement in finite time.",
+      "w": "Whether mathematical truth can be decided mechanically — where logic meets computation.",
+      "l": "Validity in first-order logic is semi-decidable but undecidable; decidability holds only for special theories.",
+      "name": "Decidability"
+    },
+    "命题逻辑": {
+      "d": "Taking propositional variables as atoms, formulas are built up layer by layer with ¬, ∧, ∨, →, ↔; a truth assignment v gives each variable the value 0 or 1, and the truth value of a formula is computed recursively by truth tables. A formula that takes the value 1 under every assignment is called a tautology.",
+      "t": "Both the soundness theorem and the completeness theorem hold for propositional logic: Γ ⊢ φ if and only if Γ ⊨ φ, and the set of tautologies can be decided by truth tables in finitely many steps.",
+      "s": [
+        "Enderton, A Mathematical Introduction to Logic, Ch.1 (Sentential Logic: truth assignments and tautologies)"
+      ],
+      "e": "Combining propositions with ∧, ∨, ¬ and evaluating them by truth tables.",
+      "w": "It turns “is this inference valid?” into a finite checkable table.",
+      "l": "It handles whole propositions only and cannot look inside “for all x”.",
+      "name": "Propositional logic"
+    },
+    "哥德尔不完备定理": {
+      "d": "Let T be a first-order theory that is recursively axiomatizable, consistent, and able to represent Robinson arithmetic Q; then there is a sentence G with T ⊬ G and T ⊬ ¬G. Furthermore, T cannot prove the sentence Con(T) that expresses its own consistency.",
+      "t": "First incompleteness theorem: any recursively axiomatizable, consistent theory that interprets Q contains a sentence that is neither provable nor refutable; second: Con(T) is unprovable in T.",
+      "s": [
+        "Enderton, A Mathematical Introduction to Logic, Ch.3 (Undecidability: representability and the incompleteness theorems)"
+      ],
+      "e": "In any consistent sufficiently strong formal system there are statements neither provable nor refutable.",
+      "w": "It draws the line between provable and true and ends the dream of axiomatising everything.",
+      "l": "Needs recursive axiomatisation strong enough for arithmetic; it does not say nothing is provable, nor deny consistency assumptions.",
+      "name": "Gödel’s incompleteness theorems"
+    },
+    "完备性与紧致性": {
+      "d": "Completeness theorem: for any first-order theory Γ and formula φ, Γ ⊢ φ if and only if Γ ⊨ φ; equivalently, every consistent theory has a model. The compactness theorem is a corollary: if every finite subset of Γ has a model, then Γ has a model.",
+      "t": "Compactness theorem: a first-order theory has a model if and only if each of its finite subsets has a model, so 'finite domain' cannot be axiomatized by a set of first-order sentences.",
+      "s": [
+        "Enderton, A Mathematical Introduction to Logic, Ch.2 (the completeness and compactness theorems)"
+      ],
+      "e": "The theorems of first-order logic: provability matches truth; finitely satisfiable theories have models.",
+      "w": "It guarantees syntax and semantics agree, which makes formal proof meaningful.",
+      "l": "Holds only for first-order logic; second-order and infinitary logics fail completeness and compactness.",
+      "name": "Completeness and compactness"
+    },
+    "NP 完全性": {
+      "d": "B is NP-complete if B∈NP and every A∈NP reduces to B in polynomial many-one time (A ≤p B). Cook–Levin theorem: the Boolean formula satisfiability problem SAT is NP-complete — the accepting path of a nondeterministic Turing machine can be encoded as a Boolean formula whose satisfiability is equivalent to its existence.",
+      "t": "SAT is NP-complete: every NP problem reduces to SAT in polynomial time (Cook 1971, Levin 1973).",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.7.4 The Cook–Levin Theorem"
+      ],
+      "e": "The hardest problems in NP: every NP problem reduces to them.",
+      "w": "One problem can represent a whole class, so studying the class reduces to studying one instance.",
+      "l": "Reductions must be polynomial-time; if P ≠ NP, NP-complete problems have no polynomial algorithm.",
+      "name": "NP-completeness"
+    },
+    "P 与 NP": {
+      "d": "P is the class decidable in polynomial time by a deterministic Turing machine, P = ∪ₖ DTIME(nᵏ). NP is the class with polynomial verifiers: L∈NP if and only if there are a polynomial p and a polynomial-time relation V with x∈L ⇔ ∃y(|y|≤p(|x|) ∧ V(x,y)=1). P ⊆ NP.",
+      "t": "Whether P equals NP remains open; any NP-complete problem falling into P implies P = NP.",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.7 Time Complexity (7.1–7.3)"
+      ],
+      "e": "Whether problems easy to check are also easy to solve.",
+      "w": "A technical-looking question that carries cryptography, optimisation and algorithm design with it.",
+      "l": "P ⊆ NP is known; equality is open. It is a resource question, not a decidability one.",
+      "name": "P versus NP"
+    },
+    "停机问题": {
+      "d": "The halting problem asks: given the encoding ⟨M⟩ of a Turing machine M and an input w, does M halt on w? The set K = {⟨M,w⟩ : M halts on w} is recursively enumerable but not recursive; the diagonal argument shows that no Turing machine decides halting correctly for all inputs.",
+      "t": "The halting problem is undecidable: K is r.e. but not recursive (Turing 1936).",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.4 Decidability (4.2 The Halting Problem)"
+      ],
+      "e": "No algorithm can tell whether every program halts.",
+      "w": "The first proven undecidable problem; some questions are inherently uncomputable.",
+      "l": "Undecidable uniformly over all programs; particular programs or restricted classes may still be decidable.",
+      "name": "Halting problem"
+    },
+    "图灵机": {
+      "d": "A Turing machine consists of a finite state set Q, a tape alphabet Γ (containing a blank symbol), a transition function δ: Q×Γ ⇀ Q×Γ×{L,R} and an initial state q₀; the tape is infinite at both ends, and at each step the head rewrites one cell and moves left or right. If it halts on every input, the partial function f: Σ* ⇀ Σ* it computes is called a computable function.",
+      "t": "Universal Turing machines exist: one machine can simulate any Turing machine — the theorem form of &#x27;programs are data&#x27;.",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.3 Turing Machines (3.1–3.3, including the Church–Turing thesis)"
+      ],
+      "e": "An abstract device with tape, head and finite states.",
+      "w": "It defines “computable” as mechanical operations, turning it into a mathematical question.",
+      "l": "It ignores speed and memory; other models (λ-calculus) have the same power.",
+      "name": "Turing machine"
+    },
+    "复杂度层级与空间": {
+      "d": "DSPACE(s) and NSPACE(s) are the language classes with space bound O(s(n)); PSPACE = ∪ₖ DSPACE(nᵏ), EXP = ∪ₖ DTIME(2^{nᵏ}). P ⊆ NP ⊆ PSPACE ⊆ EXP; space can be reused, time cannot.",
+      "t": "P ⊆ NP ⊆ PSPACE ⊆ EXP, and NPSPACE = PSPACE (Savitch&#x27;s theorem).",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.8 Space Complexity (8.1–8.3)"
+      ],
+      "e": "A hierarchy grading problems by how time or space grows with input.",
+      "w": "It makes “hard” quantitative: more resources solve more problems.",
+      "l": "Whether some levels are strict (e.g. P ≠ PSPACE) is partly open; nondeterministic space equals deterministic space (Savitch).",
+      "name": "Complexity classes and space"
+    },
+    "多一归约": {
+      "d": "Let A, B ⊆ Σ*. If there is a computable f with w∈A ⇔ f(w)∈B for all w, then A is many-one reducible to B, written A ≤m B. B decidable implies A decidable, so undecidability passes backwards; B is C-complete if B∈C and every A∈C satisfies A ≤m B.",
+      "t": "If A ≤m B and B is decidable, then A is decidable; completeness compresses the difficulty of a whole class onto a single instance.",
+      "s": [
+        "Sipser, Introduction to the Theory of Computation, Ch.5 Reducibility (5.1 and 5.3 Mapping Reducibility)"
+      ],
+      "e": "Translating problem A into problem B: solving B solves A.",
+      "w": "It orders problems by difficulty and makes NP-completeness rigorous.",
+      "l": "The reduction must be computable and preserve answers; nontranslations do not count.",
+      "name": "Many-one reduction"
+    },
+    "Hausdorff 维数与盒计数维数": {
+      "d": "Hausdorff measure is defined by countable covers of diameter at most δ: take the infimum of Σ|U_i|^s, then let δ→0. The unique critical value at which this is infinite for smaller s and zero for larger s is the dimension, dim_H E=inf{s: H^s(E)=0}. Box dimension instead counts the nonempty boxes N(δ) of a grid of side δ: dim_B E=lim log N(δ)/log(1/δ).",
+      "t": "Always dim_H E ≤ dim_B E, while the reverse generally fails; dim_H is countably stable, dim_H(⋃E_i)=sup dim_H E_i, whereas box dimension lacks this property.",
+      "s": [
+        "Falconer, Fractal Geometry, Ch.2 (Hausdorff Measure and Dimension), Ch.3 (Box-counting Dimension)"
+      ],
+      "e": "Two definitions extending dimension to non-integers.",
+      "w": "A curve can be more complex than dimension 1, so dimension needs a subtler definition.",
+      "l": "They need not agree: Hausdorff ≤ box in general, and box dimension depends on the closure.",
+      "name": "Hausdorff dimension and box-counting dimension"
+    },
+    "Koch 曲线与 Cantor 集": {
+      "d": "The Cantor set is obtained by repeatedly deleting the middle third of each interval of [0,1]; it is exactly the set of numbers whose ternary expansion uses only 0 and 2. The Koch curve is obtained by repeatedly replacing a segment with a four-segment polyline of length 1/3 each; the total length is multiplied by 4/3 at every step, and the limiting curve has infinite length yet encloses finite area. Both are strictly self-similar, with non-integer Hausdorff dimension, unlike their topological dimensions 0 and 1.",
+      "t": "dim_H(Cantor set)=log2/log3≈0.6309 and dim_H(Koch curve)=log4/log3≈1.2619, both non-integer.",
+      "s": [
+        "Falconer, Fractal Geometry, Ch.9 (similarity dimension of self-similar sets, with the Cantor set and the Koch curve as examples)"
+      ],
+      "e": "The two standard self-similar fractals: an infinitely long curve and a dust of zero length.",
+      "w": "They show the simplest way infinite iteration produces non-integer dimension.",
+      "l": "The Cantor set has length 0 and dimension log2/log3; the Koch curve has infinite length and dimension log4/log3.",
+      "name": "Koch curve and Cantor set"
+    },
+    "Logistic 映射与倍周期分岔": {
+      "d": "The logistic map x_{n+1}=r x_n(1−x_n) maps [0,1] into itself. The stability of the fixed point 0 is decided by f′(0)=r, which loses stability as r passes 1; the nonzero fixed point 1−1/r loses stability at r=3, giving birth to a period-2 orbit; as r grows further, periods 4, 8, 16… appear in turn, the bifurcation points r_n accumulate at r_∞≈3.5699456, beyond which lies the chaotic region interleaved with periodic windows.",
+      "t": "The ratio of successive bifurcation intervals (r_n−r_{n−1})/(r_{n+1}−r_n)→δ=4.669201609… (Feigenbaum constant), independent of the specific map.",
+      "s": [
+        "Strogatz, Nonlinear Dynamics and Chaos, Ch.10 (One-Dimensional Maps: period-doubling and universality)"
+      ],
+      "e": "Iterating a quadratic map; periods double until chaos sets in.",
+      "w": "The simplest one-dimensional model shows the passage from order to chaos.",
+      "l": "The ratio of successive bifurcation intervals tends to the Feigenbaum constant; not every r is chaotic.",
+      "name": "Logistic map and period doubling"
+    },
+    "奇怪吸引子与 Lyapunov 指数": {
+      "d": "An attractor is an invariant compact set A to which all orbits in a neighbourhood converge; if A has fractal (non-integer Hausdorff dimension) structure and the orbits on it are chaotic, it is called a strange attractor. The Lyapunov exponent measures the average exponential separation rate of nearby orbits; for a one-dimensional map λ=lim_{n→∞}(1/n)Σ_{i=0}^{n−1}ln|f′(x_i)|, and λ&gt;0 means exponential separation.",
+      "t": "The Lorenz system at σ=10, ρ=28, β=8/3 has λ₁≈0.906&gt;0 and Kaplan–Yorke dimension D_KY=2+λ₁/|λ₃|≈2.06.",
+      "s": [
+        "Strogatz, Nonlinear Dynamics and Chaos, Ch.9 (Lorenz Equations: strange attractors), Ch.10 (Liapunov Exponent)"
+      ],
+      "e": "A fractal set orbits finally fall into, plus the numbers measuring how fast nearby orbits diverge.",
+      "w": "The attractor says where orbits end up; Lyapunov exponents say how sensitive they are.",
+      "l": "A positive Lyapunov exponent means chaos; conservative systems have no attractors.",
+      "name": "Strange attractors and Lyapunov exponents"
+    },
+    "混沌的定义（对初值敏感依赖）": {
+      "d": "In Devaney&#x27;s sense a map f on a metric space is chaotic if: (1) sensitive dependence — there is δ&gt;0 such that for any x and any ε&gt;0 there is y with |x−y|&lt;ε and some n&gt;0 with |fⁿ(x)−fⁿ(y)|&gt;δ; (2) topological transitivity; (3) dense periodic points. Sensitive dependence says nearby orbits eventually separate; it means neither that all orbits diverge nor that anything is random.",
+      "t": "Banks et al. (1992) proved that topological transitivity together with dense periodic points already implies sensitive dependence, so condition (1) is redundant in Devaney&#x27;s definition.",
+      "s": [
+        "Devaney, An Introduction to Chaotic Dynamical Systems, Ch.1 (the definition of chaos); Strogatz, Ch.9 (sensitive dependence in the Lorenz equations)"
+      ],
+      "e": "A tiny change in initial conditions leads to huge differences later.",
+      "w": "It explains why long-term prediction is impossible in principle (weather is the example).",
+      "l": "In Devaney's three conditions, sensitive dependence follows from the other two (Banks et al. 1992); definitions are not all equivalent.",
+      "name": "Definition of chaos (sensitive dependence on initial conditions)"
+    },
+    "自相似与迭代函数系统（IFS）": {
+      "d": "A finite set of contractions f₁,…,f_m on a compact metric space X (contraction ratios c_i∈(0,1)) is an iterated function system. The Hutchinson operator F(E)=⋃f_i(E) is a contraction on the family of nonempty compact sets, so there is a unique compact set K with K=⋃f_i(K), called the attractor. If the f_i are similarity maps, K is self-similar: built from finitely many copies similar to itself.",
+      "t": "If the open set condition holds, the dimension s of the attractor is uniquely determined by Σc_i^s=1, and then dim_H K=dim_B K=s.",
+      "s": [
+        "Falconer, Fractal Geometry, Ch.9 (Iterated Function Systems: the open set condition and similarity dimension)"
+      ],
+      "e": "A figure built by repeatedly overlaying several contractive copies, like a fractal tree or Koch curve.",
+      "w": "Intricate figures come from a few rules — the principle behind fractals and image compression.",
+      "l": "Needs contractions and an open-set condition for the dimension and the figure to be determined by the contraction ratios.",
+      "name": "Self-similarity and iterated function systems (IFS)"
+    },
+    "Čech 上同调与层上同调": {
+      "d": "For an open cover 𝒰 = {Uᵢ}, the Čech p-cochains are Cᵖ(𝒰, F) = ∏ F(U_{i₀…iₚ}), the differential is the alternating sum, and taking the direct limit over covers gives Ȟᵖ(X, F). Sheaf cohomology Hᵖ(X, F) is defined via injective resolutions as the right derived functors of F.",
+      "t": "Leray&#x27;s theorem: if every finite intersection of sets in the cover 𝒰 is F-acyclic, then Ȟᵖ(𝒰, F) ≅ Hᵖ(X, F).",
+      "s": [
+        "Bott–Tu, Differential Forms in Algebraic Topology, Ch.II (Čech cohomology and the Leray theorem)"
+      ],
+      "e": "Two ways to compute sheaf cohomology from overlaps of an open cover.",
+      "w": "Global obstructions can be computed from local data without triangulating.",
+      "l": "They agree only when the cover is fine enough (Leray's theorem); general covers give only an approximation.",
+      "name": "Čech cohomology and sheaf cohomology"
+    },
+    "上同调与 cup product": {
+      "d": "Cochain groups Cⁿ(X; G) = Hom(Cₙ(X), G), the coboundary δ is the dual of ∂, and Hⁿ = Ker δ / Im δ. Cohomology carries an extra multiplication: the cup product ⌣: Hᵖ ⊗ H^q → H^{p+q}, which makes H*(X; R) a graded ring rather than only a graded group.",
+      "t": "The cup product is graded commutative: α ⌣ β = (−1)^{pq} β ⌣ α (coefficients in a commutative ring), so H*(X; R) is a graded commutative ring.",
+      "s": [
+        "Hatcher, Algebraic Topology, §3.1 (Cohomology Rings and Cup Product)"
+      ],
+      "e": "A cohomology invariant built from dual chains, carrying an extra product.",
+      "w": "The cup product makes cohomology more than the dual of homology; it is the topological version of the wedge product of differential forms.",
+      "l": "Commutativity is graded only: α⌣β = (−1)^{pq}β⌣α; the coefficient ring changes the ring structure.",
+      "name": "Cohomology and the cup product"
+    },
+    "单纯同调与奇异同调": {
+      "d": "Simplicial homology takes the n-dimensional integral chain groups of a simplicial complex, generated by oriented simplices, with ∂ the alternating sum of faces; singular homology takes the free Abelian group generated by all singular n-simplices (Δⁿ → X) in X. For a simplicial complex the two agree: Hₙ^Δ(K) ≅ Hₙ^{sing}(|K|).",
+      "t": "Homology is a homotopy invariant: if f ≃ g: X → Y then f∗ = g∗: Hₙ(X) → Hₙ(Y), so homotopy equivalent spaces have isomorphic homology.",
+      "s": [
+        "Hatcher, Algebraic Topology, §2.1 (Theorem 2.27: natural isomorphism between simplicial and singular homology)"
+      ],
+      "e": "Two constructions of homology: by simplices, or by all continuous maps.",
+      "w": "Singular homology applies to any space, simplicial is computable; they agree on triangulable spaces.",
+      "l": "Singular chain groups are huge (uncountable) and only good for theory; computation uses simplicial or CW complexes.",
+      "name": "Simplicial homology and singular homology"
+    },
+    "同调与「局部—整体」原则": {
+      "d": "Cut the space into computable small pieces; local data on the pieces is recorded by chain groups, the overlaps between pieces by chain groups on intersections, and the boundary operator strings them into a complex; the global invariant is the homology of that complex. Homology therefore does not count holes but measures precisely the obstruction met when local data are glued into a global one.",
+      "t": "de Rham theorem: H^p_dR(M) ≅ Hᵖ(M; ℝ) — the closed forms computed in local coordinates give exactly the global topology.",
+      "s": [
+        "Bott–Tu, Ch.II–III (the Mayer–Vietoris sequence, de Rham's theorem); Hatcher, §2.2"
+      ],
+      "e": "Cut a space into pieces, record overlaps, and homology measures the failure of local data to glue globally.",
+      "w": "“Everything is locally fine yet globally not” is a central geometric phenomenon; homology quantifies it.",
+      "l": "Homology stores only algebraic information; finer gluing data live in homotopy or cohomology.",
+      "name": "Homology and the local–global principle"
+    },
+    "复形与链群": {
+      "d": "A chain complex is a sequence of Abelian groups Cₙ with homomorphisms ∂ₙ: Cₙ → Cₙ₋₁ satisfying ∂² = 0; the Cₙ are chain groups and ∂ is the boundary operator. Hence Im ∂ₙ₊₁ ⊆ Ker ∂ₙ, giving homology groups Hₙ = Ker ∂ₙ / Im ∂ₙ₊₁, which measure which cycles are not boundaries.",
+      "t": "A short exact sequence 0 → A → B → C → 0 induces a long exact sequence … → Hₙ(A) → Hₙ(B) → Hₙ(C) → Hₙ₋₁(A) → … (the zig-zag lemma).",
+      "s": [
+        "Hatcher, Algebraic Topology, §2.1; Weibel, An Introduction to Homological Algebra, Ch.1"
+      ],
+      "e": "A sequence of groups and maps where two consecutive maps compose to zero.",
+      "w": "It translates the holes of a space into algebraic homology groups so they can be computed.",
+      "l": "Needs ∂² = 0 or there is no homology. Homology sees hole dimensions but not all homotopy data (e.g. the fundamental group).",
+      "name": "Complexes and chain groups"
+    },
+    "层与茎": {
+      "d": "A sheaf F assigns to each open set U a group of sections F(U) together with restriction maps, satisfying locality (equal on a cover implies equal globally) and gluing (compatible local sections glue uniquely into a global one). The stalk F_x is the direct limit of the section groups of the neighbourhoods of x along the restriction maps, recording the information of arbitrarily small neighbourhoods.",
+      "t": "A morphism of sheaves is an isomorphism if and only if it induces an isomorphism on every stalk — sheaf information can be checked point by point.",
+      "s": [
+        "Iversen, Cohomology of Sheaves, Ch.II (Sheaves); Hartshorne, Algebraic Geometry, §II.1"
+      ],
+      "e": "A sheaf assigns local data to every open set, with restriction and gluing.",
+      "w": "Local data must glue into global data — sheaves make “gluing” precise.",
+      "l": "A sheaf is a functor; isomorphisms can be checked stalkwise, but global sections need cohomology.",
+      "name": "Sheaves and stalks"
+    },
+    "矩阵代数": {
+      "k": "E1 · algebra of linear maps",
+      "d": "The matrix algebra M_n(K) is the associative algebra of n×n matrices over K under the product (AB)_{ij} = Σ_k A_{ik}B_{kj}, with unit I_n. Matrix multiplication is composition of linear maps written in a basis: M_n(K) ≅ End_K(Kⁿ).",
+      "t": "m×n matrices correspond one-to-one with linear maps Kⁿ → Kᵐ; a square matrix is invertible iff det ≠ 0. For n ≥ 2 multiplication is not commutative (AB ≠ BA in general) but stays associative.",
+      "e": "The algebra of matrices under matrix multiplication, once linear maps are written in a basis.",
+      "w": "Composition of linear maps, written in a fixed basis, is row-times-column.",
+      "l": "Matrix multiplication is not commutative, and the matrix depends on the basis (similarity keeps the map).",
+      "name": "Matrix algebra"
+    },
+    "群代数": {
+      "k": "E2 · linearising a group",
+      "d": "The group algebra K[G] is the free K-vector space on G with multiplication extended bilinearly from the group law: (Σ a_g g)(Σ b_h h) = Σ a_g b_h · gh.",
+      "t": "K-linear representations of G correspond to left K[G]-modules. Maschke: if ∣G∣ is invertible in K (e.g. char K = 0) then K[G] is semisimple and every finite-dimensional representation is completely reducible.",
+      "e": "The free vector space on a group, with multiplication extended bilinearly from the group law.",
+      "w": "Symmetries serve as coordinate axes; linear combinations of them give a linear algebra on the group.",
+      "l": "Depends on the characteristic: when it divides the group order, Maschke fails and the algebra is not semisimple.",
+      "name": "Group algebra"
+    },
+    "张量代数": {
+      "k": "E3 · free algebra on a vector space",
+      "d": "The tensor algebra T(V) = ⊕_{n≥0} V^{⊗n} (V^{⊗0} = K), with multiplication given by concatenation: (v₁⊗⋯⊗v_p)(w₁⊗⋯⊗w_q) = v₁⊗⋯⊗v_p⊗w₁⊗⋯⊗w_q. Universal property: every linear map V → A into an associative algebra extends uniquely to an algebra homomorphism T(V) → A.",
+      "t": "T(V) is the free associative algebra generated by V; a k-fold multilinear map V^k → W is the same thing as a linear map V^{⊗k} → W, so tensor powers are the universal language for multilinear maps.",
+      "e": "The associative algebra freely generated by a vector space, with multiplication as concatenation.",
+      "w": "The universal stage for multilinear maps: it eats any number of vectors and returns a scalar.",
+      "l": "It is infinite-dimensional; quotienting gives exterior, symmetric and other useful algebras.",
+      "name": "Tensor algebra"
+    },
+    "外代数": {
+      "k": "E4 · alternating product",
+      "d": "The exterior algebra Λ(V) = T(V)/I where I is the ideal generated by all v⊗v (v ∈ V). Hence v∧w = −w∧v and v∧v = 0 for v, w ∈ V; Λ(V) is graded-commutative and dim Λ^k(V) = C(n, k) for n = dim V.",
+      "t": "Λ^n(V) ≅ K, and det is the top exterior power; dually Λ(T*M) is the algebra of differential forms on M, with d a derivation preserving Λ-degree.",
+      "e": "Multiplication with v∧v = 0 and v∧w = −w∧v, used for oriented volume.",
+      "w": "Determinants, differential forms and volume — alternation is axiomatised as an algebra.",
+      "l": "Commutative only in the graded sense (sign flips); it vanishes beyond the dimension of V.",
+      "name": "Exterior algebra"
+    },
+    "对称代数": {
+      "k": "E4′ · commutative product",
+      "d": "The symmetric algebra S(V) = T(V)/⟨v⊗w − w⊗v⟩ is graded-commutative. For a basis e₁,…,eₙ of V, S(V) ≅ K[e₁,…,eₙ], the polynomial algebra on V; universal property: every linear map V → A into a commutative algebra extends uniquely to S(V) → A.",
+      "t": "S^k(V) is dual to homogeneous degree-k polynomials on V; polynomial rings, hence coordinate rings of algebraic geometry, are symmetric algebras.",
+      "e": "The quotient making v⊗w = w⊗v: the polynomial algebra.",
+      "w": "Polynomials are the free commutative multiplication on a vector space — commutativity built from nothing.",
+      "l": "In characteristic 2, commutativity and squaring get tangled and need care.",
+      "name": "Symmetric algebra"
+    },
+    "Clifford 代数": {
+      "k": "E5 · a quadratic form inside the product",
+      "d": "The Clifford algebra Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩, where q is a quadratic form on V with polar form B. Equivalently uv + vu = 2B(u, v).",
+      "t": "For non-degenerate q, Cl(V, q) ≅ Λ(V) as vector spaces (Chevalley). The quaternions are ℍ = Cl(ℝ², −(x²+y²)); the complexification of Cl(ℝ³, x²+y²+z²) is M₂(ℂ), with the Pauli matrices as generators.",
+      "e": "Putting a quadratic form into the product: v² = q(v), so uv + vu = 2B(u,v).",
+      "w": "Spinors, the Dirac equation and quaternions are Clifford algebras; it turns “multiplying twice gives the metric” into algebra.",
+      "l": "Degenerate q loses divisibility; positive and negative definite give different real algebras.",
+      "name": "Clifford algebra"
+    },
+    "包络代数": {
+      "k": "E6 · making a Lie algebra associative",
+      "d": "The universal enveloping algebra of a Lie algebra g is U(g) = T(g)/⟨x⊗y − y⊗x − [x,y] : x, y ∈ g⟩. Universal property: any linear map φ: g → A into an associative algebra with φ([x,y]) = φ(x)φ(y) − φ(y)φ(x) extends uniquely to an algebra homomorphism U(g) → A.",
+      "t": "Poincaré–Birkhoff–Witt: for a basis x₁<…<x_n of g the monomials x₁^{i₁}…x_n^{i_n} form a basis of U(g), so g → U(g) is injective; U(g) moves the representation theory of Lie algebras into associative algebras.",
+      "e": "The algebra turning the Lie bracket [x,y] into the product xy − yx.",
+      "w": "A Lie algebra is only first-order brackets; the enveloping algebra makes it representable and computable.",
+      "l": "Relies on PBW for embedding; in characteristic p extra care with the centre is needed.",
+      "name": "Universal enveloping algebra"
+    },
+    "导出范畴": {
+      "k": "E7 · localising complexes",
+      "d": "Let A be an abelian category. The category of complexes Ch(A) modulo chain homotopy is the homotopy category K(A); inverting quasi-isomorphisms by a calculus of fractions yields the derived category D(A). Its objects are complexes and Hom_{D(A)}(X, Y) is Hom_{K(A)}(X, Y) localised at quasi-isomorphisms.",
+      "t": "D(A) is triangulated; Ext^n_A(M, N) ≅ Hom_{D(A)}(M, N[n]) and likewise for Tor, so derived functors become Hom in D(A) and homotopy equivalences become isomorphisms.",
+      "e": "The category of complexes in which quasi-isomorphisms become invertible, used to compute derived functors.",
+      "w": "Exact sequences lose information in an abelian category; the derived category restores it — Ext and Tor live here.",
+      "l": "Requires an abelian category; it is built by formally inverting maps, not by a naive quotient.",
+      "name": "Derived category"
+    },
+    "A∞-代数": {
+      "k": "F1 · frontier (not yet in textbooks)",
+      "d": "An A∞-algebra is a Z-graded vector space A together with linear maps m_k: A^{⊗k} → A of degree |m_k| = 2 − k (k ≥ 1) satisfying the Stasheff higher associativity relations: for each n, Σ ± m_{n−i−j+1}(1^{⊗i}⊗m_j⊗1^{⊗(n−i−j)}) = 0 with Koszul signs. m₁² = 0; m₂ induces the product on homology, and the m_k (k ≥ 3) measure the failure of associativity up to homotopy.",
+      "t": "Kadeishvili: H*(A) inherits an A∞-structure; H*(m₂) is an associative algebra and the higher m_k refine it. dg algebras are the special case m_{k≥3} = 0.",
+      "e": "An algebra associative only up to homotopy, with higher products m_k measuring the failure.",
+      "w": "Many homological structures are associative only up to homotopy; A∞ organises the failure itself into an algebra.",
+      "l": "Usually over characteristic 0; the full Stasheff relations are required, not just m₂.",
+      "name": "A∞-algebra"
+    },
+    "导出代数几何": {
+      "k": "F2 · frontier (not yet in textbooks)",
+      "d": "Derived algebraic geometry replaces commutative rings by E∞-ring spectra (the homotopy version of a commutative ring) and schemes by derived schemes (spectra of derived rings, phrased in model categories or ∞-categories). Main sources: Toën–Vezzosi HAG (dg schemes) and Lurie’s Derived Algebraic Geometry series / Higher Algebra.",
+      "t": "It rebuilds deformation theory and intersection theory over any base and in any characteristic (especially char p); classical algebraic geometry is the shadow obtained by taking π₀ (0-truncation).",
+      "e": "Geometry with commutative rings upgraded to spectra and schemes carrying homotopy information.",
+      "w": "Classical geometry discards nilpotents and homotopy data; in the derived world deformation theory becomes complete.",
+      "l": "Requires spectral algebra and ∞-categories; intricate and not yet in textbooks.",
+      "name": "Derived algebraic geometry"
+    },
+    "凝聚代数": {
+      "k": "F3 · frontier (not yet in textbooks)",
+      "d": "Condensed algebra (Clausen–Scholze) rebuilds topological rings, modules and groups as sheaves on profinite sets: a condensed set is a functor from finite discrete sets to sets satisfying the sheaf condition, extended by colimits in the cardinal; condensed abelian groups form an abelian category, and the condensed tensor product makes it symmetric monoidal closed.",
+      "t": "The category of condensed abelian groups is abelian with a compact projective generator R[S], so derived functors make sense; solid modules are its completion, and the gap between discrete and usual topology on ℝ no longer collapses in the condensed world.",
+      "e": "Rebuilding topological rings and modules as sheaves on profinite sets.",
+      "w": "Topological modules fail to form an abelian category; condensing restores algebra and derived functors.",
+      "l": "Frontier since 2018; needs condensed sets and related tools.",
+      "name": "Condensed algebra"
+    },
+    "关系": {
+      "k": "Binary relation · a set of ordered pairs",
+      "d": "A binary relation R between sets X and Y is a subset of the Cartesian product X × Y; x R y means (x, y) ∈ R. When X = Y it is a relation on X. Relations have an inverse R⁻¹, a composition S∘R and closures; a relation that is reflexive, symmetric and transitive is an equivalence relation, and it partitions the set into equivalence classes whose set is the quotient X/R.",
+      "t": "Equivalence relations correspond one-to-one with partitions of a set: each equivalence relation gives the unique quotient X/R, and each partition determines the equivalence relation 'in the same block'. Order relations (reflexive, antisymmetric, transitive) give the other basic structure.",
+      "s": [
+        "Halmos, Naive Set Theory, §6–7",
+        "Rosen, Discrete Mathematics and Its Applications, §9.1"
+      ],
+      "e": "A relation is just a set of ordered pairs: which elements go together with which.",
+      "w": "Turning 'there is a link' into a set makes every relation an object of study.",
+      "l": "Records only whether the relation holds, not how strong it is; direction matters.",
+      "name": "Relation"
+    },
+    "映射": {
+      "k": "A correspondence of sets · functions generalised",
+      "d": "A map f: X → Y assigns to each x ∈ X a unique element f(x) ∈ Y. X is the domain, Y the codomain and f(X) = {f(x) : x ∈ X} the image. f is injective if f(x₁) = f(x₂) ⇒ x₁ = x₂, surjective if f(X) = Y, and bijective if both, in which case there is a unique inverse f⁻¹: Y → X. Composition of maps is associative.",
+      "t": "Two finite sets have a bijection exactly when they have the same cardinality; infinite cardinalities are compared with injections and bijections too (Cantor–Bernstein–Schröder). Functions, linear maps and group homomorphisms are maps with extra structure-preserving conditions.",
+      "s": [
+        "Halmos, Naive Set Theory, §8",
+        "Munkres, Topology, §2"
+      ],
+      "e": "A rule assigning each input exactly one output; a function is the numeric special case.",
+      "w": "'Function' is only the case where domain and codomain are numbers; maps allow any sets.",
+      "l": "Every input needs exactly one output; many-to-one is allowed, one-to-many is not.",
+      "name": "Map"
+    },
+    "群": {
+      "k": "One operation · four axioms",
+      "d": "A group is a set G with a binary operation ·: G × G → G such that: associativity (ab)c = a(bc); there is an identity e with ea = ae = a for all a; and every a ∈ G has an inverse a⁻¹ with aa⁻¹ = a⁻¹a = e. If also ab = ba for all a, b, G is abelian (commutative).",
+      "t": "Lagrange's theorem: the order of a subgroup H of a finite group G divides |G|. Hence every group of prime order is cyclic, which yields Fermat's little theorem a^{p−1} ≡ 1 (mod p). Homomorphisms and actions connect groups to one another and to sets.",
+      "s": [
+        "Dummit & Foote, Abstract Algebra, §1.1",
+        "Artin, Algebra, Ch. 2"
+      ],
+      "e": "A set with one operation that is associative, has an identity, and has inverses.",
+      "w": "Pulling out the shared structure of rotations, permutations and congruences.",
+      "l": "Multiplication need not commute; only one operation exists; without associativity it is not a group.",
+      "name": "Group"
+    },
+    "同态": {
+      "k": "A map preserving the operation · group homomorphism",
+      "d": "A group homomorphism φ: (G, ·) → (H, ∗) is a map with φ(ab) = φ(a) ∗ φ(b) for all a, b ∈ G. It automatically preserves identity and inverses: φ(e_G) = e_H and φ(a⁻¹) = φ(a)⁻¹. The kernel ker φ = {a ∈ G : φ(a) = e_H} is a normal subgroup of G and the image im φ = φ(G) is a subgroup of H.",
+      "t": "First isomorphism theorem: G / ker φ ≅ im φ. The kernel measures what is collapsed, the image what survives. A homomorphism is injective iff ker φ = {e_G} and surjective iff im φ = H.",
+      "s": [
+        "Dummit & Foote, Abstract Algebra, §10.1",
+        "Artin, Algebra, Ch. 2 §8"
+      ],
+      "e": "A map that keeps the operation: map first then multiply equals multiply first then map.",
+      "w": "To compare two groups you need structure-preserving maps; homomorphisms are those maps.",
+      "l": "Need not be injective or surjective; it can collapse distinct elements together.",
+      "name": "Homomorphism"
+    },
+    "群作用": {
+      "k": "A group moving a set · orbits and stabilisers",
+      "d": "An action of a group G on a set X is a map G × X → X, (g, x) ↦ g·x, with e·x = x and (gh)·x = g·(h·x). Equivalently it is a homomorphism ρ: G → S_X, the symmetric group of X. For x ∈ X the orbit is G·x = {g·x : g ∈ G} and the stabiliser is G_x = {g ∈ G : g·x = x}; the orbits partition X.",
+      "t": "Orbit–stabiliser theorem: |G·x| = [G : G_x], so |G| = |G·x|·|G_x| and orbit sizes divide |G|. Burnside's lemma: number of orbits = (1/|G|) Σ_{g∈G} |Fix(g)|, used to count necklaces and colourings.",
+      "s": [
+        "Dummit & Foote, Abstract Algebra, §1.7",
+        "Artin, Algebra, Ch. 6"
+      ],
+      "e": "The symmetries of a group moving the elements of a set around.",
+      "w": "A group stops being an isolated multiplication table and becomes a symmetry of something.",
+      "l": "Requires a group and a set, and the rule must be compatible with the group multiplication; its kernel can be non-trivial.",
+      "name": "Group action"
+    },
+    "向量空间": {
+      "d": "A vector space over a field K is a set V equipped with addition V×V→V and scalar multiplication K×V→V satisfying: commutativity u+v=v+u; associativity (u+v)+w=u+(v+w); a zero vector 0 with v+0=v; an additive inverse −v with v+(−v)=0; compatibility a(bv)=(ab)v; unit law 1·v=v; distributivity a(u+v)=au+av and (a+b)v=av+bv. For K=ℝ it is a real vector space, for K=ℂ a complex one.",
+      "t": "A finite-dimensional vector space is determined by its basis and dimension: if V has basis v₁,…,vₙ then V≅Kⁿ. A subset W⊆V closed under addition and scalar multiplication is a subspace; maps preserving both operations are linear maps.",
+      "e": "A set where you can add vectors and scale them, subject to eight rules.",
+      "w": "Plane vectors, polynomials, matrices and functions all satisfy these rules; treating them alike is what makes linear algebra general.",
+      "l": "Without an inner product there is no length or angle; without a basis and dimension the definition cannot be computed. The field must be fixed — changing ℝ to ℂ changes dependence and dimension.",
+      "name": "Vector space"
+    },
+    "线性子空间": {
+      "d": "A nonempty subset W of a vector space V is a linear subspace if for all u, v∈W and a∈K, u+v∈W and a u∈W. Equivalently, W contains 0 and is closed under linear combinations. {0} and V itself are the trivial subspaces.",
+      "t": "Intersections and sums of subspaces are subspaces: U+W={u+w: u∈U, w∈W}, and dim(U+W)=dim U+dim W−dim(U∩W). In finite dimension every subspace has dimension at most that of V.",
+      "e": "The part of a vector space closed under addition and scalar multiplication.",
+      "w": "Solution spaces, eigenspaces and spans are subspaces; sorting objects into subspaces is what lets dimension count them.",
+      "l": "It must be a subset of the same space containing 0; an affine subspace not through the origin is not a linear subspace. The field must match that of the ambient space.",
+      "name": "Linear subspace"
+    },
+    "线性组合": {
+      "d": "A linear combination of finitely many vectors v₁,…,vₖ in a vector space V is a₁v₁+⋯+aₖvₖ with aᵢ∈K; the set of all such combinations is written span(v₁,…,vₖ).",
+      "t": "The set of all linear combinations is a subspace of V; any subspace W containing v₁,…,vₖ contains all their linear combinations.",
+      "e": "Scaling a few vectors and adding them up.",
+      "w": "It is the concrete form of the only two operations linear algebra allows; dependence, span and basis are all defined through it.",
+      "l": "Only finitely many vectors may be combined; infinite sums need convergence. Coefficients must come from the same scalar field.",
+      "name": "Linear combination"
+    },
+    "张成空间": {
+      "d": "For a set S of vectors in a vector space V, its span span(S) is the set of all finite linear combinations of vectors in S; it is the smallest subspace of V containing S (the intersection of all subspaces containing S). If span(S)=V, S is said to span V.",
+      "t": "Every vector in span(S) is a finite linear combination of vectors of S; deleting a vector that is a linear combination of the others does not change span(S).",
+      "e": "Everything you can reach by taking linear combinations of a set of vectors.",
+      "w": "Testing whether a list generates the whole space is testing whether its span equals V; a linear system is solvable iff b lies in the span of the columns.",
+      "l": "The span depends on the scalar field: over ℝ it cannot produce i. Only finite combinations are allowed, not limits.",
+      "name": "Span"
+    },
+    "线性无关": {
+      "d": "A list of vectors v₁,…,vₖ is linearly independent if a₁v₁+⋯+aₖvₖ=0 (aᵢ∈K) implies a₁=⋯=aₖ=0; otherwise it is linearly dependent. A single nonzero vector is independent, and any list containing the zero vector is dependent.",
+      "t": "A list is linearly independent iff none of its vectors is a linear combination of the others; in an n-dimensional space any list of more than n vectors is linearly dependent.",
+      "e": "No vector can be built from the others — the list has no redundancy.",
+      "w": "Independence is the guarantee of unique coordinates; a basis is exactly a spanning independent list.",
+      "l": "Independence is a property of the whole list, not of single vectors; removing vectors keeps a list independent, adding vectors may destroy independence.",
+      "name": "Linear independence"
+    },
+    "基": {
+      "d": "A basis of a vector space V is a list of vectors B satisfying two conditions: B is linearly independent, and V=span(B).",
+      "t": "Basis theorem: any two bases of a finite-dimensional space V have the same number of vectors, called dim V; every vector has a unique expression as a linear combination of basis vectors, whose coefficients are its coordinates in that basis.",
+      "e": "An independent spanning list — just enough vectors to build the space.",
+      "w": "With a basis, abstract vectors become coordinate columns and linear maps become matrices, so computation becomes possible.",
+      "l": "Bases are not unique and coordinates change with them; not every space has a finite basis (e.g. polynomials); permuting a basis permutes the coordinates.",
+      "name": "Basis"
+    },
+    "维数": {
+      "d": "The dimension dim V of a vector space V is the cardinality of any basis of V; the zero space {0} is assigned dimension 0. If dim V=n, V is called n-dimensional.",
+      "t": "Dimension is an isomorphism invariant: isomorphic spaces have the same dimension; an n-dimensional space V is isomorphic to Kⁿ, any independent list has at most n vectors, and any n+1 vectors are dependent.",
+      "e": "How many independent directions a space needs.",
+      "w": "Keeping finite dimension apart from infinite dimension is what decides injectivity and surjectivity of linear maps and degrees of freedom in systems.",
+      "l": "Dimension depends on the field (viewing ℂ over ℝ doubles it); Hausdorff dimension is not this linear dimension; infinite-dimensional spaces need cardinalities of bases or Hilbert dimension.",
+      "name": "Dimension"
+    },
+    "线性映射": {
+      "d": "A map T: V→W between vector spaces over the same field K is a linear map if T(u+v)=T(u)+T(v) and T(a u)=a T(u) for all u, v∈V and a∈K. Its kernel is ker T={v∈V: T(v)=0} and its image is im T=T(V)={T(v): v∈V}.",
+      "t": "A linear map is determined by its values on a basis; dim V=dim ker T+dim im T (rank–nullity). After bases are chosen, a linear map corresponds uniquely to a matrix, and composition corresponds to matrix multiplication.",
+      "e": "A map respecting addition and scalar multiplication: map first or add first, the result is the same.",
+      "w": "Linear algebra's main subject is linear maps, not matrices; a matrix is only a linear map written in a chosen basis.",
+      "l": "It must preserve both operations between spaces over the same field; the translation T(x)=x+b with b≠0 is not linear.",
+      "name": "Linear map"
+    },
+    "线性同构": {
+      "d": "A linear map T: V→W is a linear isomorphism if it is bijective; its inverse T⁻¹: W→V is then also linear. Two spaces with an isomorphism between them are written V≅W.",
+      "t": "Two finite-dimensional vector spaces over the same field are isomorphic iff they have the same dimension; a linear map T is an isomorphism iff ker T={0} and im T=W. Isomorphisms preserve linear combinations, linear independence, spanning and dimension.",
+      "e": "A one-to-one linear map: you can run it backwards completely.",
+      "w": "It is the precise sense in which two vector spaces are 'the same'; after a basis is chosen every n-dimensional space is isomorphic to Kⁿ.",
+      "l": "An isomorphism must be both injective and surjective; an injective linear map need not be one if the codomain is larger than the image; in infinite dimension a map can be injective without being surjective.",
+      "name": "Linear isomorphism"
+    }
+  }
+}

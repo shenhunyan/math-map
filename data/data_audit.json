@@ -1,6 +1,6 @@
 {
-  "version": "1.32",
-  "as_of": "2026-12-22",
+  "version": "1.33",
+  "as_of": "2026-12-24",
   "baseline": {
     "cells": 24,
     "definitions": 216,
@@ -209,7 +209,8 @@
     "candidate_relations_deferred": 7,
     "candidate_relations_rejected": 3,
     "candidate_relations_pending": 7,
-    "note": "v1.32 reviewed all 114 machine candidates: 106 accepted and promoted, 7 deferred and 1 rejected. Earlier candidates were reviewed in v1.26 (71 accepted, 7 deferred). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
+    "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
+    "note": "v1.33 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
   },
   "relation_vocabulary": {
     "version": "1.26",

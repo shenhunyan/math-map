@@ -23,6 +23,15 @@ v1.24 query layer (ID-aware, bilingual, symbol-tolerant):
     neighborhood(node_id, depth=1)      local confirmed + candidate graph around a node
     learning_path(target, known=None)   ordered cells for one goal or a goal set (v1.32 concepts)
 
+v1.33 tool layer (read-only, uniform JSON envelope; see ``mathmap.tools``):
+
+    from mathmap.tools import call_tool, list_tools
+    call_tool("plan_learning_path", {"target": "def_216", "known": "高中"})
+
+Eight tools: search_concepts, get_concept, get_prerequisites, get_dependents,
+get_relations, find_connection, plan_learning_path, get_visualization.
+Command line: ``python -m mathmap.tools --list``.
+
 Legacy functions keep their historical return shapes.
 """
 from __future__ import annotations
@@ -37,12 +46,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.32"
+__version__ = "1.33"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
     "prerequisites", "successors", "recommended", "neighbours_by_type",
     "neighborhood", "learning_path", "concepts_for", "export",
+    "tools",
 ]
 
 _D = Path(__file__).parent / "data"
@@ -1115,3 +1125,13 @@ def _csv_bundle() -> dict[str, str]:
     for rel in relations():
         rw.writerow({k: rel.get(k, "") for k in rw.fieldnames})
     return {"nodes.csv": node_out.getvalue(), "relations.csv": rel_out.getvalue()}
+
+
+def __getattr__(name: str):
+    """Lazy alias so ``mathmap.tools`` works after a plain ``import mathmap``."""
+    if name == "tools":
+        import importlib
+        module = importlib.import_module(".tools", __name__)
+        globals()["tools"] = module
+        return module
+    raise AttributeError(name)

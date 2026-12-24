@@ -1,0 +1,887 @@
+[
+  {
+    "id": "Q01",
+    "question": "向量空间的永久 ID 是什么？",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "向量空间",
+      "limit": 3
+    },
+    "expect": {
+      "first_id": "def_208"
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "搜一下子空间（英文）",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "subspace",
+      "limit": 3
+    },
+    "expect": {
+      "first_id": "def_209"
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "线性映射的英文别名有哪些，能搜到吗",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "linear map",
+      "limit": 3
+    },
+    "expect": {
+      "first_id": "def_215"
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "别名 RH 指哪个节点",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "RH",
+      "limit": 5
+    },
+    "expect": {
+      "first_id": "res_015",
+      "type": "result"
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "符号 ζ(s) 指哪个定义",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "ζ(s)",
+      "limit": 5
+    },
+    "expect": {
+      "first_id": "def_118"
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "S_4 和 S₄ 指向同一个节点吗",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "S₄",
+      "limit": 3
+    },
+    "expect": {
+      "first_id": "def_155"
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "PSPACE 是什么",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "PSPACE",
+      "limit": 5
+    },
+    "expect": {
+      "first_id": "def_179"
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "勾股定理在数据里对应哪几个节点",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "勾股定理",
+      "limit": 10
+    },
+    "expect": {
+      "ids_superset": [
+        "j_pyth",
+        "def_067",
+        "res_001"
+      ]
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "欧氏几何和欧几里得几何是两个概念吗",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "欧氏几何",
+      "limit": 5
+    },
+    "expect": {
+      "first_id": "def_042"
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "basis 在中文里叫什么",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "basis",
+      "limit": 3
+    },
+    "expect": {
+      "first_id": "def_213"
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "给我线性映射的严格定义和关键结论",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "def_215"
+    },
+    "expect": {
+      "id": "def_215",
+      "has": [
+        "statement",
+        "key_result",
+        "layers",
+        "sources"
+      ]
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "用英文解释线性映射",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "def_215",
+      "lang": "en"
+    },
+    "expect": {
+      "id": "def_215",
+      "statement_contains": "A map T: V→W"
+    }
+  },
+  {
+    "id": "Q13",
+    "question": "线性代数这门课格要学哪些条目",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "b_linalg"
+    },
+    "expect": {
+      "id": "b_linalg",
+      "has": [
+        "stage",
+        "strand",
+        "items",
+        "note"
+      ]
+    }
+  },
+  {
+    "id": "Q14",
+    "question": "用英文读取线性代数课程格",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "b_linalg",
+      "lang": "en"
+    },
+    "expect": {
+      "id": "b_linalg",
+      "stage": "Undergraduate",
+      "items_contains": "Eigenvalues and eigenvectors"
+    }
+  },
+  {
+    "id": "Q15",
+    "question": "黎曼猜想作为成果的落点与状态",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "res_015"
+    },
+    "expect": {
+      "id": "res_015",
+      "has": [
+        "placement",
+        "tier",
+        "status",
+        "detail"
+      ]
+    }
+  },
+  {
+    "id": "Q16",
+    "question": "用名字取『基』这个定义",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "基"
+    },
+    "expect": {
+      "id": "def_213"
+    }
+  },
+  {
+    "id": "Q17",
+    "question": "用英文名 Basis 取定义",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "Basis"
+    },
+    "expect": {
+      "id": "def_213"
+    }
+  },
+  {
+    "id": "Q18",
+    "question": "用旧显示键 线性映射 取定义",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "线性映射"
+    },
+    "expect": {
+      "id": "def_215"
+    }
+  },
+  {
+    "id": "Q19",
+    "question": "线性映射的直接先修是什么",
+    "tool": "get_prerequisites",
+    "arguments": {
+      "ref": "def_215"
+    },
+    "expect": {
+      "id": "def_215",
+      "ids_superset": [
+        "def_208",
+        "def_204"
+      ]
+    }
+  },
+  {
+    "id": "Q20",
+    "question": "矩阵在定义层依赖哪些先修（递归）",
+    "tool": "get_prerequisites",
+    "arguments": {
+      "ref": "def_012",
+      "recursive": true
+    },
+    "expect": {
+      "id": "def_012",
+      "ids_superset": [
+        "def_215",
+        "def_213",
+        "def_208"
+      ]
+    }
+  },
+  {
+    "id": "Q21",
+    "question": "向量空间是整个体系的起点吗（它有没有先修）",
+    "tool": "get_prerequisites",
+    "arguments": {
+      "ref": "def_208"
+    },
+    "expect": {
+      "id": "def_208",
+      "count": 0
+    }
+  },
+  {
+    "id": "Q22",
+    "question": "线性代数课程格建议先修什么（含软先修）",
+    "tool": "get_prerequisites",
+    "arguments": {
+      "ref": "b_linalg",
+      "include_soft": true
+    },
+    "expect": {
+      "id": "b_linalg",
+      "ids_superset": [
+        "b_linsys",
+        "b_vec3"
+      ]
+    }
+  },
+  {
+    "id": "Q23",
+    "question": "Clifford 代数依赖什么",
+    "tool": "get_prerequisites",
+    "arguments": {
+      "ref": "def_197",
+      "recursive": true
+    },
+    "expect": {
+      "id": "def_197",
+      "ids_superset": [
+        "def_208",
+        "def_215"
+      ]
+    }
+  },
+  {
+    "id": "Q24",
+    "question": "学会向量空间之后能解锁什么",
+    "tool": "get_dependents",
+    "arguments": {
+      "ref": "def_208",
+      "recursive": false
+    },
+    "expect": {
+      "id": "def_208",
+      "ids_superset": [
+        "def_209",
+        "def_215",
+        "def_216",
+        "def_197"
+      ]
+    }
+  },
+  {
+    "id": "Q25",
+    "question": "学会群之后直接解锁哪些概念",
+    "tool": "get_dependents",
+    "arguments": {
+      "ref": "def_205"
+    },
+    "expect": {
+      "id": "def_205",
+      "ids_superset": [
+        "def_206",
+        "def_207",
+        "def_193"
+      ],
+      "has": [
+        "dependents"
+      ]
+    }
+  },
+  {
+    "id": "Q26",
+    "question": "群作用是否没有直接后继",
+    "tool": "get_dependents",
+    "arguments": {
+      "ref": "def_207"
+    },
+    "expect": {
+      "id": "def_207",
+      "count": 0
+    }
+  },
+  {
+    "id": "Q27",
+    "question": "线性映射和向量空间之间的具体关系及依据",
+    "tool": "get_relations",
+    "arguments": {
+      "ref": "def_215",
+      "types": [
+        "requires"
+      ]
+    },
+    "expect": {
+      "id": "def_215",
+      "ids_superset": [
+        "def_208",
+        "def_204"
+      ],
+      "all_have": [
+        "provenance",
+        "evidence"
+      ]
+    }
+  },
+  {
+    "id": "Q28",
+    "question": "C₃ 和 C₆ 是什么结构关系",
+    "tool": "get_relations",
+    "arguments": {
+      "ref": "def_147",
+      "types": [
+        "subgroup_of"
+      ]
+    },
+    "expect": {
+      "id": "def_147",
+      "ids_superset": [
+        "def_149"
+      ]
+    }
+  },
+  {
+    "id": "Q29",
+    "question": "外代数和张量代数的关系",
+    "tool": "get_relations",
+    "arguments": {
+      "ref": "def_195",
+      "types": [
+        "quotient_of"
+      ]
+    },
+    "expect": {
+      "id": "def_195",
+      "ids_superset": [
+        "def_194"
+      ]
+    }
+  },
+  {
+    "id": "Q30",
+    "question": "矩阵反向有哪些关系指向它",
+    "tool": "get_relations",
+    "arguments": {
+      "ref": "def_012",
+      "direction": "in"
+    },
+    "expect": {
+      "id": "def_012",
+      "direction": "in"
+    }
+  },
+  {
+    "id": "Q31",
+    "question": "辛几何应用于什么",
+    "tool": "get_relations",
+    "arguments": {
+      "ref": "def_047",
+      "types": [
+        "applies_to"
+      ]
+    },
+    "expect": {
+      "id": "def_047",
+      "ids_superset": [
+        "def_056"
+      ]
+    }
+  },
+  {
+    "id": "Q32",
+    "question": "矩阵和 Clifford 代数之间有什么关系路径",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "def_012",
+      "target": "def_197"
+    },
+    "expect": {
+      "connected": true,
+      "distance": 3,
+      "nodes": [
+        "def_012",
+        "b_linalg",
+        "def_011",
+        "def_197"
+      ]
+    }
+  },
+  {
+    "id": "Q33",
+    "question": "概率和线性代数之间怎么连起来",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "j_prob",
+      "target": "b_linalg"
+    },
+    "expect": {
+      "connected": true,
+      "distance": 6
+    }
+  },
+  {
+    "id": "Q34",
+    "question": "分数与小数到勾股定理是什么路径",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "s_frac",
+      "target": "res_001"
+    },
+    "expect": {
+      "connected": true,
+      "distance": 3,
+      "weak": true
+    }
+  },
+  {
+    "id": "Q35",
+    "question": "椭圆曲线和向量空间之间有连接吗",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "def_015",
+      "target": "def_208"
+    },
+    "expect": {
+      "connected": true
+    }
+  },
+  {
+    "id": "Q36",
+    "question": "两个很远的节点在 max_depth=1 内连不上时，工具是否如实说明",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "def_001",
+      "target": "def_216",
+      "max_depth": 1
+    },
+    "expect": {
+      "connected": false,
+      "warning": "no_connection"
+    }
+  },
+  {
+    "id": "Q37",
+    "question": "高中毕业，想理解线性同构，要补什么",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_216",
+      "known": "高中"
+    },
+    "expect": {
+      "status": "complete",
+      "steps": [
+        "b_linsys",
+        "b_linalg"
+      ],
+      "csteps": [
+        "def_215",
+        "def_216"
+      ]
+    }
+  },
+  {
+    "id": "Q38",
+    "question": "零基础到微积分要学哪些课程格",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "b_calc"
+    },
+    "expect": {
+      "status": "complete",
+      "csteps": [],
+      "available": true
+    }
+  },
+  {
+    "id": "Q39",
+    "question": "初中毕业学线性代数",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "b_linalg",
+      "known": "初中"
+    },
+    "expect": {
+      "status": "complete",
+      "steps": [
+        "g_mat",
+        "b_linsys",
+        "b_linalg"
+      ],
+      "available": true
+    }
+  },
+  {
+    "id": "Q40",
+    "question": "零基础学 Clifford 代数",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_197"
+    },
+    "expect": {
+      "status": "complete",
+      "csteps_count": 2,
+      "available": true
+    }
+  },
+  {
+    "id": "Q41",
+    "question": "我的目标是微积分和导出代数几何",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": [
+        "b_calc",
+        "def_201"
+      ]
+    },
+    "expect": {
+      "status": "partial",
+      "omitted": [
+        "def_201"
+      ]
+    }
+  },
+  {
+    "id": "Q42",
+    "question": "导出代数几何有学习路径吗",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_201"
+    },
+    "expect": {
+      "status": "no_home",
+      "available": false,
+      "warning": "no_home"
+    }
+  },
+  {
+    "id": "Q43",
+    "question": "椭圆曲线有学习路径吗",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_015"
+    },
+    "expect": {
+      "status": "no_home",
+      "available": false,
+      "warning": "no_home"
+    }
+  },
+  {
+    "id": "Q44",
+    "question": "已知学过数列，学微积分还缺什么",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "b_calc",
+      "known": [
+        "g_seq"
+      ]
+    },
+    "expect": {
+      "status": "complete",
+      "not_steps": [
+        "g_seq"
+      ],
+      "available": true
+    }
+  },
+  {
+    "id": "Q45",
+    "question": "线性代数课程格包括哪些概念步骤",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "b_linalg"
+    },
+    "expect": {
+      "status": "complete",
+      "csteps": [],
+      "available": true
+    }
+  },
+  {
+    "id": "Q46",
+    "question": "英文问：high school 到 linear isomorphism",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_216",
+      "known": "high school",
+      "lang": "en"
+    },
+    "expect": {
+      "status": "complete",
+      "lang_en": true,
+      "available": true
+    }
+  },
+  {
+    "id": "Q47",
+    "question": "已经掌握极限与导数，再学微积分还缺什么",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "b_calc",
+      "known": [
+        "b_calc"
+      ]
+    },
+    "expect": {
+      "status": "complete",
+      "steps": [],
+      "available": true
+    }
+  },
+  {
+    "id": "Q48",
+    "question": "线性代数有什么交互演示",
+    "tool": "get_visualization",
+    "arguments": {
+      "ref": "b_linalg"
+    },
+    "expect": {
+      "demo_key": "eigen",
+      "cell": "b_linalg"
+    }
+  },
+  {
+    "id": "Q49",
+    "question": "线性映射能看哪个演示",
+    "tool": "get_visualization",
+    "arguments": {
+      "ref": "def_215"
+    },
+    "expect": {
+      "count": 2
+    }
+  },
+  {
+    "id": "Q50",
+    "question": "分数与小数有没有演示（JSON 可序列化）",
+    "tool": "get_visualization",
+    "arguments": {
+      "ref": "s_frac"
+    },
+    "expect": {
+      "demo_key": "frac",
+      "cell": "s_frac"
+    }
+  },
+  {
+    "id": "Q51",
+    "question": "构造性集合论有演示吗",
+    "tool": "get_visualization",
+    "arguments": {
+      "ref": "def_201"
+    },
+    "expect": {
+      "count": 0,
+      "warning": "no_visualization"
+    }
+  },
+  {
+    "id": "Q52",
+    "question": "勾股定理有同名歧义，取定义那个",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "勾股定理",
+      "type": "definition"
+    },
+    "expect": {
+      "id": "def_067"
+    }
+  },
+  {
+    "id": "Q53",
+    "question": "只说“勾股定理”不指定类型，工具怎么处理歧义",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "勾股定理"
+    },
+    "expect": {
+      "id": "def_067",
+      "warning": "ambiguous",
+      "alternatives": [
+        "res_001"
+      ]
+    }
+  },
+  {
+    "id": "Q54",
+    "question": "查一个不存在的概念（量子纠缠不在数据里）",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "量子纠缠"
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found",
+      "suggestions": "list"
+    }
+  },
+  {
+    "id": "Q55",
+    "question": "搜一个数据里没有的词（香蕉）",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "香蕉"
+    },
+    "expect": {
+      "ok": true,
+      "count": 0,
+      "warning": "no_match"
+    }
+  },
+  {
+    "id": "Q56",
+    "question": "路径目标不存在",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "复分析"
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found"
+    }
+  },
+  {
+    "id": "Q57",
+    "question": "未知工具名返回 unknown_tool 而不是崩溃",
+    "tool": "__unknown__",
+    "arguments": {},
+    "expect": {
+      "ok": false,
+      "error": "unknown_tool"
+    }
+  },
+  {
+    "id": "Q58",
+    "question": "参数类型错误",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": 123
+    },
+    "expect": {
+      "ok": false,
+      "error": "invalid_argument"
+    }
+  },
+  {
+    "id": "Q59",
+    "question": "多余参数",
+    "tool": "get_concept",
+    "arguments": {
+      "ref": "def_215",
+      "foo": 1
+    },
+    "expect": {
+      "ok": false,
+      "error": "invalid_argument"
+    }
+  },
+  {
+    "id": "Q60",
+    "question": "连接在不存在的节点间",
+    "tool": "find_connection",
+    "arguments": {
+      "source": "不存在甲",
+      "target": "def_215"
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found"
+    }
+  },
+  {
+    "id": "Q61",
+    "question": "零基础学线性代数（概念层说明）",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_213"
+    },
+    "expect": {
+      "status": "complete",
+      "available": true
+    }
+  },
+  {
+    "id": "Q62",
+    "question": "用英文检索群作用",
+    "tool": "search_concepts",
+    "arguments": {
+      "query": "group action",
+      "lang": "en"
+    },
+    "expect": {
+      "first_id": "def_207"
+    }
+  },
+  {
+    "id": "Q63",
+    "question": "高中学过想学群作用",
+    "tool": "plan_learning_path",
+    "arguments": {
+      "target": "def_207",
+      "known": "高中"
+    },
+    "expect": {
+      "status": "complete",
+      "available": true
+    }
+  }
+]

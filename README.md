@@ -36,6 +36,15 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.33 adds: a tool layer (8 read-only endpoints for AI and code)
+
+- **`mathmap.tools` — one call surface, eight tools.** `search_concepts`, `get_concept`, `get_prerequisites`, `get_dependents`, `get_relations`, `find_connection`, `plan_learning_path`, `get_visualization`. Every call returns the same envelope: `{"ok", "tool", "data_version", "data", "warnings", "error"}`; errors are structured (`unknown_tool` / `invalid_argument` / `not_found`) and never raise. Descriptions plus JSON-Schema parameters are exported by `list_tools()`.
+- **Evidence, gaps and ambiguity are part of the contract.** Every relation carries `edge_id`, `provenance`, `evidence` and `review_status`; same-title collisions (e.g. 勾股定理 = cell + definition + result) return the primary node plus an `ambiguous` warning with `alternatives` and a `type` override; goals with no verifiable course-cell home come back as `status: "no_home"` with a `no_home` warning, never a guessed path; concepts with no demo return `no_visualization`. English mode uses a generated `data/english.json` mirror (definitions, layers, cell items and notes) and reports `fallback_fields` where no English source exists.
+- **Command line now.** `python -m mathmap.tools --list`; `python -m mathmap.tools plan_learning_path --target def_216 --known 高中`; or pass one JSON object.
+- **Cross-endpoint consistency enforced.** The page's `KM.search` / `KM.path` (executed in Node, no browser) and the tool layer are checked to agree on a fixed query set and on every one of the 278 nodes at three known stages; search tie-breaking and concept topological order were made deterministic in the page so both ends return identical results (v1.33).
+- **Benchmark.** `tests/tool_benchmark.json` holds 63 real user-style questions covering normal answers, ambiguity, unknown concepts, missing paths, partial goals, no-match searches, invalid arguments and connection gaps; `tests/test_tools.py` runs them all. Local baseline: unittest 38 → 55 cases (17 new), all passing.
+- **Data counts unchanged**: 216 definitions, 278 nodes, 525 relations, 114 candidates (104 accepted / 7 deferred / 3 rejected).
+
 ## What v1.32 adds: the linear-space foundational layer
 
 - **Nine new definitions, IDs `def_208`–`def_216`**: 向量空间 (vector space: axioms over a field), 线性子空间 (linear subspace), 线性组合 (linear combination), 张成空间 (span), 线性无关 (linear independence), 基 (basis), 维数 (dimension), 线性映射 (linear map), 线性同构 (linear isomorphism). Each has three Chinese layers, an English translation with English layers, and curated search aliases (`vector space`, `subspace`, `linear combination`, `basis`, `dimension`, `linear map`, `isomorphism`, …).
@@ -160,6 +169,12 @@ mathmap.neighborhood("b_calc", depth=2)   # local graph (confirmed + candidates,
 mathmap.learning_path("b_calc", "初中")   # missing course cells from a known stage to the target
 mathmap.export("graphml") # json / csv / graphml; optional directory path
 mathmap.frame("cells") # optional pandas DataFrame
+
+# v1.33 tool layer (one JSON envelope for every call)
+from mathmap.tools import call_tool, list_tools
+call_tool("plan_learning_path", {"target": "def_216", "known": "高中"})
+call_tool("get_relations", {"ref": "def_215", "types": ["requires"]})
+call_tool("find_connection", {"source": "def_012", "target": "def_197"})
 ```
 
 Download the self-contained data bundle from [`data/export/math-map-data.zip`](data/export/math-map-data.zip) (JSON + CSV + GraphML + schemas). The full file list and identity convention are in [`data/README.md`](data/README.md).
@@ -178,6 +193,16 @@ python -m unittest discover -s tests -v
 node verify_closure.js
 ```
 
+v1.33 tool-layer smoke check (no third-party packages, no browser):
+
+```bash
+python -m mathmap.tools --list
+python -m mathmap.tools plan_learning_path --target def_216 --known 高中
+python -m mathmap.tools get_relations '{"ref": "def_215", "types": ["requires"]}'
+```
+
+
+
 Data is CC BY 4.0: use it freely, including commercially, with attribution.
 
 | File | Contents |
@@ -193,6 +218,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/aliases.json` | Curated search aliases (191 nodes, 661 terms) |
 | `data/search.json` / `search_data.js` | Offline search + local-graph index used by the page |
 | `data/curriculum.json` | Stage / strand coordinates for learning-path ordering |
+| `data/english.json` | English mirror (24 cells + 216 definitions, layers, items, notes) used by the Python tool layer |
 | `examples/` | Learning-path CLI, Obsidian, Anki, RAG and branch-dependency scripts |
 | `data/ids.json` | Permanent ID registry; never renumber existing nodes |
 | `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
@@ -285,6 +311,15 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.33 新增：只读工具层（8 个接口）**
+
+- **`mathmap.tools` 一套调用面 8 个工具**：`search_concepts` / `get_concept` / `get_prerequisites` / `get_dependents` / `get_relations` / `find_connection` / `plan_learning_path` / `get_visualization`。每次调用返回同一个信封：`{ok, tool, data_version, data, warnings, error}`；错误结构化（`unknown_tool` / `invalid_argument` / `not_found`）且不抛异常；`list_tools()` 导出工具说明与 JSON Schema 参数。
+- **证据、缺口与歧义写进契约**：每条关系带 `edge_id` / `provenance` / `evidence` / `review_status`；同名冲突（如勾股定理 = 课程格 + 定义 + 成果）返回主节点 + `ambiguous` 警告 + `alternatives`，并可用 `type` 指定；没有可验证课程格归属的目标返回 `status: "no_home"` 与 `no_home` 警告，不猜路径；没有演示的概念返回 `no_visualization`。英文模式读生成的 `data/english.json` 镜像，没有英文来源的字段列入 `fallback_fields`。
+- **命令行可用**：`python -m mathmap.tools --list`；`python -m mathmap.tools plan_learning_path --target def_216 --known 高中`；或传一个 JSON 对象。`ok=false` 退出码 1，命令行用法错误退出码 2。
+- **跨端一致性**：页面 `KM.search` / `KM.path`（在 Node 中直接执行，无浏览器）与工具层在固定查询集以及全部 278 个节点、三个已知学段上的输出逐项一致；为此页面搜索的同分排序与概念层拓扑序改为确定规则（v1.33）。
+- **基准**：`tests/tool_benchmark.json` 63 个真实用户问题，覆盖正常、歧义、未知概念、路径缺失、部分成功、无匹配、非法参数与连接缺口；`tests/test_tools.py` 全量执行。本地基线 unittest 38 → 55 项通过（新增 17 项）。
+- **数据口径不变**：216 条定义、278 个节点、525 条关系、114 条候选（104 转正 / 7 暂缓 / 3 退回）。
 
 **v1.32 新增：线性空间基础概念层**
 

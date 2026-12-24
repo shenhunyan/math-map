@@ -14,6 +14,7 @@ Source of truth for the atlas. License: **CC BY 4.0** (attribution only).
 | `curriculum.json` | 24 | Stage / strand coordinates used for learning-path ordering |
 | `names_en.json` | 49 | English display names supplied where the string dictionary had none |
 | `search.json` | 278 nodes / 532 edges | Offline search + local-graph index (mirrored as `search_data.js`) |
+| `english.json` | 24 cells / 216 definitions | English mirror (statements, layers, items, notes) used by the Python tool layer |
 | `data_audit.json` | — | Baseline and unresolved/ambiguous references |
 | `schema/*.schema.json` | 8 | JSON Schema 2020-12 contracts |
 | `export/nodes.csv` | 278 | Tabular node index (UTF-8 BOM) |
