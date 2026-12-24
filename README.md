@@ -36,6 +36,22 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.35 adds: a Streamable HTTP transport (remote AI platforms)
+
+- **`python -m mathmap.http_server`** serves the same eight tools over MCP's **Streamable HTTP** transport, standard library only. One endpoint (`POST /mcp`), JSON-RPC 2.0 in the body, `200` with `application/json` response, `202` for notifications, `405` (`Allow: POST`) for `GET`/`DELETE` (no server-initiated stream, no sessions to delete), `GET /healthz` for a public readiness probe.
+- **Hardening for a public host**: binds `127.0.0.1` by default; **refuses to bind a non-loopback address without a token**; optional bearer token (`--token` or `MATHMAP_HTTP_TOKEN`) on every endpoint except `/healthz` (`401` + `WWW-Authenticate: Bearer`); `Host` header must name loopback on a loopback bind (`403` otherwise, DNS-rebinding guard); `Origin` is validated and echoed in CORS headers only when it is the server's own origin or in `--allow-origin`; `MCP-Protocol-Version` must be supported (`400` otherwise); `Content-Type: application/json` required (`415`), `Accept` must admit JSON or SSE (`406`); body capped at 1 MiB (`413`); supports `Transfer-Encoding: chunked` (the official TypeScript SDK sends chunked bodies).
+- **Same tools, same envelope**: `tools/list` and `tools/call` are the stdio server's handlers, so HTTP and stdio return byte-identical tool envelopes (tested); domain errors stay `isError: true` tool results, warnings stay `isError: false`.
+- **Try it**:
+  ```bash
+  python -m mathmap.http_server --port 8765            # local, no token
+  python -m mathmap.http_server --port 8765 --token s3cret
+  python -m mathmap.http_server --selftest             # boot, handshake, one call, exit
+  curl -s localhost:8765/healthz
+  curl -s -X POST localhost:8765/mcp -H 'Content-Type: application/json' -H 'Accept: application/json' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"plan_learning_path","arguments":{"target":"def_216","known":"高中"}}}'
+  ```
+- **Interop**: verified with the official `@modelcontextprotocol/sdk` 1.32.3 `StreamableHTTPClientTransport` (bearer token, Chinese arguments, notices, error cases). unittest 70 → 95 cases (`tests/test_http.py` 25 new).
+
 ## What v1.34 adds: an MCP server — any AI client can use the graph
 
 - **`python -m mathmap.mcp_server`** is a dependency-free **MCP (Model Context Protocol) server over stdio**. It exposes the eight read-only tool-layer endpoints as MCP tools, with `inputSchema` taken verbatim from `mathmap.tools.list_tools()`, so Cursor / Claude Desktop / IDE agents / MCP Inspector can call the map without writing code.
@@ -218,6 +234,9 @@ python -m mathmap.tools get_relations '{"ref": "def_215", "types": ["requires"]}
 
 # v1.34 MCP server smoke check (no client needed)
 python -m mathmap.mcp_server --selftest
+
+# v1.35 Streamable HTTP transport smoke check
+python -m mathmap.http_server --selftest --port 0
 ```
 
 
@@ -243,6 +262,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
 | `data/export/math-map-data.zip` | Nodes, relations, CSV, GraphML, schemas and manifest |
 | `mathmap/mcp_server.py` | MCP stdio server (v1.34): the eight tools for any MCP client |
+| `mathmap/http_server.py` | MCP Streamable HTTP transport (v1.35): the same eight tools for remote AI platforms |
 | `mathmap/data/tables.json` | axes and question of each of the sixteen tables |
 
 ## Get a copy
@@ -331,6 +351,22 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.35 新增：Streamable HTTP 传输（让远端 AI 平台能调用）**
+
+- **`python -m mathmap.http_server`**：同一个 8 工具服务以 MCP 的 **Streamable HTTP** 传输对外提供，纯标准库。单端点 `POST /mcp`，请求体是 JSON-RPC 2.0：请求 → `200 application/json`；通知 → `202` 无正文；`GET`/`DELETE` → `405`（`Allow: POST`，不提供服务端发起的流，也没有会话可删）；`GET /healthz` 作为公开就绪探针。
+- **对外托管所需的防护**：默认绑定 `127.0.0.1`；**非回环地址没有 token 时拒绝启动**；可选 Bearer token（`--token` 或环境变量 `MATHMAP_HTTP_TOKEN`），除 `/healthz` 外所有端点都要，失败回 `401` + `WWW-Authenticate: Bearer`；回环绑定时 `Host` 必须是本机（否则 `403`，防 DNS rebinding）；`Origin` 仅本机来源或在 `--allow-origin` 白名单内才接受并回 CORS 头；`MCP-Protocol-Version` 必须是受支持版本（否则 `400`）；`Content-Type` 必须 `application/json`（否则 `415`），`Accept` 必须接受 JSON 或 SSE（否则 `406`）；请求体上限 1 MiB（`413`）；支持 `Transfer-Encoding: chunked`（官方 TypeScript SDK 就发 chunked）。
+- **工具与信封与 stdio 完全一致**：`tools/list` / `tools/call` 复用同一处理；HTTP 与 stdio 的工具信封逐字节相同（有测试）；领域错误仍是 `isError:true` 的工具结果，警告保持 `isError:false`。
+- **怎么用**：
+  ```bash
+  python -m mathmap.http_server --port 8765            # 本机，无 token
+  python -m mathmap.http_server --port 8765 --token s3cret
+  python -m mathmap.http_server --selftest             # 起服务、握手、调一次、退出
+  curl -s localhost:8765/healthz
+  curl -s -X POST localhost:8765/mcp -H 'Content-Type: application/json' -H 'Accept: application/json' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"plan_learning_path","arguments":{"target":"def_216","known":"高中"}}}'
+  ```
+- **互通**：用官方 `@modelcontextprotocol/sdk` 1.32.3 的 `StreamableHTTPClientTransport` 实测（Bearer token、中文参数、通知、错误路径）。unittest 70 → 95 项（新增 `tests/test_http.py` 25 项）。
 
 **v1.34 新增：MCP 服务器（任何 AI 客户端可直接调用）**
 

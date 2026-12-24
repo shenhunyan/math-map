@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.34"
+VERSION = "1.35"
 AS_OF = "2026-12-24"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -1102,7 +1102,7 @@ def main() -> None:
             "candidate_relations_rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
             "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") not in ("accepted", "rejected")),
             "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
-            "note": "v1.34 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+            "note": "v1.35 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
         },
         "relation_vocabulary": {
             "version": "1.26",

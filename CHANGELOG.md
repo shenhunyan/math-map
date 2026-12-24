@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,17 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.35 · 2026-12-24 MCP Streamable HTTP 传输：让远端 AI 平台能调用 · 托管防护
+
+在 v1.34 stdio 服务器旁加 MCP 的 **Streamable HTTP** 传输（无状态单端点形态），不改任何数学内容与工具语义，纯标准库：
+
+- **`mathmap/http_server.py`（新）**：`POST /mcp` 收 JSON-RPC 2.0（`application/json` 回复；通知或纯响应体回 `202` 空正文；批量数组逐元素回复），`GET`/`DELETE` 回 `405` 且 `Allow: POST`（不提供服务端发起的 SSE 流、无会话可删），`GET /healthz` 公开探针（服务名 / 版本 / 传输 / 工具数）。复用 `mcp_server.handle_message`，因此 HTTP 与 stdio 的工具信封逐字节一致（测试比对）。
+- **托管防护**：默认绑 `127.0.0.1`；非回环 `--host` 且无 token 时启动失败（退出码 2）；`--token` 或 `MATHMAP_HTTP_TOKEN` 启用 Bearer 校验（除 `/healthz` 外全部端点，失败 `401` + `WWW-Authenticate: Bearer`）；回环绑定时 `Host` 必须指向本机回环（否则 `403`，防 DNS rebinding）；`Origin` 仅本机来源或 `--allow-origin` 白名单内接受，并在响应里回显 CORS 头 + `OPTIONS` 预检 `204`；`MCP-Protocol-Version` 若出现必须受支持（否则 `400`）；`Content-Type` 必须 `application/json`（`415`）；`Accept` 必须接受 JSON 或 SSE（`406`）；请求体上限 1 MiB（`413`）；`Transfer-Encoding: chunked` 支持（官方 TS SDK 发 chunked）。请求体先读完再判权限/路径，避免 keep-alive 连接残留字节被当成下一条请求行（真实 SDK 冒烟中遇到并修复）。
+- **命令行**：`python -m mathmap.http_server [--host 127.0.0.1] [--port 8765] [--token T] [--allow-origin URL ...] [--selftest]`；启动后在 stdout 打印一行 JSON（`listening` / `port` / `version` / `token_required`），请求日志只写 stderr。
+- **互通验证**：官方 `@modelcontextprotocol/sdk` 1.32.3 的 `StreamableHTTPClientTransport` 连接本服务器：无 token `401`、带 token 握手成功、8 工具、中文参数 `高中` 路径返回 `complete`，`量子纠缠` → `isError:true/not_found`、`勾股定理` → `ambiguous` 非错误、`def_201` → `no_home` 非错误。SDK 客户端会先发 `protocolVersion: 2025-11-25`，服务器按 v1.34 协商逻辑回落到 `2025-06-18`，SDK 接受。
+- **测试**：新增 `tests/test_http.py` 25 项（健康检查、初始化字段与版本回落、通知 202、tools/list 与 list_tools() 全等、中文往返、8 工具全量、领域错误 vs 协议错误、未知方法/工具、批量、空批量、GET/DELETE 405、未知路径 404、尾斜杠与 `charset` 参数、Content-Type/Accept 校验、协议头校验、Host/Origin 拒绝与回显、白名单、Bearer 全端点、chunked 请求体、超限 413、12 路并发、HTTP↔stdio 信封逐字节相等、`--selftest`、`--help`、非回环无 token 拒绝启动）；unittest 70 → 95 项。
+- **版本**：页面标题/页眉/页脚/Issue、`build_dataset.py`、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、数据 `_meta.version`、测试断言全部 1.35；`localStorage` 键 `mm_path_v135`；数据包换 `math-map-data-v1.35.zip`（v1.34 zip 删除）；未 push / Release / Zenodo。
 
 ### v1.34 · 2026-12-24 MCP stdio 服务器：8 个工具接入任意 AI 客户端
 

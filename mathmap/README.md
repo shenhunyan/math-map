@@ -83,6 +83,20 @@ python -m mathmap.mcp_server --help
 - `tools/call` 返回一个 `text` 内容块（格式化 JSON 信封）；领域错误（`not_found` / `invalid_argument`）返回 `isError: true`；警告（`ambiguous` / `no_home` / `no_visualization` / `no_match`）保持 `isError: false`，应在回答里展示。
 - 协议错误：`-32700` 解析、`-32600` 非法请求、`-32601` 未知方法、`-32602` 未知工具 / 参数形状不对。通知（无 `id`）一律不回复；批量数组按元素逐个回复。
 
+## v1.35 Streamable HTTP 传输（`mathmap.http_server`）
+
+给远端 AI 平台用的同一套 8 个工具，纯标准库实现：
+
+```bash
+python -m mathmap.http_server --port 8765
+python -m mathmap.http_server --port 8765 --token s3cret
+python -m mathmap.http_server --selftest --port 0
+```
+
+- `POST /mcp`（JSON-RPC 2.0）：请求 `200 application/json`；通知 `202` 空正文；`GET`/`DELETE` `405`（`Allow: POST`）；`GET /healthz` 公开探针。
+- 安全：默认绑 `127.0.0.1`；非回环地址无 token 拒绝启动；`--token` / `MATHMAP_HTTP_TOKEN` 的 Bearer 校验（除 `/healthz`）；回环绑定时 `Host` 必须本机（`403`）；`Origin` 白名单（`--allow-origin` 或本机来源）并回 CORS 头；`MCP-Protocol-Version` 校验（`400`）；`Content-Type`（`415`）、`Accept`（`406`）、1 MiB 上限（`413`）、chunked 请求体。
+- HTTP 与 stdio 的工具信封逐字节一致（有测试）；领域错误 / 警告的 `isError` 语义与 stdio 相同。
+
 ## 身份与关系
 
 - 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_216`，成果是 `res_001`–`res_038`。
