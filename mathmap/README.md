@@ -75,9 +75,10 @@ python -m mathmap.mcp_server --help
 ```json
 {"mcpServers": {"math-map": {
   "command": "python",
-  "args": ["-m", "mathmap.mcp_server"],
-  "cwd": "<math-map 仓库路径>"}}}
+  "args": ["<math-map 仓库路径>/mathmap/mcp_server.py"]}}}
 ```
+
+（v1.36：按文件路径直接启动，任意工作目录、不需要 `cwd`、不需要安装；`python -m mathmap.mcp_server` 也仍可用。）
 
 - 方法：`initialize`（协议版本协商 `2025-06-18` / `2025-03-26` / `2024-11-05`，`capabilities.tools = {listChanged:false}`，`serverInfo.name = "math-map"`，附 `instructions`）、`notifications/initialized`（不回复）、`ping`、`tools/list`、`tools/call`。
 - `tools/call` 返回一个 `text` 内容块（格式化 JSON 信封）；领域错误（`not_found` / `invalid_argument`）返回 `isError: true`；警告（`ambiguous` / `no_home` / `no_visualization` / `no_match`）保持 `isError: false`，应在回答里展示。

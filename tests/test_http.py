@@ -389,6 +389,18 @@ class HttpTransportTests(unittest.TestCase):
         self.assertEqual(helptext.returncode, 0)
         self.assertIn("--token", helptext.stdout)
 
+    def test_launches_by_file_path_from_any_working_directory(self):
+        import tempfile
+        script = ROOT / "mathmap" / "http_server.py"
+        with tempfile.TemporaryDirectory() as elsewhere:
+            proc = subprocess.run([sys.executable, str(script), "--selftest", "--port", "0"],
+                                  cwd=elsewhere, capture_output=True, text=True,
+                                  encoding="utf-8", timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stderr[-600:])
+        out = json.loads(proc.stdout)
+        self.assertEqual(len(out["tools"]), 8)
+        self.assertTrue(out["tool_ok"])
+
     def test_refuses_public_bind_without_token(self):
         proc = subprocess.run([sys.executable, "-m", "mathmap.http_server", "--host", "0.0.0.0", "--port", "0"],
                               cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)

@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,16 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.36 · 2026-12-24 一行配置接入任意 MCP 客户端：按文件路径从任意目录启动
+
+v1.34/35 的服务器此前只能用 `python -m mathmap.mcp_server`（需要 `cwd` 在仓库或先 `pip install`）；而 MCP 客户端配置实际指向一个脚本文件。v1.36 这一版把启动方式修成「贴一行配置就能用」：
+
+- **`mathmap/mcp_server.py`、`mathmap/http_server.py`**：包内相对导入失败时（直接运行文件，无父包上下文），把仓库根加入 `sys.path` 再以 `mathmap` 包导入；任意工作目录启动均可。`python -m mathmap.mcp_server`、`python -m mathmap.http_server`、`--selftest`、`--help` 行为不变。
+- **验证**：`tests/test_mcp.py` / `tests/test_http.py` 各加 `test_launches_by_file_path_from_any_working_directory`（临时空目录为 cwd 直接跑脚本，握手 8 工具、`--selftest` 通过）；unittest 95 → 97 项全过。
+- **本机真实接入**：`~/.workbuddy/mcp.json`（与 `quantclass` 并列，先备份为 `mcp.json.bak.20261224`）加入由绝对路径 Python 解释器 + 脚本路径组成的 `math-map` 条目；官方 `@modelcontextprotocol/sdk` 读取该条目原样启动并连通（`getServerVersion` math-map 1.36，8 工具，中文参数路径 `complete`）。WorkBuddy 自身需重启或在连接器页批准后生效。
+- **真实提问走查**（SDK 客户端模拟）：`plan_learning_path{线性同构, 高中}` → 2 课程格 + 2 概念并带 `requires_closure` 警告；`search_concepts{勾股定理}` → 3 个同名节点且类型不同；`get_concept{勾股定理}` → `def_067` + `ambiguous` 警告 `alternatives:["res_001"]`；`get_concept{量子纠缠}` → `isError:true / not_found`；`plan_learning_path{def_201}` → `status:no_home` + `no_home` 警告、`isError:false`；`find_connection{def_012→def_197}` → 3 步 `def_012→b_linalg→def_011→def_197`；`get_visualization{def_215}` → 2 个演示；英文提问 → 英文步骤名。
+- **版本**：全部升至 1.36（页面、`build_dataset.py`、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、数据 `_meta.version`、测试）；`localStorage` 键 `mm_path_v136`；数据包换 `math-map-data-v1.36.zip`（v1.35 zip 删除）；未 push / Release / Zenodo。
 
 ### v1.35 · 2026-12-24 MCP Streamable HTTP 传输：让远端 AI 平台能调用 · 托管防护
 

@@ -32,8 +32,14 @@ import json
 import sys
 from typing import Any, Callable, Iterable, TextIO
 
-from . import __version__
-from . import tools as T
+try:  # imported as a package: python -m mathmap.mcp_server
+    from . import __version__
+    from . import tools as T
+except ImportError:  # launched by file path from any working directory (MCP client config)
+    import pathlib as _pathlib
+    sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent))
+    from mathmap import __version__  # noqa: E402
+    from mathmap import tools as T  # noqa: E402
 
 SERVER_NAME = "math-map"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")

@@ -46,8 +46,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import urlsplit
 
-from . import __version__
-from . import mcp_server as M
+try:  # imported as a package: python -m mathmap.http_server
+    from . import __version__
+    from . import mcp_server as M
+except ImportError:  # launched by file path from any working directory
+    import pathlib as _pathlib
+    sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent))
+    from mathmap import __version__  # noqa: E402
+    from mathmap import mcp_server as M  # noqa: E402
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765

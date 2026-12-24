@@ -279,6 +279,26 @@ class McpBatchAndLimitsTests(unittest.TestCase):
             proc.stdout.close()
             proc.stderr.close()
 
+    def test_launches_by_file_path_from_any_working_directory(self):
+        """MCP client configs point at a file path, not a package: launching
+        ``python .../mathmap/mcp_server.py`` with an unrelated cwd must work."""
+        import tempfile
+        script = ROOT / "mathmap" / "mcp_server.py"
+        init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                           "clientInfo": {"name": "p", "version": "1"}}}
+        with tempfile.TemporaryDirectory() as elsewhere:
+            proc = subprocess.run([sys.executable, str(script)], cwd=elsewhere,
+                                  input=json.dumps(init, ensure_ascii=False) + "\n",
+                                  capture_output=True, text=True, encoding="utf-8", timeout=120)
+            selftest = subprocess.run([sys.executable, str(script), "--selftest"], cwd=elsewhere,
+                                      capture_output=True, text=True, encoding="utf-8", timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stderr[-400:])
+        reply = json.loads(proc.stdout.splitlines()[0])
+        self.assertEqual(reply["result"]["serverInfo"]["name"], "math-map")
+        self.assertEqual(selftest.returncode, 0, selftest.stderr[-400:])
+        self.assertEqual(len(json.loads(selftest.stdout)["tools"]), 8)
+
     def test_help_cli(self):
         proc = subprocess.run([sys.executable, "-m", "mathmap.mcp_server", "--help"],
                               cwd=ROOT, capture_output=True, text=True, timeout=120)

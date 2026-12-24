@@ -36,6 +36,12 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.36 adds: one-line MCP client setup (launch by file path from any directory)
+
+- **`mathmap/mcp_server.py` and `mathmap/http_server.py` now launch directly by file path** (`python <repo>/mathmap/mcp_server.py`), from any working directory, with no `cwd`, no `PYTHONPATH` and no install. MCP client configs point at a script, not a package; previously the docstring's `python -m mathmap.mcp_server` required `cwd` or `pip install`.
+- **Tested path**: 97 unittest cases (+2: `test_launches_by_file_path_from_any_working_directory` for stdio and HTTP). First real config in WorkBuddy (`~/.workbuddy/mcp.json`, sibling to `quantclass`) launches the stdio server by absolute path and connects: 8 tools, `plan_learning_path{def_216, 高中}` → `complete`, `b_linsys → b_linalg` + concepts `def_215 → def_216`.
+- **No data change**: 216 definitions / 278 nodes / 525 relations / 114 candidates.
+
 ## What v1.35 adds: a Streamable HTTP transport (remote AI platforms)
 
 - **`python -m mathmap.http_server`** serves the same eight tools over MCP's **Streamable HTTP** transport, standard library only. One endpoint (`POST /mcp`), JSON-RPC 2.0 in the body, `200` with `application/json` response, `202` for notifications, `405` (`Allow: POST`) for `GET`/`DELETE` (no server-initiated stream, no sessions to delete), `GET /healthz` for a public readiness probe.
@@ -351,6 +357,12 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.36 新增：一行配置接入任意 MCP 客户端（按文件路径从任意目录启动）**
+
+- **`mathmap/mcp_server.py` 与 `mathmap/http_server.py` 现在可以按文件路径直接启动**（`python <仓库>/mathmap/mcp_server.py`），任意工作目录、不需要 `cwd`、不需要 `PYTHONPATH`、不需要 `pip install`。MCP 客户端配置指向的是一个脚本而不是包；此前文档里的 `python -m mathmap.mcp_server` 依赖 `cwd` 或已安装。
+- **验证路径**：unittest 95 → 97 项（stdio 与 HTTP 各加 1 项「任意目录按文件路径启动」）；在 WorkBuddy 的实际配置 `~/.workbuddy/mcp.json`（与 `quantclass` 并列）里以绝对路径接入 stdio 服务器并连通：8 个工具，`plan_learning_path{def_216, 高中}` → `complete`，`b_linsys → b_linalg` + 概念 `def_215 → def_216`。
+- 数据口径不变：216 定义 / 278 节点 / 525 关系 / 114 候选。
 
 **v1.35 新增：Streamable HTTP 传输（让远端 AI 平台能调用）**
 

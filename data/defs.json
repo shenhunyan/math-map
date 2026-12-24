@@ -2,7 +2,7 @@
  "_meta": {
   "source": "math-map.html",
   "count": 216,
-  "version": "1.35",
+  "version": "1.36",
   "identity": "dictionary key is the legacy route; id is the permanent node ID (see ids.json)"
  },
  "defs": {
