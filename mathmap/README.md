@@ -114,6 +114,15 @@ call_tool("get_knowledge_point", {"ref": "统计三中心"})                # �
 - `get_concept` 取课程格时新增 `knowledge_point_count` 与 `knowledge_point_ids`。
 - `mathmap.knowledge_points()` / `knowledge_point(id)` / `knowledge_pre(id, recursive)` 也可直接调用。
 
+## v1.39 公式排版（MathML + 随包字体）
+
+页面里的公式全部改为 MathML，字体用随包分发的 STIX Two（`assets/fonts/`），离线与单文件版一致：
+
+- `mathml.js` 暴露 `window.MM_MATH`：`formula(text)`（整条公式 → `<math display="block">`）、`rich(text)`（正文里嵌行内公式）、`split(text)`（切成 `{math, text}` 段）；不含公式的中文标签按文本原样返回。
+- 分式 `mfrac` 上下堆叠、根号 `msqrt` 带上横线、∫ ∑ lim 的上下限用 `munderover`/`munder`/`mover`、矩阵用 `mtable`；函数名正体、变量斜体。
+- 字体子集：STIX Two Math 155 KB，STIX Two Text 正体 24 KB / 斜体 15 KB（OFL 1.1，见 `LICENSES.md`）；单文件构建把它们以 base64 内联。
+- 注意：不要给 `<math>` 或其子元素写 `display`（Chrome 会退回块级布局把符号竖排）；该规则的回归测试在 `tests/test_mathml.py`。
+
 ## 身份与关系
 
 - 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_216`，成果是 `res_001`–`res_038`。

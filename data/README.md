@@ -16,6 +16,7 @@ Source of truth for the atlas. License: **CC BY 4.0** (attribution only).
 | `search.json` | 278 nodes / 532 edges | Offline search + local-graph index (mirrored as `search_data.js`) |
 | `english.json` | 24 cells / 216 definitions | English mirror (statements, layers, items, notes) used by the Python tool layer |
 | `knowledge.json` | 30 points (6 primary cells) | v1.38 knowledge-point layer: point, formula, pre, worked example, tier-1 drills (人教版) |
+| `../assets/fonts/*.woff2` | 3 files | v1.39 STIX Two Math / Text (OFL 1.1) bundled for journal-style MathML typesetting |
 | `data_audit.json` | — | Baseline and unresolved/ambiguous references |
 | `schema/*.schema.json` | 8 | JSON Schema 2020-12 contracts |
 | `export/nodes.csv` | 278 | Tabular node index (UTF-8 BOM) |

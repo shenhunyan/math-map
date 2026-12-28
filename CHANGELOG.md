@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 / v1.38 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 / v1.38 / v1.39 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,18 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.39 · 2026-12-28 期刊式公式排版：MathML + STIX Two 字体
+
+公式不再是斜杠平铺的纯文本：分数上下堆叠、根号带上横线、积分与求和的上下限放在正上正下、矩阵带括号，字体统一为 STIX Two。
+
+- **新增 `mathml.js`（零依赖）**：把项目里的纯文本/Unicode 公式解析为 MathML。`mfrac` 上下堆叠（含嵌套，如 1/(2+1/(2+…))）、`msqrt` 根号线上横、`munderover`/`munder`/`mover` 让 ∫ ∬ ∭ ∑ ∏ 与 lim 的上下限真正排在符号上下、`msup`/`msub`/`msubsup`、`mover accent` 加横线（x̄）与帽（x̂）、`mtable` 矩阵 `[a b; c d]`；函数名（sin、det、rank、nullity…）正体、变量斜体。另含 `split()` 在中文/英文正文里识别行内公式（遇到英文虚词、填空下划线、残缺片段不硬排）。
+- **字体**：`assets/fonts/` 放 STIX Two Math（子集 155 KB）、STIX Two Text（正体 24 KB、斜体 15 KB），OFL 1.1（`LICENSES.md` 新增字体行）；`math-map.html` 以 `@font-face` 声明（占位符 `/*__font-face__*/` 等），样式里所有数学字体栈改为 STIX 优先；`variations.html` / `fitting-lab.html` / `diagnose.html` / `index.html` 同步声明共享字体；`build_single.py` 把三个字体以 base64 data URI 内联（单文件 2467 KB，仍离线）。
+- **接入点**：`setMath()`/`texify()` 改走 MathML；课程格公式框、等价变形 `eqv`、知识点公式（`kp-formula`）、定义前两层（一句话/为什么）、严格定义、关键结论、能力与限制、含数学符号的标题，全部经 `MM_MATH` 渲染。
+- **实测修复**：①`display` 不能写在 `<math>` 或子元素上（Chrome 的 MathML 布局会被打回块级、符号竖排）②`d/dx ∫…` 的积分不能落进分母 ③`lim_{h→0} (f(a+h)−f(a))/h` 的 lim 放在分式前面 ④英文正文里 `is δ>0` 会被并进公式，用虚词表阻止 ⑤`⋯` 等省略号补进字符集 ⑥纯英文名（Maxwell · Navier–Stokes、Scheme）不被误排成公式。
+- **测试**：新增 `tests/test_mathml.py` 11 项（分数/上下限/矩阵/上标/微分算子/中英文切分/`rich()` 转义/297 条语料公式全通/字体子集与随包/页面接线/单文件内联）；unittest 110 → 121 项。无头 Chrome 验收：j_quad 公式出 `mfrac`+`msqrt`、b_calc 出 `munderover`、知识点 7 处 `math`、0 异常；556 路径 + 8 检索与工具层 0 差异；159 演示 0 异常；英文画布 CJK 0。
+- **版本**：全部 1.39；`localStorage` 键 `mm_path_v139`；数据包换 `math-map-data-v1.39.zip`（并删除遗留的 v1.37 / v1.38 zip）；未 push / Release / Zenodo。
+- 数据口径不变：216 定义 / 278 节点 / 525 关系 / 114 候选 / 24 格 / 125 items / 30 知识点。
 
 ### v1.38 · 2026-12-28 知识点层（小学 6 格 30 条）：要点 · 公式 · 先修 · 经典例题 · 送分题
 

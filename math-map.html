@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.38</title>
+<title>数学地图 · v1.39</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。216 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -22,7 +22,12 @@
 <script src="results_data.js"></script>
 <script src="search_data.js"></script>
 <script src="kp_data.js"></script>
+<script src="mathml.js"></script>
 <style>
+  /* v1.39: bundled STIX fonts (single-file build swaps the markers for base64 data URIs) */
+  @font-face{font-family:'STIX Two Math';src:/*__font-face__*/;font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'STIX Two Text';src:/*__font-face-text__*/;font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'STIX Two Text';src:/*__font-face-italic__*/;font-weight:400;font-style:italic;font-display:swap}
   :root{
     --bg:#faf9f6; --ink:#1c1b19; --muted:#8a8578; --line:#e4e0d6;
     --accent:#b3541e; --blue:#2b4f81; --card:#fff;
@@ -36,7 +41,7 @@
   html,body{margin:0;padding:0}
   body{
     background:var(--bg);color:var(--ink);
-    font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC",serif;
   }
   .page{max-width:1260px;margin:0 auto;padding:44px 24px 70px}
   h1{font-size:31px;letter-spacing:.06em;margin:0 0 8px;font-weight:600}
@@ -67,7 +72,7 @@
   }
   #stc .rl{writing-mode:horizontal-tb;justify-content:flex-end;padding-right:9px;
            text-align:right;line-height:1.4;font-size:11.5px}
-  #stc .rl b{color:var(--ink);font-size:14px;font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;font-weight:600}
+  #stc .rl b{color:var(--ink);font-size:14px;font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;font-weight:600}
   .cell{
     background:var(--card);border:1px solid var(--line);border-radius:9px;
     padding:6px 6px 8px;cursor:pointer;transition:border-color .15s,box-shadow .15s;
@@ -96,7 +101,7 @@
   .mc{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.05em}
   .modal canvas{width:100%;border-radius:9px;background:#fdfcf9;display:block}
   .live{font-size:11.5px;color:var(--accent);margin-top:7px;letter-spacing:.02em}
-  .eq{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;font-size:13px;
+  .eq{font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;font-size:13px;
       background:#f6f3ea;border-radius:6px;padding:8px 10px;margin:11px 0 10px;color:#3a3529;
       overflow-x:auto;white-space:nowrap}
   .items{margin:0 0 10px;padding-left:0;list-style:none;font-size:12.5px;line-height:1.8;color:#3a3529;
@@ -108,7 +113,7 @@
   .eqvr{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;
         padding:5px 0;border-bottom:1px dashed #ece7d8;font-size:12px;align-items:baseline}
   .eqvr:last-child{border-bottom:none}
-  .eqvr code{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;color:#3a3529;font-size:12px;
+  .eqvr code{font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;color:#3a3529;font-size:12px;
              overflow-x:auto;white-space:nowrap}
   .eqvr span{color:#8a8578;font-size:10.5px;text-align:right;line-height:1.4}
   @media (max-width:640px){ .eqvr{grid-template-columns:1fr} .eqvr span{text-align:left} }
@@ -250,10 +255,10 @@
           border:1px solid var(--line);border-radius:9px}
   .ctlrow{display:flex;align-items:center;gap:7px}
   .ctlrow label{font-size:11.5px;color:#4a453a;white-space:nowrap;
-                font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif}
+                font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif}
   .ctlrow input[type=range]{width:92px;height:15px;accent-color:#b3541e;cursor:pointer}
   .ctlrow .val{font-size:11px;color:#b3541e;min-width:40px;text-align:right;
-               font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;font-variant-numeric:tabular-nums}
+               font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;font-variant-numeric:tabular-nums}
   .ctlbar .rst{margin-left:auto;font:inherit;font-size:11px;color:#8b8578;
                background:#fff;border:1px solid var(--line);border-radius:6px;
                padding:3px 10px;cursor:pointer}
@@ -267,7 +272,7 @@
     display:flex;flex-direction:column;justify-content:center;padding:8px 10px;
     border-left:3px solid var(--accent);background:#f7f4ec;border-radius:0 7px 7px 0;
   }
-  .vop{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;font-size:16px;color:var(--accent);letter-spacing:.04em}
+  .vop{font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;font-size:16px;color:var(--accent);letter-spacing:.04em}
   .vnm{font-size:12.5px;margin-top:2px;color:#2b2820}
   .vds{font-size:10px;color:var(--muted);line-height:1.5;margin-top:4px}
   @media (max-width:860px){
@@ -291,7 +296,7 @@
             background:#faf8f2;border:2px solid #bfb191;z-index:1}
   .tlc{padding:7px 0 18px 14px}
   .tlt{font-size:12.5px;color:#2b2a26;font-weight:600;line-height:1.5}
-  .tlo{font-size:10.5px;color:#b3541e;margin-top:3px;font-family:'Cambria Math',serif;letter-spacing:.02em}
+  .tlo{font-size:10.5px;color:#b3541e;margin-top:3px;font-family:'STIX Two Math','Cambria Math',serif;letter-spacing:.02em}
   .tls{font-size:11px;color:#7d7461;margin-top:4px;line-height:1.7}
   @media (max-width:560px){.tlr{grid-template-columns:66px 18px 1fr}.tly{font-size:10px}}
   /* 表 5 */
@@ -299,7 +304,7 @@
   .t5c{background:#fff;border:1px solid #e6dfcd;border-radius:8px;padding:11px 12px 10px}
   .t5h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
   .t5h b{font-size:13.5px;color:#2a2721}
-  .t5h em{font-size:12.5px;color:#6f6755;font-style:normal;font-family:'Cambria Math',serif}
+  .t5h em{font-size:12.5px;color:#6f6755;font-style:normal;font-family:'STIX Two Math','Cambria Math',serif}
   .t5cv{border-radius:5px;overflow:hidden;background:#fcfaf4}
   .t5cv canvas{display:block;width:100%;height:auto}
   .t5f{margin-top:8px;font-size:12.5px;color:#6a6155;line-height:1.7}
@@ -322,10 +327,10 @@
   .nsec i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#a89c84;margin-top:4px;letter-spacing:0;line-height:1.6}
   .nsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 6px}
   .nstep{background:#fff;border:1px solid #e6dfcd;border-radius:7px;padding:9px 10px 10px}
-  .nstep .sn{font-family:'Cambria Math','Times New Roman',serif;font-size:27px;color:#2b4f81;
+  .nstep .sn{font-family:'STIX Two Math','Cambria Math','Times New Roman',serif;font-size:27px;color:#2b4f81;
              line-height:1.05;letter-spacing:.5px}
   .nstep .nm{font-size:10px;color:#8a7f68;margin-top:3px}
-  .nstep .dm{font-size:9.5px;color:#b0a795;margin-top:1px;font-family:'Cambria Math',serif}
+  .nstep .dm{font-size:9.5px;color:#b0a795;margin-top:1px;font-family:'STIX Two Math','Cambria Math',serif}
   .nstep .g{font-size:10px;color:#3f6b4a;margin-top:7px;line-height:1.5}
   .nstep .l{font-size:10px;color:#a44a3a;margin-top:3px;line-height:1.5}
   .nstep .l::before{content:'失去　';color:#c08a7e}
@@ -338,7 +343,7 @@
               border-bottom:1px solid #e6dfcd;white-space:nowrap}
   table.nt th.sym{text-align:left;padding-left:8px;width:64px}
   table.nt td{padding:6px 4px;text-align:center;border-bottom:1px solid #f0e9da;color:#8a8072}
-  table.nt td.sym{text-align:left;padding-left:8px;font-family:'Cambria Math','Times New Roman',serif;
+  table.nt td.sym{text-align:left;padding-left:8px;font-family:'STIX Two Math','Cambria Math','Times New Roman',serif;
                   font-size:19px;color:#2b4f81;white-space:nowrap;letter-spacing:.5px}
   table.nt td.sym span{font-family:'Microsoft YaHei',sans-serif;font-size:10px;color:#8a7f68;margin-left:5px}
   table.nt td.y{color:#3f6b4a}
@@ -346,7 +351,7 @@
   table.nt tr.last td{border-bottom:1px solid #d8cfb8}
   .nbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px}
   .nbrc{background:#faf7ef;border:1px dashed #d3c8ae;border-radius:7px;padding:10px 12px}
-  .nbrc .sn{font-family:'Cambria Math','Times New Roman',serif;font-size:22px;color:#8a6a4a;
+  .nbrc .sn{font-family:'STIX Two Math','Cambria Math','Times New Roman',serif;font-size:22px;color:#8a6a4a;
             letter-spacing:.5px}
   .nbrc .nm{font-size:11px;color:#5a5348;margin-top:2px}
   .nbrc .wh{font-size:10.5px;color:#7d7461;margin-top:6px;line-height:1.6}
@@ -374,14 +379,26 @@
   .mxleg i{width:13px;height:13px;border-radius:3px;display:inline-block}
   .mxstat{font-size:11.5px;color:#7d7566;margin:14px 0 4px}
   .mxstat b{color:#b3541e;font-size:14px}
-  .math{font-family:'Cambria Math','Latin Modern Math','STIX Two Math','Times New Roman',Times,serif;
-        font-size:15.5px;letter-spacing:.15px;line-height:1.9}
+  .math{font-family:'STIX Two Text','STIX Two Math','Times New Roman',Times,serif;
+        font-size:15.5px;letter-spacing:.1px;line-height:1.9}
   .math i{font-style:italic;font-family:inherit}
   .math .mf{font-style:normal;padding:0 .06em}
-  .math sup{font-size:.66em;vertical-align:.52em;line-height:0;font-style:italic}
-  .math sub{font-size:.66em;vertical-align:-.22em;line-height:0;font-style:italic}
   .math .num{font-style:normal}
   .ct.math{font-size:12.5px;line-height:1.5;letter-spacing:0}
+  /* v1.39 MathML typesetting: journal-style formulas in STIX Two */
+  /* NB: never set display on <math> or its MathML children — overriding the
+     MathML display value makes Chrome fall back to plain CSS block layout and
+     stacks every symbol vertically.  Use the display attribute instead. */
+  math.mm{font-family:'STIX Two Math','STIX Two Text',Cambria Math,serif;font-style:normal;font-weight:400;
+          font-size:1.1em;line-height:1.25;text-indent:0;unicode-bidi:isolate}
+  math.mm.disp{font-size:1.18em;margin:.1em 0;text-align:left}
+  math.mm.inl{font-size:1.08em;margin:0 .06em}
+  math.mm mtext{font-family:'STIX Two Text','STIX Two Math',Georgia,serif;font-size:.94em}
+  math.mm mo{font-style:normal}
+  .kp-formula math.mm.disp{font-size:1.08em;margin:0}
+  .eqv math.mm.disp{font-size:1.04em;margin:0}
+  .eq math.mm.disp{font-size:1.06em;margin:0}
+  .dbox math.mm.inl{font-size:1.06em}
   .dbox{margin:14px 0 4px;padding:13px 15px 12px;background:#f4efe1;
         border-left:3px solid #bfb191;border-radius:0 6px 6px 0}
   .dh{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
@@ -553,7 +570,7 @@
   .kp-btn:hover{border-color:#2b4f81}
   .kp-line{font-size:12px;line-height:1.8;color:#3a3529;margin:2px 0}
   .kp-line b{color:#b3541e;font-weight:600}
-  .kp-formula{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:12.5px;color:#2b4f81;background:#f4f1e7;border-radius:5px;padding:3px 8px;display:inline-block;margin:3px 0}
+  .kp-formula{font-family:'STIX Two Math','STIX Two Text','Cambria Math','Times New Roman',serif;font-size:12.5px;color:#2b4f81;background:#f4f1e7;border-radius:5px;padding:3px 8px;display:inline-block;margin:3px 0}
   .kp-pre{font-size:11.5px;color:#6a6155;line-height:1.7;margin:2px 0}
   .kp-pre button{font:inherit;font-size:11.5px;color:#b3541e;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted}
   .kp-ex{margin:5px 0 3px;padding:8px 10px;background:#fff;border-left:3px solid #cdd8e8;border-radius:0 6px 6px 0;font-size:12px;line-height:1.8;color:#3a3529}
@@ -763,14 +780,14 @@
 
 </head>
 <body>
-<nav style="display:flex;align-items:center;gap:18px;padding:11px 18px;border-bottom:1px solid #e4e0d6;background:#faf9f6;font-size:12.5px;line-height:1;overflow-x:auto;white-space:nowrap;font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC',serif;"><a href="index.html" style="color:#8a7f68;text-decoration:none"><span class="zh">Math Map</span><span class="en">Home</span></a><a href="math-map.html" style="color:#1c1b19;text-decoration:none;font-weight:600;letter-spacing:.02em"><span class="zh">数学地图</span><span class="en">Map</span></a><a href="variations.html" style="color:#8a7f68;text-decoration:none"><span class="zh">变式图谱</span><span class="en">Variations</span></a><a href="fitting-lab.html" style="color:#8a7f68;text-decoration:none"><span class="zh">拟合实验室</span><span class="en">Fitting Lab</span></a><a href="diagnose.html" style="color:#8a7f68;text-decoration:none"><span class="zh">诊断</span><span class="en">Diagnose</span></a><span style="margin-left:auto;display:flex;gap:0;border:1px solid #e4e0d6;border-radius:6px;overflow:hidden;background:#fff"><button type="button" onclick="MM_SWITCH('zh')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">中文</button><button type="button" onclick="MM_SWITCH('en')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">EN</button></span></nav>
+<nav style="display:flex;align-items:center;gap:18px;padding:11px 18px;border-bottom:1px solid #e4e0d6;background:#faf9f6;font-size:12.5px;line-height:1;overflow-x:auto;white-space:nowrap;font-family:'STIX Two Text','STIX Two Math','Iowan Old Style','Palatino Linotype',Georgia,'Songti SC','Noto Serif CJK SC',serif;"><a href="index.html" style="color:#8a7f68;text-decoration:none"><span class="zh">Math Map</span><span class="en">Home</span></a><a href="math-map.html" style="color:#1c1b19;text-decoration:none;font-weight:600;letter-spacing:.02em"><span class="zh">数学地图</span><span class="en">Map</span></a><a href="variations.html" style="color:#8a7f68;text-decoration:none"><span class="zh">变式图谱</span><span class="en">Variations</span></a><a href="fitting-lab.html" style="color:#8a7f68;text-decoration:none"><span class="zh">拟合实验室</span><span class="en">Fitting Lab</span></a><a href="diagnose.html" style="color:#8a7f68;text-decoration:none"><span class="zh">诊断</span><span class="en">Diagnose</span></a><span style="margin-left:auto;display:flex;gap:0;border:1px solid #e4e0d6;border-radius:6px;overflow:hidden;background:#fff"><button type="button" onclick="MM_SWITCH('zh')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">中文</button><button type="button" onclick="MM_SWITCH('en')" style="font-family:inherit;font-size:12px;padding:5px 10px;border:0;background:transparent;color:#6a6155;cursor:pointer">EN</button></span></nav>
 
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.38 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.39 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.38 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.39 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -793,7 +810,7 @@
     <p><span class="zh"><b>刻度</b>　坐标轴上的数字是一格一个单位；网格会随缩放自动换成 1、2、5 的整数倍，所以任意缩放下比例都不变。</span><span class="en"><b>Scale</b>  Numbers on the axes count one cell per unit. The grid switches to round steps of 1, 2 or 5 as you zoom, so the scale stays honest at any magnification.</span></p>
     <p><span class="zh"><b>滑块</b>　橙色滑块对应这一格的数学参数本身——离心率、判别式、直角边、标准差、特征方向。不拖它的时候它自己演示，一拖就交给你。</span><span class="en"><b>Sliders</b>  The orange slider is the mathematical parameter of the cell itself — eccentricity, discriminant, leg length, standard deviation, eigendirection. Left alone it demonstrates; touch it and it is yours.</span></p>
     <p><span class="zh"><b>定义分三层</b>　点开任意一格：先看到「一句话理解」和「为什么需要它」（配图可拖）；再展开「严格定义」，里面是数学系通用表述、一条关键结论、<b>能力与限制</b>、以及可查的教材出处。定义取通用表述，教材以经典本为准，页码随版本不同，故只标书与章节主题。</span><span class="en"><b>Definitions in three layers</b>  Open any cell: first the one-sentence idea and why the object was needed (with a draggable picture); then open “Strict definition” for the standard graduate phrasing, one key result, <b>scope and limits</b>, and a checkable source. Sources name the classic edition and chapter topic, since page numbers move between printings.</span></p>
-    <p><span class="zh"><b>排印</b>　公式按 TeX 惯例排：变量与希腊小写字母斜体，sin、log、det、tr 等函数名正体，上标下标真实堆叠而不是并排字符。字体优先用本机数学字体（Cambria Math / STIX / Latin Modern），没有则退到 Times。</span><span class="en"><b>Typesetting</b>  Formulas follow TeX conventions: variables and lower-case Greek in italic, function names (sin, log, det, tr) upright, superscripts and subscripts genuinely stacked rather than set side by side. Local maths fonts come first (Cambria Math / STIX / Latin Modern), falling back to Times.</span></p>
+    <p><span class="zh"><b>排印</b>　公式按数学期刊惯例排成 MathML：分式上下堆叠、根号带上横线、积分与求和的上下限放在正上正下、矩阵带方括号；变量与希腊小写字母斜体，sin、log、det 等函数名正体。全站统一用随页面分发的 STIX Two 字体（STIX Two Math / Text，离线可用），不再依赖本机装的字体。</span><span class="en"><b>Typesetting</b>  Formulas are set as MathML the way a mathematics journal sets them: stacked fractions, radicals with a vinculum, limits above and below integrals and sums, bracketed matrices; variables and lower-case Greek in italic, function names (sin, log, det) upright. The whole site uses the bundled STIX Two fonts (STIX Two Math / Text, works offline) instead of relying on locally installed maths fonts.</span></p>
     <p><span class="zh"><b>三类信息</b>　本页同时写着三种性质不同的内容：<b>数学公认事实</b>（定理、标准定义）、<b>本图提出的分类</b>（如「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」），以及<b>帮助理解的直观解释</b>（一句话理解、为什么需要它）。前两种请勿混读。</span><span class="en"><b>Three kinds of statement</b>  The page carries three different things: <b>standard mathematics</b> (theorems, standard definitions), <b>classifications proposed by this map</b> (such as “order k”, “packaging layers”, the five tiers — marked “map classification”), and <b>intuitive explanations</b> (the one-sentence idea and why it is needed). Do not read the first two as the same kind.</span></p>
   </div>
 </details>
@@ -864,7 +881,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.38 · 2026-12-28</span><span class="en">Version v1.38 · 2026-12-28</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.39 · 2026-12-28</span><span class="en">Version v1.39 · 2026-12-28</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -1081,7 +1098,7 @@ function cvEn(s) {
   return str;
 }
 function txt(ctx, s, x, y, c, size, align) {
-  ctx.font = (size || 11) + 'px "Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif';
+  ctx.font = (size || 11) + 'px "STIX Two Math","STIX Two Text","Cambria Math","Times New Roman",serif';
   ctx.fillStyle = c || MU; ctx.textAlign = align || 'left';
   ctx.fillText(cvEn(s), x, y);
   ctx.textAlign = 'left';
@@ -3037,87 +3054,12 @@ const STRUCT = [
 /* ================= 数学排印 =================
    输入纯文本式子，输出带斜体/正体/上下标的 HTML。
    规则遵循 TeX 惯例：变量斜体、函数名正体、数字与运算符正体、小写希腊字母斜体。 */
-const MATH_FN = ['arcsin','arccos','arctan','sinh','cosh','tanh','sin','cos','tan','cot','sec',
-  'log','ln','lg','exp','lim','max','min','sup','inf','det','dim','rank','tr','deg','gcd',
-  'mod','arg','ker','span','adj','sgn','Var','Cov','Re','Im'];
-const SUP_CH = {
-  '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9',
-  '⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')','ⁿ':'n','ⁱ':'i','ᵏ':'k','ˡ':'l','ᵐ':'m',
-  'ᵃ':'a','ᵇ':'b','ᶜ':'c','ᵈ':'d','ᵉ':'e','ᶠ':'f','ᵍ':'g','ʰ':'h','ʲ':'j','ᵒ':'o',
-  'ᵖ':'p','ʳ':'r','ˢ':'s','ᵗ':'t','ᵘ':'u','ᵛ':'v','ʷ':'w','ˣ':'x','ʸ':'y','ᶻ':'z','ᵀ':'T'
-};
-const SUB_CH = {
-  '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9',
-  '₊':'+','₋':'−','₌':'=','ₐ':'a','ₑ':'e','ₒ':'o','ₓ':'x','ₔ':'ə','ₕ':'h','ₖ':'k',
-  'ₗ':'l','ₘ':'m','ₙ':'n','ₚ':'p','ₛ':'s','ₜ':'t','ᵢ':'i','ⱼ':'j','ᵣ':'r','ᵤ':'u','ᵥ':'v'
-};
-const GREEK_LO = 'αβγδεζηθικλμνξοπρστυφχψωϕϵϑϖϱς';
-const GREEK_UP = 'ΓΔΘΛΞΠΣΦΨΩ';
-
-function decodeMap(str, map) {
-  let o = '';
-  for (const ch of str) o += (map[ch] || ch);
-  return o;
-}
-function texLetters(t) {
-  /* 先把函数名抽出来保护，再逐字符处理 */
-  const holes = [];
-  let s = t;
-  MATH_FN.forEach(function (fn) {
-    const re = new RegExp('(^|[^A-Za-z])(' + fn + ')(?=[^A-Za-z]|$)', 'g');
-    s = s.replace(re, function (m, pre, name) {
-      holes.push('<span class="mf">' + name + '</span>');
-      return pre + '\u0002' + (holes.length - 1) + '\u0002';
-    });
-  });
-  let out = '';
-  for (const ch of s) {
-    if (ch >= 'A' && ch <= 'Z') out += '<i>' + ch + '</i>';
-    else if (ch >= 'a' && ch <= 'z') out += '<i>' + ch + '</i>';
-    else if (GREEK_LO.indexOf(ch) >= 0) out += '<i>' + ch + '</i>';
-    else if (GREEK_UP.indexOf(ch) >= 0) out += ch;
-    else out += ch;   /* 数字与运算符保持正体，不加标签——否则会打断占位符 */
-
-  }
-  out = out.replace(/\u0002(\d+)\u0002/g, function (m, i) { return holes[+i]; });
-  return out;
-}
+/* v1.39: formulas are typeset as MathML by mathml.js (STIX Two Math).
+   texify() is kept as a thin HTML-string shim for callers that still expect
+   markup (e.g. kg formulas built as innerHTML strings). */
 function texify(str) {
-  if (str == null) return '';
-  let s = String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const stash = [];
-  /* 上标：连续的上标字符收成一段，内部同样按字母规则排 */
-  s = s.replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u207f\u1d2c-\u1dbf\u02b0-\u02b8]+/g, function (m) {
-    const inner = decodeMap(m, SUP_CH);
-    stash.push('<sup>' + texLetters(inner) + '</sup>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  /* 下标 */
-  s = s.replace(/[\u2080-\u209c\u1d62-\u1d6a\u2c7c]+/g, function (m) {
-    const inner = decodeMap(m, SUB_CH);
-    stash.push('<sub>' + texLetters(inner) + '</sub>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  /* 兜底：LaTeX 式写法 ^{...} _{...} ^x _x */
-  s = s.replace(/\^\{([^{}]*)\}/g, function (m, g) {
-    stash.push('<sup>' + texLetters(g) + '</sup>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  s = s.replace(/_\{([^{}]*)\}/g, function (m, g) {
-    stash.push('<sub>' + texLetters(g) + '</sub>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  s = s.replace(/\^([A-Za-z0-9])/g, function (m, g) {
-    stash.push('<sup>' + texLetters(g) + '</sup>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  s = s.replace(/_([A-Za-z0-9])/g, function (m, g) {
-    stash.push('<sub>' + texLetters(g) + '</sub>');
-    return '\u0001' + (stash.length - 1) + '\u0001';
-  });
-  s = texLetters(s);
-  s = s.replace(/\u0001(\d+)\u0001/g, function (m, i) { return stash[+i]; });
-  return s;
+  if (window.MM_MATH) return window.MM_MATH.formula(str);
+  return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 function setMath(el, txt) {
   if (!el) return;
@@ -4001,7 +3943,7 @@ function renderKp(cell) {
     var parts = [];
     parts.push('<details class="kp-item" data-kp="' + esc(p.id) + '"><summary><span class="kp-num">' + (i + 1) + '.</span>' + esc(p.item) + '<button type="button" class="kp-btn" data-kp-toggle="' + esc(p.id) + '">' + (en ? 'expand' : '展开') + '</button></summary>');
     parts.push('<div class="kp-line"><b>' + (en ? 'Point ' : '要点 ') + '</b>' + esc(p.point) + '</div>');
-    parts.push('<div class="kp-line"><b>' + (en ? 'Formula ' : '公式 ') + '</b><span class="kp-formula">' + esc(p.formula) + '</span></div>');
+    parts.push('<div class="kp-line"><b>' + (en ? 'Formula ' : '公式 ') + '</b><span class="kp-formula">' + ((window.MM_MATH) ? window.MM_MATH.formula(p.formula) : esc(p.formula)) + '</span></div>');
     if (p.pre && p.pre.length) {
       var preHtml = p.pre.map(function (pid) {
         var q = byId[pid];
@@ -4081,7 +4023,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.38\n' : '\n\n所在格：' + nm + '\n版本：v1.38\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.39\n' : '\n\n所在格：' + nm + '\n版本：v1.39\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -4161,7 +4103,9 @@ function openModal(cell, coord) {
     eqs.forEach(function (e) {
       const r = document.createElement('div');
       r.className = 'eqvr';
-      const c = document.createElement('code'); c.textContent = enEq ? ((KM && KM.enText) ? KM.enText(e[0]) : e[0]) : e[0];
+      const c = document.createElement('code');
+      const eqText = enEq ? ((KM && KM.enText) ? KM.enText(e[0]) : e[0]) : e[0];
+      c.innerHTML = (window.MM_MATH) ? window.MM_MATH.formula(eqText) : String(eqText).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const sp = document.createElement('span');
       sp.textContent = enEq ? ((KM && KM.enText) ? KM.enText(e[1]) : (DICT[e[1]] || e[1])) : e[1];
       r.appendChild(c); r.appendChild(sp); eqvBox.appendChild(r);
@@ -7982,18 +7926,19 @@ function fillDef(cell) {
     const lab1 = enMode ? 'In one sentence' : '一句话理解';
     const lab2 = enMode ? 'Why it was needed' : '为什么需要它';
     let lh = '';
-    if (enMode ? ee : ez) lh += '<div class="drow"><b>' + lab1 + '</b><span>' + (enMode ? ee : ez) + '</span></div>';
-    if (enMode ? we : wz) lh += '<div class="drow"><b>' + lab2 + '</b><span>' + (enMode ? we : wz) + '</span></div>';
+    const R = function (t) { return (window.MM_MATH) ? window.MM_MATH.rich(t || '') : (t || ''); };
+    if (enMode ? ee : ez) lh += '<div class="drow"><b>' + lab1 + '</b><span>' + R(enMode ? ee : ez) + '</span></div>';
+    if (enMode ? we : wz) lh += '<div class="drow"><b>' + lab2 + '</b><span>' + R(enMode ? we : wz) + '</span></div>';
     lead.innerHTML = lh;
     lead.style.display = lh ? 'block' : 'none';
   }
 
   const dt = document.getElementById('mDef');
-  dt.innerHTML = (EN && EN.d) ? EN.d : D0.d;
+  dt.innerHTML = (window.MM_MATH) ? window.MM_MATH.rich((EN && EN.d) ? EN.d : D0.d) : ((EN && EN.d) ? EN.d : D0.d);
   const th = document.getElementById('mThm');
   if (EN ? EN.t : D0.t) {
     th.style.display = 'block';
-    th.innerHTML = (EN ? '<b>Key result</b>　' + EN.t : '<b>关键结论</b>　' + D0.t);
+    th.innerHTML = (EN ? '<b>Key result</b>　' : '<b>关键结论</b>　') + ((window.MM_MATH) ? window.MM_MATH.rich(EN ? EN.t : D0.t) : (EN ? EN.t : D0.t));
   } else th.style.display = 'none';
 
   /* 能力与限制：一句话说清「什么时候不适用」 */
@@ -8002,7 +7947,7 @@ function fillDef(cell) {
     const lz = D0.l || (LAYZ && LAYZ.l) || '', le = (EN && EN.l) || (LAYE && LAYE.l) || '';
     if (enMode ? le : lz) {
       lim.style.display = 'block';
-      lim.innerHTML = '<b>' + (enMode ? 'Scope and limits' : '能力与限制') + '</b>　' + (enMode ? le : lz);
+      lim.innerHTML = '<b>' + (enMode ? 'Scope and limits' : '能力与限制') + '</b>　' + ((window.MM_MATH) ? window.MM_MATH.rich(enMode ? le : lz) : (enMode ? le : lz));
     } else lim.style.display = 'none';
   }
 
@@ -9327,7 +9272,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.38 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.38 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.39 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.39 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;
@@ -9359,7 +9304,7 @@ const KM = (function () {
   }
 
   /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v138';
+  var PATH_LS = 'mm_path_v139';
   var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {

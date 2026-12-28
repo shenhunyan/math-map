@@ -7,6 +7,7 @@
 | **代码** | `*.html`、`*.js`、`*.py` | AGPL-3.0-or-later | 自由使用、修改、分发；**通过网络提供服务时必须公开你的修改**；商业闭源需单独授权 |
 | **内容** | 地图正文、定义、表格、讲解文字 | CC BY-SA 4.0 | 自由转载、改编；**必须署名**，衍生作品同许可 |
 | **数据** | `data/*.json` | CC BY 4.0 | 自由使用，包括商业用途；只需署名，不要求同许可 |
+| **字体** | `assets/fonts/*.woff2` | **SIL Open Font License 1.1**（STIX Two，© The STIX Fonts Project Authors） | 随页面分发、可嵌入；不得单独出售字体；修改后须沿用 OFL |
 
 ## 为什么代码不用 CC
 

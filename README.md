@@ -36,6 +36,16 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.39 adds: journal-style math typesetting (MathML + bundled STIX Two fonts)
+
+Formulas were plain text (`x = [−b ± √(b² − 4ac)] / 2a`, `∫ₐᵇ f`, `Σx / n`): fractions were set inline with a slash, the radical had no bar, limits sat on one line. They are now real MathML, rendered by the browser's math layout with **STIX Two**, the font family used by scientific publishers:
+
+- **New `mathml.js`** (dependency-free): parses the project's plain-text formulas into MathML — `mfrac` for stacked fractions (nested ones too), `msqrt` with a vinculum, `munderover`/`munder`/`mover` so ∫, ∬, ∭, ∑, ∏ and `lim` carry their limits above/below, `msup`/`msub`/`msubsup`, `mover accent` for x̄ and x̂, `mtable` for `[a b; c d]` matrices, upright function names (sin, det, rank, …) and italic variables. It also finds formulas **inside prose** (Chinese and English), cutting runs into `buf + <math>` only where the span really is a formula.
+- **Bundled fonts**: `assets/fonts/stix-two-math.woff2` (155 KB subset) plus STIX Two Text regular/italic. All pages declare them `@font-face` and put `'STIX Two Math'` / `'STIX Two Text'` first in every font stack (titles, `eq`, `eqv`, definitions, canvas labels); the single-file edition embeds the three fonts as base64 data URIs via `build_single.py`, so it stays offline. Fonts are OFL 1.1 (see `LICENSES.md`).
+- **Where it applies**: the equation box in a cell modal, the equivalent-rewrites list, knowledge-point formulas (v1.38), the definition lead (one-sentence / why), the strict definition, key result, scope-and-limits, and cell/definition titles containing math.
+- **Layout fixes found while testing**: never override `display` on `<math>` or its children (Chrome then falls back to block layout and stacks every symbol vertically); `d/dx ∫…` keeps the integral outside the denominator; `lim_{h→0} (f(a+h)−f(a))/h` sets `lim` in front of the fraction; English function words (`is`, `and`, `the`) are never absorbed into an inline formula.
+- **Tests**: new `tests/test_mathml.py` 11 cases (fractions, limits, matrices, superscripts, the differential operator, prose splitting in both languages, `rich()` escaping, all 297 corpus formulas convert, fonts bundled/subset, page wiring, single-file inlining); unittest 110 → 121.
+
 ## What v1.38 adds: the knowledge-point layer (primary school first) — points, worked examples, tier-1 drills
 
 The cells' `items` are now backed by real detail records, and they are chained to each other:
@@ -97,6 +107,7 @@ Both were found by calling the tools for real, not by reading code:
 - **`mathmap.tools` — one call surface, eight tools.** `search_concepts`, `get_concept`, `get_prerequisites`, `get_dependents`, `get_relations`, `find_connection`, `plan_learning_path`, `get_visualization`. Every call returns the same envelope: `{"ok", "tool", "data_version", "data", "warnings", "error"}`; errors are structured (`unknown_tool` / `invalid_argument` / `not_found`) and never raise. Descriptions plus JSON-Schema parameters are exported by `list_tools()`.
 - **Evidence, gaps and ambiguity are part of the contract.** Every relation carries `edge_id`, `provenance`, `evidence` and `review_status`; same-title collisions (e.g. 勾股定理 = cell + definition + result) return the primary node plus an `ambiguous` warning with `alternatives` and a `type` override; goals with no verifiable course-cell home come back as `status: "no_home"` with a `no_home` warning, never a guessed path; concepts with no demo return `no_visualization`. English mode uses a generated `data/english.json` mirror (definitions, layers, cell items and notes) and reports `fallback_fields` where no English source exists.
 | `data/knowledge.json` | 30 points (6 primary cells) | v1.38 knowledge-point layer: point, formula, pre, worked example, tier-1 drills |
+| `assets/fonts/*.woff2` | 3 fonts | v1.39 STIX Two Math / Text (OFL 1.1) for journal-style MathML typesetting |
 - **Command line now.** `python -m mathmap.tools --list`; `python -m mathmap.tools plan_learning_path --target def_216 --known 高中`; or pass one JSON object.
 - **Cross-endpoint consistency enforced.** The page's `KM.search` / `KM.path` (executed in Node, no browser) and the tool layer are checked to agree on a fixed query set and on every one of the 278 nodes at three known stages; search tie-breaking and concept topological order were made deterministic in the page so both ends return identical results (v1.33).
 - **Benchmark.** `tests/tool_benchmark.json` holds 63 real user-style questions covering normal answers, ambiguity, unknown concepts, missing paths, partial goals, no-match searches, invalid arguments and connection gaps; `tests/test_tools.py` runs them all. Local baseline: unittest 38 → 55 cases (17 new), all passing.
@@ -267,6 +278,12 @@ python -m mathmap.http_server --selftest --port 0
 python -m mathmap.tools get_knowledge_point '{"cell": "s_frac", "item_index": 2}'
 ```
 
+v1.39 math check (Node, no browser):
+
+```bash
+node -e "const fs=require('fs'),vm=require('vm');const sb={window:{}};vm.createContext(sb);vm.runInContext(fs.readFileSync('mathml.js','utf8'),sb);console.log(sb.window.MM_MATH.formula('x = [−b ± √(b² − 4ac)] / 2a'))"
+```
+
 
 
 Data is CC BY 4.0: use it freely, including commercially, with attribution.
@@ -379,6 +396,16 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.39 新增：期刊式公式排版（MathML + 随页面分发的 STIX Two 字体）**
+
+以前公式是纯文本（`x = [−b ± √(b² − 4ac)] / 2a`、`∫ₐᵇ f`、`Σx / n`）：分数用斜杠平铺、根号没有上横线、积分上下限挤在一行。现在全部是真正的 MathML，由浏览器按数学排版规则渲染，字体统一为学术出版用的 **STIX Two**：
+
+- **新增 `mathml.js`**（零依赖）：把项目里的纯文本公式解析成 MathML——`mfrac` 上下堆叠分数（可嵌套）、`msqrt` 带根号线、`munderover`/`munder`/`mover` 让 ∫ ∬ ∭ ∑ ∏ 与 `lim` 的上下限上下排列、`msup`/`msub`/`msubsup`、`mover accent` 给 x̄ 与 x̂ 加上横线、`mtable` 排 `[a b; c d]` 矩阵、函数名正体（sin、det、rank…）变量斜体。它还能在**中文与英文正文里**识别行内公式，把一段文字切成「文本 + `<math>` + 文本」。
+- **字体随页面分发**：`assets/fonts/stix-two-math.woff2`（子集 155 KB）与 STIX Two Text 正体/斜体。所有页面都用 `@font-face` 声明，并把 `'STIX Two Math'` / `'STIX Two Text'` 放在每个字体栈首位（标题、`eq`、`eqv`、定义、画布标签）；单文件版由 `build_single.py` 把三个字体以 base64 data URI 内联，仍然离线可用。字体许可 OFL 1.1（见 `LICENSES.md`）。
+- **覆盖范围**：课程格弹窗里的公式框、等价变形列表、知识点公式（v1.38）、定义的前两层（一句话理解 / 为什么需要它）、严格定义、关键结论、能力与限制，以及含数学符号的课程格/定义标题。
+- **实测中修掉的排版问题**：不能对 `<math>` 或其子元素写 `display`（Chrome 会退回块级布局、把每个符号竖着堆）；`d/dx ∫…` 积分不落入分母；`lim_{h→0} (f(a+h)−f(a))/h` 把 lim 放在分式前面；英文虚词（is、and、the）不会被吞进行内公式。
+- **测试**：新增 `tests/test_mathml.py` 11 项（分数、上下限、矩阵、上标、微分算子、中英文正文切分、`rich()` 转义、297 条语料公式全部可转换、字体随包与子集化、页面接线、单文件内联）；unittest 110 → 121 项。
 
 **v1.38 新增：知识点层（先做小学）——每条知识点有要点、经典例题、送分题，并互相连成先修链**
 
