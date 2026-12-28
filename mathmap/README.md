@@ -100,7 +100,7 @@ python -m mathmap.http_server --selftest --port 0
 
 ## v1.38 知识点层（`get_knowledge_point`）
 
-第 9 个只读工具：课程格的知识点详情（要点 / 公式 / 先修 / 经典例题 / 送分题，仅中文）。目前覆盖小学 6 格 30 个知识点。
+第 9 个只读工具：课程格的知识点详情（要点 / 公式 / 先修 / 经典例题 / 送分题，仅中文）。v1.40 起覆盖全部 24 格 125 个知识点（小学 30 / 初中 30 / 高中 31 / 本科 34），另可通过 `kaoyan` 参数取考研考纲对照层（数一/数二/数三 × 15 章）。
 
 ```python
 call_tool("get_knowledge_point", {"cell": "s_frac"})                    # 整格 5 条
@@ -113,6 +113,20 @@ call_tool("get_knowledge_point", {"ref": "统计三中心"})                # �
 - 课程格没有知识点层（初中及以上）或序号越界 → `not_found`（附已覆盖格列表）；`item_index` 单独给 → `invalid_argument`。
 - `get_concept` 取课程格时新增 `knowledge_point_count` 与 `knowledge_point_ids`。
 - `mathmap.knowledge_points()` / `knowledge_point(id)` / `knowledge_pre(id, recursive)` 也可直接调用。
+
+## v1.40 全学段知识点 + 考研考纲层
+
+```python
+call_tool("get_knowledge_point", {"cell": "b_calc"})                   # 本科高数 7 条
+call_tool("get_knowledge_point", {"cell": "j_quad", "item_index": 2})  # 求根公式
+call_tool("get_knowledge_point", {"kaoyan": "math2"})                  # 数二考纲：10 章
+call_tool("get_knowledge_point", {"kaoyan": "ky_hl_4"})                # 单章（向量代数与空间解析几何）
+call_tool("get_knowledge_point", {"kaoyan": "all"})                    # 全部 15 章
+```
+
+- `knowledge.json`：`points` 125 条覆盖 24 格（`kp_<格>_<i>` 与 `cells.json:items[i]` 对齐）；顶层新增 `kaoyan`（`_meta.exams` 三卷 + `chapters` 15 章：`id/subject/chapter/exams/topics/kp/note/drill` + `not_exam`）。
+- `kaoyan` 参数未知值 → `not_found`（附可选卷别与章 id）。
+- `get_concept` 取课程格时 `knowledge_point_count` 对全部 24 格返回该格条目数（本科格不再是 0）。
 
 ## v1.39 公式排版（MathML + 随包字体）
 

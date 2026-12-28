@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later
- * MathML typesetter for Math Map (v1.39).
+ * MathML typesetter for Math Map (v1.39; ASCII aliases + row matrices v1.40).
  *
  * Turns the project's plain-text formulas (ASCII + Unicode math, e.g.
  * "x = [−b ± √(b² − 4ac)] / 2a", "∫ₐᵇ f = F(b) − F(a)", "[a b; c d]") into
@@ -23,6 +23,11 @@
    'GL SL PGL PSL SO SU O U Sp').split(' ').forEach(function (f) { FUNCS[f] = 1; });
 
   var BIG = { '∑': '∑', 'Σ': '∑', '∫': '∫', '∬': '∬', '∭': '∭', '∮': '∮', '∏': '∏', '⋃': '⋃', '⋂': '⋂' };
+
+  // v1.40: ASCII math words accepted inside a formula run (question bank / fitting lab).
+  // They are turned into their Unicode operator tokens by the tokenizer and must
+  // not count as unknown English words in looksLikeFormula().
+  var ASCII_MATH = { sqrt: 1, pi: 1, int: 1, iint: 1, iiint: 1, oint: 1, sum: 1, prod: 1, oo: 1, infty: 1, det: 1 };
 
   // English function words that must never be swallowed into an inline formula
   // when a prose run is cut into space-separated tokens.
@@ -61,11 +66,13 @@
   var CLOSE_OF = { '(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋', '⌈': '⌉' };
 
   // strong = characters that mark a run as mathematical (not merely a word)
-  var STRONG = '=≠<>≤≥≈≅≃≡⇔→⇒↦∈∉⊂⊆⊃⊇∪∩±∓÷×·√∫∬∭∮∑Σ∏∂∇^_−+';
+  var STRONG = '=≠<>≤≥≈≅≃≡⇔→⇒↦∈∉⊂⊆⊃⊇∪∩±∓÷×·√∫∬∭∮∑Σ∏∂∇^_−+-';
   // characters allowed inside a mathematical run in prose
+  // v1.40: ASCII - ? ' are admitted so that question-bank notation such as
+  // "(2 + i)(3 - i) = ?" and "f'(e)" is not cut at the hyphen / question mark.
   var MATH_CHARS = (function () {
     var s = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ' +
-      ' +−=<>≤≥≠≈≅≃≡⇔→⇒↦∈∉⊂⊆⊃⊇∪∩±∓÷×·∗∘√∫∬∭∮∑ΣΠ∏∂∇∀∃↔⋊⊕⊗∣‖^_()[]{}⟨⟩|/.,:;!*\\%~′″…⋯⋮⋱−∼\u2212⊢⊨⊬∘←⇀ħℏ∞𝒟∅⊊⊋⊏⊐⋂⋃⨁⨂';
+      " +−-=<>≤≥≠≈≅≃≡⇔→⇒↦∈∉⊂⊆⊃⊇∪∩±∓÷×·∗∘√∫∬∭∮∑ΣΠ∏∂∇∀∃↔⋊⊕⊗∣‖^_()[]{}⟨⟩|/.,:;!?*\\%~′″'…⋯⋮⋱−∼\u2212⊢⊨⊬∘←⇀ħℏ∞𝒟∅⊊⊋⊏⊐⋂⋃⨁⨂";
     s += GREEK_LO + GREEK_UP + LETTERLIKE;
     Object.keys(SUP).forEach(function (c) { s += c; });
     Object.keys(SUB).forEach(function (c) { s += c; });
@@ -164,6 +171,19 @@
         var rest = s.slice(i);
         var m = /^[A-Za-z]+/.exec(rest)[0];
         if (m.length > 1) {
+          // v1.40: ASCII math aliases used by the question bank and the fitting
+          // lab — sqrt(...), pi, int_a^b, sum, prod, oo/infty.  They are read
+          // as their Unicode operators so the rest of the parser is unchanged.
+          if (m === 'sqrt' && !isLetter(s[i + 4] || '')) { push('rad', '√'); i += 4; continue; }
+          if (m === 'pi' && !isLetter(s[i + 2] || '')) { push('greek', 'π'); i += 2; continue; }
+          if (m === 'infty' && !isLetter(s[i + 5] || '')) { push('var', '∞', { normal: true }); i += 5; continue; }
+          if (m === 'oo' && !isLetter(s[i + 2] || '')) { push('var', '∞', { normal: true }); i += 2; continue; }
+          if (m === 'int' && !isLetter(s[i + 3] || '')) { push('big', '∫'); i += 3; continue; }
+          if (m === 'iint' && !isLetter(s[i + 4] || '')) { push('big', '∬'); i += 4; continue; }
+          if (m === 'iiint' && !isLetter(s[i + 5] || '')) { push('big', '∭'); i += 5; continue; }
+          if (m === 'oint' && !isLetter(s[i + 4] || '')) { push('big', '∮'); i += 4; continue; }
+          if (m === 'sum' && !isLetter(s[i + 3] || '')) { push('big', '∑'); i += 3; continue; }
+          if (m === 'prod' && !isLetter(s[i + 4] || '')) { push('big', '∏'); i += 4; continue; }
           if (FUNCS[m] && !isLetter(s[i + m.length] || '')) {
             push('func', m); i += m.length; continue;
           }
@@ -197,6 +217,10 @@
       if (ch === ')' || ch === ']' || ch === '}' || ch === '⟩' || ch === '⌋' || ch === '⌉') { push('close', ch); i++; continue; }
       if (ch === '|' || ch === '∣') { push('bar', ch); i++; continue; }
       if (ch === '‖') { push('dbar', ch); i++; continue; }
+      // v1.40: ASCII digraphs -> ≤ ≥ in the question bank
+      if (ch === '-' && s[i + 1] === '>') { push('rel', '→'); i += 2; continue; }
+      if (ch === '<' && s[i + 1] === '=') { push('rel', '≤'); i += 2; continue; }
+      if (ch === '>' && s[i + 1] === '=') { push('rel', '≥'); i += 2; continue; }
       if ('=≠<>≤≥≈≅≃≡⇔→⇒↦∈∉⊂⊆⊃⊇∪∩↔∼←⇀⊢⊨⊬≃'.indexOf(ch) >= 0) { push('rel', ch); i++; continue; }
       if ('+−±∓×·∗÷⊕⊗∘'.indexOf(ch) >= 0) { push('bin', ch === '-' ? '−' : ch); i++; continue; }
       if (ch === '-' || ch === '~' || ch === '\\') { push('bin', ch === '-' ? '−' : ch === '~' ? '∼' : '∖'); i++; continue; }
@@ -358,9 +382,67 @@
     var close = CLOSE_OF[open] || ')';
     // matrix: [...] containing a top-level ';'
     if (open === '[' && this.hasTopSemicolon(close)) return this.parseMatrix(close);
+    // v1.40: row-wise matrix written as [[a, b], [c, d]] (question bank / JSON-like)
+    if (open === '[' && this.isRowMatrix(close)) return this.parseRowMatrix(close);
     var inner = this.parseSeq(function (t) { return t.kind === 'close' && t.v === close; });
     if (this.peek() && this.peek().kind === 'close' && this.peek().v === close) this.i++;
     return '<mrow>' + mo(open) + inner + mo(close) + '</mrow>';
+  };
+
+  // [[a, b], [c, d]] — every top-level item of the outer bracket is itself a
+  // bracketed list of cells; nothing else may appear at the top level.
+  Parser.prototype.isRowMatrix = function (close) {
+    var j = this.i, rows = 0;
+    while (j < this.t.length) {
+      var tk = this.t[j];
+      if (tk.kind === 'close' && tk.v === close) { this._rowMatrixEnd = j; return rows > 0; }
+      if (tk.kind === 'open' && tk.v === '[') {
+        var depth = 0, k = j;
+        for (; k < this.t.length; k++) {
+          var t2 = this.t[k];
+          if (t2.kind === 'open') depth++;
+          else if (t2.kind === 'close') { depth--; if (depth === 0) break; }
+        }
+        if (k >= this.t.length) return false;
+        j = k + 1;
+        rows++;
+        var nx = this.t[j];
+        if (nx && nx.kind === 'punct' && nx.v === ',') { j++; continue; }
+        if (nx && nx.kind === 'close' && nx.v === close) { this._rowMatrixEnd = j; return rows > 0; }
+        return false;
+      }
+      return false;
+    }
+    return false;
+  };
+
+  Parser.prototype.parseRowMatrix = function (close) {
+    var rows = [];
+    while (this.i < this.t.length) {
+      var tk = this.peek();
+      if (!tk) break;
+      if (tk.kind === 'close' && tk.v === close) { this.i++; break; }
+      if (tk.kind === 'punct' && tk.v === ',') { this.i++; continue; }
+      if (tk.kind === 'open' && tk.v === '[') {
+        this.i++;
+        var cells = [], guard = 0;
+        while (this.i < this.t.length && guard++ < 200) {
+          var t2 = this.peek();
+          if (!t2) break;
+          if (t2.kind === 'close' && t2.v === ']') { this.i++; break; }
+          if (t2.kind === 'punct' && t2.v === ',') { this.i++; continue; }
+          var inner = this.parseSeq(function (t) { return (t.kind === 'punct' && t.v === ',') || (t.kind === 'close' && t.v === ']'); });
+          cells.push(inner || '<mrow></mrow>');
+        }
+        rows.push(cells);
+        continue;
+      }
+      this.i++;
+    }
+    var body = rows.map(function (r) {
+      return '<mtr>' + r.map(function (c) { return '<mtd>' + c + '</mtd>'; }).join('') + '</mtr>';
+    }).join('');
+    return '<mrow>' + mo('[') + '<mtable>' + body + '</mtable>' + mo(']') + '</mrow>';
   };
 
   Parser.prototype.hasTopSemicolon = function (close) {
@@ -598,7 +680,7 @@
     var words = run.match(/[A-Za-z]{3,}/g) || [];
     var bad = [];
     for (var i = 0; i < words.length; i++) {
-      if (!FUNCS[words[i]]) bad.push(words[i]);
+      if (!FUNCS[words[i]] && !ASCII_MATH[words[i]]) bad.push(words[i]);
     }
     return bad;
   }
@@ -607,8 +689,11 @@
     if (!s) return false;
     if (s.length < 1) return false;
     if (/_{2,}/.test(s)) return false;          // fill-in blanks: 1 + ____
-    if (/[A-Za-z]{3,}/.test(s.replace(/[A-Za-z]{3,}/g, function (w) { return FUNCS[w] ? '' : w; }))) return false;
+    if (/[A-Za-z]{3,}/.test(s.replace(/[A-Za-z]{3,}/g, function (w) { return (FUNCS[w] || ASCII_MATH[w]) ? '' : w; }))) return false;
     // a sub/superscript alone is already a formula: S², T², xᵢ, aₙ, Rⁿ
+    // v1.40: a bracketed matrix — [a b; c d] or [[a, b], [c, d]] — is a formula
+    // even without a relation sign (it has no STRONG character of its own).
+    if (/^\[[^\[\]]*;[^\[\]]*\]$/.test(s) || /^(?:det|rank|tr)?\s*\[\[[^\[\]]*\](?:\s*,\s*\[[^\[\]]*\])+\]$/.test(s)) return true;
     if (!hasStrong(s) && !simpleFraction(s) && !/[\u00b9\u00b2\u00b3\u2070-\u209c\u1d62-\u1d6a]/.test(s)) return false;
     // a leading script has no base — leave it as text
     if (/^[\^_]/.test(s)) return false;
@@ -677,10 +762,10 @@
     function groupRun(chunk) {
       var toks = chunk.split(/\s+/).filter(function (x) { return x !== ''; });
       var lead = chunk.match(/^\s*/)[0];
+      var trail = chunk.match(/\s*$/)[0];
       buf += lead;
       var i = 0;
       while (i < toks.length) {
-        var hit = -1;
         var hit = -1;
         // longest group first (j down to i), but a sentence word ("is", "and",
         // "for", "the") must never end a formula — trim such words off the group
@@ -708,6 +793,9 @@
         }
         if (i < toks.length) buf += ' ';
       }
+      // keep the trailing whitespace that separated this run from the next
+      // Chinese character; dropping it glued words together ("把 0 到 1" → "把 0到 1").
+      buf += trail;
     }
     for (var i = 0; i < s.length; i++) {
       var ch = s[i];

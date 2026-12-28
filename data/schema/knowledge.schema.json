@@ -2,34 +2,99 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://shenhunyan.github.io/math-map/data/schema/knowledge.schema.json",
   "title": "Math Map knowledge points",
-  "description": "v1.38 detail layer for course-cell items: one point per item index, with a one-line point, a formula, prerequisite points, one worked example with steps and tier-1 exam drills. Covers the six primary-school cells (30 points).",
+  "description": "v1.38 detail layer for course-cell items, extended in v1.40 to all 24 course cells (125 points) plus an optional top-level 'kaoyan' postgraduate-exam syllabus overlay.",
   "type": "object",
-  "required": ["_meta", "points"],
+  "required": [
+    "_meta",
+    "points"
+  ],
   "additionalProperties": false,
   "properties": {
-    "_meta": {"type": "object", "required": ["version", "count", "license", "note", "policy", "source_standard"]},
+    "_meta": {
+      "type": "object",
+      "required": [
+        "version",
+        "count",
+        "license",
+        "note",
+        "policy",
+        "source_standard"
+      ]
+    },
     "points": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "cell", "item_index", "item", "point", "formula", "pre", "example", "drills", "source"],
+        "required": [
+          "id",
+          "cell",
+          "item_index",
+          "item",
+          "point",
+          "formula",
+          "pre",
+          "example",
+          "drills",
+          "source"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string", "pattern": "^kp_[a-z]_[a-z0-9]+_[0-9]+$"},
-          "cell": {"type": "string", "pattern": "^[a-z]_[a-z0-9]+$"},
-          "item_index": {"type": "integer", "minimum": 0},
-          "item": {"type": "string", "minLength": 1},
-          "point": {"type": "string", "minLength": 1},
-          "formula": {"type": "string", "minLength": 1},
-          "pre": {"type": "array", "items": {"type": "string", "pattern": "^kp_"}},
+          "id": {
+            "type": "string",
+            "pattern": "^kp_[a-z]_[a-z0-9]+_[0-9]+$"
+          },
+          "cell": {
+            "type": "string",
+            "pattern": "^[a-z]_[a-z0-9]+$"
+          },
+          "item_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pre": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^kp_"
+            }
+          },
           "example": {
             "type": "object",
-            "required": ["q", "steps", "answer"],
+            "required": [
+              "q",
+              "steps",
+              "answer"
+            ],
             "additionalProperties": false,
             "properties": {
-              "q": {"type": "string", "minLength": 1},
-              "steps": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
-              "answer": {"type": "string", "minLength": 1}
+              "q": {
+                "type": "string",
+                "minLength": 1
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           },
           "drills": {
@@ -37,17 +102,168 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["kind", "q", "a", "explain"],
+              "required": [
+                "kind",
+                "q",
+                "a",
+                "explain"
+              ],
               "properties": {
-                "kind": {"type": "string", "enum": ["fill", "choice"]},
-                "q": {"type": "string", "minLength": 1},
-                "opts": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
-                "a": {"type": "string", "minLength": 1},
-                "explain": {"type": "string", "minLength": 1}
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "fill",
+                    "choice"
+                  ]
+                },
+                "q": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "opts": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "a": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "explain": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           },
-          "source": {"type": "string", "minLength": 1}
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "kaoyan": {
+      "type": "object",
+      "description": "v1.40 postgraduate-exam syllabus overlay: 3 papers x 15 chapters, each citing undergraduate knowledge-point IDs.",
+      "required": [
+        "_meta",
+        "chapters"
+      ],
+      "properties": {
+        "_meta": {
+          "type": "object",
+          "required": [
+            "version",
+            "note",
+            "exams"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "exams": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "subjects",
+                  "note"
+                ]
+              }
+            }
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "subject",
+              "chapter",
+              "exams",
+              "topics",
+              "kp",
+              "note",
+              "drill"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^ky_[a-z]+_[0-9]+$"
+              },
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "高等数学",
+                  "线性代数",
+                  "概率论与数理统计"
+                ]
+              },
+              "chapter": {
+                "type": "string"
+              },
+              "exams": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "math1",
+                    "math2",
+                    "math3"
+                  ]
+                }
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kp": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^kp_"
+                }
+              },
+              "note": {
+                "type": "string"
+              },
+              "drill": {
+                "type": "object",
+                "required": [
+                  "q",
+                  "a",
+                  "explain"
+                ]
+              }
+            }
+          }
+        },
+        "not_exam": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "kp": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^kp_"
+              }
+            }
+          }
         }
       }
     }

@@ -100,6 +100,16 @@
   .box code{font-family:'STIX Two Text','STIX Two Math','Cambria Math','Times New Roman',serif;font-size:12px;
             background:var(--soft);padding:1px 5px;border-radius:4px}
 
+  /* v1.40 MathML typesetting (mathml.js, STIX Two) — same rules as math-map.html:
+     never set CSS display on <math> or its children (Chrome falls back to block
+     layout and stacks every symbol vertically); use the display attribute. */
+  math.mm{font-family:'STIX Two Math','STIX Two Text',Cambria Math,serif;font-style:normal;font-weight:400;
+          font-size:1.08em;line-height:1.25;text-indent:0;unicode-bidi:isolate}
+  math.mm.disp{font-size:1.12em;margin:.06em 0;text-align:left}
+  math.mm.inl{font-size:1.06em;margin:0 .06em}
+  math.mm mtext{font-family:'STIX Two Text','STIX Two Math',Georgia,serif;font-size:.94em}
+  math.mm mo{font-style:normal}
+  .ff math.mm.disp, .sseed math.mm.inl{font-size:1.04em}
   /* ---- 算子链路 ---- */
   .chn-group{margin-bottom:15px}
   .chn-h{font-size:12px;color:var(--muted);margin:0 0 7px;letter-spacing:.02em}
@@ -221,6 +231,7 @@
 </style>
 <script src="i18n.js"></script>
 <script src="mm_strings.js"></script>
+<script src="mathml.js"></script>
 <style>@media (max-width:620px){body>nav{gap:10px !important;font-size:11px !important;padding:9px 12px !important}}</style>
 </head>
 <body>
@@ -366,6 +377,19 @@
 
 <script>
 "use strict";
+
+/* v1.40: 数学文本渲染 —— 公式走 MathML（mathml.js），没有 mathml.js 时退回纯文本。
+   fb(text)  → 一整块公式（可能多行，按行转）；
+   fp(el, text) → 把文本里的公式写成行内 <math>（保留 HTML 标签）。 */
+function fb(text) {
+  var s = String(text == null ? '' : text);
+  if (!window.MM_MATH) return s;
+  return s.split(/\n/).map(function (line) {
+    var h = window.MM_MATH.formula(line);
+    return h.charAt(0) === '<' && h.indexOf('<math') === 0 ? h : h;
+  }).join('<br>');
+}
+function fp(el, text) { if (window.MM_MATH) el.innerHTML = window.MM_MATH.rich(text); else el.textContent = text; }
 
 /* ============ 十二个算子 ============ */
 /* t: eq 恒等 / cd 条件等价 / ne 非等价 */
@@ -2253,7 +2277,7 @@ SEEDS.forEach(function (sd) {
   const co = document.createElement('span'); co.className = 'scoord';
   var gradeLabel = sd.grade == null ? '' : (sd.grade >= 13 ? '选必' + (sd.grade - 11) : (sd.grade >= 10 ? '高' + '一二三'[sd.grade - 10] : (sd.grade >= 7 ? '初' + '一二三'[sd.grade - 7] : '小' + '一二三四五六'[sd.grade - 1])));
   co.textContent = sd.c + (gradeLabel ? ' · ' + gradeLabel : '');
-  const se = document.createElement('span'); se.className = 'sseed'; se.textContent = sd.seed;
+  const se = document.createElement('span'); se.className = 'sseed'; if (window.MM_MATH) se.innerHTML = window.MM_MATH.rich(sd.seed); else se.textContent = sd.seed;
   const nu = document.createElement('span'); nu.className = 'snum'; nu.textContent = sd.forms.length + ' 个形态';
   head.appendChild(nm); head.appendChild(co); head.appendChild(se); head.appendChild(nu);
   wrap.appendChild(head);
@@ -2287,7 +2311,7 @@ SEEDS.forEach(function (sd) {
 
     const fEl = document.createElement('div');
     fEl.className = 'ff';
-    fEl.textContent = fm.f;
+    fEl.innerHTML = fb(fm.f);
     c.appendChild(fEl);
 
     if (fm.see || fm.lose) {
@@ -2534,7 +2558,7 @@ OPS.forEach(function (o) {
     [['es', e.s], ['ew', e.w], ['ef', e.fix]].forEach(function (p) {
       const d2 = document.createElement('div');
       d2.className = p[0];
-      d2.textContent = p[1];
+      fp(d2, p[1]);
       r.appendChild(d2);
     });
     lst.appendChild(r);
@@ -2570,7 +2594,7 @@ OPS.forEach(function (o) {
       [['es', e.s], ['ew', e.w], ['ef', e.fix]].forEach(function (p) {
         const d2 = document.createElement('div');
         d2.className = p[0];
-        d2.textContent = p[1];
+        fp(d2, p[1]);
         r.appendChild(d2);
       });
       lst.appendChild(r);
@@ -2742,7 +2766,7 @@ function dgRender() {
   const nd = DG[dgCur];
   const q = document.createElement('div');
   q.className = 'dgq';
-  q.textContent = nd.q;
+  fp(q, nd.q);
   diagEl.appendChild(q);
 
   const opts = document.createElement('div');
@@ -2750,7 +2774,7 @@ function dgRender() {
   nd.a.forEach(function (pair) {
     const b = document.createElement('button');
     b.className = 'dgopt';
-    b.textContent = pair[0];
+    fp(b, pair[0]);
     b.addEventListener('click', function () {
       dgStack.push(dgCur);
       dgCur = pair[1];

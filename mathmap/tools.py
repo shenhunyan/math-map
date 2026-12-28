@@ -976,13 +976,55 @@ def _kp_public(row: dict, lang: str) -> dict:
     }
 
 
+def _kaoyan_answer(tool: str, raw, lang: str) -> dict:
+    """v1.40: 考研考纲对照层（数一/数二/数三 → 章 → 考点 → 本科知识点 id）。"""
+    ky = _knowledge().get("kaoyan")
+    if not ky:
+        raise _ToolError("not_found", "knowledge.json 里没有 kaoyan 考纲层")
+    warnings: list[dict] = []
+    key = _as_str(raw, "kaoyan").strip()
+    exams = {e["id"]: e for e in ky["_meta"]["exams"]}
+    chapters = ky["chapters"]
+    if key in exams:
+        chapters = [c for c in chapters if key in c["exams"]]
+        scope = exams[key]["name"]
+    elif key in {c["id"] for c in chapters}:
+        chapters = [c for c in chapters if c["id"] == key]
+        scope = chapters[0]["chapter"]
+    elif key in ("all", "", "全部"):
+        scope = "全部"
+    else:
+        raise _ToolError("not_found", f"没有这个考研卷别或章节: {key!r}",
+                         {"exams": list(exams), "chapters": [c["id"] for c in chapters]})
+    # 只暴露考点章节 + 引用的知识点 id；本科要点/例题用 point_id 再查
+    rows = []
+    for c in chapters:
+        rows.append({
+            "id": c["id"], "subject": c["subject"], "chapter": c["chapter"],
+            "exams": c["exams"], "topics": c["topics"], "kp": c["kp"],
+            "note": c["note"], "drill": c["drill"],
+        })
+    data = {
+        "scope": scope,
+        "exams": ky["_meta"]["exams"],
+        "count": len(rows),
+        "chapters": rows,
+        "not_exam": ky.get("not_exam"),
+        "language_note": "考研考纲层只有中文版（考试内容以中文为准）" if lang == "en" else None,
+    }
+    return _envelope(tool, data, warnings)
+
+
 def get_knowledge_point(arguments: dict) -> dict:
     tool = "get_knowledge_point"
-    args = _check_args(tool, arguments, ("cell", "item_index", "point_id", "ref", "lang"),
+    args = _check_args(tool, arguments, ("cell", "item_index", "point_id", "ref", "kaoyan", "lang"),
                        ())
     lang = _lang(args.get("lang"), tool)
     warnings: list[dict] = []
     cells = _cells_by_id()
+    # v1.40: 考研考纲对照层 —— kaoyan="all" 或 "math1"/"math2"/"math3" 或章 id
+    if args.get("kaoyan") is not None:
+        return _kaoyan_answer(tool, args["kaoyan"], lang)
     if not any(args.get(k) is not None for k in ("cell", "item_index", "point_id", "ref")):
         raise _ToolError("invalid_argument",
                          "至少给出 cell / item_index / point_id / ref 之一（例如 cell='s_frac' 或 item_index='kp_s_frac_0'）")
@@ -1022,7 +1064,7 @@ def get_knowledge_point(arguments: dict) -> dict:
         hit = [p for p in points if p["cell"] == cell_id and p["item_index"] == idx]
         if not hit:
             raise _ToolError("not_found",
-                             f"课程格 {cell_id} 的第 {idx} 个条目还没有知识点详情（v1.38 目前只覆盖小学 6 格）",
+                             f"课程格 {cell_id} 的第 {idx} 个条目还没有知识点详情（v1.40 覆盖全部 24 格 125 条；该格只有 {len(cell['items'])} 个条目，item_index 应为 0..{len(cell['items'])-1}）",
                              {"cell": cell_id, "item_index": idx, "item": cell["items"][idx],
                               "covered": _knowledge()["_meta"].get("covered_cells", [])})
         selected = hit
@@ -1034,7 +1076,7 @@ def get_knowledge_point(arguments: dict) -> dict:
     if not selected:
         if cell_id and not any(p["cell"] == cell_id for p in points):
             raise _ToolError("not_found",
-                             f"课程格 {cell_id} 还没有知识点详情（v1.38 目前只覆盖小学 6 格）",
+                             f"课程格 {cell_id} 还没有知识点详情",
                              {"cell": cell_id, "covered": _knowledge()["_meta"].get("covered_cells", [])})
         raise _ToolError("not_found", f"没有找到匹配的知识点: {args!r}")
 
@@ -1181,12 +1223,13 @@ _TOOL_SPECS = [
     },
     {
         "name": "get_knowledge_point",
-        "description": "取课程格的知识点详情：一句话要点、公式/方法、先修知识点、一道分步经典例题与送分题（单步或直接套公式，只有中文版；当前只覆盖小学 6 格）。可用 cell 取整格、cell+item_index 取一条，或 point_id 直接取（如 kp_s_frac_0）。",
+        "description": "取课程格的知识点详情：一句话要点、公式/方法、先修知识点、一道分步经典例题与送分题（单步或直接套公式，只有中文版；v1.40 覆盖小学/初中/高中/本科全部 24 格 125 条）。可用 cell 取整格、cell+item_index 取一条，或 point_id 直接取（如 kp_s_frac_0）；另可用 kaoyan 取考研考纲对照层（数一/数二/数三）。",
         "parameters": _obj({
             "cell": _str("课程格引用（永久 ID、中文名等），如 s_frac"),
             "item_index": _int("条目序号（从 0 开始），配合 cell 使用", 0, 50),
             "point_id": _str("知识点永久 ID，如 kp_s_frac_0"),
             "ref": _str("兼容入口：知识点 ID 或课程格引用"),
+            "kaoyan": _str("考研考纲对照层：all / math1 / math2 / math3 或章 id（如 ky_hl_1）"),
             "lang": _LANG_SCHEMA,
         }, []),
     },

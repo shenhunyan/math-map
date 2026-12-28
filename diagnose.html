@@ -72,6 +72,13 @@
   .drillhint a{color:var(--accent);text-decoration:none;cursor:pointer}
   .drillhint a:hover{text-decoration:underline}
   .drillhint.hide{display:none}
+  /* v1.40 MathML typesetting (mathml.js, STIX Two); never set CSS display on <math> */
+  math.mm{font-family:'STIX Two Math','STIX Two Text',Cambria Math,serif;font-style:normal;font-weight:400;
+          font-size:1.08em;line-height:1.25;text-indent:0;unicode-bidi:isolate}
+  math.mm.disp{font-size:1.1em;margin:.06em 0;text-align:left}
+  math.mm.inl{font-size:1.06em;margin:0 .06em}
+  math.mm mtext{font-family:'STIX Two Text','STIX Two Math',Georgia,serif;font-size:.94em}
+  math.mm mo{font-style:normal}
   .qtext{font-size:16.5px;line-height:1.85;margin-bottom:16px;white-space:pre-wrap}
   .qtext sup{font-size:.72em;vertical-align:super;line-height:0}
   .opts{display:flex;flex-direction:column;gap:8px}
@@ -144,6 +151,7 @@
 </style>
 <script src="i18n.js"></script>
 <script src="mm_strings.js"></script>
+<script src="mathml.js"></script>
 <style>@media (max-width:620px){body>nav{gap:10px !important;font-size:11px !important;padding:9px 12px !important}}</style>
 </head>
 <body>
@@ -152,7 +160,7 @@
 <div class="wrap">
   <header>
     <h1><span class="zh">你在数学地图的哪一格</span><span class="en">Which cell of the map are you stuck in</span></h1>
-    <p class="sub"><span class="zh">24 个课程格 · 124 个知识点 · 约 12 题</span><span class="en">24 course cells · 124 knowledge points · about 12 questions</span></p>
+    <p class="sub"><span class="zh">24 个课程格 · 125 个知识点 · 约 12 题</span><span class="en">24 course cells · 125 knowledge points · about 12 questions</span></p>
   </header>
 
   <section id="scr-intro">
@@ -767,8 +775,10 @@ window.__QS = [{"no":"链-01","itemId":"s_frac#0","cell":"s_frac","item":"自然
     return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
   }
 
-  /* 题干里的 x^2 渲染成真正的上标。只在已转义的字符串上做，不会引入标签注入。 */
+  /* v1.40: 题干 / 选项里的公式交给 mathml.js —— 分数、根号、上下标都排成 MathML；
+     没有 mathml.js 时退回 v1.39 的 x^2 → <sup> 写法。rich() 会转义文本，不引入注入。 */
   function fmtMath(s) {
+    if (window.MM_MATH) return window.MM_MATH.rich(s);
     return esc(s).replace(/\^(-?\d+)/g, '<sup>$1</sup>');
   }
 

@@ -70,7 +70,7 @@ class ToolEnvelopeTests(unittest.TestCase):
             ("plan_learning_path", {"target": "def_215", "known": "研究生"}, "invalid_argument"),
             ("plan_learning_path", {"target": "def_215", "known": 3}, "invalid_argument"),
             ("get_visualization", {"ref": "不存在"}, "not_found"),
-            ("get_knowledge_point", {"cell": "b_calc"}, "not_found"),
+            ("get_knowledge_point", {"cell": "b_calc", "item_index": 99}, "not_found"),
             ("get_knowledge_point", {"cell": "s_frac", "item_index": 99}, "not_found"),
             ("get_knowledge_point", {"point_id": "kp_nope"}, "not_found"),
             ("get_knowledge_point", {"item_index": 0}, "invalid_argument"),

@@ -945,14 +945,17 @@
   },
   {
     "id": "Q68",
-    "question": "本科高数有知识点详情吗（目前只覆盖小学）",
+    "question": "本科高数的知识点详情（v1.40 起覆盖全部 24 格）",
     "tool": "get_knowledge_point",
     "arguments": {
       "cell": "b_calc"
     },
     "expect": {
-      "ok": false,
-      "error": "not_found"
+      "ok": true,
+      "kp_count": 7,
+      "has": {
+        "id": "kp_b_calc_0"
+      }
     }
   },
   {

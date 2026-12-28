@@ -6,9 +6,10 @@
       "page": "variations.html",
       "deps": [
         "i18n.js",
-        "mm_strings.js"
+        "mm_strings.js",
+        "mathml.js"
       ],
-      "out": "变式图谱_v1.39.html",
+      "out": "变式图谱_v1.40.html",
       "verify": "verify_closure.js",
       "tag_prefix": "variations"
     },
@@ -17,9 +18,10 @@
       "page": "fitting-lab.html",
       "deps": [
         "i18n.js",
-        "mm_strings.js"
+        "mm_strings.js",
+        "mathml.js"
       ],
-      "out": "拟合实验室_v1.39.html",
+      "out": "拟合实验室_v1.40.html",
       "tag_prefix": "fitting-lab"
     }
   }

@@ -15,7 +15,7 @@ Find where a mathematical idea belongs — what it depends on, what it unlocks, 
 
 [![The map — 171 cells, four stages, six strands](assets/map.png)](https://shenhunyan.github.io/math-map/math-map.html)
 
-*24 course cells · 124 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 216 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status · offline search, learning paths and a local knowledge graph.*
+*24 course cells · 125 knowledge points · 171 catalogue cells (166 open into a draggable visual) · 216 definitions · 16 tables · 38 theorems and open problems placed by cell, tier and status · offline search, learning paths and a local knowledge graph.*
 
 </div>
 
@@ -35,6 +35,18 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Every decision is traceable**: `data/candidate_reviews.json` holds all 78 verdicts and reasons; `data/relations_curated.json` holds the curated source and the 8 reclassifications; `data/data_audit.json` records the summary. The 7 deferred candidates stay visibly marked as unconfirmed leads inside the knowledge panel and local graph.
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
+
+## What v1.40 adds: knowledge points for every stage + a postgraduate-exam (考研) syllabus map + MathML on all tool pages
+
+- **`data/knowledge.json` now covers all 24 course cells, 125 points** — the 30 primary points from v1.38 plus middle school (30), high school (31) and undergraduate (34). One point per `cells.json:items[i]` (ID `kp_<cell>_<i>`); each has a one-line `point`, `formula`, explicit `pre` prerequisites (178 edges, cross-stage included), one worked `example` with steps, two tier-1 `drills` (125 fill-in + 125 choice, answer + one-line explanation), and a textbook source (人教版 for K-12; 同济 高等数学/线性代数 and 浙大 概率论与数理统计 for undergraduate).
+- **Postgraduate-exam syllabus overlay `kaoyan`** (top-level key in `knowledge.json`; no new course cell): 3 papers (数一 / 数二 / 数三) × 15 chapters (calculus 7, linear algebra 4, probability & statistics 4), each listing `topics`, the undergraduate knowledge-point IDs it maps to (`kp`), a one-line `note` and one warm-up `drill`. It is additive and validated by `build_dataset.py` (every `kp` reference must exist).
+- **Page**: `renderKp` now renders on every cell; the course-map view gains a 「考研数学考纲对照」 panel (`#kyBox`) with three paper tabs, chapters, jump buttons that open the corresponding cell, and a collapsible answer per drill.
+- **Tools**: `get_knowledge_point` reports points for all 24 cells and gains a `kaoyan` argument (`all` / `math1` / `math2` / `math3` / chapter ID such as `ky_hl_4`). `get_concept` now returns `knowledge_point_count` > 0 for undergraduate cells as well (e.g. `b_calc` → 7). MCP and HTTP expose the new argument automatically.
+- **MathML on the other pages**: `variations.html` (1,998 form cards, seed badges, error table, fault-finder Q&A), `fitting-lab.html` (the multi-line `eqbox` expressions and the complex-circle `fxline`) and `diagnose.html` (question stems and options via `MM_MATH.rich`, with the old `<sup>` fallback) now load `mathml.js` and share the `math.mm` rules; `tools_cfg.json` adds `mathml.js` to the standalone packages. `index.html` has no formulas and was left alone.
+- **`mathml.js` v1.40**: ASCII `-` / `?` / `'` join the formula character set (question-bank notation such as `(2 + i)(3 - i) = ?` and `f'(e)` no longer breaks); ASCII aliases `sqrt(...)`, `pi`, `oo`/`infty`, `int_/iint_/iiint_/oint_/sum_/prod_`, `->`, `<=`, `>=` are read as their Unicode operators; row-wise matrices `[[a, b], [c, d]]` and `det[[…],[…]]` become `mtable`; `split()` no longer drops the trailing space before a Chinese character ("把 0 到 1" stayed glued as "把 0到1").
+- **Tests**: 122 unittest cases pass (`test_knowledge.py` 14: full 24-cell coverage, 125 points, the 考研 layer's 3 papers / 15 chapters and reference integrity; `test_mathml.py` 11 unchanged; `test_tools.py` 17 with Q68 now expecting 7 points for `b_calc`). `sync_defs --check` 216/216, `verify_closure` PASS.
+- **Headless checks (single file `数学地图_v1.40.html`, 2,585 KB, 0 errors)**: eight sampled cells across stages show their cards (5–7 each) with `<math>` formulas (e.g. `b_calc` has 12 `mfrac`); the 考研 panel shows 3 tabs / 15 chapters / 42 jump buttons / 15 drills, 数二 tab shows 10 chapters, clicking a `b_calc` button opens the cell modal with 7 cards; `variations.html` 1,554 of 1,998 form cards contain `<math>`, 601 `mfrac`, 0 flat `digit/digit` slashes; `fitting-lab.html` `eqbox` renders 2 `<math>` after a row click; `diagnose.html` stem `解 2x² − 3x − 2 = 0` is MathML; 159 demos 0 errors 0 blanks; English-mode canvas texts 672 with 0 CJK; 556 path + 8 search outputs identical to v1.39.
+- Data counts unchanged: 216 definitions / 278 nodes / 525 relations / 114 candidates / 24 cells. Not pushed; no Release / Zenodo.
 
 ## What v1.39 adds: journal-style math typesetting (MathML + bundled STIX Two fonts)
 
@@ -198,7 +210,7 @@ Every node has a permanent link (`#c/<cell>`, `#d/<definition>`, `#r/<result>`) 
 
 | Module | What it does | Count |
 |---|---|---|
-| **[Math Map](math-map.html)** — the map itself | Sixteen views: course order, structure, operators, geometry, groups, physics, all tables, number systems, plus degree × variables, operators and nesting, structure order, forgetting, resources, boundary and placement, methods, guesses, packaged algebras, and **table 16: placing results**. | 24 cells · 124 points · 171 grid cells · 216 definitions · 16 tables |
+| **[Math Map](math-map.html)** — the map itself | Sixteen views: course order, structure, operators, geometry, groups, physics, all tables, number systems, plus degree × variables, operators and nesting, structure order, forgetting, resources, boundary and placement, methods, guesses, packaged algebras, and **table 16: placing results**. | 24 cells · 125 points · 171 grid cells · 216 definitions · 16 tables |
 | **[Variations](variations.html)** — supporting tool | Equivalence operators on algebraic seed forms, closed under composition; useful for diagnosis. | 1,998 variants |
 | **[Fitting Lab](fitting-lab.html)** — supporting tool | Curve → equation families, ranked by error × parsimony. | 35 families |
 | **[Diagnose](diagnose.html)** — supporting tool | Twelve questions that locate the cell you are actually stuck in, using prerequisite inference. | 124 items · ~12 questions |
@@ -393,9 +405,19 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 
 另有几何序、群论序、物理序等不同观察顺序，以及拟合实验室（手画一条曲线，反解出描述它的表达族，按误差 × 简约度排序）。
 
-**内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
+**内容规模** 24 个课程格 · 125 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.40 新增：全学段知识点层（24 格 125 条）· 考研考纲对照层 · 其余三页接入 MathML**
+
+- **知识点层补齐**：小学 30 条（v1.38）+ 初中 30 + 高中 31 + 本科 34 = **125 条，覆盖全部 24 格**，每格每个条目一张卡（要点 / 公式 / 先修 / 经典例题 / 两题送分题），先修 178 条边含跨学段；教材：人教版（小初高）、同济《高等数学》《线性代数》与浙大《概率论与数理统计》（本科）。
+- **考研考纲对照层 `kaoyan`**（`knowledge.json` 顶层键，不新增课程格）：数一 / 数二 / 数三 × 15 章（高数 7、线代 4、概统 4），每章列考点、对应本科知识点 id、一句说明与 1 道送分题；`not_exam` 标出不在统考大纲的数学系打底条目（实数完备 5 条）。
+- **页面**：`renderKp` 对任意格渲染；课程地图下方新增「考研数学考纲对照」面板（三卷切换、章列表、可点跳转打开知识点所在格的按钮、答案默认收起）。
+- **工具**：`get_knowledge_point` 覆盖全部 24 格并新增 `kaoyan` 参数（`all`/`math1`/`math2`/`math3`/章 id）；`get_concept` 的 `knowledge_point_count` 对本科格不再为 0。
+- **统一公式排版**：`variations.html`（1998 个形态块 + 母式 + 错法表 + 诊断问答）、`fitting-lab.html`（多行 `eqbox` 表达式、傅里叶圆行）、`diagnose.html`（题干/选项）也接入 `mathml.js` 与同一套 `math.mm` 样式；`tools_cfg.json` 独立包依赖加 `mathml.js`。
+- **`mathml.js`**：补 ASCII `-` `?` `'`；支持 `sqrt(...)`、`pi`、`oo`/`infty`、`int_/sum_/prod_`、`->`、`<=`、`>=` 等 ASCII 别名；行式矩阵 `[[a,b],[c,d]]`；修 `split()` 丢尾随空格。
+- **测试 / 验收**：unittest 122 项全过；`sync_defs --check` 216/216；`verify_closure` PASS；单文件 `数学地图_v1.40.html`（2585 KB）无头验收 0 异常；variations 1554/1998 个形态含 `<math>`、0 斜杠平铺；159 演示 0 异常；英文画布 CJK 0；556 路径 + 8 检索与 v1.39 全等。
 
 **v1.39 新增：期刊式公式排版（MathML + 随页面分发的 STIX Two 字体）**
 

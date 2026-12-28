@@ -28,13 +28,15 @@ class KnowledgeDataTests(unittest.TestCase):
         self.cells = {c["id"]: c for c in load(DATA / "cells.json")["cells"]}
         self.by_id = {p["id"]: p for p in self.points}
 
-    def test_coverage_is_primary_school_and_aligned_with_cell_items(self):
-        self.assertEqual(self.doc["_meta"]["count"], 30)
-        self.assertEqual(len(self.points), 30)
-        self.assertEqual(sorted({p["cell"] for p in self.points}),
-                         ["s_area", "s_coord", "s_frac", "s_letter", "s_prop", "s_stat"])
-        for cid in {p["cell"] for p in self.points}:
-            self.assertEqual(self.cells[cid]["stage"], "小学")
+    def test_coverage_is_all_24_cells_and_aligned_with_cell_items(self):
+        """v1.40: every course cell (primary → undergraduate) carries one point per item."""
+        total = sum(len(c["items"]) for c in self.cells.values())
+        self.assertEqual(total, 125)
+        self.assertEqual(self.doc["_meta"]["count"], total)
+        self.assertEqual(len(self.points), total)
+        self.assertEqual(sorted({p["cell"] for p in self.points}), sorted(self.cells))
+        self.assertEqual({self.cells[c]["stage"] for c in self.cells}, {"小学", "初中", "高中", "本科"})
+        for cid in self.cells:
             rows = sorted((p for p in self.points if p["cell"] == cid), key=lambda p: p["item_index"])
             self.assertEqual([p["item_index"] for p in rows], list(range(len(self.cells[cid]["items"]))))
             for p in rows:
@@ -60,8 +62,8 @@ class KnowledgeDataTests(unittest.TestCase):
                         self.assertIn(d["a"], "ABCD"[:len(d["opts"])])
                     else:
                         self.assertNotIn("opts", d)
-        self.assertEqual(sum(len(p["drills"]) for p in self.points), 60)
-        self.assertEqual(sum(1 for p in self.points if p["example"]), 30)
+        self.assertEqual(sum(len(p["drills"]) for p in self.points), 250)
+        self.assertEqual(sum(1 for p in self.points if p["example"]), 125)
 
     def test_prerequisites_are_known_and_acyclic(self):
         for p in self.points:
@@ -86,14 +88,14 @@ class KnowledgeDataTests(unittest.TestCase):
         roots = [p["id"] for p in self.points if not p["pre"]]
         self.assertGreaterEqual(len(roots), 5)
         self.assertGreaterEqual(sum(len(p["pre"]) for p in self.points), 25)
-        # cross-cell links exist (knowledge points chain across the 6 cells)
+        # cross-cell links exist (knowledge points chain across all cells)
         cross = [(p["id"], pre) for p in self.points for pre in p["pre"]
                  if self.by_id[pre]["cell"] != p["cell"]]
         self.assertGreater(len(cross), 0)
 
     def test_package_helpers(self):
         import mathmap as mm
-        self.assertEqual(len(mm.knowledge_points()), 30)
+        self.assertEqual(len(mm.knowledge_points()), 125)
         self.assertEqual(mm.knowledge_point("kp_s_frac_0")["item"], "自然数、整数、分数、小数")
         self.assertIsNone(mm.knowledge_point("kp_nope"))
         self.assertEqual(mm.knowledge_pre("kp_s_frac_2"), ["kp_s_frac_1", "kp_s_frac_3"])
@@ -107,7 +109,40 @@ class KnowledgeDataTests(unittest.TestCase):
         import zipfile
         z = zipfile.ZipFile(DATA / "export" / "math-map-data.zip")
         self.assertIn("knowledge.json", z.namelist())
-        self.assertEqual(json.loads(z.read("knowledge.json"))["_meta"]["count"], 30)
+        self.assertEqual(json.loads(z.read("knowledge.json"))["_meta"]["count"], 125)
+
+    def test_kaoyan_syllabus_layer(self):
+        """v1.40: exam-syllabus overlay — 3 exams, 15 chapters, every kp reference exists."""
+        ky = self.doc["kaoyan"]
+        self.assertEqual([e["id"] for e in ky["_meta"]["exams"]], ["math1", "math2", "math3"])
+        self.assertEqual(len(ky["chapters"]), 15)
+        subjects = {c["subject"] for c in ky["chapters"]}
+        self.assertEqual(subjects, {"高等数学", "线性代数", "概率论与数理统计"})
+        for ch in ky["chapters"]:
+            self.assertTrue(ch["topics"])
+            self.assertTrue(ch["kp"])
+            for k in ch["kp"]:
+                self.assertIn(k, self.by_id, ch["id"])
+            d = ch["drill"]
+            self.assertTrue(d["q"].strip() and d["a"].strip() and d["explain"].strip())
+        # 数学二不考概率论；数学三不考假设检验（该章只标在 math1）
+        for ch in ky["chapters"]:
+            if ch["subject"] == "概率论与数理统计":
+                self.assertNotIn("math2", ch["exams"], ch["id"])
+        # 每章的考试编号都在三套卷内；数学二完全不出现在概率章
+        exam_ids = {e["id"] for e in ky["_meta"]["exams"]}
+        for ch in ky["chapters"]:
+            self.assertTrue(set(ch["exams"]) <= exam_ids, ch["id"])
+            self.assertTrue(ch["exams"])
+        # 含 triple / 曲面积分 topics 的章只应标给 math1（数二数三不考）
+        geo = [c for c in ky["chapters"] if any("三重积分" in t for t in c["topics"])][0]
+        self.assertIn("math1", geo["exams"])
+        # 数学二不考无穷级数：注明在级数章的 note 里
+        series = [c for c in ky["chapters"] if "级数" in c["chapter"]][0]
+        self.assertIn("数二不考无穷级数", series["note"])
+        # not_exam list only cites real points
+        for k in ky["not_exam"]["kp"]:
+            self.assertIn(k, self.by_id)
 
     def test_kp_data_js_is_in_sync(self):
         text = (ROOT / "kp_data.js").read_text(encoding="utf-8")
@@ -131,7 +166,7 @@ class KnowledgeToolTests(unittest.TestCase):
             ({"item_index": 0}, "invalid_argument"),
             ({"cell": 123}, "invalid_argument"),
             ({"cell": "s_frac", "bogus": 1}, "invalid_argument"),
-            ({"cell": "b_calc"}, "not_found"),
+            ({"cell": "b_calc", "item_index": 99}, "not_found"),
             ({"cell": "s_frac", "item_index": 99}, "not_found"),
             ({"cell": "s_frac", "item_index": "x"}, "invalid_argument"),
             ({"point_id": "kp_nope"}, "not_found"),
@@ -176,8 +211,9 @@ class KnowledgeToolTests(unittest.TestCase):
         c = env["data"]["concept"]
         self.assertEqual(c["knowledge_point_count"], 5)
         self.assertEqual(c["knowledge_point_ids"], [f"kp_s_frac_{i}" for i in range(5)])
-        none = self.T.call_tool("get_concept", {"ref": "b_calc"})["data"]["concept"]
-        self.assertEqual(none["knowledge_point_count"], 0)
+        b = self.T.call_tool("get_concept", {"ref": "b_calc"})["data"]["concept"]
+        self.assertEqual(b["knowledge_point_count"], 7)
+        self.assertEqual(b["knowledge_point_ids"], [f"kp_b_calc_{i}" for i in range(7)])
 
 
 class KnowledgePageTests(unittest.TestCase):
@@ -247,8 +283,14 @@ console.log(JSON.stringify(out));
             self.assertEqual(got["answersHidden"], 10, cid)
             self.assertEqual(got["answersShown"], 0, cid)
             self.assertFalse(got["unescaped"], cid)
-        # non-primary cells show nothing (no knowledge layer)
-        self.assertFalse(out["j_quad"]["shown"])
+        # v1.40: middle / high / undergraduate cells carry the layer too
+        got = out["j_quad"]
+        self.assertTrue(got["shown"])
+        self.assertEqual(got["details"], 5)
+        self.assertEqual(got["examples"], 5)
+        self.assertEqual(got["drills"], 10)
+        self.assertEqual(got["answersHidden"], 10)
+        self.assertFalse(got["unescaped"])
 
 
 if __name__ == "__main__":

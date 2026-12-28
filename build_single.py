@@ -12,7 +12,7 @@ OUT_ROOT = os.path.dirname(HERE)  # 单文件输出到上一级
 
 INLINE = ['i18n.js', 'defs_en.js', 'hist_en.js', 'mm_strings.js', 'layers_en.js', 'results_data.js', 'search_data.js', 'kp_data.js', 'mathml.js']
 PAGES = ['index.html', 'variations.html', 'fitting-lab.html', 'diagnose.html', 'math-map.html']
-# v1.39: the STIX fonts are embedded as base64 data URIs so the single-file
+# v1.39/v1.40: the STIX fonts are embedded as base64 data URIs so the single-file
 # edition has no external dependencies and still typesets identical math.
 FONTS = {
     'font-face': 'assets/fonts/stix-two-math.woff2',

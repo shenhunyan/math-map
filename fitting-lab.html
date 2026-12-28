@@ -63,6 +63,14 @@
   .tag{font-size:11.5px;padding:1px 6px;border-radius:999px;background:#f2eee3;color:var(--muted);margin-left:5px}
   .eq{padding:10px 12px;background:#f7f4ec;border-left:2px solid var(--accent);border-radius:4px;
     font-size:12px;line-height:1.8;color:#3a3529;word-break:break-all;min-height:50px}
+  /* v1.40 MathML typesetting (mathml.js, STIX Two); never set CSS display on <math> */
+  math.mm{font-family:'STIX Two Math','STIX Two Text',Cambria Math,serif;font-style:normal;font-weight:400;
+          font-size:1.08em;line-height:1.25;text-indent:0;unicode-bidi:isolate}
+  math.mm.disp{font-size:1.1em;margin:.06em 0;text-align:left}
+  math.mm.inl{font-size:1.06em;margin:0 .06em}
+  math.mm mtext{font-family:'STIX Two Text','STIX Two Math',Georgia,serif;font-size:.94em}
+  math.mm mo{font-style:normal}
+  .eq math.mm.inl{font-size:1.04em}
   .eq b{color:var(--muted);font-weight:500;margin-right:5px}
   .note{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.7}
   #fc{background:#fdfcf9;border-radius:6px;border:1px solid #f0ece1}
@@ -110,6 +118,7 @@
 </style>
 <script src="i18n.js"></script>
 <script src="mm_strings.js"></script>
+<script src="mathml.js"></script>
 <style>@media (max-width:620px){body>nav{gap:8px !important;font-size:11px !important;padding:9px 10px 9px calc(10px + env(safe-area-inset-left, 0px)) !important}}@media (max-width:400px){body>nav{gap:6px !important;font-size:10.5px !important;padding:9px 8px 9px calc(8px + env(safe-area-inset-left, 0px)) !important}}</style>
 </head>
 <body>
@@ -250,6 +259,12 @@
 </div>
 
 <script>
+/* v1.40: 数学文本渲染 —— 公式走 MathML（mathml.js）。expr 字段是多行文本，逐行转。 */
+function mmBlock(text) {
+  var t = String(text == null ? '' : text);
+  if (!window.MM_MATH) return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+  return t.split(/\n/).map(function (line) { return window.MM_MATH.formula(line); }).join('<br>');
+}
 /* ===== 状态 ===== */
 var W = 640, H = 620, PAD = 38;
 var cv = document.getElementById('cv'), ctx = null;
@@ -2934,7 +2949,7 @@ function renderVerdict() {
 
 function showEq(r) {
   CUREQ = r.name + '\n' + r.expr;
-  document.getElementById('eqbox').innerHTML = '<b>' + r.name + '</b><br>' + r.expr.replace(/\n/g, '<br>');
+  document.getElementById('eqbox').innerHTML = '<b>' + r.name + '</b><br>' + mmBlock(r.expr);
 }
 
 /* ===== 交互 ===== */
@@ -3220,7 +3235,7 @@ function renderFourierExpr() {
   }
   if (all.length > maxN) out.push('…　共 ' + all.length + ' 项（按 |c| 从大到小）');
 
-  el.innerHTML = '<div class="fxline">z(t) = Σ cₖ · e^(2πi k t)　每个 cₖ 就是一个圆：半径 |cₖ|，起始角 arg cₖ</div>' +
+  el.innerHTML = '<div class="fxline">' + (window.MM_MATH ? window.MM_MATH.rich('z(t) = Σ cₖ · e^(2πi k t)　每个 cₖ 就是一个圆：半径 |cₖ|，起始角 arg cₖ') : 'z(t) = Σ cₖ · e^(2πi k t)　每个 cₖ 就是一个圆：半径 |cₖ|，起始角 arg cₖ') + '</div>' +
     out.join('<br>');
 }
 
