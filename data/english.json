@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.36",
+    "version": "1.37",
     "license": "CC BY-SA 4.0",
     "note": "English mirror assembled from i18n.js (cells), defs_en.js and layers_en.js (definitions) by build_dataset.py; read-only, for the Python tool layer.",
     "counts": {

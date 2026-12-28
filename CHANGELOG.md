@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,15 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.37 · 2026-12-28 真实 MCP 调用逼出的两处修复：歧义覆盖 · 部分目标泄漏
+
+在 WorkBuddy 里真正用上 math-map MCP（用户已信任，8 个工具 `data_version: 1.36` 实测通过）后，两个问题只有在真实调用里才暴露出来：
+
+- **歧义覆盖不全（`mathmap/tools.py::_resolve`）**：原实现按「ID → 旧键 → 中文名 → 英文名 → 别名」逐阶段短路，`get_concept{勾股定理}` 命中旧键 `def_067` 就停，警告只列 `res_001`，漏了同名课程格 `j_pyth`。改为：主节点仍取第一个命中阶段（页面与工具开同一个节点），但 `alternatives` 取**所有阶段**的精确匹配并集并按节点顺序排列。实测：`勾股定理` → `def_067` + `["j_pyth","res_001"]`（消息写「3 个节点」）；`欧几里得几何` → `def_159` + `["def_042"]`；`euclidean geometry` → `def_042` + `["def_159"]`；`RH` → `def_118` + `["res_015"]`；`Pythagorean theorem` → `res_001` + `["def_067"]`。
+- **partial 目标概念链泄漏（`mathmap/__init__.py` 与 `math-map.html` KM.path）**：`learning_path(["b_calc","def_201"])` 的 `status=partial`、`omitted_goals=[def_201]` 正确，但 `concept_steps` 仍含 6 个导出代数几何概念（def_189/028/027/186/199/201），等于把「已忽略」的目标塞进计划。改为只从解析到课程格的目标生成 concepts / concept_steps；partial 计划只剩 3 个课程格，`concepts` 9 个全是 b_calc 的。纯 no_home 目标保留提示性 `concepts`（不转步骤）。页面与 Python 结果一致（Node 沙箱比对）。
+- **测试**：`tests/test_tools.py` 增加三节点歧义断言（alternatives 含 `j_pyth`、`data.alternatives`、消息含「3 个节点」）；`tests/test_data.py` 增加 partial 不泄漏断言（`def_201`/`def_189` 不在 concepts、plan 只含 steps ∪ concept_steps）；基准 Q53 alternatives 改为 `["j_pyth","res_001"]`；unittest 97 项全过。
+- **版本**：全部升至 1.37；`localStorage` 键 `mm_path_v137`；数据包 `math-map-data-v1.37.zip`；未 push / Release / Zenodo。
 
 ### v1.36 · 2026-12-24 一行配置接入任意 MCP 客户端：按文件路径从任意目录启动
 

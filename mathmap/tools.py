@@ -227,8 +227,12 @@ def _resolve(ref: str, node_type: str | None = None) -> dict:
     """Resolve a reference the same way the page does (ID → key → zh → en → alias).
 
     Returns ``{"id": primary or None, "alternatives": [ids], "ambiguous": bool}``.
-    Same-title nodes keep distinct IDs: the first in node order (course cell,
-    definition, result) is primary and the rest are listed as alternatives.
+    The primary node comes from the first matching stage (so the page and this
+    layer agree on what a bare reference opens).  ``alternatives`` lists **every
+    other node** that also exactly matches any stage — a name can match a
+    definition by its legacy key and a course cell by its Chinese name at the
+    same time (勾股定理: cell j_pyth + definition def_067 + result res_001), and
+    hiding the cell from the warning would understate the collision (fixed v1.37).
     """
     if node_type is not None and node_type not in _NODE_TYPES:
         raise _ToolError("invalid_argument",
@@ -236,36 +240,34 @@ def _resolve(ref: str, node_type: str | None = None) -> dict:
     if not ref:
         return {"id": None, "alternatives": [], "ambiguous": False}
     pool = [n for n in _search_nodes() if node_type is None or n["type"] == node_type]
-
-    def pick(matches: list[str]) -> dict | None:
-        seen: list[str] = []
-        for nid in matches:
-            if nid not in seen:
-                seen.append(nid)
-        if not seen:
-            return None
-        return {"id": seen[0], "alternatives": seen[1:], "ambiguous": len(seen) > 1}
-
-    hit = pick([n["id"] for n in pool if n["id"] == ref])
-    if hit:
-        return hit
-    hit = pick([n["id"] for n in pool if n.get("source_key") == ref])
-    if hit:
-        return hit
-    hit = pick([n["id"] for n in pool if n.get("name_zh") == ref])
-    if hit:
-        return hit
     folded = mm._fold(ref)
-    if not folded:
+
+    def matches(pred) -> list[str]:
+        out: list[str] = []
+        for n in pool:
+            if n["id"] not in out and pred(n):
+                out.append(n["id"])
+        return out
+
+    stages = [
+        [n["id"] for n in pool if n["id"] == ref],
+        matches(lambda n: n.get("source_key") == ref),
+        matches(lambda n: n.get("name_zh") == ref),
+        matches(lambda n: bool(folded) and bool(n.get("name_en")) and mm._fold(n["name_en"]) == folded),
+        matches(lambda n: bool(folded) and any(mm._fold(a) == folded for a in (n.get("aliases") or []))),
+    ]
+    primary = next((ids[0] for ids in stages if ids), None)
+    if primary is None:
         return {"id": None, "alternatives": [], "ambiguous": False}
-    hit = pick([n["id"] for n in pool if n.get("name_en") and mm._fold(n["name_en"]) == folded])
-    if hit:
-        return hit
-    hit = pick([n["id"] for n in pool
-                if any(mm._fold(a) == folded for a in (n.get("aliases") or []))])
-    if hit:
-        return hit
-    return {"id": None, "alternatives": [], "ambiguous": False}
+    everything: list[str] = []
+    for ids in stages:
+        for nid in ids:
+            if nid not in everything:
+                everything.append(nid)
+    # keep node order (course cells → definitions → results), as in search.json
+    order = {n["id"]: i for i, n in enumerate(_search_nodes())}
+    alternatives = sorted((x for x in everything if x != primary), key=lambda x: order.get(x, 10 ** 6))
+    return {"id": primary, "alternatives": alternatives, "ambiguous": bool(alternatives)}
 
 
 def _resolve_or_error(ref: str, node_type: str | None, tool: str,

@@ -46,7 +46,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.36"
+__version__ = "1.37"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
@@ -912,7 +912,11 @@ def learning_path(target: Any, known: Any = None,
     result["omitted_goals"] = [info["id"] for info in target_info if not info["home_cells"]]
     result["status"] = "partial" if result["omitted_goals"] else "complete"
 
-    concepts = _concept_order(resolved)
+    # v1.37: only goals that actually resolved to course cells contribute
+    # concepts; an omitted (no-home) goal must not leak its definition chain
+    # into concept_steps / plan while being reported as ignored.
+    active_goals = [info["id"] for info in target_info if info["home_cells"]]
+    concepts = _concept_order(active_goals)
     result["concepts"] = concepts
     result["concept_count"] = len(concepts)
     concept_homes: dict[str, list[str]] = {}

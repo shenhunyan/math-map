@@ -36,6 +36,14 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.37 adds: two fixes found by real MCP calls (ambiguity coverage, partial-goal leak)
+
+Both were found by calling the tools for real, not by reading code:
+
+- **Ambiguity now lists every colliding node, not just one stage's hits.** `_resolve` used to stop at the first matching stage, so `get_concept{勾股定理}` warned about `res_001` but hid the course cell `j_pyth` (the name matches the definition's legacy key and the cell's Chinese name). Now `alternatives` is the union of all exact matches across ID / legacy key / name_zh / name_en / alias stages (primary unchanged, so page and tools still agree on what opens). `勾股定理` → `def_067` + `ambiguous` with `["j_pyth", "res_001"]`; `欧几里得几何` → `def_159` + `["def_042"]`; `RH` → `def_118` + `["res_015"]`.
+- **An omitted goal no longer leaks its concept chain into the plan.** `plan_learning_path(["b_calc", "def_201"])` returned `status: partial`, `omitted_goals: [def_201]`, yet its `concept_steps` still contained the six 导出代数几何 concepts (层与茎 … 导出代数几何). Concepts are now built from goals that resolved to course cells only (Python and page KM.path both); the partial plan is 3 cell steps and nothing else, `concepts` holds only `b_calc`'s. A pure `no_home` goal keeps its hint `concepts` list (not turned into steps).
+- Tests: `tests/test_tools.py` / `tests/test_data.py` assertions extended, benchmark Q53 alternatives = `["j_pyth", "res_001"]`; 97 → 97 cases pass (same count, stronger assertions).
+
 ## What v1.36 adds: one-line MCP client setup (launch by file path from any directory)
 
 - **`mathmap/mcp_server.py` and `mathmap/http_server.py` now launch directly by file path** (`python <repo>/mathmap/mcp_server.py`), from any working directory, with no `cwd`, no `PYTHONPATH` and no install. MCP client configs point at a script, not a package; previously the docstring's `python -m mathmap.mcp_server` required `cwd` or `pip install`.
@@ -357,6 +365,14 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.37 新增：真实 MCP 调用逼出的两处修复（歧义覆盖 · 部分目标泄漏）**
+
+两处都是**真实调用**发现的，不是读代码发现的：
+
+- **歧义现在列出全部同名节点，而不是只列一个匹配阶段的**。`_resolve` 原先停在第一个匹配阶段，所以 `get_concept{勾股定理}` 只警告 `res_001`，漏了同名课程格 `j_pyth`（这个名字同时命中定义的旧键与课程格的中文名）。现在 `alternatives` 是 ID / 旧键 / 中文名 / 英文名 / 别名各阶段全部精确匹配的并集（主节点不变，页面与工具仍开同一个）。`勾股定理` → `def_067` + `ambiguous`，alternatives `["j_pyth","res_001"]`；`欧几里得几何` → `def_159` + `["def_042"]`；`RH` → `def_118` + `["res_015"]`。
+- **被忽略的目标不再把它的概念链漏进计划**。`plan_learning_path(["b_calc","def_201"])` 返回 `status: partial`、`omitted_goals:[def_201]`，但 `concept_steps` 里仍塞着导出代数几何那一串 6 个概念（层与茎……导出代数几何）。现在概念只来自真正解析到课程格的目标（Python 与页面 `KM.path` 同步修）；partial 计划只剩 3 个课程格步骤，`concepts` 只含 `b_calc` 的。纯 `no_home` 目标仍保留提示性 `concepts` 列表（不转成步骤）。
+- 测试：`tests/test_tools.py` / `tests/test_data.py` 断言加强、基准 Q53 alternatives 改为 `["j_pyth","res_001"]`；97 项仍全过（数量不变，断言更强）。
 
 **v1.36 新增：一行配置接入任意 MCP 客户端（按文件路径从任意目录启动）**
 

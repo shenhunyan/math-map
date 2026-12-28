@@ -355,6 +355,16 @@ class ToolContractTests(unittest.TestCase):
         self.assertEqual(set(alts) | {env2["data"]["concept"]["id"]}, {"def_042", "def_159"})
         typed = self.T.call_tool("get_concept", {"ref": "勾股定理", "type": "result"})
         self.assertEqual(typed["data"]["concept"]["id"], "res_001")
+        # v1.37: a title shared by a course cell, a definition and a result lists
+        # ALL three — the cell must not be hidden just because the legacy key
+        # resolves to the definition.
+        three = self.T.call_tool("get_concept", {"ref": "勾股定理"})
+        warn = three["warnings"][0]
+        self.assertEqual(warn["code"], "ambiguous")
+        self.assertEqual(set(warn["alternatives"]) | {three["data"]["concept"]["id"]},
+                         {"j_pyth", "def_067", "res_001"})
+        self.assertEqual([a["id"] for a in three["data"]["alternatives"]], ["j_pyth", "res_001"])
+        self.assertIn("3 个节点", warn["message"])
 
 
 class CrossEndpointConsistencyTests(unittest.TestCase):
