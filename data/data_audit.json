@@ -1,6 +1,6 @@
 {
-  "version": "1.37",
-  "as_of": "2026-12-24",
+  "version": "1.38",
+  "as_of": "2026-12-28",
   "baseline": {
     "cells": 24,
     "definitions": 216,
@@ -210,7 +210,18 @@
     "candidate_relations_rejected": 3,
     "candidate_relations_pending": 7,
     "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
-    "note": "v1.37 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
+    "knowledge_points": 30,
+    "knowledge_points_with_example": 30,
+    "knowledge_drills": 60,
+    "knowledge_covered_cells": [
+      "s_area",
+      "s_coord",
+      "s_frac",
+      "s_letter",
+      "s_prop",
+      "s_stat"
+    ],
+    "note": "v1.38 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale."
   },
   "relation_vocabulary": {
     "version": "1.26",

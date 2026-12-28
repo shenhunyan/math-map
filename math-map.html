@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.37</title>
+<title>数学地图 · v1.38</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。216 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -21,6 +21,7 @@
 <script src="layers_en.js"></script>
 <script src="results_data.js"></script>
 <script src="search_data.js"></script>
+<script src="kp_data.js"></script>
 <style>
   :root{
     --bg:#faf9f6; --ink:#1c1b19; --muted:#8a8578; --line:#e4e0d6;
@@ -537,6 +538,32 @@
   .t16src a{color:#2b4f81;text-decoration:none;border-bottom:1px dotted #aebcd4;margin-right:8px}
   .t16flash{outline:2px solid #b3541e;outline-offset:2px;background:#fdf8f4}
   .badge-own{display:inline-block;font-size:11.5px;color:#8a7f68;border:1px solid #e4e0d6;border-radius:8px;padding:1px 7px;margin-left:6px;background:#faf8f2;font-weight:400;letter-spacing:0;white-space:nowrap}
+
+  /* v1.38 knowledge points inside a course cell */
+  .kpbox{margin:6px 0 2px;border-top:1px dashed var(--line);padding-top:8px}
+  .kp-h{font-size:11.5px;color:#8a7f68;font-weight:600;letter-spacing:.05em;margin:0 0 4px}
+  .kp-item{border:1px solid #ece5d6;border-radius:8px;background:#fdfcf8;margin:6px 0;padding:0 10px}
+  .kp-item[open]{background:#fbf8f1}
+  .kp-item>summary{cursor:pointer;list-style:none;padding:7px 0;font-size:12.5px;font-weight:600;color:#2b2a26;line-height:1.55}
+  .kp-item>summary::-webkit-details-marker{display:none}
+  .kp-item>summary::before{content:'▸ ';color:#b3541e}
+  .kp-item[open]>summary::before{content:'▾ '}
+  .kp-item .kp-num{color:#a89c84;font-weight:400;margin-right:4px;font-size:11.5px}
+  .kp-btn{font:inherit;font-size:11.5px;color:#2b4f81;background:#fff;border:1px solid #cdd8e8;border-radius:10px;padding:1px 8px;cursor:pointer;margin-left:6px}
+  .kp-btn:hover{border-color:#2b4f81}
+  .kp-line{font-size:12px;line-height:1.8;color:#3a3529;margin:2px 0}
+  .kp-line b{color:#b3541e;font-weight:600}
+  .kp-formula{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:12.5px;color:#2b4f81;background:#f4f1e7;border-radius:5px;padding:3px 8px;display:inline-block;margin:3px 0}
+  .kp-pre{font-size:11.5px;color:#6a6155;line-height:1.7;margin:2px 0}
+  .kp-pre button{font:inherit;font-size:11.5px;color:#b3541e;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted}
+  .kp-ex{margin:5px 0 3px;padding:8px 10px;background:#fff;border-left:3px solid #cdd8e8;border-radius:0 6px 6px 0;font-size:12px;line-height:1.8;color:#3a3529}
+  .kp-ex ol{margin:4px 0 0;padding-left:20px}
+  .kp-ex li{margin:1px 0}
+  .kp-ex .kp-ans{color:#b3541e;font-weight:600}
+  .kp-drill{margin:5px 0;padding:6px 10px;background:#fff;border-left:3px solid #e8d3c2;border-radius:0 6px 6px 0;font-size:12px;line-height:1.8;color:#3a3529}
+  .kp-opts{margin:2px 0 0;padding-left:18px;font-size:12px;color:#4a453a}
+  .kp-src{font-size:11px;color:#8a7f66;margin:2px 0 6px;line-height:1.6}
+  .kp-foot{font-size:11.5px;color:#8a7f68;line-height:1.65;margin:2px 0 0}
 </style>
 <style>
 #sbox{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px;padding-bottom:6px}
@@ -741,9 +768,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.37 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.38 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.37 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.38 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -837,7 +864,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.37 · 2026-12-28</span><span class="en">Version v1.37 · 2026-12-28</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.38 · 2026-12-28</span><span class="en">Version v1.38 · 2026-12-28</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -865,6 +892,7 @@
       </details>
     </div>
     <ul class="items" id="mItems"></ul>
+    <div id="mKp" class="kpbox" style="display:none"></div>
     <div class="eqv" id="mEqvWrap" style="display:none">
       <div class="eqvh"><span class="zh">等价变形 · 同一个对象，换写法不算换知识点</span><span class="en">Equivalent rewrites · same object, a different spelling</span></div>
       <div id="mEqv"></div>
@@ -3949,6 +3977,96 @@ function renderDiagEntry(cell) {
   link.href = 'diagnose.html?drill=' + encodeURIComponent(cell.id);
 }
 /* ==DIAG:END== */
+/* v1.38：课程格的知识点详情（要点 / 公式 / 先修 / 经典例题 / 送分题），答案默认收起 */
+function renderKp(cell) {
+  var box = document.getElementById('mKp');
+  if (!box) return;
+  var DATA = window.MM_KP || null;
+  var cid = cell && (cell.id || (cell._nodeId || ''));
+  var pts = [];
+  if (DATA && DATA.points && cid) {
+    pts = DATA.points.filter(function (p) { return p.cell === cid; });
+  }
+  if (!pts.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  var en = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
+  function esc(x) {
+    return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  var byId = {};
+  DATA.points.forEach(function (p) { byId[p.id] = p; });
+  var html = [];
+  html.push('<div class="kp-h">' + (en ? 'Knowledge points · worked examples · tier-1 drills (Chinese)' : '知识点 · 经典例题 · 送分题（' + pts.length + ' 条）') + '</div>');
+  var LETTER = 'ABCD';
+  pts.forEach(function (p, i) {
+    var parts = [];
+    parts.push('<details class="kp-item" data-kp="' + esc(p.id) + '"><summary><span class="kp-num">' + (i + 1) + '.</span>' + esc(p.item) + '<button type="button" class="kp-btn" data-kp-toggle="' + esc(p.id) + '">' + (en ? 'expand' : '展开') + '</button></summary>');
+    parts.push('<div class="kp-line"><b>' + (en ? 'Point ' : '要点 ') + '</b>' + esc(p.point) + '</div>');
+    parts.push('<div class="kp-line"><b>' + (en ? 'Formula ' : '公式 ') + '</b><span class="kp-formula">' + esc(p.formula) + '</span></div>');
+    if (p.pre && p.pre.length) {
+      var preHtml = p.pre.map(function (pid) {
+        var q = byId[pid];
+        return q ? '<button type="button" data-kp-jump="' + esc(pid) + '">' + esc(q.item) + '</button>' : '';
+      }).filter(Boolean).join('、');
+      if (preHtml) parts.push('<div class="kp-pre"><b>' + (en ? 'Before: ' : '先修：') + '</b>' + preHtml + '</div>');
+    }
+    if (p.example) {
+      parts.push('<div class="kp-ex"><b>' + (en ? 'Worked example · ' : '经典例题 · ') + '</b>' + esc(p.example.q) +
+        '<ol>' + (p.example.steps || []).map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>' +
+        '<div><span class="kp-ans">' + (en ? 'Answer: ' : '答案：') + '</span>' + esc(p.example.answer) + '</div></div>');
+    }
+    (p.drills || []).forEach(function (d, di) {
+      parts.push('<div class="kp-drill"><b>' + (en ? 'Drill ' : '送分题 ') + (di + 1) + '</b> ' + esc(d.q));
+      if (d.kind === 'choice' && d.opts) {
+        parts.push('<div class="kp-opts">' + d.opts.map(function (o, oi) { return LETTER[oi] + '. ' + esc(o); }).join(' &nbsp; ') + '</div>');
+      }
+      parts.push('<div style="margin-top:3px"><button type="button" class="kp-btn" data-kp-ans="' + di + '">' + (en ? 'Show answer' : '查看答案') + '</button>' +
+        '<span class="kp-ansbox" style="display:none;margin-left:8px;color:#b3541e">' + esc(d.a) + '　<span style="color:#6a6155;font-weight:400">' + esc(d.explain) + '</span></span></div>');
+      parts.push('</div>');
+    });
+    parts.push('<div class="kp-src">' + (en ? 'Source · ' : '出处 · ') + esc(p.source) + '</div>');
+    parts.push('</details>');
+    html.push(parts.join(''));
+  });
+  html.push('<div class="kp-foot">' + (en ? 'Knowledge points, examples and drills are Chinese only (exam content is Chinese). ' : '知识点、例题与送分题只有中文版（考试内容以中文为准）。') + (en ? 'Drill answers are hidden until revealed.' : '答案默认收起，点「查看答案」再展开。') + '</div>');
+  box.innerHTML = html.join('');
+  box.style.display = 'block';
+
+  // toggle expand via button or summary
+  box.querySelectorAll('[data-kp-toggle]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var d = b.closest('details');
+      if (d) { d.open = !d.open; b.textContent = d.open ? (en ? 'collapse' : '收起') : (en ? 'expand' : '展开'); }
+    });
+  });
+  box.querySelectorAll('details[data-kp]>summary').forEach(function (sm) {
+    sm.addEventListener('click', function () {
+      var d = sm.closest('details');
+      var b = sm.querySelector('[data-kp-toggle]');
+      setTimeout(function () { if (b) b.textContent = d.open ? (en ? 'collapse' : '收起') : (en ? 'expand' : '展开'); }, 0);
+    });
+  });
+  box.querySelectorAll('[data-kp-ans]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var sp = b.parentNode.querySelector('.kp-ansbox');
+      if (sp) { sp.style.display = sp.style.display === 'none' ? 'inline' : 'none'; }
+    });
+  });
+  box.querySelectorAll('[data-kp-jump]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var pid = b.getAttribute('data-kp-jump');
+      var target = box.querySelector('details[data-kp="' + pid + '"]');
+      if (target) {
+        box.querySelectorAll('details[data-kp]').forEach(function (d) { if (d !== target) d.open = false; });
+        target.open = true;
+        var tb = target.querySelector('[data-kp-toggle]'); if (tb) tb.textContent = en ? 'collapse' : '收起';
+        target.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  });
+}
 function openModal(cell, coord) {
   const vs = (cell.variants && cell.variants.length)
     ? cell.variants
@@ -3963,7 +4081,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.37\n' : '\n\n所在格：' + nm + '\n版本：v1.37\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.38\n' : '\n\n所在格：' + nm + '\n版本：v1.38\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -3982,6 +4100,7 @@ function openModal(cell, coord) {
     });
   document.getElementById('mNote').textContent =
     (typeof MM_NOTE === 'function') ? MM_NOTE(cell.id, cell.note || '') : (cell.note || '');
+  if (typeof renderKp === 'function') renderKp(cell);
   fillDef(cell);
   if (typeof KM !== 'undefined' && KM.renderKnowPanel) { KM.renderKnowPanel(cell); }
   else { renderPre(cell); }
@@ -9208,7 +9327,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.37 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.37 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.38 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.38 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;
@@ -9240,7 +9359,7 @@ const KM = (function () {
   }
 
   /* ---------- 学习路径（v1.28：多目标 · 定义级概念 · 已掌握记录 · 本机保存） ---------- */
-  var PATH_LS = 'mm_path_v137';
+  var PATH_LS = 'mm_path_v138';
   var pathState = { goals: [], mastered: [], concepts: [] };
   function loadPathStore() {
     try {

@@ -18,7 +18,8 @@ DATA = ROOT / "data"
 BENCH = ROOT / "tests" / "tool_benchmark.json"
 
 TOOLS = ("search_concepts", "get_concept", "get_prerequisites", "get_dependents",
-         "get_relations", "find_connection", "plan_learning_path", "get_visualization")
+         "get_relations", "find_connection", "plan_learning_path", "get_visualization",
+         "get_knowledge_point")
 
 
 def load(path: Path):
@@ -30,9 +31,9 @@ class ToolEnvelopeTests(unittest.TestCase):
         from mathmap import tools
         self.T = tools
 
-    def test_registry_has_exactly_eight_wellformed_tool_specs(self):
+    def test_registry_has_exactly_nine_wellformed_tool_specs(self):
         specs = self.T.list_tools()
-        self.assertEqual(len(specs), 8)
+        self.assertEqual(len(specs), 9)
         self.assertEqual(tuple(s["name"] for s in specs), TOOLS)
         for spec in specs:
             self.assertTrue(spec["description"])
@@ -69,6 +70,11 @@ class ToolEnvelopeTests(unittest.TestCase):
             ("plan_learning_path", {"target": "def_215", "known": "研究生"}, "invalid_argument"),
             ("plan_learning_path", {"target": "def_215", "known": 3}, "invalid_argument"),
             ("get_visualization", {"ref": "不存在"}, "not_found"),
+            ("get_knowledge_point", {"cell": "b_calc"}, "not_found"),
+            ("get_knowledge_point", {"cell": "s_frac", "item_index": 99}, "not_found"),
+            ("get_knowledge_point", {"point_id": "kp_nope"}, "not_found"),
+            ("get_knowledge_point", {"item_index": 0}, "invalid_argument"),
+            ("get_knowledge_point", {}, "invalid_argument"),
         ]
         for name, args, code in cases:
             env = self.T.call_tool(name, args)
@@ -140,7 +146,8 @@ def check_expect(test: unittest.TestCase, env: dict, expect: dict) -> list[str]:
         elif tool in ("get_prerequisites", "get_dependents", "get_relations", "get_visualization"):
             test.assertEqual(data["id"], expect["id"])
     if "has" in expect:
-        obj = data["concept"] if tool == "get_concept" else data
+        obj = data["concept"] if tool == "get_concept" else (
+            data["points"][0] if tool == "get_knowledge_point" else data)
         for key in expect["has"]:
             test.assertIn(key, obj)
             test.assertTrue(obj[key] is not None and obj[key] != [], key)
@@ -192,6 +199,12 @@ def check_expect(test: unittest.TestCase, env: dict, expect: dict) -> list[str]:
         test.assertEqual(data["demos"][0]["cell_id"], expect["cell"])
     if "alternatives" in expect:
         test.assertEqual(env["warnings"][0]["alternatives"], expect["alternatives"])
+    if "kp_count" in expect:
+        test.assertEqual(data["count"], expect["kp_count"])
+        test.assertEqual([p["id"] for p in data["points"]].__len__(), expect["kp_count"])
+    if "kp_id" in expect:
+        test.assertEqual(data["points"][0]["id"], expect["kp_id"])
+        test.assertEqual(data["points"][0]["cell"], expect["cell"])
     return fails
 
 

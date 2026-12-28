@@ -28,8 +28,9 @@ v1.33 tool layer (read-only, uniform JSON envelope; see ``mathmap.tools``):
     from mathmap.tools import call_tool, list_tools
     call_tool("plan_learning_path", {"target": "def_216", "known": "高中"})
 
-Eight tools: search_concepts, get_concept, get_prerequisites, get_dependents,
-get_relations, find_connection, plan_learning_path, get_visualization.
+Nine tools: search_concepts, get_concept, get_prerequisites, get_dependents,
+get_relations, find_connection, plan_learning_path, get_visualization,
+get_knowledge_point.
 Command line: ``python -m mathmap.tools --list``.
 
 Legacy functions keep their historical return shapes.
@@ -46,13 +47,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-__version__ = "1.37"
+__version__ = "1.38"
 __all__ = [
     "cells", "defs", "tables", "results", "frame", "cell", "definition", "result",
     "nodes", "relations", "candidates", "aliases", "get", "search",
     "prerequisites", "successors", "recommended", "neighbours_by_type",
     "neighborhood", "learning_path", "concepts_for", "export",
-    "tools",
+    "knowledge_points", "knowledge_point", "knowledge_pre", "tools",
 ]
 
 _D = Path(__file__).parent / "data"
@@ -149,6 +150,37 @@ def aliases(node_id: str | None = None):
     if node_id is None:
         return {key: list(value) for key, value in mapping.items()}
     return list(mapping.get(node_id, []))
+
+
+def knowledge_points() -> list[dict]:
+    """Knowledge-point detail records (v1.38: 30 primary-school points)."""
+    return _load("knowledge.json")["points"]
+
+
+def knowledge_point(pk_id: str) -> dict | None:
+    """Find one knowledge point by permanent ID (``kp_s_frac_0``)."""
+    for row in knowledge_points():
+        if row["id"] == pk_id:
+            return row
+    return None
+
+
+def knowledge_pre(pk_id: str, recursive: bool = False) -> list[str]:
+    """Prerequisite knowledge-point IDs of one point (direct, or full closure)."""
+    by_id = {row["id"]: row for row in knowledge_points()}
+    if pk_id not in by_id:
+        raise KeyError(f"unknown knowledge point: {pk_id}")
+    if not recursive:
+        return list(by_id[pk_id].get("pre") or [])
+    seen: list[str] = []
+    stack = list(by_id[pk_id].get("pre") or [])
+    while stack:
+        cur = stack.pop()
+        if cur in seen or cur not in by_id:
+            continue
+        seen.append(cur)
+        stack.extend(by_id[cur].get("pre") or [])
+    return seen
 
 
 def get(node_id: str) -> dict | None:

@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 / v1.38 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,18 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+### v1.38 · 2026-12-28 知识点层（小学 6 格 30 条）：要点 · 公式 · 先修 · 经典例题 · 送分题
+
+从「课程格只有 5 个条目名」进到「每个条目是一条知识点，带要点、公式、先修、一道分步例题、两道送分题，并在页面卡片里直接可读」。按用户定的标准：人教版、英文模式只标「仅中文」、先做小学 6 格。
+
+- **`data/knowledge.json`（新）**：30 个知识点覆盖小学 6 格（`s_frac` `s_letter` `s_area` `s_prop` `s_coord` `s_stat`；每格 5 条，`kp_<格>_<i>` 与 `cells.json:items[i]` 一一对应）。每条：一句话 `point`、`formula`、显式先修 `pre`（33 条边，含跨格，如 数轴上的位置 ← 自然数/分数；坐标系 ← 分数的数轴），一道经典 `example`（`q` + 分步 `steps` + `answer`），两道送分 `drills`（30 填空 + 30 选择，均带 `a` 与一句 `explain`），`source` 标人教章节。送分题只收单步或直接套公式，不收中难题。
+- **构建硬校验 `validate_knowledge()`**：每条 item 恰一个知识点、文本与 `cells.json` 一致、ID 稳定、选择题选项合法、先修存在且无环、被覆盖格全条目覆盖；任何一条不满足 `build_dataset.py` 直接失败。同时生成 `kp_data.js`（`window.MM_KP`）、镜像进 `mathmap/data/knowledge.json`、写进数据包与 `data_audit.json`、新增 `data/schema/knowledge.schema.json`（schema 8 → 9）。
+- **页面**：`openModal` 在条目下方渲染 `#mKp`「知识点 · 经典例题 · 送分题（N 条）」；每条是折叠卡片：序号 + 条目名，展开见 要点 / 公式 / 先修（可点跳转并展开对应条目）/ 经典例题（题干 + 有序步骤 + 答案）/ 送分题 ×2（答案默认 `display:none`，点「查看答案」展开）；无知识点层的格隐藏该区；英文模式保留中文内容并注明「只有中文版」。`renderKp` 自包含（局部 `esc`），有 Node 沙箱测试断言 6 格各 5 卡、各 10 题、答案默认隐藏、无注入。
+- **工具第 9 个 `get_knowledge_point`**：`cell`（整格）/ `cell+item_index`（单条）/ `point_id` / `ref`（知识点 ID 或课程格引用）；`pre` 用 `kp_*`；未知/越界/无知识点层 `not_found`，非法参数 `invalid_argument`；英文模式 `language_note` 标注仅中文。`get_concept` 取课程格增 `knowledge_point_count` / `knowledge_point_ids`。MCP / HTTP 自动暴露 9 个工具（`--selftest` 计数 9，`tools/list` 与 `list_tools()` 全等）。
+- **测试**：新增 `tests/test_knowledge.py` 13 项（数据对齐、例题/送分题完整性、先修无环与跨格、包函数、镜像与数据包、`kp_data.js` 同步、工具契约与错误、英文说明、`get_concept` 计数、页面接线、Node 沙箱渲染）；MCP/HTTP/tools 测试由 8 工具改为 9；基准 63 → 70 问（Q64–Q70 覆盖整格/单条/point_id/中文名/越界/未知）；unittest 97 → 110 全过。
+- **版本**：页面、`build_dataset.py`、`CITATION.cff`、`pyproject.toml`、`tools_cfg.json`、`mathmap/__init__.py`、数据 `_meta.version`、测试全部 1.38；`localStorage` 键 `mm_path_v138`；数据包换 `math-map-data-v1.38.zip`（v1.37 zip 删除）；未 push / Release / Zenodo。
+- 数据口径不变：216 定义 / 278 节点 / 525 关系 / 114 候选；24 格 / 125 items（`cells.json` 未改）。
 
 ### v1.37 · 2026-12-28 真实 MCP 调用逼出的两处修复：歧义覆盖 · 部分目标泄漏
 

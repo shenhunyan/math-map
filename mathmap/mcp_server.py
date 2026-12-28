@@ -1,6 +1,6 @@
 """v1.34 MCP server for Math Map — JSON-RPC 2.0 over stdio (standard library only).
 
-Exposes the eight read-only tools of :mod:`mathmap.tools` to any MCP client
+Exposes the nine read-only tools of :mod:`mathmap.tools` to any MCP client
 (Claude Desktop, Cursor, IDE agents, ...).  One tool per ``mathmap.tools``
 endpoint; the JSON-Schema ``inputSchema`` is exactly ``list_tools()[i]["parameters"]``.
 
@@ -91,7 +91,8 @@ def _initialize(params: dict) -> dict:
             "38 placed results; 278 nodes, 525 confirmed relations). Use search_concepts to find a "
             "concept, get_concept for its statement and context, get_prerequisites / get_dependents / "
             "get_relations for structure, find_connection for paths between concepts, "
-            "plan_learning_path for an ordered learning route, get_visualization for interactive demos. "
+            "plan_learning_path for an ordered learning route, get_visualization for interactive demos, "
+            "get_knowledge_point for a cell's knowledge points, worked examples and tier-1 exam drills. "
             "Every result is a JSON envelope {ok, tool, data_version, data, warnings, error}; "
             "warnings such as ambiguous / no_home / no_visualization / no_connection are meaningful "
             "and must be surfaced, not hidden. All tools are read-only and offline. Prefer permanent "
@@ -254,7 +255,7 @@ def selftest() -> int:
         "steps": [s["id"] for s in env["data"]["steps"]],
         "isError": called["result"]["isError"],
     }, ensure_ascii=False, indent=2))
-    return 0 if (env["ok"] and len(tools) == 8) else 1
+    return 0 if (env["ok"] and len(tools) == 9) else 1
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,6 +1,6 @@
 """v1.35 MCP Streamable HTTP transport for Math Map (standard library only).
 
-A small HTTP front door for the same eight tools as ``mathmap.mcp_server``
+A small HTTP front door for the same nine tools as ``mathmap.mcp_server``
 (stdio).  Implements the *Streamable HTTP* transport of MCP 2025-06-18 in its
 stateless single-endpoint form:
 
@@ -408,7 +408,7 @@ def selftest(host: str = DEFAULT_HOST, port: int = 0) -> int:
             "health": health,
         }
         print(json.dumps(summary, ensure_ascii=False, indent=2))
-        return 0 if (st_init == 200 and st_note == 202 and env["ok"] and len(summary["tools"]) == 8) else 1
+        return 0 if (st_init == 200 and st_note == 202 and env["ok"] and len(summary["tools"]) == 9) else 1
     finally:
         srv.shutdown()
         srv.server_close()
@@ -417,7 +417,7 @@ def selftest(host: str = DEFAULT_HOST, port: int = 0) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m mathmap.http_server",
-        description="MCP Streamable HTTP transport for Math Map (8 read-only tools).")
+        description="MCP Streamable HTTP transport for Math Map (9 read-only tools).")
     parser.add_argument("--host", default=DEFAULT_HOST, help="bind address (default 127.0.0.1)")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="port (0 = ephemeral)")
     parser.add_argument("--token", default=os.environ.get("MATHMAP_HTTP_TOKEN"),

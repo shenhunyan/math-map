@@ -9,6 +9,7 @@ A static, read-only mathematical knowledge network. License: **CC BY 4.0**.
 - `relations_curated.json` — curated relation source and legacy-edge reclassifications
 - `aliases.json`, `curriculum.json`, `search.json` — aliases, stage/strand order and the offline search index
 - `english.json` — English mirror for the Python tool layer (v1.33)
+- `knowledge.json` — knowledge-point layer for the six primary-school cells: 30 points with worked examples and tier-1 drills (v1.38)
 - `ids.json` — ID registry plus historical display-key aliases
 - `schema/*.schema.json` — JSON Schema 2020-12 contracts
 - `nodes.csv`, `relations.csv`, `candidates.csv` — UTF-8 tables (BOM included for Excel)

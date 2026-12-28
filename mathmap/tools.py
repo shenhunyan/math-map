@@ -1,7 +1,7 @@
 """v1.33 read-only tool layer for Math Map.
 
-A single, dependency-free interface shared by the command line (now) and later
-MCP / HTTP adapters.  Eight read-only tools return one uniform JSON envelope:
+A single, dependency-free interface shared by the command line (now) and MCP /
+HTTP adapters.  Nine read-only tools return one uniform JSON envelope:
 
     {"ok": bool, "tool": str, "data_version": str, "data": ..., "warnings": [...],
      "error": null | {"code": str, "message": str, "details": ...}}
@@ -199,6 +199,16 @@ def _defs_en() -> dict[str, dict]:
 @lru_cache(maxsize=None)
 def _cells_by_id() -> dict[str, dict]:
     return {row["id"]: row for row in mm.cells()}
+
+
+@lru_cache(maxsize=None)
+def _knowledge() -> dict:
+    return mm._load("knowledge.json")
+
+
+@lru_cache(maxsize=None)
+def _kp_by_id() -> dict[str, dict]:
+    return {row["id"]: row for row in _knowledge()["points"]}
 
 
 @lru_cache(maxsize=None)
@@ -403,10 +413,13 @@ def get_concept(arguments: dict) -> dict:
                                lang, "items", fallbacks)
         note = _localize_pair(row.get("note") or "", en_cell.get("note") or "",
                               lang, "note", fallbacks)
+        kp_count = sum(1 for p in _knowledge()["points"] if p["cell"] == nid)
         base.update({
             "stage": stage, "strand": strand,
             "items": items, "note": note,
             "demo_key": row.get("draw"),
+            "knowledge_point_count": kp_count,
+            "knowledge_point_ids": [p["id"] for p in _knowledge()["points"] if p["cell"] == nid],
         })
     elif kind == "definition":
         key = node["source_key"]
@@ -950,6 +963,93 @@ def get_visualization(arguments: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Tool 9: get_knowledge_point
+# ---------------------------------------------------------------------------
+
+def _kp_public(row: dict, lang: str) -> dict:
+    return {
+        "id": row["id"], "cell": row["cell"], "item_index": row["item_index"],
+        "item": row["item"], "point": row["point"], "formula": row["formula"],
+        "pre": list(row.get("pre") or []),
+        "example": row["example"], "drills": row["drills"], "source": row["source"],
+        "language_note": "知识点、例题与送分题只有中文版（考试内容以中文为准）" if lang == "en" else None,
+    }
+
+
+def get_knowledge_point(arguments: dict) -> dict:
+    tool = "get_knowledge_point"
+    args = _check_args(tool, arguments, ("cell", "item_index", "point_id", "ref", "lang"),
+                       ())
+    lang = _lang(args.get("lang"), tool)
+    warnings: list[dict] = []
+    cells = _cells_by_id()
+    if not any(args.get(k) is not None for k in ("cell", "item_index", "point_id", "ref")):
+        raise _ToolError("invalid_argument",
+                         "至少给出 cell / item_index / point_id / ref 之一（例如 cell='s_frac' 或 item_index='kp_s_frac_0'）")
+    if args.get("item_index") is not None and args.get("cell") is None and args.get("ref") is None:
+        raise _ToolError("invalid_argument", "item_index 需要配合 cell（或 ref）使用")
+
+    # resolve cell first when given; ``ref`` may be a point ID, a cell ref, or a cell name
+    cell_id = None
+    ref_point = None
+    if args.get("cell") is not None:
+        raw_cell = _as_str(args["cell"], "cell")
+        cell_id = _resolve_or_error(raw_cell, "cell", tool, warnings)
+    elif args.get("ref") is not None:
+        raw_ref = _as_str(args["ref"], "ref")
+        if raw_ref in _kp_by_id():
+            ref_point = raw_ref
+        else:
+            cell_id = _resolve_or_error(raw_ref, "cell", tool, warnings)
+
+    points = _knowledge()["points"]
+    selected: list[dict] = []
+    if args.get("point_id") is not None:
+        pid = _as_str(args["point_id"], "point_id")
+        if pid not in _kp_by_id():
+            raise _ToolError("not_found", f"没有这个知识点: {pid!r}",
+                             {"known_ids_sample": list(_kp_by_id())[:5]})
+        selected = [_kp_by_id()[pid]]
+    elif cell_id is not None and args.get("item_index") is not None:
+        try:
+            idx = int(args["item_index"])
+        except (TypeError, ValueError):
+            raise _ToolError("invalid_argument", "item_index 必须是整数") from None
+        cell = cells[cell_id]
+        if not (0 <= idx < len(cell["items"])):
+            raise _ToolError("not_found", f"课程格 {cell_id} 只有 {len(cell['items'])} 个条目，item_index 越界",
+                             {"cell": cell_id, "item_count": len(cell["items"])})
+        hit = [p for p in points if p["cell"] == cell_id and p["item_index"] == idx]
+        if not hit:
+            raise _ToolError("not_found",
+                             f"课程格 {cell_id} 的第 {idx} 个条目还没有知识点详情（v1.38 目前只覆盖小学 6 格）",
+                             {"cell": cell_id, "item_index": idx, "item": cell["items"][idx],
+                              "covered": _knowledge()["_meta"].get("covered_cells", [])})
+        selected = hit
+    elif cell_id is not None:
+        selected = [p for p in points if p["cell"] == cell_id]
+    elif ref_point is not None:
+        selected = [_kp_by_id()[ref_point]]
+
+    if not selected:
+        if cell_id and not any(p["cell"] == cell_id for p in points):
+            raise _ToolError("not_found",
+                             f"课程格 {cell_id} 还没有知识点详情（v1.38 目前只覆盖小学 6 格）",
+                             {"cell": cell_id, "covered": _knowledge()["_meta"].get("covered_cells", [])})
+        raise _ToolError("not_found", f"没有找到匹配的知识点: {args!r}")
+
+    data = {
+        "cell": selected[0]["cell"],
+        "cell_name": _display_name(_by_id()[selected[0]["cell"]], lang),
+        "count": len(selected),
+        "points": [_kp_public(p, lang) for p in selected],
+    }
+    if not selected[0].get("drills"):
+        warnings.append(_warn("no_drills", "该知识点没有登记送分题"))
+    return _envelope(tool, data, warnings)
+
+
+# ---------------------------------------------------------------------------
 # Registry, specs and dispatch
 # ---------------------------------------------------------------------------
 
@@ -962,6 +1062,7 @@ _TOOL_FUNCS = {
     "find_connection": find_connection,
     "plan_learning_path": plan_learning_path,
     "get_visualization": get_visualization,
+    "get_knowledge_point": get_knowledge_point,
 }
 TOOL_NAMES = tuple(_TOOL_FUNCS)
 
@@ -1001,7 +1102,7 @@ _TOOL_SPECS = [
     },
     {
         "name": "get_concept",
-        "description": "取一个概念（课程格 / 定义 / 成果）的名称、别名、三层解释、关键结论、教材出处、所属课程格、落点与定位。",
+        "description": "取一个概念（课程格 / 定义 / 成果）的名称、别名、三层解释、关键结论、教材出处、所属课程格、落点与定位；课程格还带知识点的数量提示（详细要点/例题/送分题用 get_knowledge_point）。",
         "parameters": _obj({
             "ref": _str("节点引用：永久 ID、旧显示键、中文名、英文名或别名"),
             "type": _TYPE_SCHEMA,
@@ -1078,6 +1179,17 @@ _TOOL_SPECS = [
             "lang": _LANG_SCHEMA,
         }, ["ref"]),
     },
+    {
+        "name": "get_knowledge_point",
+        "description": "取课程格的知识点详情：一句话要点、公式/方法、先修知识点、一道分步经典例题与送分题（单步或直接套公式，只有中文版；当前只覆盖小学 6 格）。可用 cell 取整格、cell+item_index 取一条，或 point_id 直接取（如 kp_s_frac_0）。",
+        "parameters": _obj({
+            "cell": _str("课程格引用（永久 ID、中文名等），如 s_frac"),
+            "item_index": _int("条目序号（从 0 开始），配合 cell 使用", 0, 50),
+            "point_id": _str("知识点永久 ID，如 kp_s_frac_0"),
+            "ref": _str("兼容入口：知识点 ID 或课程格引用"),
+            "lang": _LANG_SCHEMA,
+        }, []),
+    },
 ]
 
 for _spec in _TOOL_SPECS:
@@ -1085,7 +1197,7 @@ for _spec in _TOOL_SPECS:
 
 
 def list_tools() -> list[dict]:
-    """Return deep copies of the eight tool specs (name, description, JSON-Schema parameters)."""
+    """Return deep copies of the nine tool specs (name, description, JSON-Schema parameters)."""
     return copy.deepcopy(_TOOL_SPECS)
 
 

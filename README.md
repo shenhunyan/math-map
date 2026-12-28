@@ -36,6 +36,16 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.38 adds: the knowledge-point layer (primary school first) — points, worked examples, tier-1 drills
+
+The cells' `items` are now backed by real detail records, and they are chained to each other:
+
+- **`data/knowledge.json`** — 30 knowledge points covering the six primary-school cells (5 per cell, one per `items[i]`, ID `kp_<cell>_<i>`). Each point has a one-line `point`, a `formula`, an explicit `pre` list of prerequisite knowledge points (33 edges; cross-cell links included), one worked `example` with numbered steps and an answer, and two tier-1 exam `drills` (30 fill-in + 30 choice, each with an answer and a one-line explanation), plus a 人教版 source line. `drills` accept only tier-1 items — single-step or direct formula substitution, no mid-tier or hard problems.
+- **Checked by the build**: `validate_knowledge()` enforces one point per item, exact item text, stable IDs, valid choice options, prerequisite existence and acyclicity, and full coverage for each covered cell. The page gets `kp_data.js` (`window.MM_KP`); the data bundle, package mirror and a `knowledge.schema.json` (9 schemas now) carry the layer.
+- **Page**: opening any primary-school cell now shows **知识点 · 经典例题 · 送分题** below the items — each point is a collapsible card with 要点 / 公式 / 先修（可点击跳转）/ 经典例题（分步）/ 送分题（答案默认收起，「查看答案」再展开）. Cells without a layer (middle school and above for now) hide the section; English mode keeps the Chinese content and labels it as Chinese only.
+- **Tools**: ninth endpoint `get_knowledge_point` (`cell` / `cell`+`item_index` / `point_id` / `ref`); `get_concept` on a cell now returns `knowledge_point_count` and `knowledge_point_ids`. MCP/HTTP expose it automatically (9 tools); benchmark 63 → 70 questions, unittest 97 → 110 cases (`tests/test_knowledge.py` 13).
+- Data counts unchanged: 216 definitions / 278 nodes / 525 relations / 114 candidates; 24 cells, 125 items.
+
 ## What v1.37 adds: two fixes found by real MCP calls (ambiguity coverage, partial-goal leak)
 
 Both were found by calling the tools for real, not by reading code:
@@ -86,6 +96,7 @@ Both were found by calling the tools for real, not by reading code:
 
 - **`mathmap.tools` — one call surface, eight tools.** `search_concepts`, `get_concept`, `get_prerequisites`, `get_dependents`, `get_relations`, `find_connection`, `plan_learning_path`, `get_visualization`. Every call returns the same envelope: `{"ok", "tool", "data_version", "data", "warnings", "error"}`; errors are structured (`unknown_tool` / `invalid_argument` / `not_found`) and never raise. Descriptions plus JSON-Schema parameters are exported by `list_tools()`.
 - **Evidence, gaps and ambiguity are part of the contract.** Every relation carries `edge_id`, `provenance`, `evidence` and `review_status`; same-title collisions (e.g. 勾股定理 = cell + definition + result) return the primary node plus an `ambiguous` warning with `alternatives` and a `type` override; goals with no verifiable course-cell home come back as `status: "no_home"` with a `no_home` warning, never a guessed path; concepts with no demo return `no_visualization`. English mode uses a generated `data/english.json` mirror (definitions, layers, cell items and notes) and reports `fallback_fields` where no English source exists.
+| `data/knowledge.json` | 30 points (6 primary cells) | v1.38 knowledge-point layer: point, formula, pre, worked example, tier-1 drills |
 - **Command line now.** `python -m mathmap.tools --list`; `python -m mathmap.tools plan_learning_path --target def_216 --known 高中`; or pass one JSON object.
 - **Cross-endpoint consistency enforced.** The page's `KM.search` / `KM.path` (executed in Node, no browser) and the tool layer are checked to agree on a fixed query set and on every one of the 278 nodes at three known stages; search tie-breaking and concept topological order were made deterministic in the page so both ends return identical results (v1.33).
 - **Benchmark.** `tests/tool_benchmark.json` holds 63 real user-style questions covering normal answers, ambiguity, unknown concepts, missing paths, partial goals, no-match searches, invalid arguments and connection gaps; `tests/test_tools.py` runs them all. Local baseline: unittest 38 → 55 cases (17 new), all passing.
@@ -251,6 +262,9 @@ python -m mathmap.mcp_server --selftest
 
 # v1.35 Streamable HTTP transport smoke check
 python -m mathmap.http_server --selftest --port 0
+
+# v1.38 knowledge-point layer smoke check
+python -m mathmap.tools get_knowledge_point '{"cell": "s_frac", "item_index": 2}'
 ```
 
 
@@ -275,8 +289,8 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/ids.json` | Permanent ID registry; never renumber existing nodes |
 | `data/schema/*.schema.json` | JSON Schema 2020-12 contracts |
 | `data/export/math-map-data.zip` | Nodes, relations, CSV, GraphML, schemas and manifest |
-| `mathmap/mcp_server.py` | MCP stdio server (v1.34): the eight tools for any MCP client |
-| `mathmap/http_server.py` | MCP Streamable HTTP transport (v1.35): the same eight tools for remote AI platforms |
+| `mathmap/mcp_server.py` | MCP stdio server (v1.34): the nine tools for any MCP client |
+| `mathmap/http_server.py` | MCP Streamable HTTP transport (v1.35): the same nine tools for remote AI platforms |
 | `mathmap/data/tables.json` | axes and question of each of the sixteen tables |
 
 ## Get a copy
@@ -365,6 +379,16 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 124 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.38 新增：知识点层（先做小学）——每条知识点有要点、经典例题、送分题，并互相连成先修链**
+
+课程格的 `items` 不再是「只有条目名」，而是有详情记录、并且彼此连成依赖链：
+
+- **`data/knowledge.json`**：30 个知识点，覆盖小学 6 格（每格 5 条，与 `items[i]` 一一对应，ID `kp_<格>_<i>`）。每条有：一句话 `point`、`formula`、显式先修 `pre`（共 33 条边，含跨格链接）、一道带分步的经典 `example`（题干 + 步骤 + 答案）、两道考试送分 `drills`（30 填空 + 30 选择，都带答案与一句解析）、人教出处。`drills` 只收送分级——单步计算或直接套公式，不收中难题。
+- **构建时硬校验**：`validate_knowledge()` 检查每条 item 恰好一个知识点、item 文本一致、ID 稳定、选择题选项合法、先修存在且无环、被覆盖的格条目全覆盖。页面拿到 `kp_data.js`（`window.MM_KP`）；数据包、包内镜像、新增 `knowledge.schema.json`（schema 共 9 个）都带上这一层。
+- **页面**：打开任一小学课程格，条目下方出现 **知识点 · 经典例题 · 送分题**——每条知识点是一张可展开的卡片：要点 / 公式 / 先修（可点击跳转）/ 经典例题（分步）/ 送分题（答案默认收起，点「查看答案」再展开）。没有知识点层的格（目前是初中及以上）不显示这一区；英文模式下内容保持中文并注明「只有中文版」。
+- **工具**：第 9 个接口 `get_knowledge_point`（`cell` / `cell`+`item_index` / `point_id` / `ref`）；`get_concept` 取课程格时新增 `knowledge_point_count` 与 `knowledge_point_ids`。MCP/HTTP 自动多出第 9 个工具；基准 63 → 70 问，unittest 97 → 110 项（`tests/test_knowledge.py` 13 项）。
+- 数据口径不变：216 条定义 / 278 个节点 / 525 条关系 / 114 条候选；24 格、125 条 items。
 
 **v1.37 新增：真实 MCP 调用逼出的两处修复（歧义覆盖 · 部分目标泄漏）**
 

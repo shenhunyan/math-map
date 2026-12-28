@@ -35,8 +35,8 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.37"
-AS_OF = "2026-12-24"
+VERSION = "1.38"
+AS_OF = "2026-12-28"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
 # Relation kinds reserved for future human-confirmed multi-type relations.
@@ -550,6 +550,89 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
     }
 
 
+def validate_knowledge(knowledge: dict, cells: list[dict], cell_ids: set[str]) -> dict:
+    """v1.38: check the knowledge-point layer against the course cells.
+
+    Every point must follow an existing (cell, item_index) and match that cell's
+    item text; IDs are stable ``kp_<cell>_<i>``; ``pre`` only cites known points
+    and stays acyclic.  The layer is additive: cells.json keeps its 125 items.
+    """
+    pts = knowledge.get("points") or []
+    by_id: dict[str, dict] = {}
+    by_cell: dict[str, list[dict]] = {}
+    for pt in pts:
+        pid = pt.get("id")
+        cid = pt.get("cell")
+        idx = pt.get("item_index")
+        if not isinstance(pid, str) or pid != f"kp_{cid}_{idx}" or pid in by_id:
+            raise ValueError(f"bad or duplicate knowledge-point id: {pid!r}")
+        if cid not in cell_ids:
+            raise ValueError(f"knowledge point {pid} refers to unknown cell {cid!r}")
+        cell = next(c for c in cells if c["id"] == cid)
+        if not isinstance(idx, int) or not (0 <= idx < len(cell["items"])):
+            raise ValueError(f"knowledge point {pid} has out-of-range item_index {idx!r}")
+        if cell["items"][idx] != pt.get("item"):
+            raise ValueError(f"knowledge point {pid} item mismatch: {pt.get('item')!r} != {cell['items'][idx]!r}")
+        for field in ("point", "formula", "source"):
+            if not isinstance(pt.get(field), str) or not pt[field].strip():
+                raise ValueError(f"knowledge point {pid} lacks {field}")
+        ex = pt.get("example") or {}
+        if not ex.get("q") or not ex.get("answer") or not ex.get("steps"):
+            raise ValueError(f"knowledge point {pid} example incomplete")
+        drills = pt.get("drills") or []
+        if not drills:
+            raise ValueError(f"knowledge point {pid} has no drills")
+        for d in drills:
+            if d.get("kind") not in ("fill", "choice"):
+                raise ValueError(f"knowledge point {pid} drill kind {d.get('kind')!r}")
+            if not d.get("q") or not d.get("a") or not d.get("explain"):
+                raise ValueError(f"knowledge point {pid} drill incomplete")
+            if d["kind"] == "choice":
+                opts = d.get("opts") or []
+                if len(opts) < 2 or d["a"] not in ("A", "B", "C", "D"):
+                    raise ValueError(f"knowledge point {pid} choice drill malformed")
+                if ord(d["a"]) - 65 >= len(opts):
+                    raise ValueError(f"knowledge point {pid} answer {d['a']} out of range")
+        by_id[pid] = pt
+        by_cell.setdefault(cid, []).append(pt)
+    # pre references + acyclicity
+    color: dict[str, int] = {}
+    def visit(pid: str) -> None:
+        color[pid] = 1
+        for pre in by_id[pid].get("pre") or []:
+            if pre not in by_id:
+                raise ValueError(f"knowledge point {pid} pre references unknown {pre!r}")
+            if pre == pid:
+                raise ValueError(f"knowledge point {pid} pre references itself")
+            if color.get(pre) == 1:
+                raise ValueError(f"knowledge-point pre cycle through {pre}")
+            if color.get(pre) is None:
+                visit(pre)
+        color[pid] = 2
+    for pid in by_id:
+        if color.get(pid) is None:
+            visit(pid)
+    # coverage: for each covered cell, item_index must be 0..n-1 exactly once
+    covered = sorted(by_cell)
+    for cid in covered:
+        cell = next(c for c in cells if c["id"] == cid)
+        got = sorted(pt["item_index"] for pt in by_cell[cid])
+        if got != list(range(len(cell["items"]))):
+            raise ValueError(f"cell {cid} knowledge coverage {got} != full range of {len(cell['items'])} items")
+        # pre may point into other cells (that is how knowledge points are chained
+        # across course cells); only existence + acyclicity are enforced above.
+    return {
+        "points": len(pts),
+        "covered_cells": covered,
+        "examples": sum(1 for p in pts if p.get("example")),
+        "drills": sum(len(p.get("drills") or []) for p in pts),
+        "choice_drills": sum(1 for p in pts for d in p.get("drills") or [] if d.get("kind") == "choice"),
+        "fill_drills": sum(1 for p in pts for d in p.get("drills") or [] if d.get("kind") == "fill"),
+        "pre_edges": sum(len(p.get("pre") or []) for p in pts),
+        "items_matched": len(pts),
+    }
+
+
 def build_english_mirror(cells, en_cells, en_items, en_notes, curriculum, en_defs, en_layers, mm_str, names_en):
     """English mirror for the Python tool layer (v1.33, kept in v1.34)."""
     cell_rows = {}
@@ -599,6 +682,9 @@ def main() -> None:
     results_raw = read(DATA / "results.json")
     tables_raw = read(PKG / "tables.json")
     cells = cells_raw["cells"]
+    knowledge_raw = read(DATA / "knowledge.json")
+    knowledge = knowledge_raw["points"]
+    knowledge_stats = validate_knowledge(knowledge_raw, cells, {c["id"] for c in cells})
     defs = defs_raw["defs"]
     groups = results_raw["groups"]
     rows = [row for group in groups for row in group["rows"]]
@@ -966,6 +1052,8 @@ def main() -> None:
     candidates_by_review = Counter(c.get("review_status", "pending") for c in candidates)
     relations_by_provenance = Counter("curated" if rel.get("provenance", "").startswith("curated:") or rel.get("provenance", "").startswith("candidate:") else "legacy" for rel in unique)
 
+    knowledge_raw["_meta"] = {**knowledge_raw.get("_meta", {}), "version": VERSION,
+                              "count": len(knowledge), "stats": knowledge_stats}
     cells_raw["_meta"] = {**cells_raw.get("_meta", {}), "version": VERSION, "count": len(cells),
                           "identity": "id is the permanent course-cell ID; pre/soft reference it"}
     defs_raw["_meta"] = {**defs_raw.get("_meta", {}), "version": VERSION, "count": len(defs),
@@ -989,6 +1077,11 @@ def main() -> None:
     write(DATA / "defs.json", defs_raw, 1)
     write(DATA / "results.json", results_raw, 2)
     write(DATA / "search.json", search_doc)
+    write(DATA / "knowledge.json", knowledge_raw, 2)
+    with (HERE / "kp_data.js").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("/* SPDX-License-Identifier: CC-BY-4.0 */\n"
+                 "/* Generated by build_dataset.py from data/knowledge.json — do not edit by hand. */\n"
+                 "window.MM_KP = " + json.dumps({"version": VERSION, "points": knowledge}, ensure_ascii=False, separators=(",", ":")) + ";\n")
     with (HERE / "results_data.js").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write("// SPDX-License-Identifier: CC-BY-4.0\n"
                  "// 表 16 成果定位数据（由 data/results.json 生成；页面经 window.MM_RESULTS 读取）\n"
@@ -999,7 +1092,8 @@ def main() -> None:
                  "window.MM_SEARCH = " + json.dumps(search_doc, ensure_ascii=False, separators=(",", ":")) + ";\n")
     mirror = ["cells.json", "defs.json", "results.json", "nodes.json", "relations.json", "ids.json",
               "candidates.json", "candidate_reviews.json", "relations_curated.json",
-              "aliases.json", "search.json", "curriculum.json", "names_en.json", "english.json"]
+              "aliases.json", "search.json", "curriculum.json", "names_en.json", "english.json",
+              "knowledge.json"]
     for name in mirror:
         obj = read(DATA / name)
         write(PKG / name, obj, 1 if name == "defs.json" else 2)
@@ -1102,7 +1196,11 @@ def main() -> None:
             "candidate_relations_rejected": sum(1 for c in candidates if c.get("review_status") == "rejected"),
             "candidate_relations_pending": sum(1 for c in candidates if c.get("review_status") not in ("accepted", "rejected")),
             "candidate_relations_pending_note": "deferred candidates are already reviewed and deliberately not promoted; true unreviewed = 0",
-            "note": "v1.37 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
+            "knowledge_points": len(knowledge),
+            "knowledge_points_with_example": knowledge_stats["examples"],
+            "knowledge_drills": knowledge_stats["drills"],
+            "knowledge_covered_cells": knowledge_stats["covered_cells"],
+            "note": "v1.38 keeps the v1.32 review outcome unchanged: 114 candidates = 104 accepted and promoted, 7 deferred and 3 rejected (v1.26: 71 accepted / 7 deferred; v1.32: 33 accepted / 3 rejected). Placement links retain the v1.24 resolution; see data/candidate_reviews.json for every decision and rationale.",
         },
         "relation_vocabulary": {
             "version": "1.26",
@@ -1138,6 +1236,7 @@ def main() -> None:
         "curriculum.json": (DATA / "curriculum.json").read_bytes(),
         "ids.json": (DATA / "ids.json").read_bytes(),
         "english.json": (DATA / "english.json").read_bytes(),
+        "knowledge.json": (DATA / "knowledge.json").read_bytes(),
         "nodes.csv": (EXPORT / "nodes.csv").read_bytes(),
         "relations.csv": (EXPORT / "relations.csv").read_bytes(),
         "candidates.csv": (EXPORT / "candidates.csv").read_bytes(),

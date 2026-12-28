@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 TOOLS = ("search_concepts", "get_concept", "get_prerequisites", "get_dependents",
-         "get_relations", "find_connection", "plan_learning_path", "get_visualization")
+         "get_relations", "find_connection", "plan_learning_path", "get_visualization", "get_knowledge_point")
 
 
 class McpProcess:
@@ -244,7 +244,7 @@ class McpBatchAndLimitsTests(unittest.TestCase):
                               cwd=ROOT, capture_output=True, text=True, timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         out = json.loads(proc.stdout)
-        self.assertEqual(len(out["tools"]), 8)
+        self.assertEqual(len(out["tools"]), 9)
         self.assertEqual(out["protocolVersion"], "2025-06-18")
         self.assertTrue(out["tool_ok"])
         self.assertFalse(out["isError"])
@@ -297,7 +297,7 @@ class McpBatchAndLimitsTests(unittest.TestCase):
         reply = json.loads(proc.stdout.splitlines()[0])
         self.assertEqual(reply["result"]["serverInfo"]["name"], "math-map")
         self.assertEqual(selftest.returncode, 0, selftest.stderr[-400:])
-        self.assertEqual(len(json.loads(selftest.stdout)["tools"]), 8)
+        self.assertEqual(len(json.loads(selftest.stdout)["tools"]), 9)
 
     def test_help_cli(self):
         proc = subprocess.run([sys.executable, "-m", "mathmap.mcp_server", "--help"],

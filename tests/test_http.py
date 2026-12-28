@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 TOOLS = ("search_concepts", "get_concept", "get_prerequisites", "get_dependents",
-         "get_relations", "find_connection", "plan_learning_path", "get_visualization")
+         "get_relations", "find_connection", "plan_learning_path", "get_visualization", "get_knowledge_point")
 MCP = "/mcp"
 
 
@@ -70,7 +70,7 @@ class HttpTransportTests(unittest.TestCase):
         self.assertEqual(body["service"], "math-map")
         self.assertEqual(body["version"], self.version)
         self.assertEqual(body["transport"], "streamable-http")
-        self.assertEqual(body["tools"], 8)
+        self.assertEqual(body["tools"], 9)
 
     def test_initialize_negotiation_and_server_info(self):
         status, hdrs, reply = self.api.rpc({
@@ -205,7 +205,7 @@ class HttpTransportTests(unittest.TestCase):
         self.assertEqual(status, 200)
         replies = json.loads(raw)
         self.assertEqual([r["id"] for r in replies], ["a", "b"])
-        self.assertEqual(len(replies[1]["result"]["tools"]), 8)
+        self.assertEqual(len(replies[1]["result"]["tools"]), 9)
 
     def test_batch_of_only_notifications_is_202_and_empty_batch_is_invalid(self):
         status, _, raw = self.api.request("POST", MCP, [{"jsonrpc": "2.0", "method": "notifications/initialized"}])
@@ -380,7 +380,7 @@ class HttpTransportTests(unittest.TestCase):
         out = json.loads(proc.stdout)
         self.assertEqual(out["initialize"], 200)
         self.assertEqual(out["notification_status"], 202)
-        self.assertEqual(len(out["tools"]), 8)
+        self.assertEqual(len(out["tools"]), 9)
         self.assertTrue(out["tool_ok"])
         self.assertEqual(out["steps"], ["b_linsys", "b_linalg"])
         self.assertTrue(out["health"]["ok"])
@@ -398,7 +398,7 @@ class HttpTransportTests(unittest.TestCase):
                                   encoding="utf-8", timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stderr[-600:])
         out = json.loads(proc.stdout)
-        self.assertEqual(len(out["tools"]), 8)
+        self.assertEqual(len(out["tools"]), 9)
         self.assertTrue(out["tool_ok"])
 
     def test_refuses_public_bind_without_token(self):

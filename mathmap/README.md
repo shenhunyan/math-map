@@ -98,6 +98,22 @@ python -m mathmap.http_server --selftest --port 0
 - 安全：默认绑 `127.0.0.1`；非回环地址无 token 拒绝启动；`--token` / `MATHMAP_HTTP_TOKEN` 的 Bearer 校验（除 `/healthz`）；回环绑定时 `Host` 必须本机（`403`）；`Origin` 白名单（`--allow-origin` 或本机来源）并回 CORS 头；`MCP-Protocol-Version` 校验（`400`）；`Content-Type`（`415`）、`Accept`（`406`）、1 MiB 上限（`413`）、chunked 请求体。
 - HTTP 与 stdio 的工具信封逐字节一致（有测试）；领域错误 / 警告的 `isError` 语义与 stdio 相同。
 
+## v1.38 知识点层（`get_knowledge_point`）
+
+第 9 个只读工具：课程格的知识点详情（要点 / 公式 / 先修 / 经典例题 / 送分题，仅中文）。目前覆盖小学 6 格 30 个知识点。
+
+```python
+call_tool("get_knowledge_point", {"cell": "s_frac"})                    # 整格 5 条
+call_tool("get_knowledge_point", {"cell": "s_frac", "item_index": 2})   # 单条（同分母/异分母加减）
+call_tool("get_knowledge_point", {"point_id": "kp_s_letter_4"})        # 鸡兔同笼
+call_tool("get_knowledge_point", {"ref": "统计三中心"})                # 按课程格中文名
+```
+
+- 返回 `{cell, cell_name, count, points:[{id, cell, item_index, item, point, formula, pre, example, drills, source, language_note}]}`；`pre` 是知识点先修（`kp_*`），`example` 有 `q/steps/answer`，`drills` 每项 `kind(fill|choice)/q/(opts)/a/explain`。
+- 课程格没有知识点层（初中及以上）或序号越界 → `not_found`（附已覆盖格列表）；`item_index` 单独给 → `invalid_argument`。
+- `get_concept` 取课程格时新增 `knowledge_point_count` 与 `knowledge_point_ids`。
+- `mathmap.knowledge_points()` / `knowledge_point(id)` / `knowledge_pre(id, recursive)` 也可直接调用。
+
 ## 身份与关系
 
 - 永久 id 存在 `data/ids.json`：课程格沿用短 id（如 `s_frac`），定义是 `def_001`–`def_216`，成果是 `res_001`–`res_038`。

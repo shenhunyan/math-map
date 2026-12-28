@@ -884,5 +884,100 @@
       "status": "complete",
       "available": true
     }
+  },
+  {
+    "id": "Q64",
+    "question": "小学分数与小数这一格有哪些知识点，附例题和送分题吗",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "cell": "s_frac"
+    },
+    "expect": {
+      "cell": "s_frac",
+      "kp_count": 5
+    }
+  },
+  {
+    "id": "Q65",
+    "question": "分数与除法的关系这条的要点、公式和例题是什么",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "cell": "s_frac",
+      "item_index": 3
+    },
+    "expect": {
+      "cell": "s_frac",
+      "kp_count": 1,
+      "kp_id": "kp_s_frac_3",
+      "has": [
+        "point",
+        "formula",
+        "example",
+        "drills",
+        "pre"
+      ]
+    }
+  },
+  {
+    "id": "Q66",
+    "question": "用知识点 ID 取鸡兔同笼的知识点",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "point_id": "kp_s_letter_4"
+    },
+    "expect": {
+      "cell": "s_letter",
+      "kp_count": 1,
+      "kp_id": "kp_s_letter_4"
+    }
+  },
+  {
+    "id": "Q67",
+    "question": "用课程格中文名取统计三中心的知识点",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "ref": "统计三中心"
+    },
+    "expect": {
+      "cell": "s_stat",
+      "kp_count": 5
+    }
+  },
+  {
+    "id": "Q68",
+    "question": "本科高数有知识点详情吗（目前只覆盖小学）",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "cell": "b_calc"
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found"
+    }
+  },
+  {
+    "id": "Q69",
+    "question": "知识点序号越界时如实报错",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "cell": "s_frac",
+      "item_index": 99
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found"
+    }
+  },
+  {
+    "id": "Q70",
+    "question": "知识点 ID 不存在",
+    "tool": "get_knowledge_point",
+    "arguments": {
+      "point_id": "kp_nope"
+    },
+    "expect": {
+      "ok": false,
+      "error": "not_found"
+    }
   }
 ]
