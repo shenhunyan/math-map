@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.42",
-    "count": 525,
+    "version": "1.43",
+    "count": 539,
     "license": "CC BY 4.0",
     "note": "Confirmed edges extracted only from existing source fields; no new mathematical claims. Machine candidates live in candidates.json. See data_audit.json."
   },
@@ -5149,6 +5149,160 @@
     },
     {
       "id": "rel:0463",
+      "from": "def_083",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一次多项式 f(x) = ax + b（a ≠ 0）零点唯一、图像为直线，属于「一次与二次函数」课程格条目「一次函数」（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0464",
+      "from": "def_084",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "二次多项式 f(x) = ax² + bx + c（a ≠ 0）图像为抛物线，属于「一次与二次函数」课程格条目「二次函数」（出处 人教A版必修一）。"
+    },
+    {
+      "id": "rel:0465",
+      "from": "def_087",
+      "to": "s_letter",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一个未知数、一个一次方程 ax = b 是最简的简易方程，属于「用字母表示数」课程格条目「简易方程」（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0466",
+      "from": "def_088",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "两个未知数、一个一次方程 Ax + By = C 的解集是一条直线：解集维数 = 未知数个数 − 独立方程个数，属于「线性方程组解的结构」课程格条目「解空间的维数」。"
+    },
+    {
+      "id": "rel:0467",
+      "from": "def_089",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "三个未知数、一个一次方程 Ax + By + Cz = D 的解集是 R³ 中的平面，属于「空间解析几何」课程格条目「平面与直线方程」（出处 人教A版选择性必修一·空间向量与立体几何）。"
+    },
+    {
+      "id": "rel:0468",
+      "from": "def_090",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "四个未知数、一个一次方程的解集是 R⁴ 中的三维超平面，维数 = n − 1，属于「线性方程组解的结构」课程格条目「解空间的维数」。"
+    },
+    {
+      "id": "rel:0469",
+      "from": "def_096",
+      "to": "b_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ 每层补上一种「做不了」的事，是「实数完备与数系结构」课程格的数系扩张主线（出处 Rudin 第 1 章）。"
+    },
+    {
+      "id": "rel:0470",
+      "from": "def_097",
+      "to": "g_cplx",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "把常数项由 −1 改为 +1，方程从两个实根变成没有实根、解跑到复平面成为 ±i，属于「复数与复平面」课程格条目「虚数单位 i² = −1」（出处 人教A版必修二·复数）。"
+    },
+    {
+      "id": "rel:0471",
+      "from": "def_098",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "把一次项系数 b 变号使两根之和由 −b/a 变为 b/a、乘积不变，是韦达定理的直接读法，属于「一元二次方程」课程格条目「韦达定理」（出处 人教A版必修一）。"
+    },
+    {
+      "id": "rel:0472",
+      "from": "def_100",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "Ax² + Bxy + Cy² 中把交叉项系数变号等价于翻转一根坐标轴、改变主轴方向，属于「线性代数」课程格条目「二次型与正定性」。"
+    },
+    {
+      "id": "rel:0473",
+      "from": "def_105",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一次多项式 ax + b 是「一次与二次函数」课程格条目「一次函数」的基本形态（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0474",
+      "from": "def_138",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "(x + y + z)ⁿ 展开的系数 n!/(i!j!k!) 是二项式定理的推广，属于「数列」课程格条目「二项式定理」（出处 人教A版选择性必修第三册·计数原理）。"
+    },
+    {
+      "id": "rel:0475",
+      "from": "def_002",
+      "to": "s_coord",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "平面上的点用一对有序实数 (x, y) 表示位置，属于「数对与坐标系」课程格条目「数对」「平面直角坐标系」。"
+    },
+    {
+      "id": "rel:0476",
+      "from": "def_038",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "x²/a² + y²/b² + z²/c² = 1 围成的椭球是二次曲面的标准型之一，属于「空间解析几何」课程格条目「二次曲面」。"
+    },
+    {
+      "id": "rel:0477",
       "from": "def_009",
       "to": "j_quad",
       "type": "part_of",
@@ -5160,7 +5314,7 @@
       "evidence": "一元二次方程"
     },
     {
-      "id": "rel:0464",
+      "id": "rel:0478",
       "from": "def_010",
       "to": "b_vec3",
       "type": "part_of",
@@ -5172,7 +5326,7 @@
       "evidence": "二次曲面"
     },
     {
-      "id": "rel:0465",
+      "id": "rel:0479",
       "from": "def_010",
       "to": "def_011",
       "type": "recommended_before",
@@ -5184,7 +5338,7 @@
       "evidence": "以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
     },
     {
-      "id": "rel:0466",
+      "id": "rel:0480",
       "from": "def_011",
       "to": "b_linalg",
       "type": "part_of",
@@ -5196,7 +5350,7 @@
       "evidence": "二次型与正定性"
     },
     {
-      "id": "rel:0467",
+      "id": "rel:0481",
       "from": "def_014",
       "to": "def_050",
       "type": "related_to",
@@ -5208,7 +5362,7 @@
       "evidence": "光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。"
     },
     {
-      "id": "rel:0468",
+      "id": "rel:0482",
       "from": "def_015",
       "to": "def_024",
       "type": "special_case_of",
@@ -5220,7 +5374,7 @@
       "evidence": "域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。"
     },
     {
-      "id": "rel:0469",
+      "id": "rel:0483",
       "from": "def_019",
       "to": "def_024",
       "type": "special_case_of",
@@ -5232,7 +5386,7 @@
       "evidence": "由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
     },
     {
-      "id": "rel:0470",
+      "id": "rel:0484",
       "from": "def_023",
       "to": "def_022",
       "type": "requires",
@@ -5244,7 +5398,7 @@
       "evidence": "设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。"
     },
     {
-      "id": "rel:0471",
+      "id": "rel:0485",
       "from": "def_027",
       "to": "def_050",
       "type": "related_to",
@@ -5256,7 +5410,7 @@
       "evidence": "它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。"
     },
     {
-      "id": "rel:0472",
+      "id": "rel:0486",
       "from": "def_030",
       "to": "def_025",
       "type": "special_case_of",
@@ -5268,7 +5422,7 @@
       "evidence": "P³ 中由不可约三次齐次多项式定义的光滑代数曲面。"
     },
     {
-      "id": "rel:0473",
+      "id": "rel:0487",
       "from": "def_030",
       "to": "def_050",
       "type": "related_to",
@@ -5280,7 +5434,7 @@
       "evidence": "27 条直线的构型是 19 世纪代数几何的起点之一；"
     },
     {
-      "id": "rel:0474",
+      "id": "rel:0488",
       "from": "def_038",
       "to": "def_010",
       "type": "special_case_of",
@@ -5292,7 +5446,7 @@
       "evidence": "它是 R³ 中唯一的紧致无边二次曲面。"
     },
     {
-      "id": "rel:0475",
+      "id": "rel:0489",
       "from": "def_039",
       "to": "def_024",
       "type": "special_case_of",
@@ -5304,7 +5458,7 @@
       "evidence": "尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
     },
     {
-      "id": "rel:0476",
+      "id": "rel:0490",
       "from": "def_047",
       "to": "def_163",
       "type": "related_to",
@@ -5316,7 +5470,7 @@
       "evidence": "辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。"
     },
     {
-      "id": "rel:0477",
+      "id": "rel:0491",
       "from": "def_048",
       "to": "def_008",
       "type": "recommended_before",
@@ -5328,7 +5482,7 @@
       "evidence": "切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。"
     },
     {
-      "id": "rel:0478",
+      "id": "rel:0492",
       "from": "def_048",
       "to": "def_047",
       "type": "related_to",
@@ -5340,7 +5494,7 @@
       "evidence": "与辛几何一样，没有局部不变量。"
     },
     {
-      "id": "rel:0479",
+      "id": "rel:0493",
       "from": "def_037",
       "to": "def_058",
       "type": "instance_of",
@@ -5352,7 +5506,7 @@
       "evidence": "莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；"
     },
     {
-      "id": "rel:0480",
+      "id": "rel:0494",
       "from": "def_059",
       "to": "s_frac",
       "type": "part_of",
@@ -5364,7 +5518,7 @@
       "evidence": "分数与小数"
     },
     {
-      "id": "rel:0481",
+      "id": "rel:0495",
       "from": "def_060",
       "to": "s_area",
       "type": "part_of",
@@ -5376,7 +5530,7 @@
       "evidence": "周长与面积"
     },
     {
-      "id": "rel:0482",
+      "id": "rel:0496",
       "from": "def_061",
       "to": "s_letter",
       "type": "part_of",
@@ -5388,7 +5542,7 @@
       "evidence": "用字母表示数"
     },
     {
-      "id": "rel:0483",
+      "id": "rel:0497",
       "from": "def_062",
       "to": "s_prop",
       "type": "part_of",
@@ -5400,7 +5554,7 @@
       "evidence": "找规律与正比例"
     },
     {
-      "id": "rel:0484",
+      "id": "rel:0498",
       "from": "def_063",
       "to": "s_coord",
       "type": "part_of",
@@ -5412,7 +5566,7 @@
       "evidence": "数对与坐标系"
     },
     {
-      "id": "rel:0485",
+      "id": "rel:0499",
       "from": "def_064",
       "to": "s_stat",
       "type": "part_of",
@@ -5424,7 +5578,7 @@
       "evidence": "统计三中心"
     },
     {
-      "id": "rel:0486",
+      "id": "rel:0500",
       "from": "def_065",
       "to": "j_real",
       "type": "part_of",
@@ -5436,7 +5590,7 @@
       "evidence": "无理数与实数"
     },
     {
-      "id": "rel:0487",
+      "id": "rel:0501",
       "from": "def_066",
       "to": "j_quad",
       "type": "part_of",
@@ -5448,7 +5602,7 @@
       "evidence": "一元二次方程"
     },
     {
-      "id": "rel:0488",
+      "id": "rel:0502",
       "from": "def_067",
       "to": "j_pyth",
       "type": "part_of",
@@ -5460,7 +5614,7 @@
       "evidence": "勾股定理"
     },
     {
-      "id": "rel:0489",
+      "id": "rel:0503",
       "from": "def_068",
       "to": "j_func",
       "type": "part_of",
@@ -5472,7 +5626,7 @@
       "evidence": "一次与二次函数"
     },
     {
-      "id": "rel:0490",
+      "id": "rel:0504",
       "from": "def_069",
       "to": "j_sys",
       "type": "part_of",
@@ -5484,7 +5638,7 @@
       "evidence": "二元一次方程组"
     },
     {
-      "id": "rel:0491",
+      "id": "rel:0505",
       "from": "def_070",
       "to": "j_prob",
       "type": "part_of",
@@ -5496,7 +5650,7 @@
       "evidence": "频率与概率"
     },
     {
-      "id": "rel:0492",
+      "id": "rel:0506",
       "from": "def_071",
       "to": "g_seq",
       "type": "part_of",
@@ -5508,7 +5662,7 @@
       "evidence": "数列"
     },
     {
-      "id": "rel:0493",
+      "id": "rel:0507",
       "from": "def_072",
       "to": "g_trig",
       "type": "part_of",
@@ -5520,7 +5674,7 @@
       "evidence": "三角函数"
     },
     {
-      "id": "rel:0494",
+      "id": "rel:0508",
       "from": "def_073",
       "to": "g_conic",
       "type": "part_of",
@@ -5532,7 +5686,7 @@
       "evidence": "圆锥曲线"
     },
     {
-      "id": "rel:0495",
+      "id": "rel:0509",
       "from": "def_074",
       "to": "g_cplx",
       "type": "part_of",
@@ -5544,7 +5698,7 @@
       "evidence": "复数与复平面"
     },
     {
-      "id": "rel:0496",
+      "id": "rel:0510",
       "from": "def_075",
       "to": "g_mat",
       "type": "part_of",
@@ -5556,7 +5710,7 @@
       "evidence": "矩阵与行列式初步"
     },
     {
-      "id": "rel:0497",
+      "id": "rel:0511",
       "from": "def_076",
       "to": "g_dist",
       "type": "part_of",
@@ -5568,7 +5722,7 @@
       "evidence": "分布列与期望"
     },
     {
-      "id": "rel:0498",
+      "id": "rel:0512",
       "from": "def_077",
       "to": "b_real",
       "type": "part_of",
@@ -5580,7 +5734,7 @@
       "evidence": "实数完备与数系结构"
     },
     {
-      "id": "rel:0499",
+      "id": "rel:0513",
       "from": "def_078",
       "to": "b_linsys",
       "type": "part_of",
@@ -5592,7 +5746,7 @@
       "evidence": "线性方程组解的结构"
     },
     {
-      "id": "rel:0500",
+      "id": "rel:0514",
       "from": "def_079",
       "to": "b_vec3",
       "type": "part_of",
@@ -5604,7 +5758,7 @@
       "evidence": "空间解析几何"
     },
     {
-      "id": "rel:0501",
+      "id": "rel:0515",
       "from": "def_079",
       "to": "def_011",
       "type": "related_to",
@@ -5616,7 +5770,7 @@
       "evidence": "二次曲面则由二次型分类。"
     },
     {
-      "id": "rel:0502",
+      "id": "rel:0516",
       "from": "def_080",
       "to": "b_calc",
       "type": "part_of",
@@ -5628,7 +5782,7 @@
       "evidence": "极限 · 导数 · 积分 · 级数"
     },
     {
-      "id": "rel:0503",
+      "id": "rel:0517",
       "from": "def_081",
       "to": "b_linalg",
       "type": "part_of",
@@ -5640,7 +5794,7 @@
       "evidence": "线性代数"
     },
     {
-      "id": "rel:0504",
+      "id": "rel:0518",
       "from": "def_082",
       "to": "b_prob",
       "type": "part_of",
@@ -5652,7 +5806,7 @@
       "evidence": "概率论与数理统计"
     },
     {
-      "id": "rel:0505",
+      "id": "rel:0519",
       "from": "def_089",
       "to": "def_008",
       "type": "related_to",
@@ -5664,7 +5818,7 @@
       "evidence": "从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。"
     },
     {
-      "id": "rel:0506",
+      "id": "rel:0520",
       "from": "def_090",
       "to": "def_081",
       "type": "related_to",
@@ -5676,7 +5830,7 @@
       "evidence": "维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。"
     },
     {
-      "id": "rel:0507",
+      "id": "rel:0521",
       "from": "def_091",
       "to": "g_conic",
       "type": "part_of",
@@ -5688,7 +5842,7 @@
       "evidence": "离心率与准线"
     },
     {
-      "id": "rel:0508",
+      "id": "rel:0522",
       "from": "def_100",
       "to": "def_011",
       "type": "related_to",
@@ -5700,7 +5854,7 @@
       "evidence": "这会使二次型的交叉项反号，从而改变主轴方向。"
     },
     {
-      "id": "rel:0509",
+      "id": "rel:0523",
       "from": "def_102",
       "to": "def_011",
       "type": "related_to",
@@ -5712,7 +5866,7 @@
       "evidence": "分类依据是主符号的二次型：退化、不定、定。"
     },
     {
-      "id": "rel:0510",
+      "id": "rel:0524",
       "from": "def_116",
       "to": "def_072",
       "type": "recommended_before",
@@ -5724,7 +5878,7 @@
       "evidence": "泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。"
     },
     {
-      "id": "rel:0511",
+      "id": "rel:0525",
       "from": "def_130",
       "to": "def_015",
       "type": "requires",
@@ -5736,7 +5890,7 @@
       "evidence": "椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。"
     },
     {
-      "id": "rel:0512",
+      "id": "rel:0526",
       "from": "def_137",
       "to": "g_seq",
       "type": "part_of",
@@ -5748,7 +5902,7 @@
       "evidence": "二项式定理"
     },
     {
-      "id": "rel:0513",
+      "id": "rel:0527",
       "from": "def_011",
       "to": "def_141",
       "type": "special_case_of",
@@ -5760,7 +5914,7 @@
       "evidence": "d = 2 时即二次型与对称矩阵的对应。"
     },
     {
-      "id": "rel:0514",
+      "id": "rel:0528",
       "from": "def_143",
       "to": "def_035",
       "type": "related_to",
@@ -5772,7 +5926,7 @@
       "evidence": "球面 S²：χ = 2，单连通；"
     },
     {
-      "id": "rel:0515",
+      "id": "rel:0529",
       "from": "def_146",
       "to": "def_037",
       "type": "related_to",
@@ -5784,7 +5938,7 @@
       "evidence": "莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。"
     },
     {
-      "id": "rel:0516",
+      "id": "rel:0530",
       "from": "def_160",
       "to": "def_073",
       "type": "related_to",
@@ -5796,7 +5950,7 @@
       "evidence": "在该对应下直线对应一次方程、圆锥曲线对应二次方程；"
     },
     {
-      "id": "rel:0517",
+      "id": "rel:0531",
       "from": "def_171",
       "to": "def_175",
       "type": "related_to",
@@ -5808,7 +5962,7 @@
       "evidence": "停机问题不可判定（Turing 1936）；"
     },
     {
-      "id": "rel:0518",
+      "id": "rel:0532",
       "from": "def_175",
       "to": "def_174",
       "type": "requires",
@@ -5820,7 +5974,7 @@
       "evidence": "停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。"
     },
     {
-      "id": "rel:0519",
+      "id": "rel:0533",
       "from": "def_176",
       "to": "def_171",
       "type": "related_to",
@@ -5832,7 +5986,7 @@
       "evidence": "B 可判定蕴含 A 可判定，故不可判定性反向传递；"
     },
     {
-      "id": "rel:0520",
+      "id": "rel:0534",
       "from": "def_177",
       "to": "def_174",
       "type": "requires",
@@ -5844,7 +5998,7 @@
       "evidence": "P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。"
     },
     {
-      "id": "rel:0521",
+      "id": "rel:0535",
       "from": "def_178",
       "to": "def_174",
       "type": "related_to",
@@ -5856,7 +6010,7 @@
       "evidence": "Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。"
     },
     {
-      "id": "rel:0522",
+      "id": "rel:0536",
       "from": "def_178",
       "to": "def_176",
       "type": "requires",
@@ -5868,7 +6022,7 @@
       "evidence": "B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。"
     },
     {
-      "id": "rel:0523",
+      "id": "rel:0537",
       "from": "def_196",
       "to": "def_050",
       "type": "related_to",
@@ -5880,7 +6034,7 @@
       "evidence": "它也是代数几何坐标环的来源（多项式环即对称代数）。"
     },
     {
-      "id": "rel:0524",
+      "id": "rel:0538",
       "from": "def_197",
       "to": "def_011",
       "type": "requires",
@@ -5892,7 +6046,7 @@
       "evidence": "Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
     },
     {
-      "id": "rel:0525",
+      "id": "rel:0539",
       "from": "def_050",
       "to": "def_201",
       "type": "special_case_of",

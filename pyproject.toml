@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathmap"
-version = "1.42"
+version = "1.43"
 description = "An interactive atlas of mathematics as data: 24 course cells, 216 definitions, 16 tables, 38 placed results; 278 nodes, 525 reviewed relations, 114 candidates (104 accepted, 7 deferred, 3 rejected), an offline search/path index, eight read-only tool endpoints exposed through mathmap.tools, an MCP stdio server (mathmap.mcp_server), a dependency-free MCP Streamable HTTP transport (mathmap.http_server), a K-12 knowledge-point layer with worked examples and tier-1 drills, and MathML + bundled STIX Two math typesetting (v1.39)."
 readme = "README.md"
 requires-python = ">=3.9"

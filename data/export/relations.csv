@@ -461,66 +461,80 @@ rel:0459,def_213,def_210,requires,,先修,prerequisite,,,curated:v1.32,,human_re
 rel:0460,def_214,def_208,requires,,先修,prerequisite,,,curated:v1.32,,human_reviewed,,维数是向量空间 V 的基的势。
 rel:0461,def_214,def_212,requires,,先修,prerequisite,,,curated:v1.32,,human_reviewed,,维数由基的线性无关性与基定理定义。
 rel:0462,def_216,def_208,requires,,先修,prerequisite,,,curated:v1.32,,human_reviewed,,线性同构是同一域上两个向量空间之间的双射线性映射。
-rel:0463,def_009,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0001,,human_reviewed,,一元二次方程
-rel:0464,def_010,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0002,,human_reviewed,,二次曲面
-rel:0465,def_010,def_011,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0003,,human_reviewed,,"以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
-rel:0466,def_011,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0004,,human_reviewed,,二次型与正定性
-rel:0467,def_014,def_050,related_to,,相关,related to,,,candidate:cand:0006,,human_reviewed,,光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。
-rel:0468,def_015,def_024,special_case_of,,特例,special case of,,,candidate:cand:0007,,human_reviewed,,域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。
-rel:0469,def_019,def_024,special_case_of,,特例,special case of,,,candidate:cand:0008,,human_reviewed,,"由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
-rel:0470,def_023,def_022,requires,,先修,prerequisite,,,candidate:cand:0009,,human_reviewed,,设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。
-rel:0471,def_027,def_050,related_to,,相关,related to,,,candidate:cand:0010,,human_reviewed,,它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。
-rel:0472,def_030,def_025,special_case_of,,特例,special case of,,,candidate:cand:0011,,human_reviewed,,P³ 中由不可约三次齐次多项式定义的光滑代数曲面。
-rel:0473,def_030,def_050,related_to,,相关,related to,,,candidate:cand:0012,,human_reviewed,,27 条直线的构型是 19 世纪代数几何的起点之一；
-rel:0474,def_038,def_010,special_case_of,,特例,special case of,,,candidate:cand:0015,,human_reviewed,,它是 R³ 中唯一的紧致无边二次曲面。
-rel:0475,def_039,def_024,special_case_of,,特例,special case of,,,candidate:cand:0016,,human_reviewed,,"尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
-rel:0476,def_047,def_163,related_to,,相关,related to,,,candidate:cand:0018,,human_reviewed,,辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。
-rel:0477,def_048,def_008,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0019,,human_reviewed,,切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。
-rel:0478,def_048,def_047,related_to,,相关,related to,,,candidate:cand:0020,,human_reviewed,,与辛几何一样，没有局部不变量。
-rel:0479,def_037,def_058,instance_of,,实例,instance of,,,candidate:cand:0021,,human_reviewed,,莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；
-rel:0480,def_059,s_frac,part_of,,归属课程格,part of course cell,,,candidate:cand:0022,,human_reviewed,,分数与小数
-rel:0481,def_060,s_area,part_of,,归属课程格,part of course cell,,,candidate:cand:0023,,human_reviewed,,周长与面积
-rel:0482,def_061,s_letter,part_of,,归属课程格,part of course cell,,,candidate:cand:0024,,human_reviewed,,用字母表示数
-rel:0483,def_062,s_prop,part_of,,归属课程格,part of course cell,,,candidate:cand:0025,,human_reviewed,,找规律与正比例
-rel:0484,def_063,s_coord,part_of,,归属课程格,part of course cell,,,candidate:cand:0026,,human_reviewed,,数对与坐标系
-rel:0485,def_064,s_stat,part_of,,归属课程格,part of course cell,,,candidate:cand:0027,,human_reviewed,,统计三中心
-rel:0486,def_065,j_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0028,,human_reviewed,,无理数与实数
-rel:0487,def_066,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0029,,human_reviewed,,一元二次方程
-rel:0488,def_067,j_pyth,part_of,,归属课程格,part of course cell,,,candidate:cand:0030,,human_reviewed,,勾股定理
-rel:0489,def_068,j_func,part_of,,归属课程格,part of course cell,,,candidate:cand:0032,,human_reviewed,,一次与二次函数
-rel:0490,def_069,j_sys,part_of,,归属课程格,part of course cell,,,candidate:cand:0033,,human_reviewed,,二元一次方程组
-rel:0491,def_070,j_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0034,,human_reviewed,,频率与概率
-rel:0492,def_071,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0035,,human_reviewed,,数列
-rel:0493,def_072,g_trig,part_of,,归属课程格,part of course cell,,,candidate:cand:0036,,human_reviewed,,三角函数
-rel:0494,def_073,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0037,,human_reviewed,,圆锥曲线
-rel:0495,def_074,g_cplx,part_of,,归属课程格,part of course cell,,,candidate:cand:0038,,human_reviewed,,复数与复平面
-rel:0496,def_075,g_mat,part_of,,归属课程格,part of course cell,,,candidate:cand:0039,,human_reviewed,,矩阵与行列式初步
-rel:0497,def_076,g_dist,part_of,,归属课程格,part of course cell,,,candidate:cand:0040,,human_reviewed,,分布列与期望
-rel:0498,def_077,b_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0041,,human_reviewed,,实数完备与数系结构
-rel:0499,def_078,b_linsys,part_of,,归属课程格,part of course cell,,,candidate:cand:0042,,human_reviewed,,线性方程组解的结构
-rel:0500,def_079,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0043,,human_reviewed,,空间解析几何
-rel:0501,def_079,def_011,related_to,,相关,related to,,,candidate:cand:0045,,human_reviewed,,二次曲面则由二次型分类。
-rel:0502,def_080,b_calc,part_of,,归属课程格,part of course cell,,,candidate:cand:0046,,human_reviewed,,极限 · 导数 · 积分 · 级数
-rel:0503,def_081,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0047,,human_reviewed,,线性代数
-rel:0504,def_082,b_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0048,,human_reviewed,,概率论与数理统计
-rel:0505,def_089,def_008,related_to,,相关,related to,,,candidate:cand:0049,,human_reviewed,,从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。
-rel:0506,def_090,def_081,related_to,,相关,related to,,,candidate:cand:0051,,human_reviewed,,维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。
-rel:0507,def_091,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0052,,human_reviewed,,离心率与准线
-rel:0508,def_100,def_011,related_to,,相关,related to,,,candidate:cand:0054,,human_reviewed,,这会使二次型的交叉项反号，从而改变主轴方向。
-rel:0509,def_102,def_011,related_to,,相关,related to,,,candidate:cand:0055,,human_reviewed,,分类依据是主符号的二次型：退化、不定、定。
-rel:0510,def_116,def_072,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0057,,human_reviewed,,泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。
-rel:0511,def_130,def_015,requires,,先修,prerequisite,,,candidate:cand:0058,,human_reviewed,,椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。
-rel:0512,def_137,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0059,,human_reviewed,,二项式定理
-rel:0513,def_011,def_141,special_case_of,,特例,special case of,,,candidate:cand:0062,,human_reviewed,,d = 2 时即二次型与对称矩阵的对应。
-rel:0514,def_143,def_035,related_to,,相关,related to,,,candidate:cand:0063,,human_reviewed,,球面 S²：χ = 2，单连通；
-rel:0515,def_146,def_037,related_to,,相关,related to,,,candidate:cand:0066,,human_reviewed,,莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。
-rel:0516,def_160,def_073,related_to,,相关,related to,,,candidate:cand:0068,,human_reviewed,,在该对应下直线对应一次方程、圆锥曲线对应二次方程；
-rel:0517,def_171,def_175,related_to,,相关,related to,,,candidate:cand:0070,,human_reviewed,,停机问题不可判定（Turing 1936）；
-rel:0518,def_175,def_174,requires,,先修,prerequisite,,,candidate:cand:0071,,human_reviewed,,停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。
-rel:0519,def_176,def_171,related_to,,相关,related to,,,candidate:cand:0072,,human_reviewed,,B 可判定蕴含 A 可判定，故不可判定性反向传递；
-rel:0520,def_177,def_174,requires,,先修,prerequisite,,,candidate:cand:0073,,human_reviewed,,P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。
-rel:0521,def_178,def_174,related_to,,相关,related to,,,candidate:cand:0074,,human_reviewed,,Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。
-rel:0522,def_178,def_176,requires,,先修,prerequisite,,,candidate:cand:0075,,human_reviewed,,B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。
-rel:0523,def_196,def_050,related_to,,相关,related to,,,candidate:cand:0076,,human_reviewed,,它也是代数几何坐标环的来源（多项式环即对称代数）。
-rel:0524,def_197,def_011,requires,,先修,prerequisite,,,candidate:cand:0077,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
-rel:0525,def_050,def_201,special_case_of,,特例,special case of,,,candidate:cand:0078,,human_reviewed,,导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。
+rel:0463,def_083,j_func,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,一次多项式 f(x) = ax + b（a ≠ 0）零点唯一、图像为直线，属于「一次与二次函数」课程格条目「一次函数」（出处 人教A版七年级上）。
+rel:0464,def_084,j_func,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,二次多项式 f(x) = ax² + bx + c（a ≠ 0）图像为抛物线，属于「一次与二次函数」课程格条目「二次函数」（出处 人教A版必修一）。
+rel:0465,def_087,s_letter,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,一个未知数、一个一次方程 ax = b 是最简的简易方程，属于「用字母表示数」课程格条目「简易方程」（出处 人教A版七年级上）。
+rel:0466,def_088,b_linsys,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,两个未知数、一个一次方程 Ax + By = C 的解集是一条直线：解集维数 = 未知数个数 − 独立方程个数，属于「线性方程组解的结构」课程格条目「解空间的维数」。
+rel:0467,def_089,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,三个未知数、一个一次方程 Ax + By + Cz = D 的解集是 R³ 中的平面，属于「空间解析几何」课程格条目「平面与直线方程」（出处 人教A版选择性必修一·空间向量与立体几何）。
+rel:0468,def_090,b_linsys,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,四个未知数、一个一次方程的解集是 R⁴ 中的三维超平面，维数 = n − 1，属于「线性方程组解的结构」课程格条目「解空间的维数」。
+rel:0469,def_096,b_real,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ 每层补上一种「做不了」的事，是「实数完备与数系结构」课程格的数系扩张主线（出处 Rudin 第 1 章）。
+rel:0470,def_097,g_cplx,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,把常数项由 −1 改为 +1，方程从两个实根变成没有实根、解跑到复平面成为 ±i，属于「复数与复平面」课程格条目「虚数单位 i² = −1」（出处 人教A版必修二·复数）。
+rel:0471,def_098,j_quad,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,把一次项系数 b 变号使两根之和由 −b/a 变为 b/a、乘积不变，是韦达定理的直接读法，属于「一元二次方程」课程格条目「韦达定理」（出处 人教A版必修一）。
+rel:0472,def_100,b_linalg,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,Ax² + Bxy + Cy² 中把交叉项系数变号等价于翻转一根坐标轴、改变主轴方向，属于「线性代数」课程格条目「二次型与正定性」。
+rel:0473,def_105,j_func,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,一次多项式 ax + b 是「一次与二次函数」课程格条目「一次函数」的基本形态（出处 人教A版七年级上）。
+rel:0474,def_138,g_seq,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,(x + y + z)ⁿ 展开的系数 n!/(i!j!k!) 是二项式定理的推广，属于「数列」课程格条目「二项式定理」（出处 人教A版选择性必修第三册·计数原理）。
+rel:0475,def_002,s_coord,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,"平面上的点用一对有序实数 (x, y) 表示位置，属于「数对与坐标系」课程格条目「数对」「平面直角坐标系」。"
+rel:0476,def_038,b_vec3,part_of,,归属课程格,part of course cell,,,curated:v1.43,,human_reviewed,,x²/a² + y²/b² + z²/c² = 1 围成的椭球是二次曲面的标准型之一，属于「空间解析几何」课程格条目「二次曲面」。
+rel:0477,def_009,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0001,,human_reviewed,,一元二次方程
+rel:0478,def_010,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0002,,human_reviewed,,二次曲面
+rel:0479,def_010,def_011,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0003,,human_reviewed,,"以二次型部分的惯性指数 (p, q, r) 为完全不变量，在正交变换下共 17 个标准型：9 个非退化（椭球、单叶双曲面、双叶双曲面、锥面、椭圆抛物面、双曲抛物面、椭圆柱面、双曲柱面、抛物柱面）+ 8 个退化型（一点、一条直线、两条相交直线、一个平面、两个平行平面、空集等）。"
+rel:0480,def_011,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0004,,human_reviewed,,二次型与正定性
+rel:0481,def_014,def_050,related_to,,相关,related to,,,candidate:cand:0006,,human_reviewed,,光滑三次曲面恰含 27 条直线（Cayley–Salmon 定理），且这 27 条直线的构型在双有理等价下不变，是计数代数几何的起点。
+rel:0482,def_015,def_024,special_case_of,,特例,special case of,,,candidate:cand:0007,,human_reviewed,,域 K 上的一条椭圆曲线是亏格 1、带一个 K-有理点 O 的非奇异射影代数曲线。
+rel:0483,def_019,def_024,special_case_of,,特例,special case of,,,candidate:cand:0008,,human_reviewed,,"由次数 d ≥ 5 的不可约多项式 F(x, y) = 0 定义的平面代数曲线。"
+rel:0484,def_023,def_022,requires,,先修,prerequisite,,,candidate:cand:0009,,human_reviewed,,设 f(x) = a₁x + a₂x² + ⋯（a₁ ≠ 0），则存在唯一的形式幂级数 g 使 f(g(x)) = x。
+rel:0485,def_027,def_050,related_to,,相关,related to,,,candidate:cand:0010,,human_reviewed,,它把「方程的解集」替换成「环的素谱」，从而把代数几何与数论统一在同一语言下。
+rel:0486,def_030,def_025,special_case_of,,特例,special case of,,,candidate:cand:0011,,human_reviewed,,P³ 中由不可约三次齐次多项式定义的光滑代数曲面。
+rel:0487,def_030,def_050,related_to,,相关,related to,,,candidate:cand:0012,,human_reviewed,,27 条直线的构型是 19 世纪代数几何的起点之一；
+rel:0488,def_038,def_010,special_case_of,,特例,special case of,,,candidate:cand:0015,,human_reviewed,,它是 R³ 中唯一的紧致无边二次曲面。
+rel:0489,def_039,def_024,special_case_of,,特例,special case of,,,candidate:cand:0016,,human_reviewed,,"尖点三次曲线是平面代数曲线 y² = x³，也是映射 t ↦ (t², t³) 的像。"
+rel:0490,def_047,def_163,related_to,,相关,related to,,,candidate:cand:0018,,human_reviewed,,辛几何没有局部不变量——这与黎曼几何（曲率是局部不变量）形成鲜明对比。
+rel:0491,def_048,def_008,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0019,,human_reviewed,,切触流形是奇数维流形配一个超平面场 ξ = ker α，满足 α ∧ (dα)ⁿ ≠ 0（完全非可积）。
+rel:0492,def_048,def_047,related_to,,相关,related to,,,candidate:cand:0020,,human_reviewed,,与辛几何一样，没有局部不变量。
+rel:0493,def_037,def_058,instance_of,,实例,instance of,,,candidate:cand:0021,,human_reviewed,,莫比乌斯带是底为 S¹、纤维为区间、结构群为 Z₂ 的非平凡丛；
+rel:0494,def_059,s_frac,part_of,,归属课程格,part of course cell,,,candidate:cand:0022,,human_reviewed,,分数与小数
+rel:0495,def_060,s_area,part_of,,归属课程格,part of course cell,,,candidate:cand:0023,,human_reviewed,,周长与面积
+rel:0496,def_061,s_letter,part_of,,归属课程格,part of course cell,,,candidate:cand:0024,,human_reviewed,,用字母表示数
+rel:0497,def_062,s_prop,part_of,,归属课程格,part of course cell,,,candidate:cand:0025,,human_reviewed,,找规律与正比例
+rel:0498,def_063,s_coord,part_of,,归属课程格,part of course cell,,,candidate:cand:0026,,human_reviewed,,数对与坐标系
+rel:0499,def_064,s_stat,part_of,,归属课程格,part of course cell,,,candidate:cand:0027,,human_reviewed,,统计三中心
+rel:0500,def_065,j_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0028,,human_reviewed,,无理数与实数
+rel:0501,def_066,j_quad,part_of,,归属课程格,part of course cell,,,candidate:cand:0029,,human_reviewed,,一元二次方程
+rel:0502,def_067,j_pyth,part_of,,归属课程格,part of course cell,,,candidate:cand:0030,,human_reviewed,,勾股定理
+rel:0503,def_068,j_func,part_of,,归属课程格,part of course cell,,,candidate:cand:0032,,human_reviewed,,一次与二次函数
+rel:0504,def_069,j_sys,part_of,,归属课程格,part of course cell,,,candidate:cand:0033,,human_reviewed,,二元一次方程组
+rel:0505,def_070,j_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0034,,human_reviewed,,频率与概率
+rel:0506,def_071,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0035,,human_reviewed,,数列
+rel:0507,def_072,g_trig,part_of,,归属课程格,part of course cell,,,candidate:cand:0036,,human_reviewed,,三角函数
+rel:0508,def_073,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0037,,human_reviewed,,圆锥曲线
+rel:0509,def_074,g_cplx,part_of,,归属课程格,part of course cell,,,candidate:cand:0038,,human_reviewed,,复数与复平面
+rel:0510,def_075,g_mat,part_of,,归属课程格,part of course cell,,,candidate:cand:0039,,human_reviewed,,矩阵与行列式初步
+rel:0511,def_076,g_dist,part_of,,归属课程格,part of course cell,,,candidate:cand:0040,,human_reviewed,,分布列与期望
+rel:0512,def_077,b_real,part_of,,归属课程格,part of course cell,,,candidate:cand:0041,,human_reviewed,,实数完备与数系结构
+rel:0513,def_078,b_linsys,part_of,,归属课程格,part of course cell,,,candidate:cand:0042,,human_reviewed,,线性方程组解的结构
+rel:0514,def_079,b_vec3,part_of,,归属课程格,part of course cell,,,candidate:cand:0043,,human_reviewed,,空间解析几何
+rel:0515,def_079,def_011,related_to,,相关,related to,,,candidate:cand:0045,,human_reviewed,,二次曲面则由二次型分类。
+rel:0516,def_080,b_calc,part_of,,归属课程格,part of course cell,,,candidate:cand:0046,,human_reviewed,,极限 · 导数 · 积分 · 级数
+rel:0517,def_081,b_linalg,part_of,,归属课程格,part of course cell,,,candidate:cand:0047,,human_reviewed,,线性代数
+rel:0518,def_082,b_prob,part_of,,归属课程格,part of course cell,,,candidate:cand:0048,,human_reviewed,,概率论与数理统计
+rel:0519,def_089,def_008,related_to,,相关,related to,,,candidate:cand:0049,,human_reviewed,,从 1 元到 n 元，一次方程的解集从点升到 n−1 维超平面——「加一个变量」正好让解集的维数加一。
+rel:0520,def_090,def_081,related_to,,相关,related to,,,candidate:cand:0051,,human_reviewed,,维数超过 3 之后，「解集」不再有直观图像，但仍完全由线性代数描述——这正是坐标方法的价值。
+rel:0521,def_091,g_conic,part_of,,归属课程格,part of course cell,,,candidate:cand:0052,,human_reviewed,,离心率与准线
+rel:0522,def_100,def_011,related_to,,相关,related to,,,candidate:cand:0054,,human_reviewed,,这会使二次型的交叉项反号，从而改变主轴方向。
+rel:0523,def_102,def_011,related_to,,相关,related to,,,candidate:cand:0055,,human_reviewed,,分类依据是主符号的二次型：退化、不定、定。
+rel:0524,def_116,def_072,recommended_before,,建议先修,suggested prerequisite,,,candidate:cand:0057,,human_reviewed,,泰勒级数用多项式逼近（局部），傅里叶级数用三角函数逼近（整体周期）。
+rel:0525,def_130,def_015,requires,,先修,prerequisite,,,candidate:cand:0058,,human_reviewed,,椭圆曲面是紧复曲面 X 连同满态射 π: X → B（B 为光滑曲线），使一般纤维为椭圆曲线，只有有限多个点处纤维退化。
+rel:0526,def_137,g_seq,part_of,,归属课程格,part of course cell,,,candidate:cand:0059,,human_reviewed,,二项式定理
+rel:0527,def_011,def_141,special_case_of,,特例,special case of,,,candidate:cand:0062,,human_reviewed,,d = 2 时即二次型与对称矩阵的对应。
+rel:0528,def_143,def_035,related_to,,相关,related to,,,candidate:cand:0063,,human_reviewed,,球面 S²：χ = 2，单连通；
+rel:0529,def_146,def_037,related_to,,相关,related to,,,candidate:cand:0066,,human_reviewed,,莫比乌斯带：区间丛在 S¹ 上的非平凡扭转，不可定向、边界是一个圆。
+rel:0530,def_160,def_073,related_to,,相关,related to,,,candidate:cand:0068,,human_reviewed,,在该对应下直线对应一次方程、圆锥曲线对应二次方程；
+rel:0531,def_171,def_175,related_to,,相关,related to,,,candidate:cand:0070,,human_reviewed,,停机问题不可判定（Turing 1936）；
+rel:0532,def_175,def_174,requires,,先修,prerequisite,,,candidate:cand:0071,,human_reviewed,,停机问题问：给定图灵机 M 的编码 ⟨M⟩ 与输入 w，M 在 w 上是否停机。
+rel:0533,def_176,def_171,related_to,,相关,related to,,,candidate:cand:0072,,human_reviewed,,B 可判定蕴含 A 可判定，故不可判定性反向传递；
+rel:0534,def_177,def_174,requires,,先修,prerequisite,,,candidate:cand:0073,,human_reviewed,,P 是确定型图灵机多项式时间可判定的类，P = ∪ₖ DTIME(nᵏ)。
+rel:0535,def_178,def_174,related_to,,相关,related to,,,candidate:cand:0074,,human_reviewed,,Cook–Levin 定理：布尔公式可满足性问题 SAT 是 NP 完全的——非确定图灵机的接受路径可编码为布尔公式，可满足性等价于其存在。
+rel:0536,def_178,def_176,requires,,先修,prerequisite,,,candidate:cand:0075,,human_reviewed,,B 是 NP 完全的，若 B∈NP 且每个 A∈NP 都多项式多一归约到 B（A ≤p B）。
+rel:0537,def_196,def_050,related_to,,相关,related to,,,candidate:cand:0076,,human_reviewed,,它也是代数几何坐标环的来源（多项式环即对称代数）。
+rel:0538,def_197,def_011,requires,,先修,prerequisite,,,candidate:cand:0077,,human_reviewed,,"Clifford 代数 Cl(V, q) = T(V)/⟨v⊗v − q(v)·1⟩，q 是 V 上的二次型，B 为其极化双线性型。"
+rel:0539,def_050,def_201,special_case_of,,特例,special case of,,,candidate:cand:0078,,human_reviewed,,导出代数几何把交换环换成 E∞-环谱（交换环的同伦版本），把概型换成导出概型（局部环谱的谱、导出仿射概型，用模型范畴或 ∞-范畴表述）。

@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 PKG = HERE / "mathmap" / "data"
 EXPORT = DATA / "export"
-VERSION = "1.42"
+VERSION = "1.43"
 AS_OF = "2026-12-28"
 XMLNS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -470,6 +470,8 @@ def build_search_doc(nodes: list[dict[str, Any]], cells: list[dict[str, Any]],
                 "extra_zh": " ".join([d.get("k", ""), d.get("e", "")]),
                 "extra_en": " ".join([lay.get("e", ""), lay.get("w", "")]),
             })
+            if d.get("sc"):
+                rec["sc"] = d["sc"]
         elif n["type"] == "result":
             r = rows_by_id[n["id"]]
             rel_zh = " ".join(x.get("kz", "") for x in r.get("rel", []))

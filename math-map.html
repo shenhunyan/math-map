@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.42</title>
+<title>数学地图 · v1.43</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。216 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -816,9 +816,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.42 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.43 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.42 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.43 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -913,7 +913,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.42 · 2026-12-30</span><span class="en">Version v1.42 · 2026-12-30</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.43 · 2026-12-30</span><span class="en">Version v1.43 · 2026-12-30</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -4062,7 +4062,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.42\n' : '\n\n所在格：' + nm + '\n版本：v1.42\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.43\n' : '\n\n所在格：' + nm + '\n版本：v1.43\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -9410,6 +9410,20 @@ const KM = (function () {
       relGroup(t('建议先学它', 'Suggested before'), ['recommended_before'], true, t('建议先修', 'suggested'));
       var homes = confirmed.filter(function (e) { return e.type === 'part_of' && e.from === n.id && byId[e.to] && byId[e.to].type === 'cell'; });
       var lands = confirmed.filter(function (e) { return e.type === 'placement_reference' && e.to === n.id && byId[e.from] && byId[e.from].type === 'result'; });
+      if (!homes.length && n.sc) {
+        var SCMAP = {
+          table2: t('表 2 · 运算层级 L × 嵌套深度 D 的格子（按「一个函数怎么写出来、套了几层」定位）', 'Table 2 · operator level L × nesting depth D (where it sits as a function one can write down)'),
+          table3: t('表 3 · 全局拓扑 C × 局部模型 M 的格子（按「局部像什么、整体长什么样」定位）', 'Table 3 · global topology C × local model M (local model vs. global shape)'),
+          table5: t('表 5 · 代数结构 / 有限群的格子（按「运算与公理」定位）', 'Table 5 · algebraic structures / finite groups (by operations and axioms)'),
+          table6: t('表 6 · 历史时间轴的节点（按「谁在什么时候点亮了哪一格」定位）', 'Table 6 · timeline node (who lit which cell, and when)'),
+          table9: t('表 9 · 判位账本（逻辑 / 可计算 / 分形 / 同调，新补的二十四格）', 'Table 9 · placement ledger (logic / computability / fractals / homology — the twenty-four drafted cells)'),
+          table15: t('表 15 · 封装代数的格子（把一个层包成有乘法的代数）', 'Table 15 · packaged algebras (wrapping a layer into an algebra with a product)'),
+          research: t('研究级对象（结构序 / 几何序 / 群论序 / 物理序）：在 24 个课程格之外，尚无课程格归属', 'Research-level object (structure / geometry / groups / physics orders): outside the 24 course cells, no course-cell home yet')
+        };
+        blocks.push(section(t('归属域（不在 24 个课程格）', 'Scope (outside the 24 course cells)'),
+          '<div class="km-note">' + esc(SCMAP[n.sc] || n.sc) + '</div>' +
+          '<div class="km-ev">' + t('它不是课程格里讲授的条目，所以学习路径不给出课程格序列（不猜路径）。', 'It is not an item taught in a course cell, so the learning path does not invent a course-cell sequence.') + '</div>'));
+      }
       if (lands.length) blocks.push(section(t('落点指向这里的结果', 'Results that land here'), lands.map(function (e) { return rowBtn(e.from, disp(byId[e.from]), t('成果', 'result')); }).join('')));
       if (!homes.length && !lands.length && !confirmed.some(function (e) { return (e.from === n.id || e.to === n.id) && e.type !== 'part_of'; })) blocks.push('<div class="km-empty">' + t('还没有已确认的关系；下面是机器从正文提取的候选关系，仅供核查。', 'No confirmed relations yet; below are machine-extracted candidates for review only.') + '</div>');
     } else {
@@ -9445,7 +9459,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.42 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.42 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.43 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.43 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;
@@ -10020,6 +10034,12 @@ const KM = (function () {
       var base = warnText[w.code] || w.code;
       if (w.code === 'requires_closure' && w.extra) base += ' ' + (w.extra.home_cells || []).map(function (cid) { return disp(byId[cid]); }).join(isEn() ? ', ' : '、');
       if (w.code === 'goal_dropped' && w.extra) base += ' ' + (w.extra.name || w.extra.id);
+      if (w.code === 'no_home' && r.targets && r.targets.length) {
+        var scs = [];
+        r.targets.forEach(function (x) { var nn = byId[x.id]; if (nn && nn.sc) scs.push(nn.sc); });
+        var SCN = { table2: '表 2 运算层级×嵌套', table3: '表 3 拓扑×局部模型', table5: '表 5 代数结构 / 有限群', table6: '表 6 历史时间轴', table9: '表 9 判位账本', table15: '表 15 封装代数', research: '研究级对象（课程格之外）' };
+        if (scs.length) base += t('（归属域：' + (SCN[scs[0]] || scs[0]) + '；不是 24 个课程格里的条目，见节点面板「归属域」）', ' (scope: ' + (SCN[scs[0]] || scs[0]) + '; not an item of the 24 course cells — see the node panel)');
+      }
       return '<div class="km-note">' + esc(base) + '</div>';
     }
     var warns = r.warnings.map(warnLine).join('');

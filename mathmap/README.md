@@ -120,6 +120,13 @@ call_tool("get_knowledge_point", {"ref": "统计三中心"})                # �
 - `fitting-lab.html` / `fit-engine.js` 隐式误差修复（梯度取模）；
 - 诊断题库补到 125 题（`g_mat#4`）。
 
+## v1.43 无课程格归属的定义：补证据边 + 标归属域
+
+- `relations_curated.json` 增 14 条 `part_of`（`provenance: curated:v1.43`，带 evidence），可解析定义 88 → 102 / 216，`no_home` 128 → 114，`part_of` 39 → 53，已确认关系 525 → 539。
+- 其余 114 条定义带 `sc`（归属域）：`table2` / `table3` / `table5` / `table6` / `table9` / `table15` / `research`，表示它们属于地图其他表的格子或研究级对象，不硬挂课程格。
+- `get_concept` 返回新增 `scope` 字段（无归属定义才有值）。
+- 页面：节点面板多一节「归属域（不在 24 个课程格）」；学习路径 `no_home` 警告附归属域说明。
+
 ## v1.42 考研考纲层扩展
 
 `get_knowledge_point{kaoyan}` 返回增加 `paper`（150 分 / 180 分钟 / 题型结构）与每章 `qtypes`（常见题型）；`kaoyan._meta.exams` 每卷带 `weights`（科目占比，和 100）与 `excluded`（本卷不考）与 `excluded_note`。页面 `#kyBox` 增加试卷结构、权重徽章、不考清单、常见题型、以及按先修边自动推出的「补课链」（数一 31 / 数二 27 / 数三 33 个先修知识点，按小学 / 初中 / 高中 / 本科分组）。

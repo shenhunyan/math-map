@@ -1,13 +1,13 @@
 {
   "_meta": {
-    "version": "1.42",
+    "version": "1.43",
     "as_of": "2026-12-28",
     "license": "CC BY 4.0",
     "counts": {
       "nodes": 278,
       "aliases": 661,
-      "edges": 532,
-      "confirmed_relations": 525,
+      "edges": 546,
+      "confirmed_relations": 539,
       "candidates": 114,
       "pending_candidates": 10,
       "placements": 14
@@ -591,7 +591,8 @@
       "sub_zh": "0 维仿射簇",
       "sub_en": "",
       "extra_zh": "0 维仿射簇 空间里一个确定的位置，没有方向也没有大小。",
-      "extra_en": "A single location in space, with no direction and no size. Separating “where” from “which way” — every solution set later on is counted from points."
+      "extra_en": "A single location in space, with no direction and no size. Separating “where” from “which way” — every solution set later on is counted from points.",
+      "sc": "research"
     },
     {
       "id": "def_002",
@@ -627,7 +628,8 @@
       "sub_zh": "R⁴ 的元素 · 投影",
       "sub_en": "",
       "extra_zh": "R⁴ 的元素 · 投影 四个实数组成的位置；画不出来，只能投影看。",
-      "extra_en": "A location given by four reals; it cannot be drawn, only projected. Any object described by four independent parameters (spacetime, for one) lives here."
+      "extra_en": "A location given by four reals; it cannot be drawn, only projected. Any object described by four independent parameters (spacetime, for one) lives here.",
+      "sc": "research"
     },
     {
       "id": "def_005",
@@ -681,7 +683,8 @@
       "sub_zh": "n−1 维仿射子空间",
       "sub_en": "",
       "extra_zh": "n−1 维仿射子空间 n 维空间中被一个一次方程切出来的 (n−1) 维平片。",
-      "extra_en": "The (n−1)-dimensional flat cut out by one linear equation in n-space. No everyday picture exists in high dimensions, but one linear constraint still removes one dimension."
+      "extra_en": "The (n−1)-dimensional flat cut out by one linear equation in n-space. No everyday picture exists in high dimensions, but one linear constraint still removes one dimension.",
+      "sc": "research"
     },
     {
       "id": "def_009",
@@ -747,7 +750,8 @@
       "sub_zh": "三次方程 · 根式可解",
       "sub_en": "",
       "extra_zh": "三次方程 · 根式可解 最高三次的方程，卡尔达诺公式用根式给出解。",
-      "extra_en": "A cubic equation; Cardano's formula solves it by radicals. Raised by volume problems, it is the first equation solvable by radicals only by passing through complex numbers."
+      "extra_en": "A cubic equation; Cardano's formula solves it by radicals. Raised by volume problems, it is the first equation solvable by radicals only by passing through complex numbers.",
+      "sc": "research"
     },
     {
       "id": "def_014",
@@ -759,7 +763,8 @@
       "sub_zh": "系数 = 三阶对称张量",
       "sub_en": "",
       "extra_zh": "系数 = 三阶对称张量 三元齐次三次多项式，系数是三阶对称张量。",
-      "extra_en": "A homogeneous cubic in three variables whose coefficients form a symmetric third-order tensor. Curvature, cubic-symmetric forces and the cubics of enumerative geometry all use it."
+      "extra_en": "A homogeneous cubic in three variables whose coefficients form a symmetric third-order tensor. Curvature, cubic-symmetric forces and the cubics of enumerative geometry all use it.",
+      "sc": "research"
     },
     {
       "id": "def_015",
@@ -774,7 +779,8 @@
       "sub_zh": "亏格 1 代数曲线 · Abel 簇",
       "sub_en": "",
       "extra_zh": "亏格 1 代数曲线 · Abel 簇 形如 y² = x³ + ax + b 的曲线；它上面的点能相加，构成一个群。",
-      "extra_en": "A curve y² = x³ + ax + b; its points add up to form a group. It is at once an algebraic curve, a complex torus and a number-theoretic object — the crossroads of modern number theory."
+      "extra_en": "A curve y² = x³ + ax + b; its points add up to form a group. It is at once an algebraic curve, a complex torus and a number-theoretic object — the crossroads of modern number theory.",
+      "sc": "research"
     },
     {
       "id": "def_016",
@@ -786,7 +792,8 @@
       "sub_zh": "群运算 · 逆元",
       "sub_en": "",
       "extra_zh": "群运算 · 逆元 椭圆曲线上点 P 关于 x 轴的对称点；它充当加法逆元。",
-      "extra_en": "The reflection of P across the x-axis; it serves as the additive inverse. Without inverses the points on the curve cannot be subtracted, and the group axioms fail."
+      "extra_en": "The reflection of P across the x-axis; it serves as the additive inverse. Without inverses the points on the curve cannot be subtracted, and the group axioms fail.",
+      "sc": "research"
     },
     {
       "id": "def_017",
@@ -798,7 +805,8 @@
       "sub_zh": "四次方程 · 根式可解",
       "sub_en": "",
       "extra_zh": "四次方程 · 根式可解 最高四次的一元方程，总能拆成两个二次方程，故根式可解。",
-      "extra_en": "A quartic equation; it always factors into two quadratics, hence is solvable by radicals. It marks the edge of solvability by radicals: quartics work, quintics do not."
+      "extra_en": "A quartic equation; it always factors into two quadratics, hence is solvable by radicals. It marks the edge of solvability by radicals: quartics work, quintics do not.",
+      "sc": "research"
     },
     {
       "id": "def_018",
@@ -810,7 +818,8 @@
       "sub_zh": "Abel–Ruffini 定理",
       "sub_en": "",
       "extra_zh": "Abel–Ruffini 定理 一般五次及以上方程没有根式通解。",
-      "extra_en": "A general equation of degree five or more has no solution by radicals. It forced group theory into existence: solvability is decided by the symmetry group of the roots."
+      "extra_en": "A general equation of degree five or more has no solution by radicals. It forced group theory into existence: solvability is decided by the symmetry group of the roots.",
+      "sc": "research"
     },
     {
       "id": "def_019",
@@ -822,7 +831,8 @@
       "sub_zh": "平面代数曲线 · 亏格",
       "sub_en": "",
       "extra_zh": "平面代数曲线 · 亏格 次数 d ≥ 5 的平面代数曲线。",
-      "extra_en": "A plane algebraic curve of degree d ≥ 5. Once the degree is high the interplay of singularities and genus becomes rich and many phenomena of algebraic geometry appear."
+      "extra_en": "A plane algebraic curve of degree d ≥ 5. Once the degree is high the interplay of singularities and genus becomes rich and many phenomena of algebraic geometry appear.",
+      "sc": "research"
     },
     {
       "id": "def_020",
@@ -834,7 +844,8 @@
       "sub_zh": "四次曲线 · 椭圆函数原型",
       "sub_en": "",
       "extra_zh": "四次曲线 · 椭圆函数原型 到两定点距离之积为常数的点画出的「8」字形曲线。",
-      "extra_en": "The figure-eight curve whose points have a constant product of distances to two fixed points. It is the prototype of the inverse of an elliptic integral — the first hint that an integral need not be elementary."
+      "extra_en": "The figure-eight curve whose points have a constant product of distances to two fixed points. It is the prototype of the inverse of an elliptic integral — the first hint that an integral need not be elementary.",
+      "sc": "research"
     },
     {
       "id": "def_021",
@@ -846,7 +857,8 @@
       "sub_zh": "高次代数曲线",
       "sub_en": "",
       "extra_zh": "高次代数曲线 次数为 6 的平面代数曲线，光滑时亏格为 10。",
-      "extra_en": "A plane algebraic curve of degree 6; a smooth one has genus 10. High-degree curves cannot be drawn; what they test is the theory of genus and singularities."
+      "extra_en": "A plane algebraic curve of degree 6; a smooth one has genus 10. High-degree curves cannot be drawn; what they test is the theory of genus and singularities.",
+      "sc": "research"
     },
     {
       "id": "def_022",
@@ -884,7 +896,8 @@
       "sub_zh": "1 维代数簇",
       "sub_en": "",
       "extra_zh": "1 维代数簇 由一个二元多项式方程定义的曲线。",
-      "extra_en": "A curve defined by one polynomial equation in two variables. Lifting “curve” from a drawing to an equation lets algebraic tools study its topology and classification."
+      "extra_en": "A curve defined by one polynomial equation in two variables. Lifting “curve” from a drawing to an equation lets algebraic tools study its topology and classification.",
+      "sc": "research"
     },
     {
       "id": "def_025",
@@ -896,7 +909,8 @@
       "sub_zh": "2 维代数簇 · 双有理分类",
       "sub_en": "",
       "extra_zh": "2 维代数簇 · 双有理分类 由三元多项式定义的二维代数簇。",
-      "extra_en": "A two-dimensional algebraic variety cut out by a polynomial in three variables. Dimension two is where birational classification is most complete (Enriques–Kodaira)."
+      "extra_en": "A two-dimensional algebraic variety cut out by a polynomial in three variables. Dimension two is where birational classification is most complete (Enriques–Kodaira).",
+      "sc": "research"
     },
     {
       "id": "def_026",
@@ -911,7 +925,8 @@
       "sub_zh": "Calabi–Yau 二维情形",
       "sub_en": "",
       "extra_zh": "Calabi–Yau 二维情形 一类单连通、带全纯 2-形式的紧复曲面。",
-      "extra_en": "A simply connected compact complex surface carrying a holomorphic 2-form. It is the standard building block of string compactifications and a central example of Hodge structure."
+      "extra_en": "A simply connected compact complex surface carrying a holomorphic 2-form. It is the standard building block of string compactifications and a central example of Hodge structure.",
+      "sc": "research"
     },
     {
       "id": "def_027",
@@ -926,7 +941,8 @@
       "sub_zh": "局部环空间",
       "sub_en": "",
       "extra_zh": "局部环空间 「局部像交换环的素理想谱」的空间，把代数簇推广到任意环上。",
-      "extra_en": "A space locally modelled on the prime spectrum of a commutative ring; it generalises varieties to arbitrary rings. Grothendieck used it to do geometry over ℤ and over rings with nilpotents, fusing arithmetic and geometry into one language."
+      "extra_en": "A space locally modelled on the prime spectrum of a commutative ring; it generalises varieties to arbitrary rings. Grothendieck used it to do geometry over ℤ and over rings with nilpotents, fusing arithmetic and geometry into one language.",
+      "sc": "research"
     },
     {
       "id": "def_028",
@@ -943,7 +959,8 @@
       "sub_zh": "C0 × M4",
       "sub_en": "",
       "extra_zh": "C0 × M4 交换环 R 的素理想全体，配 Zariski 拓扑与结构层。",
-      "extra_en": "The set of prime ideals of a commutative ring R with the Zariski topology and structure sheaf. The ring operations become the geometry of the space; algebra and geometry are dual here."
+      "extra_en": "The set of prime ideals of a commutative ring R with the Zariski topology and structure sheaf. The ring operations become the geometry of the space; algebra and geometry are dual here.",
+      "sc": "table3"
     },
     {
       "id": "def_029",
@@ -955,7 +972,8 @@
       "sub_zh": "几何范畴的替换",
       "sub_en": "",
       "extra_zh": "几何范畴的替换 把「局部像 ℝⁿ」换成「局部像 Spec R」的范畴替换。",
-      "extra_en": "The replacement of “locally ℝⁿ” by “locally Spec R”. It allows geometry over any ring, ℤ included, so integer equations can be translated into geometry."
+      "extra_en": "The replacement of “locally ℝⁿ” by “locally Spec R”. It allows geometry over any ring, ℤ included, so integer equations can be translated into geometry.",
+      "sc": "research"
     },
     {
       "id": "def_030",
@@ -967,7 +985,8 @@
       "sub_zh": "27 条直线",
       "sub_en": "",
       "extra_zh": "27 条直线 三维射影空间中被三次多项式切出的曲面，光滑时恰含 27 条直线。",
-      "extra_en": "A surface cut out by a cubic in 3-dimensional projective space; a smooth one contains exactly 27 lines. It is the first handshake between the two hands of algebraic geometry: equations and configurations."
+      "extra_en": "A surface cut out by a cubic in 3-dimensional projective space; a smooth one contains exactly 27 lines. It is the first handshake between the two hands of algebraic geometry: equations and configurations.",
+      "sc": "research"
     },
     {
       "id": "def_031",
@@ -979,7 +998,8 @@
       "sub_zh": "高次代数曲面",
       "sub_en": "",
       "extra_zh": "高次代数曲面 次数 d ≥ 4 的三维射影代数曲面。",
-      "extra_en": "A projective algebraic surface in 3-space of degree d ≥ 4. Higher degree splits surfaces into different types; quartic surfaces are exactly the K3 model."
+      "extra_en": "A projective algebraic surface in 3-space of degree d ≥ 4. Higher degree splits surfaces into different types; quartic surfaces are exactly the K3 model.",
+      "sc": "research"
     },
     {
       "id": "def_032",
@@ -1031,7 +1051,8 @@
       "sub_zh": "2 维紧致流形",
       "sub_en": "",
       "extra_zh": "2 维紧致流形 三维空间中到原点距离为 1 的曲面。",
-      "extra_en": "The surface of points at distance 1 from the origin in 3-space. It is the standard compact, boundaryless, simply connected surface — the geometry of Earth and of the sky."
+      "extra_en": "The surface of points at distance 1 from the origin in 3-space. It is the standard compact, boundaryless, simply connected surface — the geometry of Earth and of the sky.",
+      "sc": "research"
     },
     {
       "id": "def_036",
@@ -1047,7 +1068,8 @@
       "sub_zh": "亏格 1 曲面",
       "sub_en": "",
       "extra_zh": "亏格 1 曲面 把正方形的对边粘起来得到的「甜甜圈」曲面。",
-      "extra_en": "The doughnut surface made by gluing opposite sides of a square. It is the first compact surface with a hole and the stage for elliptic curves and modular forms."
+      "extra_en": "The doughnut surface made by gluing opposite sides of a square. It is the first compact surface with a hole and the stage for elliptic curves and modular forms.",
+      "sc": "research"
     },
     {
       "id": "def_037",
@@ -1063,7 +1085,8 @@
       "sub_zh": "不可定向曲面",
       "sub_en": "",
       "extra_zh": "不可定向曲面 把一条纸带扭转半圈再接起来的曲面，只有一个面、一条边。",
-      "extra_en": "A strip with a half twist glued end to end: one side, one edge. It first showed that looking ordinary locally does not mean being orientable globally."
+      "extra_en": "A strip with a half twist glued end to end: one side, one edge. It first showed that looking ordinary locally does not mean being orientable globally.",
+      "sc": "research"
     },
     {
       "id": "def_038",
@@ -1087,7 +1110,8 @@
       "sub_zh": "C0 × M2",
       "sub_en": "",
       "extra_zh": "C0 × M2 曲线 y² = x³，在原点有一个尖点。",
-      "extra_en": "The curve y² = x³, with a cusp at the origin. It is the smallest case of a singularity lowering the genus: a cubic should have genus 1, the cusp presses it to 0."
+      "extra_en": "The curve y² = x³, with a cusp at the origin. It is the smallest case of a singularity lowering the genus: a cubic should have genus 1, the cusp presses it to 0.",
+      "sc": "table3"
     },
     {
       "id": "def_040",
@@ -1099,7 +1123,8 @@
       "sub_zh": "奇点",
       "sub_en": "",
       "extra_zh": "奇点 两个分支在原点相切合并的奇点。",
-      "extra_en": "A singularity where two branches meet tangentially at the origin. It shows that where the gradient vanishes the equation stops looking like a line, requiring a theory of singularities."
+      "extra_en": "A singularity where two branches meet tangentially at the origin. It shows that where the gradient vanishes the equation stops looking like a line, requiring a theory of singularities.",
+      "sc": "research"
     },
     {
       "id": "def_041",
@@ -1129,7 +1154,8 @@
       "sub_zh": "群 E(2)：保距",
       "sub_en": "",
       "extra_zh": "群 E(2)：保距 只允许平移、旋转、反射的几何。",
-      "extra_en": "Geometry allowing only translations, rotations and reflections. It is the first answer to “what stays unchanged under motion”: distances and angles."
+      "extra_en": "Geometry allowing only translations, rotations and reflections. It is the first answer to “what stays unchanged under motion”: distances and angles.",
+      "sc": "research"
     },
     {
       "id": "def_043",
@@ -1141,7 +1167,8 @@
       "sub_zh": "群 Sim(2)：保角 + 长度比",
       "sub_en": "",
       "extra_zh": "群 Sim(2)：保角 + 长度比 允许平移、旋转、反射和整体缩放的几何。",
-      "extra_en": "Geometry allowing translations, rotations, reflections and uniform scaling. With scaling allowed absolute length loses meaning; angles and ratios remain — that is “shape”."
+      "extra_en": "Geometry allowing translations, rotations, reflections and uniform scaling. With scaling allowed absolute length loses meaning; angles and ratios remain — that is “shape”.",
+      "sc": "research"
     },
     {
       "id": "def_044",
@@ -1153,7 +1180,8 @@
       "sub_zh": "群 A(2)：保平行",
       "sub_en": "",
       "extra_zh": "群 A(2)：保平行 允许平移与任意可逆线性变换的几何。",
-      "extra_en": "Geometry allowing translations and any invertible linear map. It keeps lines straight and parallels parallel, so all triangles are handled at once."
+      "extra_en": "Geometry allowing translations and any invertible linear map. It keeps lines straight and parallels parallel, so all triangles are handled at once.",
+      "sc": "research"
     },
     {
       "id": "def_045",
@@ -1167,7 +1195,8 @@
       "sub_zh": "群 PGL(3)：保关联",
       "sub_en": "",
       "extra_zh": "群 PGL(3)：保关联 把平行线也当作相交（交于无穷远点）的几何。",
-      "extra_en": "Geometry in which parallel lines meet, at points at infinity. Adding points at infinity makes all conics one class, so classification gets simpler."
+      "extra_en": "Geometry in which parallel lines meet, at points at infinity. Adding points at infinity makes all conics one class, so classification gets simpler.",
+      "sc": "research"
     },
     {
       "id": "def_046",
@@ -1181,7 +1210,8 @@
       "sub_zh": "保角变换",
       "sub_en": "",
       "extra_zh": "保角变换 只要求保角的几何，长度可以按位置任意伸缩。",
-      "extra_en": "Geometry preserving angles while lengths may stretch point by point. Angles are sturdier than lengths: maps, fluids and complex analysis rely on angle preservation."
+      "extra_en": "Geometry preserving angles while lengths may stretch point by point. Angles are sturdier than lengths: maps, fluids and complex analysis rely on angle preservation.",
+      "sc": "research"
     },
     {
       "id": "def_047",
@@ -1196,7 +1226,8 @@
       "sub_zh": "闭非退化 2-形式",
       "sub_en": "",
       "extra_zh": "闭非退化 2-形式 配一个闭的非退化 2-形式、用来表述 Hamilton 力学的几何。",
-      "extra_en": "Geometry with a closed non-degenerate 2-form, the language of Hamiltonian mechanics. Phase-space area is conserved in evolution, and the symplectic form is the natural language for that law."
+      "extra_en": "Geometry with a closed non-degenerate 2-form, the language of Hamiltonian mechanics. Phase-space area is conserved in evolution, and the symplectic form is the natural language for that law.",
+      "sc": "research"
     },
     {
       "id": "def_048",
@@ -1210,7 +1241,8 @@
       "sub_zh": "完全非可积超平面场",
       "sub_en": "",
       "extra_zh": "完全非可积超平面场 奇数维空间里「总是转不过身」的超平面场。",
-      "extra_en": "A field of hyperplanes in odd dimensions that can never be “turned flat”. It encodes constraints in thermodynamics, optics and control where one cannot stay in a direction."
+      "extra_en": "A field of hyperplanes in odd dimensions that can never be “turned flat”. It encodes constraints in thermodynamics, optics and control where one cannot stay in a direction.",
+      "sc": "research"
     },
     {
       "id": "def_049",
@@ -1222,7 +1254,8 @@
       "sub_zh": "微分同胚不变量",
       "sub_en": "",
       "extra_zh": "微分同胚不变量 研究光滑流形在微分同胚下不变的性质。",
-      "extra_en": "The study of what smooth manifolds preserve under diffeomorphism. It found that the same topology can carry different smooth structures, changing how dimension is understood."
+      "extra_en": "The study of what smooth manifolds preserve under diffeomorphism. It found that the same topology can carry different smooth structures, changing how dimension is understood.",
+      "sc": "research"
     },
     {
       "id": "def_050",
@@ -1234,7 +1267,8 @@
       "sub_zh": "代数簇 · 概型",
       "sub_en": "",
       "extra_zh": "代数簇 · 概型 用交换代数研究代数簇与概型的几何。",
-      "extra_en": "Geometry of varieties and schemes studied with commutative algebra. Equations and pictures become two languages, unifying integer solutions, curves and surfaces."
+      "extra_en": "Geometry of varieties and schemes studied with commutative algebra. Equations and pictures become two languages, unifying integer solutions, curves and surfaces.",
+      "sc": "research"
     },
     {
       "id": "def_051",
@@ -1292,7 +1326,8 @@
       "sub_zh": "二阶对称张量",
       "sub_en": "",
       "extra_zh": "二阶对称张量 描述物体内部各方向受力的一张对称表，莫尔圆画出它的二维情况。",
-      "extra_en": "A symmetric table of internal forces in all directions; Mohr's circle draws the 2D case. Whether and where a material yields depends on face forces in every direction; the stress tensor records them all."
+      "extra_en": "A symmetric table of internal forces in all directions; Mohr's circle draws the 2D case. Whether and where a material yields depends on face forces in every direction; the stress tensor records them all.",
+      "sc": "research"
     },
     {
       "id": "def_055",
@@ -1304,7 +1339,8 @@
       "sub_zh": "广义特征值问题",
       "sub_en": "",
       "extra_zh": "广义特征值问题 两个振子耦合时系统的两个固有频率和两种振动形状。",
-      "extra_en": "The two natural frequencies and two vibration shapes of a coupled two-oscillator system. Once coupled the oscillators are no longer independent; modal decomposition decouples the equations."
+      "extra_en": "The two natural frequencies and two vibration shapes of a coupled two-oscillator system. Once coupled the oscillators are no longer independent; modal decomposition decouples the equations.",
+      "sc": "research"
     },
     {
       "id": "def_056",
@@ -1344,7 +1380,8 @@
       "sub_zh": "局部平凡化 · 上同调",
       "sub_en": "",
       "extra_zh": "局部平凡化 · 上同调 底空间每一点上挂一个同样的纤维，拼起来但可以「扭」一下。",
-      "extra_en": "A copy of one fibre attached to each base point, glued together possibly with a twist. Gauge fields, vector bundles and tangent bundles all share this shape; the twist decides global difference."
+      "extra_en": "A copy of one fibre attached to each base point, glued together possibly with a twist. Gauge fields, vector bundles and tangent bundles all share this shape; the twist decides global difference.",
+      "sc": "research"
     },
     {
       "id": "def_059",
@@ -1709,7 +1746,8 @@
       "sub_zh": "d = 3",
       "sub_en": "",
       "extra_zh": "d = 3 最高次数为 3 的多项式 f(x) = ax³ + bx² + cx + d。",
-      "extra_en": "A polynomial of degree 3: f(x) = ax³ + bx² + cx + d. The first polynomial with a sigmoid turn, sitting right at the edge of solvability by radicals."
+      "extra_en": "A polynomial of degree 3: f(x) = ax³ + bx² + cx + d. The first polynomial with a sigmoid turn, sitting right at the edge of solvability by radicals.",
+      "sc": "research"
     },
     {
       "id": "def_086",
@@ -1721,7 +1759,8 @@
       "sub_zh": "d = 5 · 不可解",
       "sub_en": "",
       "extra_zh": "d = 5 · 不可解 最高次数为 5 的多项式；一般情形没有根式解。",
-      "extra_en": "A polynomial of degree 5; in general it has no solution by radicals. The first wall where radicals stop working, and what forced group theory into being."
+      "extra_en": "A polynomial of degree 5; in general it has no solution by radicals. The first wall where radicals stop working, and what forced group theory into being.",
+      "sc": "research"
     },
     {
       "id": "def_087",
@@ -1793,7 +1832,8 @@
       "sub_zh": "⁻¹ 求逆 · 变量互换",
       "sub_en": "",
       "extra_zh": "⁻¹ 求逆 · 变量互换 把 x 与 y 对调，即关于直线 y = x 作镜像——它对应求反函数。",
-      "extra_en": "Swapping x and y, a mirror reflection in y = x — the picture of taking an inverse. “Do A then B gives back the start” appears as a reflection in the diagram."
+      "extra_en": "Swapping x and y, a mirror reflection in y = x — the picture of taking an inverse. “Do A then B gives back the start” appears as a reflection in the diagram.",
+      "sc": "research"
     },
     {
       "id": "def_093",
@@ -2003,7 +2043,8 @@
       "sub_zh": "L0 · D1",
       "sub_en": "",
       "extra_zh": "L0 · D1 两个多项式相除得到的函数。",
-      "extra_en": "A quotient of two polynomials. Solutions of equations, ratios and fraction algebra all come back to this form."
+      "extra_en": "A quotient of two polynomials. Solutions of equations, ratios and fraction algebra all come back to this form.",
+      "sc": "table2"
     },
     {
       "id": "def_107",
@@ -2018,7 +2059,8 @@
       "sub_zh": "L0 · D2",
       "sub_en": "",
       "extra_zh": "L0 · D2 形如 a₀ + b₁/(a₁ + b₂/(a₂ + ⋯)) 的分式叠层。",
-      "extra_en": "A fraction built layer inside layer: a₀ + b₁/(a₁ + b₂/(a₂ + ⋯)). Fractions can nest until some finite level stops — the smallest example of nesting depth."
+      "extra_en": "A fraction built layer inside layer: a₀ + b₁/(a₁ + b₂/(a₂ + ⋯)). Fractions can nest until some finite level stops — the smallest example of nesting depth.",
+      "sc": "table2"
     },
     {
       "id": "def_108",
@@ -2050,7 +2092,8 @@
       "sub_zh": "L1 · D0",
       "sub_en": "",
       "extra_zh": "L1 · D0 开平方；x 的 1/2 次幂。",
-      "extra_en": "The square root; x to the power 1/2. Finding a side length from an area forces an operation beyond arithmetic."
+      "extra_en": "The square root; x to the power 1/2. Finding a side length from an area forces an operation beyond arithmetic.",
+      "sc": "table2"
     },
     {
       "id": "def_110",
@@ -2062,7 +2105,8 @@
       "sub_zh": "L1 · D1",
       "sub_en": "",
       "extra_zh": "L1 · D1 根号里套一个二次式，图像是双曲线的上支。",
-      "extra_en": "A square root with a quadratic inside; its graph is the upper branch of a hyperbola. Putting an algebraic expression inside a root yields new shapes and new functions."
+      "extra_en": "A square root with a quadratic inside; its graph is the upper branch of a hyperbola. Putting an algebraic expression inside a root yields new shapes and new functions.",
+      "sc": "table2"
     },
     {
       "id": "def_111",
@@ -2074,7 +2118,8 @@
       "sub_zh": "L1 · D2",
       "sub_en": "",
       "extra_zh": "L1 · D2 根号里再套根号；无限迭代时趋于黄金比。",
-      "extra_en": "A root inside a root; iterating forever tends to the golden ratio. Nesting is not just form: iterating forever often converges to a number fixed by an equation."
+      "extra_en": "A root inside a root; iterating forever tends to the golden ratio. Nesting is not just form: iterating forever often converges to a number fixed by an equation.",
+      "sc": "table2"
     },
     {
       "id": "def_112",
@@ -2089,7 +2134,8 @@
       "sub_zh": "L1 · Dω",
       "sub_en": "",
       "extra_zh": "L1 · Dω 用牛顿迭代逼近方程的根，每一步误差平方级缩小。",
-      "extra_en": "Newton iteration approaches a root of an equation, squaring the error each step. Even when an algebraic number has no radical form, iteration computes it to any precision."
+      "extra_en": "Newton iteration approaches a root of an equation, squaring the error each step. Even when an algebraic number has no radical form, iteration computes it to any precision.",
+      "sc": "table2"
     },
     {
       "id": "def_113",
@@ -2101,7 +2147,8 @@
       "sub_zh": "L2 · D0",
       "sub_en": "",
       "extra_zh": "L2 · D0 三种最基本的超越函数：指数、三角、对数。",
-      "extra_en": "The three basic transcendental functions: exponential, sine, logarithm. Some change cannot be written with arithmetic and roots: growth, periodicity, scale."
+      "extra_en": "The three basic transcendental functions: exponential, sine, logarithm. Some change cannot be written with arithmetic and roots: growth, periodicity, scale.",
+      "sc": "table2"
     },
     {
       "id": "def_114",
@@ -2113,7 +2160,8 @@
       "sub_zh": "L2 · D1",
       "sub_en": "",
       "extra_zh": "L2 · D1 指数套三角：周期性保留，值被压在 [1/e, e] 之间。",
-      "extra_en": "Exponential outside, sine inside: periodicity survives but values are squeezed into [1/e, e]. In a composition, periodicity and boundedness are inherited — which tells you the limit behaviour."
+      "extra_en": "Exponential outside, sine inside: periodicity survives but values are squeezed into [1/e, e]. In a composition, periodicity and boundedness are inherited — which tells you the limit behaviour.",
+      "sc": "table2"
     },
     {
       "id": "def_115",
@@ -2125,7 +2173,8 @@
       "sub_zh": "L2 · D2",
       "sub_en": "",
       "extra_zh": "L2 · D2 三角套指数：振荡越来越密，任何有限分辨率都画不清。",
-      "extra_en": "Sine outside exponential: oscillations get denser and denser, beyond any finite resolution. Composition can make frequency itself vary with x — the classic pitfall of numerical methods."
+      "extra_en": "Sine outside exponential: oscillations get denser and denser, beyond any finite resolution. Composition can make frequency itself vary with x — the classic pitfall of numerical methods.",
+      "sc": "table2"
     },
     {
       "id": "def_116",
@@ -2162,7 +2211,8 @@
       "sub_zh": "L3 · D0",
       "sub_en": "",
       "extra_zh": "L3 · D0 方程 y″ = x y 的解，一边衰减一边振荡。",
-      "extra_en": "The solution of y″ = x y: decaying on one side, oscillating on the other. The transition from oscillation to decay needs a function of its own."
+      "extra_en": "The solution of y″ = x y: decaying on one side, oscillating on the other. The transition from oscillation to decay needs a function of its own.",
+      "sc": "table2"
     },
     {
       "id": "def_118",
@@ -2182,7 +2232,8 @@
       "sub_zh": "L3 · D1",
       "sub_en": "",
       "extra_zh": "L3 · D1 把全体整数倒数的幂加起来得到的复函数。",
-      "extra_en": "A complex function summing the powers of reciprocals of all integers. Primes show up as a pole at s = 1 and hide in the zeros — one formula linking analysis and number theory."
+      "extra_en": "A complex function summing the powers of reciprocals of all integers. Primes show up as a pole at s = 1 and hide in the zeros — one formula linking analysis and number theory.",
+      "sc": "table2"
     },
     {
       "id": "def_119",
@@ -2199,7 +2250,8 @@
       "sub_zh": "L3 · D2",
       "sub_en": "",
       "extra_zh": "L3 · D2 上半平面里被模变换切出来的一小块，整张平面由它铺满。",
-      "extra_en": "A small piece of the upper half-plane tiled by modular transformations to cover the whole plane. Computing on one tile controls the whole plane — an extreme case of symmetry compressing information."
+      "extra_en": "A small piece of the upper half-plane tiled by modular transformations to cover the whole plane. Computing on one tile controls the whole plane — an extreme case of symmetry compressing information.",
+      "sc": "table2"
     },
     {
       "id": "def_120",
@@ -2280,7 +2332,8 @@
       "sub_zh": "L4 · Dω",
       "sub_en": "",
       "extra_zh": "L4 · Dω 把粒子所有可能的路径按 e^{iS/ħ} 加权求和。",
-      "extra_en": "Summing over all possible paths weighted by e^{iS/ħ}. Quantum mechanics' “travel all ways at once” needs a notation for summing over paths."
+      "extra_en": "Summing over all possible paths weighted by e^{iS/ħ}. Quantum mechanics' “travel all ways at once” needs a notation for summing over paths.",
+      "sc": "table2"
     },
     {
       "id": "def_125",
@@ -2321,7 +2374,8 @@
       "sub_zh": "C1 × M4",
       "sub_en": "",
       "extra_zh": "C1 × M4 以整数环为底的「曲面」：可看成一条曲线随素数变化的族。",
-      "extra_en": "A surface over the integers: a curve varying with the prime. It translates integer solutions into geometric intersections — number theory becomes geometry."
+      "extra_en": "A surface over the integers: a curve varying with the prime. It translates integer solutions into geometric intersections — number theory becomes geometry.",
+      "sc": "table3"
     },
     {
       "id": "def_128",
@@ -2333,7 +2387,8 @@
       "sub_zh": "C2 × M1",
       "sub_en": "",
       "extra_zh": "C2 × M1 每个截面方向都像马鞍面（曲率 −1）的紧凑空间。",
-      "extra_en": "A compact space curved like a saddle (curvature −1) in every section. In dimension 3 and up such manifolds are determined by their fundamental group: topology fixes geometry."
+      "extra_en": "A compact space curved like a saddle (curvature −1) in every section. In dimension 3 and up such manifolds are determined by their fundamental group: topology fixes geometry.",
+      "sc": "table3"
     },
     {
       "id": "def_129",
@@ -2360,7 +2415,8 @@
       "sub_zh": "C3 × M2",
       "sub_en": "",
       "extra_zh": "C3 × M2 纤维几乎全是椭圆曲线的曲面，少数点处纤维退化。",
-      "extra_en": "A surface whose fibres are mostly elliptic curves, degenerating at finitely many points. Many surfaces are built from families of elliptic curves, and the degenerations fix the topology."
+      "extra_en": "A surface whose fibres are mostly elliptic curves, degenerating at finitely many points. Many surfaces are built from families of elliptic curves, and the degenerations fix the topology.",
+      "sc": "table3"
     },
     {
       "id": "def_131",
@@ -2372,7 +2428,8 @@
       "sub_zh": "C3 × M3",
       "sub_en": "",
       "extra_zh": "C3 × M3 以空间中两条路径等价来构造纤维化的方法。",
-      "extra_en": "Building fibrations from paths in a space. The fundamental group and higher homotopy groups grow out of it: π₀(ΩM) is the fundamental group."
+      "extra_en": "Building fibrations from paths in a space. The fundamental group and higher homotopy groups grow out of it: π₀(ΩM) is the fundamental group.",
+      "sc": "table3"
     },
     {
       "id": "def_132",
@@ -2384,7 +2441,8 @@
       "sub_zh": "C3 × M4",
       "sub_en": "",
       "extra_zh": "C3 × M4 比概型更一般的空间，每个点都自带一个自同构群。",
-      "extra_en": "A space more general than a scheme, every point carrying its own automorphism group. Some objects have no clean points: quotient points carry stabilisers, moduli spaces especially."
+      "extra_en": "A space more general than a scheme, every point carrying its own automorphism group. Some objects have no clean points: quotient points carry stabilisers, moduli spaces especially.",
+      "sc": "table3"
     },
     {
       "id": "def_133",
@@ -2400,7 +2458,8 @@
       "sub_zh": "C4 × M1",
       "sub_en": "",
       "extra_zh": "C4 × M1 所有亏格 g 的紧黎曼面按同构排成的参数空间。",
-      "extra_en": "The space parametrising all compact Riemann surfaces of genus g up to isomorphism. Seeing all possible shapes at once — geometry studies spaces of shapes, not just shapes."
+      "extra_en": "The space parametrising all compact Riemann surfaces of genus g up to isomorphism. Seeing all possible shapes at once — geometry studies spaces of shapes, not just shapes.",
+      "sc": "table3"
     },
     {
       "id": "def_134",
@@ -2416,7 +2475,8 @@
       "sub_zh": "C4 × M2",
       "sub_en": "",
       "extra_zh": "C4 × M2 用 j 不变量给所有椭圆曲线编号，把参数空间摊成一条线。",
-      "extra_en": "Labelling all elliptic curves by the j-invariant, laying their moduli space out as one line. Infinitely many elliptic curves differ by a single complex parameter — classification compressed to one number."
+      "extra_en": "Labelling all elliptic curves by the j-invariant, laying their moduli space out as one line. Infinitely many elliptic curves differ by a single complex parameter — classification compressed to one number.",
+      "sc": "table3"
     },
     {
       "id": "def_135",
@@ -2432,7 +2492,8 @@
       "sub_zh": "C4 × M3",
       "sub_en": "",
       "extra_zh": "C4 × M3 Yang–Mills 方程的自对偶解，像集中在一点的小团能量。",
-      "extra_en": "Self-dual solutions of the Yang–Mills equations, lumps of energy localised at a point. Solitons of gauge theory: nonlinear localised solutions whose space encodes much geometry."
+      "extra_en": "Self-dual solutions of the Yang–Mills equations, lumps of energy localised at a point. Solitons of gauge theory: nonlinear localised solutions whose space encodes much geometry.",
+      "sc": "table3"
     },
     {
       "id": "def_136",
@@ -2444,7 +2505,8 @@
       "sub_zh": "C4 × M4",
       "sub_en": "",
       "extra_zh": "C4 × M4 把带自同构的模空间压平、丢自同构后得到的粗空间。",
-      "extra_en": "Flattening a stack by forgetting automorphisms to get a coarse space. To draw it one needs an honest space while keeping the stack — hence both coarse and fine versions."
+      "extra_en": "Flattening a stack by forgetting automorphisms to get a coarse space. To draw it one needs an honest space while keeping the stack — hence both coarse and fine versions.",
+      "sc": "table3"
     },
     {
       "id": "def_137",
@@ -2531,7 +2593,8 @@
       "sub_zh": "C0 × M1",
       "sub_en": "",
       "extra_zh": "C0 × M1 n 维空间里到一点距离小于某数的全部点。",
-      "extra_en": "All points closer than a given distance to a centre in n-space. Every small patch of a manifold looks like it — it is the model of the local model."
+      "extra_en": "All points closer than a given distance to a centre in n-space. Every small patch of a manifold looks like it — it is the model of the local model.",
+      "sc": "table3"
     },
     {
       "id": "def_143",
@@ -2543,7 +2606,8 @@
       "sub_zh": "C1 × M1",
       "sub_en": "",
       "extra_zh": "C1 × M1 两种最标准的紧致二维曲面：没有洞的球，和一个洞的环面。",
-      "extra_en": "The two standard compact surfaces: the hole-free sphere and the one-holed torus. The classification theorem says every compact surface is built from these and their multi-holed cousins."
+      "extra_en": "The two standard compact surfaces: the hole-free sphere and the one-holed torus. The classification theorem says every compact surface is built from these and their multi-holed cousins.",
+      "sc": "table3"
     },
     {
       "id": "def_144",
@@ -2558,7 +2622,8 @@
       "sub_zh": "C1 × M2",
       "sub_en": "",
       "extra_zh": "C1 × M2 没有奇点的椭圆曲线，作为实曲面是一个环面。",
-      "extra_en": "An elliptic curve without singular points; as a real surface it is a torus. With singularities resolved it can be computed as a complex torus."
+      "extra_en": "An elliptic curve without singular points; as a real surface it is a torus. With singularities resolved it can be computed as a complex torus.",
+      "sc": "table3"
     },
     {
       "id": "def_145",
@@ -2570,7 +2635,8 @@
       "sub_zh": "C2 × M2",
       "sub_en": "",
       "extra_zh": "C2 × M2 参数集与「逃逸」集之间的分界线。",
-      "extra_en": "The dividing line between the parameter set and the escaping set. This dividing line is infinitely intricate: zooming anywhere reveals new branching."
+      "extra_en": "The dividing line between the parameter set and the escaping set. This dividing line is infinitely intricate: zooming anywhere reveals new branching.",
+      "sc": "table3"
     },
     {
       "id": "def_146",
@@ -2582,7 +2648,8 @@
       "sub_zh": "C3 × M1",
       "sub_en": "",
       "extra_zh": "C3 × M1 两个「局部一样、整体扭转」的经典例子。",
-      "extra_en": "Two classic examples of being locally trivial yet globally twisted. They first showed local triviality does not imply global triviality — the starting point of characteristic classes and bundle theory."
+      "extra_en": "Two classic examples of being locally trivial yet globally twisted. They first showed local triviality does not imply global triviality — the starting point of characteristic classes and bundle theory.",
+      "sc": "table3"
     },
     {
       "id": "def_147",
@@ -2597,7 +2664,8 @@
       "sub_zh": "|G| = 3 · 交换",
       "sub_en": "",
       "extra_zh": "|G| = 3 · 交换 三个元素的循环群：转 120° 三次回到原处。",
-      "extra_en": "The cyclic group of three elements: a 120° turn three times returns to start. The smallest odd-order group; it makes “cyclic” concrete as repeating one move."
+      "extra_en": "The cyclic group of three elements: a 120° turn three times returns to start. The smallest odd-order group; it makes “cyclic” concrete as repeating one move.",
+      "sc": "table5"
     },
     {
       "id": "def_148",
@@ -2612,7 +2680,8 @@
       "sub_zh": "|G| = 4 · 交换",
       "sub_en": "",
       "extra_zh": "|G| = 4 · 交换 四个元素的循环群：转 90° 四次回到原处。",
-      "extra_en": "The cyclic group of four elements: a 90° turn four times returns to start. Both order 4, yet C₄ and V₄ differ — the first example of same order, different structure."
+      "extra_en": "The cyclic group of four elements: a 90° turn four times returns to start. Both order 4, yet C₄ and V₄ differ — the first example of same order, different structure.",
+      "sc": "table5"
     },
     {
       "id": "def_149",
@@ -2627,7 +2696,8 @@
       "sub_zh": "|G| = 6 · 交换",
       "sub_en": "",
       "extra_zh": "|G| = 6 · 交换 六个元素的循环群，同时是正方形之外的 C₂×C₃。",
-      "extra_en": "The cyclic group of six elements, also C₂ × C₃. It demonstrates the group-theoretic Chinese remainder theorem: coprime cyclic groups multiply."
+      "extra_en": "The cyclic group of six elements, also C₂ × C₃. It demonstrates the group-theoretic Chinese remainder theorem: coprime cyclic groups multiply.",
+      "sc": "table5"
     },
     {
       "id": "def_150",
@@ -2642,7 +2712,8 @@
       "sub_zh": "|G| = 6 · 非交换",
       "sub_en": "",
       "extra_zh": "|G| = 6 · 非交换 正三角形的全部对称：3 次旋转加 3 次翻面。",
-      "extra_en": "All symmetries of an equilateral triangle: three rotations and three reflections. The smallest non-commutative group: rotate-then-flip differs from flip-then-rotate."
+      "extra_en": "All symmetries of an equilateral triangle: three rotations and three reflections. The smallest non-commutative group: rotate-then-flip differs from flip-then-rotate.",
+      "sc": "table5"
     },
     {
       "id": "def_151",
@@ -2657,7 +2728,8 @@
       "sub_zh": "|G| = 8 · 非交换",
       "sub_en": "",
       "extra_zh": "|G| = 8 · 非交换 正方形的全部对称：4 次旋转加 4 次翻面。",
-      "extra_en": "All symmetries of the square: four rotations and four reflections. It is the order-8 group most easily confused with the quaternion group Q₈."
+      "extra_en": "All symmetries of the square: four rotations and four reflections. It is the order-8 group most easily confused with the quaternion group Q₈.",
+      "sc": "table5"
     },
     {
       "id": "def_152",
@@ -2672,7 +2744,8 @@
       "sub_zh": "|G| = 12 · 非交换",
       "sub_en": "",
       "extra_zh": "|G| = 12 · 非交换 正六边形的全部对称，也是雪花的对称群。",
-      "extra_en": "All symmetries of the regular hexagon, hence of the snowflake. The most visible symmetry in nature (snowflakes, hexagonal lattices) is exactly D₆."
+      "extra_en": "All symmetries of the regular hexagon, hence of the snowflake. The most visible symmetry in nature (snowflakes, hexagonal lattices) is exactly D₆.",
+      "sc": "table5"
     },
     {
       "id": "def_153",
@@ -2689,7 +2762,8 @@
       "sub_zh": "|G| = 4 · 交换",
       "sub_en": "",
       "extra_zh": "|G| = 4 · 交换 四个元素、每个非单位元素自乘都得单位元。",
-      "extra_en": "A four-element group where every non-identity element squares to the identity. The symmetry group of a non-square rectangle; the simplest abelian group that is not cyclic."
+      "extra_en": "A four-element group where every non-identity element squares to the identity. The symmetry group of a non-square rectangle; the simplest abelian group that is not cyclic.",
+      "sc": "table5"
     },
     {
       "id": "def_154",
@@ -2705,7 +2779,8 @@
       "sub_zh": "|G| = 12 · 非交换",
       "sub_en": "",
       "extra_zh": "|G| = 12 · 非交换 正四面体的 12 个旋转：8 个 120° 转加 3 个 180° 转。",
-      "extra_en": "The twelve rotations of a regular tetrahedron: eight 120° turns and three 180° turns. It is the even-permutation group and the smallest non-abelian group with a normal subgroup."
+      "extra_en": "The twelve rotations of a regular tetrahedron: eight 120° turns and three 180° turns. It is the even-permutation group and the smallest non-abelian group with a normal subgroup.",
+      "sc": "table5"
     },
     {
       "id": "def_155",
@@ -2721,7 +2796,8 @@
       "sub_zh": "|G| = 24 · 非交换",
       "sub_en": "",
       "extra_zh": "|G| = 24 · 非交换 立方体 24 个旋转的群，同构于四条对角线的置换。",
-      "extra_en": "The 24 rotations of a cube, isomorphic to the permutations of its four diagonals. A rotation is determined by how it permutes the body diagonals, giving the abstract permutation group a geometric body."
+      "extra_en": "The 24 rotations of a cube, isomorphic to the permutations of its four diagonals. A rotation is determined by how it permutes the body diagonals, giving the abstract permutation group a geometric body.",
+      "sc": "table5"
     },
     {
       "id": "def_156",
@@ -2736,7 +2812,8 @@
       "sub_zh": "群表",
       "sub_en": "",
       "extra_zh": "群表 把 D₃ 任意两元素相乘的结果列成一张 6×6 的乘法表。",
-      "extra_en": "A 6×6 table of all products of pairs of elements of D₃. The Cayley table makes “what a group is” concrete: each row and column lists every element once."
+      "extra_en": "A 6×6 table of all products of pairs of elements of D₃. The Cayley table makes “what a group is” concrete: each row and column lists every element once.",
+      "sc": "table5"
     },
     {
       "id": "def_157",
@@ -2753,7 +2830,8 @@
       "sub_zh": "|G| = 6 · 与 C₆ 同构",
       "sub_en": "",
       "extra_zh": "|G| = 6 · 与 C₆ 同构 六个六次单位根在乘法下构成的群。",
-      "extra_en": "The six sixth roots of unity under multiplication. One group, two faces: roots under multiplication, angles under addition."
+      "extra_en": "The six sixth roots of unity under multiplication. One group, two faces: roots under multiplication, angles under addition.",
+      "sc": "table5"
     },
     {
       "id": "def_158",
@@ -2765,7 +2843,8 @@
       "sub_zh": "远古（前 3000 年起）",
       "sub_en": "",
       "extra_zh": "远古（前 3000 年起） 最早的两类数学活动：把东西数清楚，把长度和面积量出来。",
-      "extra_en": "The two earliest mathematical activities: counting things and measuring lengths and areas. Counting gives the integers, measuring gives fractions; the two lines later merge into number systems."
+      "extra_en": "The two earliest mathematical activities: counting things and measuring lengths and areas. Counting gives the integers, measuring gives fractions; the two lines later merge into number systems.",
+      "sc": "table6"
     },
     {
       "id": "def_159",
@@ -2777,7 +2856,8 @@
       "sub_zh": "古希腊（前 3 世纪）",
       "sub_en": "",
       "extra_zh": "古希腊（前 3 世纪） 从几条公设出发、用尺规作图构造的平面与空间几何。",
-      "extra_en": "Plane and solid geometry built by straightedge and compass from a handful of postulates. The first successful example of axiomatic deduction: conclusions from reasoning, not measurement."
+      "extra_en": "Plane and solid geometry built by straightedge and compass from a handful of postulates. The first successful example of axiomatic deduction: conclusions from reasoning, not measurement.",
+      "sc": "table6"
     },
     {
       "id": "def_160",
@@ -2793,7 +2873,8 @@
       "sub_zh": "17 世纪（1637）",
       "sub_en": "",
       "extra_zh": "17 世纪（1637） 给平面或空间的每个点配上一组数。",
-      "extra_en": "Assigning a tuple of numbers to each point of the plane or of space. It translates figures into equations, so geometry becomes algebra."
+      "extra_en": "Assigning a tuple of numbers to each point of the plane or of space. It translates figures into equations, so geometry becomes algebra.",
+      "sc": "table6"
     },
     {
       "id": "def_161",
@@ -2817,7 +2898,8 @@
       "sub_zh": "19 世纪（1830 前后）",
       "sub_en": "",
       "extra_zh": "19 世纪（1830 前后） 用方程根的对称群判断方程能不能用根式求解。",
-      "extra_en": "Deciding solvability by radicals through the symmetry group of the roots. Solving equations is translated into reading group structure — the turn from objects to structures."
+      "extra_en": "Deciding solvability by radicals through the symmetry group of the roots. Solving equations is translated into reading group structure — the turn from objects to structures.",
+      "sc": "table6"
     },
     {
       "id": "def_163",
@@ -2829,7 +2911,8 @@
       "sub_zh": "19 世纪（1854）",
       "sub_en": "",
       "extra_zh": "19 世纪（1854） 在弯曲空间上度量长度与角度的几何。",
-      "extra_en": "Geometry measuring length and angle on curved spaces. Earth, gravitational fields and surfaces are not flat; one needs a metric that is locally flat yet globally curved."
+      "extra_en": "Geometry measuring length and angle on curved spaces. Earth, gravitational fields and surfaces are not flat; one needs a metric that is locally flat yet globally curved.",
+      "sc": "table6"
     },
     {
       "id": "def_164",
@@ -2841,7 +2924,8 @@
       "sub_zh": "20 世纪初（1915）",
       "sub_en": "",
       "extra_zh": "20 世纪初（1915） 把引力解释为时空弯曲的物理理论。",
-      "extra_en": "The theory treating gravity as the curvature of spacetime. Gravity is no longer a force but the geometry of spacetime — physics becomes pure geometry."
+      "extra_en": "The theory treating gravity as the curvature of spacetime. Gravity is no longer a force but the geometry of spacetime — physics becomes pure geometry.",
+      "sc": "table6"
     },
     {
       "id": "def_165",
@@ -2853,7 +2937,8 @@
       "sub_zh": "20 世纪中（1958–1965）",
       "sub_en": "",
       "extra_zh": "20 世纪中（1958–1965） 把「代数簇」推广到任意交换环上的几何对象。",
-      "extra_en": "Generalising algebraic varieties to geometric objects over any commutative ring. Integer equations, nilpotents and families all become geometry; algebra and number theory merge."
+      "extra_en": "Generalising algebraic varieties to geometric objects over any commutative ring. Integer equations, nilpotents and families all become geometry; algebra and number theory merge.",
+      "sc": "table6"
     },
     {
       "id": "def_166",
@@ -2865,7 +2950,8 @@
       "sub_zh": "20 世纪末（1975–1982）",
       "sub_en": "",
       "extra_zh": "20 世纪末（1975–1982） 维数不是整数、放大后还能看见结构的集合。",
-      "extra_en": "Sets of non-integer dimension that show structure at every zoom level. A line can have dimension other than 1 — this changed what dimension means."
+      "extra_en": "Sets of non-integer dimension that show structure at every zoom level. A line can have dimension other than 1 — this changed what dimension means.",
+      "sc": "table6"
     },
     {
       "id": "def_167",
@@ -2877,7 +2963,8 @@
       "sub_zh": "当代（1984–1995）",
       "sub_en": "",
       "extra_zh": "当代（1984–1995） 用高维弯曲空间和镜像对称描述基本粒子的理论框架。",
-      "extra_en": "A framework describing fundamental particles through higher-dimensional curved spaces and mirror symmetry. It turned a geometric expectation — two unrelated-looking Calabi–Yau manifolds are equivalent — into testable conjectures."
+      "extra_en": "A framework describing fundamental particles through higher-dimensional curved spaces and mirror symmetry. It turned a geometric expectation — two unrelated-looking Calabi–Yau manifolds are equivalent — into testable conjectures.",
+      "sc": "table6"
     },
     {
       "id": "def_168",
@@ -2893,7 +2980,8 @@
       "sub_zh": "经典命题演算",
       "sub_en": "",
       "extra_zh": "经典命题演算 用 ∧、∨、¬ 组合命题，按真值表判断真假。",
-      "extra_en": "Combining propositions with ∧, ∨, ¬ and evaluating them by truth tables. It turns “is this inference valid?” into a finite checkable table."
+      "extra_en": "Combining propositions with ∧, ∨, ¬ and evaluating them by truth tables. It turns “is this inference valid?” into a finite checkable table.",
+      "sc": "table9"
     },
     {
       "id": "def_169",
@@ -2910,7 +2998,8 @@
       "sub_zh": "一阶语言与结构",
       "sub_en": "",
       "extra_zh": "一阶语言与结构 加上「对所有」∀ 和「存在」∃ 之后，能说「每个元素都…」。",
-      "extra_en": "Adding ∀ and ∃ so one can say “every element…”. Analysis cannot write “for every ε there is δ” without quantifiers."
+      "extra_en": "Adding ∀ and ∃ so one can say “every element…”. Analysis cannot write “for every ε there is δ” without quantifiers.",
+      "sc": "table9"
     },
     {
       "id": "def_170",
@@ -2927,7 +3016,8 @@
       "sub_zh": "一阶逻辑的元定理",
       "sub_en": "",
       "extra_zh": "一阶逻辑的元定理 一阶逻辑的命题：证明能推出的恰好是语义上成立的；有限条件就够推出模型。",
-      "extra_en": "The theorems of first-order logic: provability matches truth; finitely satisfiable theories have models. It guarantees syntax and semantics agree, which makes formal proof meaningful."
+      "extra_en": "The theorems of first-order logic: provability matches truth; finitely satisfiable theories have models. It guarantees syntax and semantics agree, which makes formal proof meaningful.",
+      "sc": "table9"
     },
     {
       "id": "def_171",
@@ -2943,7 +3033,8 @@
       "sub_zh": "判定问题",
       "sub_en": "",
       "extra_zh": "判定问题 问一个理论里有没有算法能在有限步内判定每条命题。",
-      "extra_en": "Whether a theory has an algorithm deciding every statement in finite time. Whether mathematical truth can be decided mechanically — where logic meets computation."
+      "extra_en": "Whether a theory has an algorithm deciding every statement in finite time. Whether mathematical truth can be decided mechanically — where logic meets computation.",
+      "sc": "table9"
     },
     {
       "id": "def_172",
@@ -2960,7 +3051,8 @@
       "sub_zh": "逻辑",
       "sub_en": "",
       "extra_zh": "逻辑 足够强且相容的形式系统里，总有既不能证也不能否的命题。",
-      "extra_en": "In any consistent sufficiently strong formal system there are statements neither provable nor refutable. It draws the line between provable and true and ends the dream of axiomatising everything."
+      "extra_en": "In any consistent sufficiently strong formal system there are statements neither provable nor refutable. It draws the line between provable and true and ends the dream of axiomatising everything.",
+      "sc": "table9"
     },
     {
       "id": "def_173",
@@ -2977,7 +3069,8 @@
       "sub_zh": "逻辑",
       "sub_en": "",
       "extra_zh": "逻辑 证明与程序是同一件事的两面。",
-      "extra_en": "Proofs and programs are two sides of the same thing. A type checker can serve as a proof checker — the theoretical basis of proof assistants like Lean."
+      "extra_en": "Proofs and programs are two sides of the same thing. A type checker can serve as a proof checker — the theoretical basis of proof assistants like Lean.",
+      "sc": "table9"
     },
     {
       "id": "def_174",
@@ -2992,7 +3085,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 一个只能读写纸带和左右移动的抽象计算装置。",
-      "extra_en": "An abstract device with tape, head and finite states. It defines “computable” as mechanical operations, turning it into a mathematical question."
+      "extra_en": "An abstract device with tape, head and finite states. It defines “computable” as mechanical operations, turning it into a mathematical question.",
+      "sc": "table9"
     },
     {
       "id": "def_175",
@@ -3006,7 +3100,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 没有算法能对所有程序判断它会不会停。",
-      "extra_en": "No algorithm can tell whether every program halts. The first proven undecidable problem; some questions are inherently uncomputable."
+      "extra_en": "No algorithm can tell whether every program halts. The first proven undecidable problem; some questions are inherently uncomputable.",
+      "sc": "table9"
     },
     {
       "id": "def_176",
@@ -3021,7 +3116,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 把问题 A 翻译成问题 B：解 B 就能解 A。",
-      "extra_en": "Translating problem A into problem B: solving B solves A. It orders problems by difficulty and makes NP-completeness rigorous."
+      "extra_en": "Translating problem A into problem B: solving B solves A. It orders problems by difficulty and makes NP-completeness rigorous.",
+      "sc": "table9"
     },
     {
       "id": "def_177",
@@ -3039,7 +3135,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 容易验证的问题是否也容易求解。",
-      "extra_en": "Whether problems easy to check are also easy to solve. A technical-looking question that carries cryptography, optimisation and algorithm design with it."
+      "extra_en": "Whether problems easy to check are also easy to solve. A technical-looking question that carries cryptography, optimisation and algorithm design with it.",
+      "sc": "table9"
     },
     {
       "id": "def_178",
@@ -3055,7 +3152,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 NP 中最难的问题类：每个 NP 问题都能归约到它。",
-      "extra_en": "The hardest problems in NP: every NP problem reduces to them. One problem can represent a whole class, so studying the class reduces to studying one instance."
+      "extra_en": "The hardest problems in NP: every NP problem reduces to them. One problem can represent a whole class, so studying the class reduces to studying one instance.",
+      "sc": "table9"
     },
     {
       "id": "def_179",
@@ -3070,7 +3168,8 @@
       "sub_zh": "可计算",
       "sub_en": "",
       "extra_zh": "可计算 按时间或空间随输入增长的速度给问题分层的等级表。",
-      "extra_en": "A hierarchy grading problems by how time or space grows with input. It makes “hard” quantitative: more resources solve more problems."
+      "extra_en": "A hierarchy grading problems by how time or space grows with input. It makes “hard” quantitative: more resources solve more problems.",
+      "sc": "table9"
     },
     {
       "id": "def_180",
@@ -3086,7 +3185,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 用几个压缩副本反复叠出来的图形，如分形树、Koch 曲线。",
-      "extra_en": "A figure built by repeatedly overlaying several contractive copies, like a fractal tree or Koch curve. Intricate figures come from a few rules — the principle behind fractals and image compression."
+      "extra_en": "A figure built by repeatedly overlaying several contractive copies, like a fractal tree or Koch curve. Intricate figures come from a few rules — the principle behind fractals and image compression.",
+      "sc": "table9"
     },
     {
       "id": "def_181",
@@ -3103,7 +3203,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 把「维数」推广到非整数的两种定义。",
-      "extra_en": "Two definitions extending dimension to non-integers. A curve can be more complex than dimension 1, so dimension needs a subtler definition."
+      "extra_en": "Two definitions extending dimension to non-integers. A curve can be more complex than dimension 1, so dimension needs a subtler definition.",
+      "sc": "table9"
     },
     {
       "id": "def_182",
@@ -3121,7 +3222,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 两个最标准的自相似分形：无限长的曲线和没有长度的尘埃。",
-      "extra_en": "The two standard self-similar fractals: an infinitely long curve and a dust of zero length. They show the simplest way infinite iteration produces non-integer dimension."
+      "extra_en": "The two standard self-similar fractals: an infinitely long curve and a dust of zero length. They show the simplest way infinite iteration produces non-integer dimension.",
+      "sc": "table9"
     },
     {
       "id": "def_183",
@@ -3137,7 +3239,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 一个二次映射反复迭代，周期会不断加倍，最后进入混沌。",
-      "extra_en": "Iterating a quadratic map; periods double until chaos sets in. The simplest one-dimensional model shows the passage from order to chaos."
+      "extra_en": "Iterating a quadratic map; periods double until chaos sets in. The simplest one-dimensional model shows the passage from order to chaos.",
+      "sc": "table9"
     },
     {
       "id": "def_184",
@@ -3152,7 +3255,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 初值差一点，过一段时间结果差别巨大。",
-      "extra_en": "A tiny change in initial conditions leads to huge differences later. It explains why long-term prediction is impossible in principle (weather is the example)."
+      "extra_en": "A tiny change in initial conditions leads to huge differences later. It explains why long-term prediction is impossible in principle (weather is the example).",
+      "sc": "table9"
     },
     {
       "id": "def_185",
@@ -3169,7 +3273,8 @@
       "sub_zh": "分形",
       "sub_en": "",
       "extra_zh": "分形 轨道最终落进去的、具有分形结构的集合，以及衡量「跑开多快」的数。",
-      "extra_en": "A fractal set orbits finally fall into, plus the numbers measuring how fast nearby orbits diverge. The attractor says where orbits end up; Lyapunov exponents say how sensitive they are."
+      "extra_en": "A fractal set orbits finally fall into, plus the numbers measuring how fast nearby orbits diverge. The attractor says where orbits end up; Lyapunov exponents say how sensitive they are.",
+      "sc": "table9"
     },
     {
       "id": "def_186",
@@ -3185,7 +3290,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 一列依次相接的群和映射，满足「再接一次就是零」。",
-      "extra_en": "A sequence of groups and maps where two consecutive maps compose to zero. It translates the holes of a space into algebraic homology groups so they can be computed."
+      "extra_en": "A sequence of groups and maps where two consecutive maps compose to zero. It translates the holes of a space into algebraic homology groups so they can be computed.",
+      "sc": "table9"
     },
     {
       "id": "def_187",
@@ -3201,7 +3307,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 两种构造同调群的方法：用三角形拼，或用所有连续映射。",
-      "extra_en": "Two constructions of homology: by simplices, or by all continuous maps. Singular homology applies to any space, simplicial is computable; they agree on triangulable spaces."
+      "extra_en": "Two constructions of homology: by simplices, or by all continuous maps. Singular homology applies to any space, simplicial is computable; they agree on triangulable spaces.",
+      "sc": "table9"
     },
     {
       "id": "def_188",
@@ -3217,7 +3324,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 把同调的链反过来构造的空间不变量，还多了一个乘法。",
-      "extra_en": "A cohomology invariant built from dual chains, carrying an extra product. The cup product makes cohomology more than the dual of homology; it is the topological version of the wedge product of differential forms."
+      "extra_en": "A cohomology invariant built from dual chains, carrying an extra product. The cup product makes cohomology more than the dual of homology; it is the topological version of the wedge product of differential forms.",
+      "sc": "table9"
     },
     {
       "id": "def_189",
@@ -3233,7 +3341,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 层是「每个开集上挂一组局部数据，并且能粘起来」的对象。",
-      "extra_en": "A sheaf assigns local data to every open set, with restriction and gluing. Local data must glue into global data — sheaves make “gluing” precise."
+      "extra_en": "A sheaf assigns local data to every open set, with restriction and gluing. Local data must glue into global data — sheaves make “gluing” precise.",
+      "sc": "table9"
     },
     {
       "id": "def_190",
@@ -3249,7 +3358,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 用开覆盖的重叠关系来算层上同调的两种方法。",
-      "extra_en": "Two ways to compute sheaf cohomology from overlaps of an open cover. Global obstructions can be computed from local data without triangulating."
+      "extra_en": "Two ways to compute sheaf cohomology from overlaps of an open cover. Global obstructions can be computed from local data without triangulating.",
+      "sc": "table9"
     },
     {
       "id": "def_191",
@@ -3264,7 +3374,8 @@
       "sub_zh": "同调",
       "sub_en": "",
       "extra_zh": "同调 把空间切成块，用重叠记录块与块之间的连接，同调量出「拼不成整体」的差额。",
-      "extra_en": "Cut a space into pieces, record overlaps, and homology measures the failure of local data to glue globally. “Everything is locally fine yet globally not” is a central geometric phenomenon; homology quantifies it."
+      "extra_en": "Cut a space into pieces, record overlaps, and homology measures the failure of local data to glue globally. “Everything is locally fine yet globally not” is a central geometric phenomenon; homology quantifies it.",
+      "sc": "table9"
     },
     {
       "id": "def_192",
@@ -3390,7 +3501,8 @@
       "sub_zh": "E7 · 复形的局部化",
       "sub_en": "",
       "extra_zh": "E7 · 复形的局部化 把拟同构当成可逆的复形范畴，用来计算导出函子。",
-      "extra_en": "The category of complexes in which quasi-isomorphisms become invertible, used to compute derived functors. Exact sequences lose information in an abelian category; the derived category restores it — Ext and Tor live here."
+      "extra_en": "The category of complexes in which quasi-isomorphisms become invertible, used to compute derived functors. Exact sequences lose information in an abelian category; the derived category restores it — Ext and Tor live here.",
+      "sc": "table15"
     },
     {
       "id": "def_200",
@@ -3422,7 +3534,8 @@
       "sub_zh": "F2 · 前沿（尚未教材化）",
       "sub_en": "",
       "extra_zh": "F2 · 前沿（尚未教材化） 把交换环升级成「谱」、把概型升级成带同伦信息的几何。",
-      "extra_en": "Geometry with commutative rings upgraded to spectra and schemes carrying homotopy information. Classical geometry discards nilpotents and homotopy data; in the derived world deformation theory becomes complete."
+      "extra_en": "Geometry with commutative rings upgraded to spectra and schemes carrying homotopy information. Classical geometry discards nilpotents and homotopy data; in the derived world deformation theory becomes complete.",
+      "sc": "table15"
     },
     {
       "id": "def_202",
@@ -3439,7 +3552,8 @@
       "sub_zh": "F3 · 前沿（尚未教材化）",
       "sub_en": "",
       "extra_zh": "F3 · 前沿（尚未教材化） 用「有限集上的层」重建拓扑环与拓扑模的代数。",
-      "extra_en": "Rebuilding topological rings and modules as sheaves on profinite sets. Topological modules fail to form an abelian category; condensing restores algebra and derived functors."
+      "extra_en": "Rebuilding topological rings and modules as sheaves on profinite sets. Topological modules fail to form an abelian category; condensing restores algebra and derived functors.",
+      "sc": "table15"
     },
     {
       "id": "def_203",
@@ -9846,6 +9960,174 @@
     },
     {
       "id": "rel:0463",
+      "from": "def_083",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一次多项式 f(x) = ax + b（a ≠ 0）零点唯一、图像为直线，属于「一次与二次函数」课程格条目「一次函数」（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0464",
+      "from": "def_084",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "二次多项式 f(x) = ax² + bx + c（a ≠ 0）图像为抛物线，属于「一次与二次函数」课程格条目「二次函数」（出处 人教A版必修一）。"
+    },
+    {
+      "id": "rel:0465",
+      "from": "def_087",
+      "to": "s_letter",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一个未知数、一个一次方程 ax = b 是最简的简易方程，属于「用字母表示数」课程格条目「简易方程」（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0466",
+      "from": "def_088",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "两个未知数、一个一次方程 Ax + By = C 的解集是一条直线：解集维数 = 未知数个数 − 独立方程个数，属于「线性方程组解的结构」课程格条目「解空间的维数」。"
+    },
+    {
+      "id": "rel:0467",
+      "from": "def_089",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "三个未知数、一个一次方程 Ax + By + Cz = D 的解集是 R³ 中的平面，属于「空间解析几何」课程格条目「平面与直线方程」（出处 人教A版选择性必修一·空间向量与立体几何）。"
+    },
+    {
+      "id": "rel:0468",
+      "from": "def_090",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "四个未知数、一个一次方程的解集是 R⁴ 中的三维超平面，维数 = n − 1，属于「线性方程组解的结构」课程格条目「解空间的维数」。"
+    },
+    {
+      "id": "rel:0469",
+      "from": "def_096",
+      "to": "b_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ 每层补上一种「做不了」的事，是「实数完备与数系结构」课程格的数系扩张主线（出处 Rudin 第 1 章）。"
+    },
+    {
+      "id": "rel:0470",
+      "from": "def_097",
+      "to": "g_cplx",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "把常数项由 −1 改为 +1，方程从两个实根变成没有实根、解跑到复平面成为 ±i，属于「复数与复平面」课程格条目「虚数单位 i² = −1」（出处 人教A版必修二·复数）。"
+    },
+    {
+      "id": "rel:0471",
+      "from": "def_098",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "把一次项系数 b 变号使两根之和由 −b/a 变为 b/a、乘积不变，是韦达定理的直接读法，属于「一元二次方程」课程格条目「韦达定理」（出处 人教A版必修一）。"
+    },
+    {
+      "id": "rel:0472",
+      "from": "def_100",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "Ax² + Bxy + Cy² 中把交叉项系数变号等价于翻转一根坐标轴、改变主轴方向，属于「线性代数」课程格条目「二次型与正定性」。"
+    },
+    {
+      "id": "rel:0473",
+      "from": "def_105",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "一次多项式 ax + b 是「一次与二次函数」课程格条目「一次函数」的基本形态（出处 人教A版七年级上）。"
+    },
+    {
+      "id": "rel:0474",
+      "from": "def_138",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "(x + y + z)ⁿ 展开的系数 n!/(i!j!k!) 是二项式定理的推广，属于「数列」课程格条目「二项式定理」（出处 人教A版选择性必修第三册·计数原理）。"
+    },
+    {
+      "id": "rel:0475",
+      "from": "def_002",
+      "to": "s_coord",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "平面上的点用一对有序实数 (x, y) 表示位置，属于「数对与坐标系」课程格条目「数对」「平面直角坐标系」。"
+    },
+    {
+      "id": "rel:0476",
+      "from": "def_038",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "status": "confirmed",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed",
+      "evidence": "x²/a² + y²/b² + z²/c² = 1 围成的椭球是二次曲面的标准型之一，属于「空间解析几何」课程格条目「二次曲面」。"
+    },
+    {
+      "id": "rel:0477",
       "from": "def_009",
       "to": "j_quad",
       "type": "part_of",
@@ -9858,7 +10140,7 @@
       "rationale": "定义「一元二次」的归属格就是「一元二次方程」。"
     },
     {
-      "id": "rel:0464",
+      "id": "rel:0478",
       "from": "def_010",
       "to": "b_vec3",
       "type": "part_of",
@@ -9871,7 +10153,7 @@
       "rationale": "二次曲面是空间解析几何课程格中的明确条目。"
     },
     {
-      "id": "rel:0465",
+      "id": "rel:0479",
       "from": "def_010",
       "to": "def_011",
       "type": "recommended_before",
@@ -9884,7 +10166,7 @@
       "rationale": "二次曲面的标准型分类以二次型的惯性指数为工具；建议先学二次型。"
     },
     {
-      "id": "rel:0466",
+      "id": "rel:0480",
       "from": "def_011",
       "to": "b_linalg",
       "type": "part_of",
@@ -9897,7 +10179,7 @@
       "rationale": "二次型与正定性是线性代数课程格的内容。"
     },
     {
-      "id": "rel:0467",
+      "id": "rel:0481",
       "from": "def_014",
       "to": "def_050",
       "type": "related_to",
@@ -9910,7 +10192,7 @@
       "rationale": "三次型与计数代数几何有直接联系。"
     },
     {
-      "id": "rel:0468",
+      "id": "rel:0482",
       "from": "def_015",
       "to": "def_024",
       "type": "special_case_of",
@@ -9923,7 +10205,7 @@
       "rationale": "椭圆曲线是亏格 1 的非奇异射影代数曲线，是代数曲线的特例。"
     },
     {
-      "id": "rel:0469",
+      "id": "rel:0483",
       "from": "def_019",
       "to": "def_024",
       "type": "special_case_of",
@@ -9936,7 +10218,7 @@
       "rationale": "高次曲线（d ≥ 5）是平面代数曲线的子类。"
     },
     {
-      "id": "rel:0470",
+      "id": "rel:0484",
       "from": "def_023",
       "to": "def_022",
       "type": "requires",
@@ -9949,7 +10231,7 @@
       "rationale": "级数反演研究的是形式幂级数的复合逆，先修幂级数。"
     },
     {
-      "id": "rel:0471",
+      "id": "rel:0485",
       "from": "def_027",
       "to": "def_050",
       "type": "related_to",
@@ -9962,7 +10244,7 @@
       "rationale": "概型把方程解集换成环的素谱，是代数几何的语言。"
     },
     {
-      "id": "rel:0472",
+      "id": "rel:0486",
       "from": "def_030",
       "to": "def_025",
       "type": "special_case_of",
@@ -9975,7 +10257,7 @@
       "rationale": "三次曲面是代数曲面的一种。"
     },
     {
-      "id": "rel:0473",
+      "id": "rel:0487",
       "from": "def_030",
       "to": "def_050",
       "type": "related_to",
@@ -9988,7 +10270,7 @@
       "rationale": "三次曲面上的 27 条直线是代数几何的经典对象。"
     },
     {
-      "id": "rel:0474",
+      "id": "rel:0488",
       "from": "def_038",
       "to": "def_010",
       "type": "special_case_of",
@@ -10001,7 +10283,7 @@
       "rationale": "椭球是紧致二次曲面，属于二次曲面的特例。"
     },
     {
-      "id": "rel:0475",
+      "id": "rel:0489",
       "from": "def_039",
       "to": "def_024",
       "type": "special_case_of",
@@ -10014,7 +10296,7 @@
       "rationale": "尖点三次曲线是平面代数曲线 y² = x³。"
     },
     {
-      "id": "rel:0476",
+      "id": "rel:0490",
       "from": "def_047",
       "to": "def_163",
       "type": "related_to",
@@ -10027,7 +10309,7 @@
       "rationale": "辛几何与黎曼几何的对照说明了局部不变量的有无。"
     },
     {
-      "id": "rel:0477",
+      "id": "rel:0491",
       "from": "def_048",
       "to": "def_008",
       "type": "recommended_before",
@@ -10040,7 +10322,7 @@
       "rationale": "切触几何研究超平面场，建议先了解超平面。"
     },
     {
-      "id": "rel:0478",
+      "id": "rel:0492",
       "from": "def_048",
       "to": "def_047",
       "type": "related_to",
@@ -10053,7 +10335,7 @@
       "rationale": "切触几何是辛几何在奇数维的类比。"
     },
     {
-      "id": "rel:0479",
+      "id": "rel:0493",
       "from": "def_037",
       "to": "def_058",
       "type": "instance_of",
@@ -10066,7 +10348,7 @@
       "rationale": "莫比乌斯带是底为 S¹、纤维为区间的非平凡纤维丛实例；方向改为实例 → 类。"
     },
     {
-      "id": "rel:0480",
+      "id": "rel:0494",
       "from": "def_059",
       "to": "s_frac",
       "type": "part_of",
@@ -10079,7 +10361,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0481",
+      "id": "rel:0495",
       "from": "def_060",
       "to": "s_area",
       "type": "part_of",
@@ -10092,7 +10374,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0482",
+      "id": "rel:0496",
       "from": "def_061",
       "to": "s_letter",
       "type": "part_of",
@@ -10105,7 +10387,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0483",
+      "id": "rel:0497",
       "from": "def_062",
       "to": "s_prop",
       "type": "part_of",
@@ -10118,7 +10400,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0484",
+      "id": "rel:0498",
       "from": "def_063",
       "to": "s_coord",
       "type": "part_of",
@@ -10131,7 +10413,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0485",
+      "id": "rel:0499",
       "from": "def_064",
       "to": "s_stat",
       "type": "part_of",
@@ -10144,7 +10426,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0486",
+      "id": "rel:0500",
       "from": "def_065",
       "to": "j_real",
       "type": "part_of",
@@ -10157,7 +10439,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0487",
+      "id": "rel:0501",
       "from": "def_066",
       "to": "j_quad",
       "type": "part_of",
@@ -10170,7 +10452,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0488",
+      "id": "rel:0502",
       "from": "def_067",
       "to": "j_pyth",
       "type": "part_of",
@@ -10183,7 +10465,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0489",
+      "id": "rel:0503",
       "from": "def_068",
       "to": "j_func",
       "type": "part_of",
@@ -10196,7 +10478,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0490",
+      "id": "rel:0504",
       "from": "def_069",
       "to": "j_sys",
       "type": "part_of",
@@ -10209,7 +10491,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0491",
+      "id": "rel:0505",
       "from": "def_070",
       "to": "j_prob",
       "type": "part_of",
@@ -10222,7 +10504,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0492",
+      "id": "rel:0506",
       "from": "def_071",
       "to": "g_seq",
       "type": "part_of",
@@ -10235,7 +10517,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0493",
+      "id": "rel:0507",
       "from": "def_072",
       "to": "g_trig",
       "type": "part_of",
@@ -10248,7 +10530,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0494",
+      "id": "rel:0508",
       "from": "def_073",
       "to": "g_conic",
       "type": "part_of",
@@ -10261,7 +10543,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0495",
+      "id": "rel:0509",
       "from": "def_074",
       "to": "g_cplx",
       "type": "part_of",
@@ -10274,7 +10556,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0496",
+      "id": "rel:0510",
       "from": "def_075",
       "to": "g_mat",
       "type": "part_of",
@@ -10287,7 +10569,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0497",
+      "id": "rel:0511",
       "from": "def_076",
       "to": "g_dist",
       "type": "part_of",
@@ -10300,7 +10582,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0498",
+      "id": "rel:0512",
       "from": "def_077",
       "to": "b_real",
       "type": "part_of",
@@ -10313,7 +10595,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0499",
+      "id": "rel:0513",
       "from": "def_078",
       "to": "b_linsys",
       "type": "part_of",
@@ -10326,7 +10608,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0500",
+      "id": "rel:0514",
       "from": "def_079",
       "to": "b_vec3",
       "type": "part_of",
@@ -10339,7 +10621,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0501",
+      "id": "rel:0515",
       "from": "def_079",
       "to": "def_011",
       "type": "related_to",
@@ -10352,7 +10634,7 @@
       "rationale": "空间解析几何把二次曲面归结为二次型。"
     },
     {
-      "id": "rel:0502",
+      "id": "rel:0516",
       "from": "def_080",
       "to": "b_calc",
       "type": "part_of",
@@ -10365,7 +10647,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0503",
+      "id": "rel:0517",
       "from": "def_081",
       "to": "b_linalg",
       "type": "part_of",
@@ -10378,7 +10660,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0504",
+      "id": "rel:0518",
       "from": "def_082",
       "to": "b_prob",
       "type": "part_of",
@@ -10391,7 +10673,7 @@
       "rationale": "同名定义归属同名课程格。"
     },
     {
-      "id": "rel:0505",
+      "id": "rel:0519",
       "from": "def_089",
       "to": "def_008",
       "type": "related_to",
@@ -10404,7 +10686,7 @@
       "rationale": "三元一次方程的解集是 R³ 中的平面（超平面）。"
     },
     {
-      "id": "rel:0506",
+      "id": "rel:0520",
       "from": "def_090",
       "to": "def_081",
       "type": "related_to",
@@ -10417,7 +10699,7 @@
       "rationale": "高维线性方程的解集由线性代数描述。"
     },
     {
-      "id": "rel:0507",
+      "id": "rel:0521",
       "from": "def_091",
       "to": "g_conic",
       "type": "part_of",
@@ -10430,7 +10712,7 @@
       "rationale": "离心率与准线是圆锥曲线课程格中的条目。"
     },
     {
-      "id": "rel:0508",
+      "id": "rel:0522",
       "from": "def_100",
       "to": "def_011",
       "type": "related_to",
@@ -10443,7 +10725,7 @@
       "rationale": "交叉项变号会改变二次型的主轴方向。"
     },
     {
-      "id": "rel:0509",
+      "id": "rel:0523",
       "from": "def_102",
       "to": "def_011",
       "type": "related_to",
@@ -10456,7 +10738,7 @@
       "rationale": "二阶线性 PDE 按主符号的二次型分类。"
     },
     {
-      "id": "rel:0510",
+      "id": "rel:0524",
       "from": "def_116",
       "to": "def_072",
       "type": "recommended_before",
@@ -10469,7 +10751,7 @@
       "rationale": "傅里叶级数部分需要三角函数；节点合并泰勒与傅里叶，故只作推荐先修。"
     },
     {
-      "id": "rel:0511",
+      "id": "rel:0525",
       "from": "def_130",
       "to": "def_015",
       "type": "requires",
@@ -10482,7 +10764,7 @@
       "rationale": "椭圆纤维化曲面的一般纤维是椭圆曲线。"
     },
     {
-      "id": "rel:0512",
+      "id": "rel:0526",
       "from": "def_137",
       "to": "g_seq",
       "type": "part_of",
@@ -10495,7 +10777,7 @@
       "rationale": "二项式定理列在数列课程格的条目中。"
     },
     {
-      "id": "rel:0513",
+      "id": "rel:0527",
       "from": "def_011",
       "to": "def_141",
       "type": "special_case_of",
@@ -10508,7 +10790,7 @@
       "rationale": "二次型是 d 次型在 d = 2 时的特例；方向改为特例 → 一般。"
     },
     {
-      "id": "rel:0514",
+      "id": "rel:0528",
       "from": "def_143",
       "to": "def_035",
       "type": "related_to",
@@ -10521,7 +10803,7 @@
       "rationale": "复合节点「球面 S² / 环面 T²」包含球面 S²。"
     },
     {
-      "id": "rel:0515",
+      "id": "rel:0529",
       "from": "def_146",
       "to": "def_037",
       "type": "related_to",
@@ -10534,7 +10816,7 @@
       "rationale": "复合节点「莫比乌斯带 / Hopf 纤维化」包含莫比乌斯带。"
     },
     {
-      "id": "rel:0516",
+      "id": "rel:0530",
       "from": "def_160",
       "to": "def_073",
       "type": "related_to",
@@ -10547,7 +10829,7 @@
       "rationale": "笛卡尔坐标系把圆锥曲线翻译成二次方程。"
     },
     {
-      "id": "rel:0517",
+      "id": "rel:0531",
       "from": "def_171",
       "to": "def_175",
       "type": "related_to",
@@ -10560,7 +10842,7 @@
       "rationale": "停机问题是不可判定性的标准实例。"
     },
     {
-      "id": "rel:0518",
+      "id": "rel:0532",
       "from": "def_175",
       "to": "def_174",
       "type": "requires",
@@ -10573,7 +10855,7 @@
       "rationale": "停机问题问的是给定图灵机在输入上是否停机。"
     },
     {
-      "id": "rel:0519",
+      "id": "rel:0533",
       "from": "def_176",
       "to": "def_171",
       "type": "related_to",
@@ -10586,7 +10868,7 @@
       "rationale": "多一归约用于传递可判定性与不可判定性。"
     },
     {
-      "id": "rel:0520",
+      "id": "rel:0534",
       "from": "def_177",
       "to": "def_174",
       "type": "requires",
@@ -10599,7 +10881,7 @@
       "rationale": "P 用确定型图灵机的多项式时间定义。"
     },
     {
-      "id": "rel:0521",
+      "id": "rel:0535",
       "from": "def_178",
       "to": "def_174",
       "type": "related_to",
@@ -10612,7 +10894,7 @@
       "rationale": "Cook–Levin 定理用非确定图灵机刻画 NP。"
     },
     {
-      "id": "rel:0522",
+      "id": "rel:0536",
       "from": "def_178",
       "to": "def_176",
       "type": "requires",
@@ -10625,7 +10907,7 @@
       "rationale": "NP 完全性由多项式多一归约定义。"
     },
     {
-      "id": "rel:0523",
+      "id": "rel:0537",
       "from": "def_196",
       "to": "def_050",
       "type": "related_to",
@@ -10638,7 +10920,7 @@
       "rationale": "对称代数是多项式环，也是代数几何坐标环的来源。"
     },
     {
-      "id": "rel:0524",
+      "id": "rel:0538",
       "from": "def_197",
       "to": "def_011",
       "type": "requires",
@@ -10651,7 +10933,7 @@
       "rationale": "Clifford 代数 Cl(V, q) 由二次型 q 构造。"
     },
     {
-      "id": "rel:0525",
+      "id": "rel:0539",
       "from": "def_050",
       "to": "def_201",
       "type": "special_case_of",

@@ -36,6 +36,14 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.43 adds: 14 definitions gain a course-cell home; the 114 without one are labelled by scope
+
+- **14 evidenced `part_of` edges** (`curated:v1.43`, each with an evidence sentence) attach definitions that really are course-cell content: `d = 1` / `d = 2` → 一次与二次函数; `σ 改符号 · 一次项` (b changes sign, Viète) → 一元二次方程; `σ 改符号 · Δ 变号` (roots escape to ±i) → 复数与复平面; `系数 = 多项式系数 n!/(i!j!k!)` → 数列（二项式定理）; the 1–4 unknown linear equations → 用字母表示数 / 线性方程组解的结构 / 空间解析几何; `𝔽 换域 · 五次扩张` → 实数完备与数系结构; `σ 改符号 · 二次型符号差` → 线性代数; `ax + b` → 一次与二次函数; `R² 的元素` → 数对与坐标系; `紧致二次曲面` → 空间解析几何.
+- **Resolvable definitions 88 → 102 of 216; `no_home` 128 → 114**, `part_of` 39 → **53**, confirmed relations 525 → **539**.
+- **Scope label `sc` for the remaining 114** (`defs.json`, `search.json`, `get_concept`): `table2` 13, `table3` 16, `table5` 11, `table6` 9, `table9` 24, `table15` 3, `research` 38. These are definitions that belong to the map's other tables (operator level × nesting, topology × local model, finite groups, timeline, logic/computability/fractals/homology, packaged algebras) or are research-level objects — not items of the 24 course cells, so no course-cell home is invented.
+- **Page**: a definition node without a course-cell home shows a 「归属域（不在 24 个课程格）」 block naming the table it belongs to; the `no_home` warning of the learning path now says the same in one line. `get_concept` returns `scope`.
+- **Tests**: 128 unittest cases pass (new `test_v143_course_cell_homes_and_scope_labels`: 14 evidenced edges, each resolves to its cell, 114 remaining with allowed scope labels, scope only on homed-less definitions, `get_concept` exposes `scope`).
+
 ## What v1.42 adds: the 考研 overlay deepens — paper structure, weights, exclusions, typical questions, catch-up chain
 
 - **`kaoyan._meta.paper`**: 150 points / 180 min; 10 single-choice × 5 = 50, 6 fill-ins × 5 = 30, 6 free-response = 70.
@@ -257,7 +265,7 @@ mathmap.defs()         # 216 definitions: statement, key result, textbook source
 mathmap.tables()       # what each of the sixteen tables asks
 mathmap.results()      # table 16: 38 results with placement, tier, status, coordinates
 mathmap.nodes()        # 278 stable identities across all three node types, with aliases
-mathmap.relations()    # 525 reviewed directed relations (v1.32 vocabulary)
+mathmap.relations()    # 539 reviewed directed relations (v1.32 vocabulary)
 mathmap.candidates()   # 114 machine-extracted candidates with review status (104 accepted, 7 deferred, 3 rejected)
 mathmap.search("傅里叶") # unified ranked search: names, IDs, aliases, descriptions, symbols
 mathmap.prerequisites("b_calc", recursive=True)
@@ -322,7 +330,7 @@ Data is CC BY 4.0: use it freely, including commercially, with attribution.
 | `data/defs.json` | 216 definitions with layered explanations |
 | `data/results.json` | 38 results placed in table 16 |
 | `data/nodes.json` | 278 unified identities (cells + definitions + results) |
-| `data/relations.json` | 525 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
+| `data/relations.json` | 539 reviewed directed edges (legacy, promoted candidates, curated definition-layer links, structural relations) |
 | `data/candidates.json` | 114 machine-extracted candidates with quoted evidence and review status |
 | `data/candidate_reviews.json` | 114 review decisions with rationale (104 accepted, 7 deferred, 3 rejected) |
 | `data/relations_curated.json` | curated definition-layer relation source and 8 legacy-edge reclassifications |
@@ -424,6 +432,14 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 125 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.43 新增：14 条定义补上课程格归属 · 其余 114 条标「归属域」**
+
+- **14 条带证据的 `part_of`**（`curated:v1.43`，每条一句 evidence）：`d = 1` / `d = 2`（一次 / 二次多项式）→ 一次与二次函数；`σ 改符号 · 一次项`（b 变号、韦达定理）→ 一元二次方程；`σ 改符号 · Δ 变号`（根跑到 ±i）→ 复数与复平面；`系数 = 多项式系数 n!/(i!j!k!)` → 数列（二项式定理）；1–4 个未知数的一次方程 → 用字母表示数 / 线性方程组解的结构 / 空间解析几何；`𝔽 换域 · 五次扩张` → 实数完备与数系结构；`σ 改符号 · 二次型符号差` → 线性代数；`ax + b` → 一次与二次函数；`R² 的元素` → 数对与坐标系；`紧致二次曲面` → 空间解析几何。
+- **可解析定义 88 → 102 / 216；`no_home` 128 → 114**；`part_of` 39 → **53**；已确认关系 525 → **539**。
+- **其余 114 条加 `sc` 归属域**（`defs.json` / `search.json` / `get_concept`）：表 2 运算层级×嵌套 13、表 3 拓扑×局部模型 16、表 5 有限群 11、表 6 历史 9、表 9 判位账本 24、表 15 封装代数 3、研究级 38。这些本就不是 24 个课程格的条目，不硬造课程格归属。
+- **页面**：无课程格归属的定义节点显示「归属域（不在 24 个课程格）」区块并说明属于哪张表；学习路径的 `no_home` 警告同句说明；`get_concept` 返回 `scope`。
+- **测试**：128 项 unittest 通过（新增 `test_v143_course_cell_homes_and_scope_labels`）。
 
 **v1.42 新增：考研考纲层做深（试卷结构 · 分值权重 · 不考清单 · 常见题型 · 补课链）**
 

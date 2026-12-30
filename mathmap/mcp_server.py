@@ -88,7 +88,7 @@ def _initialize(params: dict) -> dict:
         "serverInfo": {"name": SERVER_NAME, "title": "Math Map", "version": __version__},
         "instructions": (
             "Math Map — a reviewed knowledge graph of mathematics (24 course cells, 216 definitions, "
-            "38 placed results; 278 nodes, 525 confirmed relations). Use search_concepts to find a "
+            "38 placed results; 278 nodes, 539 confirmed relations). Use search_concepts to find a "
             "concept, get_concept for its statement and context, get_prerequisites / get_dependents / "
             "get_relations for structure, find_connection for paths between concepts, "
             "plan_learning_path for an ordered learning route, get_visualization for interactive demos, "

@@ -1,5 +1,5 @@
 {
-  "version": "1.42",
+  "version": "1.43",
   "as_of": "2026-12-28",
   "baseline": {
     "cells": 24,
@@ -11,7 +11,7 @@
     "result_relations": 64,
     "placement_references": 14,
     "nodes": 278,
-    "relations": 525,
+    "relations": 539,
     "candidates": 114
   },
   "relations_by_type": {
@@ -26,7 +26,7 @@
     "instance_of": 5,
     "applies_to": 1,
     "subgroup_of": 7,
-    "part_of": 39,
+    "part_of": 53,
     "quotient_of": 4
   },
   "candidates_by_type": {
@@ -49,7 +49,7 @@
   },
   "relations_by_provenance": {
     "legacy": 110,
-    "curated": 415
+    "curated": 429
   },
   "isolated_nodes": 0,
   "deferred_candidates": [
@@ -172,7 +172,7 @@
   ],
   "graph_audit": {
     "confirmed": {
-      "edges": 525,
+      "edges": 539,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],
@@ -186,7 +186,7 @@
       ]
     },
     "with_candidates": {
-      "edges": 639,
+      "edges": 653,
       "duplicate_ids": [],
       "invalid_targets": [],
       "self_loops": [],

@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "1.32",
+    "version": "1.43",
     "license": "CC BY 4.0",
-    "count": 369,
+    "count": 383,
     "note": "Curated definition-layer relations and reviewed reclassifications of legacy edges. Direction: requires/recommended_before go from the dependent concept to its prerequisite; part_of goes from definition to course cell; special_case_of goes from special to general; instance_of goes from instance to class; generalizes is the inverse of special_case_of and is not stored separately; subgroup_of goes from subgroup to ambient group (condition-free, injective homomorphism); quotient_of goes from quotient algebra to the algebra it quotients.",
     "type_labels": {
       "requires": {
@@ -3811,6 +3811,146 @@
       "label_en": "prerequisite",
       "evidence": "线性同构是同一域上两个向量空间之间的双射线性映射。",
       "provenance": "curated:v1.32",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_083",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "一次多项式 f(x) = ax + b（a ≠ 0）零点唯一、图像为直线，属于「一次与二次函数」课程格条目「一次函数」（出处 人教A版七年级上）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_084",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "二次多项式 f(x) = ax² + bx + c（a ≠ 0）图像为抛物线，属于「一次与二次函数」课程格条目「二次函数」（出处 人教A版必修一）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_087",
+      "to": "s_letter",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "一个未知数、一个一次方程 ax = b 是最简的简易方程，属于「用字母表示数」课程格条目「简易方程」（出处 人教A版七年级上）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_088",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "两个未知数、一个一次方程 Ax + By = C 的解集是一条直线：解集维数 = 未知数个数 − 独立方程个数，属于「线性方程组解的结构」课程格条目「解空间的维数」。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_089",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "三个未知数、一个一次方程 Ax + By + Cz = D 的解集是 R³ 中的平面，属于「空间解析几何」课程格条目「平面与直线方程」（出处 人教A版选择性必修一·空间向量与立体几何）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_090",
+      "to": "b_linsys",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "四个未知数、一个一次方程的解集是 R⁴ 中的三维超平面，维数 = n − 1，属于「线性方程组解的结构」课程格条目「解空间的维数」。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_096",
+      "to": "b_real",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ 每层补上一种「做不了」的事，是「实数完备与数系结构」课程格的数系扩张主线（出处 Rudin 第 1 章）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_097",
+      "to": "g_cplx",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "把常数项由 −1 改为 +1，方程从两个实根变成没有实根、解跑到复平面成为 ±i，属于「复数与复平面」课程格条目「虚数单位 i² = −1」（出处 人教A版必修二·复数）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_098",
+      "to": "j_quad",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "把一次项系数 b 变号使两根之和由 −b/a 变为 b/a、乘积不变，是韦达定理的直接读法，属于「一元二次方程」课程格条目「韦达定理」（出处 人教A版必修一）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_100",
+      "to": "b_linalg",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "Ax² + Bxy + Cy² 中把交叉项系数变号等价于翻转一根坐标轴、改变主轴方向，属于「线性代数」课程格条目「二次型与正定性」。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_105",
+      "to": "j_func",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "一次多项式 ax + b 是「一次与二次函数」课程格条目「一次函数」的基本形态（出处 人教A版七年级上）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_138",
+      "to": "g_seq",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "(x + y + z)ⁿ 展开的系数 n!/(i!j!k!) 是二项式定理的推广，属于「数列」课程格条目「二项式定理」（出处 人教A版选择性必修第三册·计数原理）。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_002",
+      "to": "s_coord",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "平面上的点用一对有序实数 (x, y) 表示位置，属于「数对与坐标系」课程格条目「数对」「平面直角坐标系」。",
+      "provenance": "curated:v1.43",
+      "review_status": "human_reviewed"
+    },
+    {
+      "from": "def_038",
+      "to": "b_vec3",
+      "type": "part_of",
+      "label_zh": "归属课程格",
+      "label_en": "part of course cell",
+      "evidence": "x²/a² + y²/b² + z²/c² = 1 围成的椭球是二次曲面的标准型之一，属于「空间解析几何」课程格条目「二次曲面」。",
+      "provenance": "curated:v1.43",
       "review_status": "human_reviewed"
     }
   ]

@@ -34,7 +34,7 @@
 | v1.22 | 草稿 25508347（Zenodo 504 超时，待发布） | — |
 | v1.23 | 未上传（本版本新增 264 节点 / 117 关系 / 数据导出；待确认后再生成 Release） | — |
 | v1.24 / v1.24.1 | 未上传 | — |
-| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 / v1.38 / v1.39 / v1.40 / v1.41 / v1.42 | 未上传（待确认） | — |
+| v1.25 / v1.26 / v1.27 / v1.28 / v1.29 / v1.30 / v1.31 / v1.32 / v1.33 / v1.34 / v1.35 / v1.36 / v1.37 / v1.38 / v1.39 / v1.40 / v1.41 / v1.42 / v1.43 | 未上传（待确认） | — |
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
@@ -42,6 +42,21 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
 ## 版本
+
+## 版本
+
+### v1.43 · 2026-12-30 F 项：给无课程格归属的定义补证据边 + 标「归属域」
+
+承接 v1.29/v1.31/v1.32 的遗留（128 条 `no_home` 定义，`plan_learning_path` 返回 `status:no_home`）：
+
+- **`relations_curated.json` 加 14 条带证据的 `part_of`**（`provenance: curated:v1.43`，每条一句 evidence，`review_status: human_reviewed`）：`def_083 d=1` / `def_084 d=2` → `j_func`；`def_087 n=1,d=1` → `s_letter`；`def_088` → `b_linsys`；`def_089` → `b_vec3`；`def_090` → `b_linsys`；`def_096 𝔽 换域` → `b_real`；`def_097 σ 改符号·Δ 变号` → `g_cplx`；`def_098 σ 改符号·一次项` → `j_quad`；`def_100 σ 改符号·二次型符号差` → `b_linalg`；`def_105 ax+b` → `j_func`；`def_138 系数=多项式系数` → `g_seq`；`def_002 R² 的元素` → `s_coord`；`def_038 紧致二次曲面` → `b_vec3`。全部先查过无同对冲突、不产生环。
+- **口径变化**：可解析定义 **88 → 102 / 216**（`no_home` **128 → 114**）；`part_of` **39 → 53**；已确认关系 **525 → 539**；`search.json` edges 532 → 546。
+- **其余 114 条加 `sc` 归属域**（`defs.json` 每条定义、schema 增 `sc` 枚举；`search.json` 节点带 `sc`；`get_concept` 返回 `scope`）：`table2` 13、`table3` 16、`table5` 11、`table6` 9、`table9` 24、`table15` 3、`research` 38 —— 这些是地图其他表的格子或研究级对象（结构序 / 几何序 / 群论序 / 物理序），本就不是 24 个课程格所授内容，**不硬造课程格归属**。
+- **页面**：定义节点无课程格归属时，节点面板多一节「归属域（不在 24 个课程格）」写明它属于哪张表；学习路径 `no_home` 警告附一句归属域说明；`renderKp` 等不动。
+- **工具**：`get_concept` 增加可选字段 `scope`（`table2`…`research`）；`mcp_server.py` 说明数字改 539。
+- **测试**：unittest **128 项通过**（新增 `test_v143_course_cell_homes_and_scope_labels`：14 条边带 evidence、逐条 `_home_cells` 命中预期格、剩余 114 条只带允许的 7 种 sc、sc 只出现在无归属定义上、`get_concept` 暴露 scope）；`sync_defs --check` 216/216；`verify_closure` PASS。
+- **无头**：单文件 `数学地图_v1.43.html`（2603 KB）0 异常；`KM.path('def_105')` complete（`via: confirmed:part_of`，home `j_func`，steps `s_frac → s_letter → s_coord → j_func`）；`KM.path('def_201')` 仍 `no_home` 且提示含归属域；`def_201` 节点面板出现「归属域（不在 24 个课程格）／表 15 · 封装代数」；`def_105` 面板「所在课程格：一次与二次函数」。
+- 未 push / Release / Zenodo。
 
 ## 版本
 

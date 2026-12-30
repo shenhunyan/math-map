@@ -442,6 +442,7 @@ def get_concept(arguments: dict) -> dict:
             "sources": sources,
             "status": zh.get("st"), "as_of": zh.get("as"),
             "home_cells": homes,
+            "scope": zh.get("sc"),
         })
     else:
         row = _results_by_id()[nid]

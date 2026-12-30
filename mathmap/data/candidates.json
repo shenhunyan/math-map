@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.42",
+    "version": "1.43",
     "count": 114,
     "license": "CC BY 4.0",
     "note": "Machine-extracted relation proposals with quoted evidence. In v1.26 71 were reviewed and promoted into relations.json; 7 remain deferred and are not confirmed mathematics.",
