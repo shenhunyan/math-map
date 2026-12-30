@@ -24,7 +24,7 @@
 
 | 检查 | 结果 |
 |---|---|
-| unittest | **126 项通过**（原 122 + `test_mathml.py` 3 新：三页接入 / 卡片正文 MathML / 隐式误差回归 ×2 实为 15 项） |
+| unittest | **126 项通过**（原 122 + `test_mathml.py` 新增 4：三页接入 / 卡片正文 MathML / 隐式误差测试 / 页面与引擎同源断言） |
 | `test_mathml.py` | 15 项；`test_data.py` 版本断言 1.41 通过 |
 | `sync_defs.py --check` | 216/216 |
 | `verify_closure.js` | PASS |
