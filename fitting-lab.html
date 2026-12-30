@@ -654,8 +654,8 @@ function errorOf(f) {
   var maxd = 0, ss = 0, i, j;
   if (f.implicit) {
     for (i = 0; i < PTS.length; i++) {
-      var g = f.grad(PTS[i]);
-      var d = g > 1e-9 ? Math.abs(f.F(PTS[i])) / g : 0;
+      var g = f.grad(PTS[i]); var gm = Math.hypot(g.x, g.y);
+      var d = gm > 1e-9 ? Math.abs(f.F(PTS[i])) / gm : 0;
       maxd = Math.max(maxd, d); ss += d * d;
     }
   } else if (f.xmin !== undefined) {

@@ -36,6 +36,13 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.41 adds: card prose typeset as MathML + implicit-error fix + 125-question diagnosis bank
+
+- **Knowledge-card prose now goes through MathML** (`renderKp` in `math-map.html`): `point`, worked-example `q`/`steps`/`answer`, drill `q`/`opts`/`a`/`explain`, and `source` are rendered with `MM_MATH.rich()` (falling back to `esc()`), so inline fractions and relations in sentences are set as MathML too — 925 of 1,914 text fields contain math. A new `kpf()` helper keeps escaping intact; no Chinese character is swallowed into a formula (checked across all 125 points).
+- **Implicit-curve error fix committed** (`fitting-lab.html` + `fit-engine.js`): `errorOf()` compared the gradient object `{x, y}` with a number (`g > 1e-9`), which is always false in JS, so every implicit fit (conic, cubic) reported `rmse = 0`. Now divides by `Math.hypot(g.x, g.y)`; a noisy ellipse reports a real, growing error (0.0042 → 0.0355), a perfect ellipse still ≈ 1e-4. Two regression tests added.
+- **Diagnosis bank reaches 125 questions** (`diagnose.html`): the one missing item `g_mat#4` ("部分教材为选学") now has question 高中-25; `__QS` and `__ITEMS` both 125, one question per course item.
+- **Tests**: 126 unittest cases pass (up from 122; `test_mathml.py` now 15 with the three page-wiring/item-text/implicit-error cases). Single file `数学地图_v1.41.html` rebuilt, headless run 0 errors.
+
 ## What v1.40 adds: knowledge points for every stage + a postgraduate-exam (考研) syllabus map + MathML on all tool pages
 
 - **`data/knowledge.json` now covers all 24 course cells, 125 points** — the 30 primary points from v1.38 plus middle school (30), high school (31) and undergraduate (34). One point per `cells.json:items[i]` (ID `kp_<cell>_<i>`); each has a one-line `point`, `formula`, explicit `pre` prerequisites (178 edges, cross-stage included), one worked `example` with steps, two tier-1 `drills` (125 fill-in + 125 choice, answer + one-line explanation), and a textbook source (人教版 for K-12; 同济 高等数学/线性代数 and 浙大 概率论与数理统计 for undergraduate).
@@ -408,6 +415,13 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 125 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.41 新增：知识点卡片正文 MathML · 隐式曲线误差修复 · 诊断 125 题**
+
+- **卡片正文也走 MathML**：`renderKp` 的要点 / 例题题干·步骤·答案 / 送分题题干·选项·答案·解析 / 出处 全部经 `MM_MATH.rich()`（无 mathml.js 时退回 `esc()`），1914 条文本里 925 条含公式；新增 `kpf()` 兜底转义，125 条知识点逐条验证无中文被吞进公式。
+- **隐式曲线误差修复**（`fitting-lab.html` + `fit-engine.js`）：`errorOf()` 原先把梯度对象 `{x,y}` 与数字比较（`g > 1e-9` 在 JS 恒 false），圆锥曲线/三次曲线误差恒为 0；改为 `Math.hypot(g.x, g.y)` 后噪声椭圆误差随噪声增长（0.0042 → 0.0355），完美椭圆仍 ≈1e-4；补 2 项回归测试。
+- **诊断题库 125 题**：补上唯一缺题条目 `g_mat#4`（「部分教材为选学」，高中-25）；`__QS`/`__ITEMS` 均 125。
+- **测试**：unittest 126 项通过（122→126）；单文件 `数学地图_v1.41.html` 重建，无头 0 异常。
 
 **v1.40 新增：全学段知识点层（24 格 125 条）· 考研考纲对照层 · 其余三页接入 MathML**
 

@@ -114,6 +114,12 @@ call_tool("get_knowledge_point", {"ref": "统计三中心"})                # �
 - `get_concept` 取课程格时新增 `knowledge_point_count` 与 `knowledge_point_ids`。
 - `mathmap.knowledge_points()` / `knowledge_point(id)` / `knowledge_pre(id, recursive)` 也可直接调用。
 
+## v1.41 方向（2026-12-30）
+
+- 知识点卡片正文（要点 / 例题 / 送分题）也走 MathML（`MM_MATH.rich()`），不再只公式一行；
+- `fitting-lab.html` / `fit-engine.js` 隐式误差修复（梯度取模）；
+- 诊断题库补到 125 题（`g_mat#4`）。
+
 ## v1.40 全学段知识点 + 考研考纲层
 
 ```python

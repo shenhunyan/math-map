@@ -204,6 +204,105 @@ class FontAndWiringTests(unittest.TestCase):
             page = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("stix-two-math.woff2", page, name)
 
+    def test_other_pages_load_mathml(self):
+        """v1.40: variations / fitting-lab / diagnose typeset formulas with mathml.js too."""
+        for name in ("variations.html", "fitting-lab.html", "diagnose.html"):
+            page = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('<script src="mathml.js"></script>', page, name)
+            self.assertIn("window.MM_MATH", page, name)
+            self.assertIn("math.mm{font-family:'STIX Two Math'", page, name)
+            # never set CSS display on <math> (same rule as the main page)
+            self.assertNotRegex(page, r"math\.mm[^{]*\{[^}]*display\s*:")
+
+    @unittest.skipUnless(HAS_NODE, "node is not available")
+    def test_knowledge_card_prose_uses_mathml(self):
+        """v1.41: renderKp runs prose (point / example / drills / options) through rich()."""
+        out = run_node(r"""
+const html = fs.readFileSync(ROOT + '/math-map.html', 'utf8');
+const start = html.indexOf('/* v1.38：课程格的知识点详情');
+const end = html.indexOf('function openModal(cell, coord)');
+const code = html.slice(start, end);
+const box = { style: { display: 'none' }, innerHTML: '', querySelectorAll: () => [] };
+const sandbox = { document: { getElementById: (id) => (id === 'mKp' ? box : null) }, MM_LANG: () => 'zh', console };
+const ctx = vm.createContext(sandbox);
+sandbox.window = ctx;
+vm.runInContext(fs.readFileSync(ROOT + '/mathml.js', 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(ROOT + '/kp_data.js', 'utf8'), ctx);
+vm.runInContext(code, ctx);
+ctx.renderKp({ id: 's_frac' });
+const h = box.innerHTML;
+const math = (h.match(/<math/g) || []).length;
+const mfrac = (h.match(/<mfrac>/g) || []).length;
+// prose must keep its text around the inline math: "3/5 = 3 ÷ 5 = 0.6" is a formula, the sentence stays
+const keepsText = h.indexOf('哪些是整数') >= 0 && h.indexOf('查看答案') >= 0;
+// no formula may swallow a Chinese character
+const bad = [];
+for (const m of h.matchAll(/<math[^>]*>([\s\S]*?)<\/math>/g)) {
+  if (/[\u4e00-\u9fff]/.test(m[1])) bad.push(m[1].slice(0, 40));
+}
+// escape check: data has no HTML, but rich() must not pass through raw tags from data
+const injected = /<script|onerror=/.test(h);
+console.log(JSON.stringify({ math, mfrac, keepsText, bad, injected, kpf: code.indexOf('function kpf') >= 0 }));
+""", )
+        res = json.loads(out)
+        self.assertTrue(res["kpf"])
+        self.assertGreaterEqual(res["math"], 30)
+        self.assertGreaterEqual(res["mfrac"], 20)
+        self.assertTrue(res["keepsText"])
+        self.assertEqual(res["bad"], [])
+        self.assertFalse(res["injected"])
+
+
+class FitEngineRegressionTests(unittest.TestCase):
+    """v1.41: implicit-family error must not be silently zero.
+
+    Before v1.41 errorOf() compared the {x,y} gradient object with a number
+    (`g > 1e-9`), which is always false in JS, so every implicit fit reported
+    rmse = 0.  The fix divides by |grad| (Math.hypot).
+    """
+
+    @unittest.skipUnless(HAS_NODE, "node is not available")
+    def test_implicit_fit_reports_nonzero_error_and_tracks_noise(self):
+        harness = r"""
+const FE = require(process.argv[1] + '/fit-engine.js');
+function ellipse(noise) {
+  const pts = [];
+  for (let i = 0; i < 90; i++) {
+    const t = i / 90 * Math.PI * 2;
+    pts.push({ x: 0.6 * Math.cos(t) + noise * Math.sin(5 * t), y: 0.4 * Math.sin(t) });
+  }
+  return pts;
+}
+const out = {};
+for (const noise of [0, 0.01, 0.04, 0.08]) {
+  const res = FE.fit(ellipse(noise));
+  const imp = res.filter(r => r.implicit);
+  out[noise] = imp.map(r => ({ name: r.name, rmse: r.rmse, max: r.max }));
+}
+console.log(JSON.stringify(out));
+"""
+        proc = subprocess.run(["node", "-e", harness, str(ROOT)],
+                              capture_output=True, text=True, encoding="utf-8", timeout=180)
+        self.assertEqual(proc.returncode, 0, proc.stderr[-1500:])
+        out = json.loads(proc.stdout)
+        conic = {float(k): [r for r in v if r["name"].startswith("圆锥曲线")][0] for k, v in out.items()}
+        # a perfect ellipse fits to ~0 ...
+        self.assertLess(conic[0.0]["rmse"], 1e-3)
+        # ... but a noisy one must report a real, growing error (the old bug gave 0 for every noise level)
+        self.assertGreater(conic[0.01]["rmse"], 1e-4)
+        self.assertGreater(conic[0.04]["rmse"], conic[0.01]["rmse"])
+        self.assertGreater(conic[0.08]["rmse"], conic[0.04]["rmse"])
+        self.assertGreater(conic[0.04]["max"], 0)
+
+    def test_fitting_lab_and_engine_agree_on_the_fixed_line(self):
+        """The page and the extracted engine must carry the same errorOf fix."""
+        page = (ROOT / "fitting-lab.html").read_text(encoding="utf-8")
+        eng = (ROOT / "fit-engine.js").read_text(encoding="utf-8")
+        for text in (page, eng):
+            self.assertIn("Math.hypot(g.x, g.y)", text)
+            self.assertNotIn("var d = g > 1e-9", text)
+            self.assertNotIn("var d = gm > 1e-9 ? Math.abs(f.F(PTS[i])) / g : 0", text)
+
 
 if __name__ == "__main__":
     unittest.main()
