@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>数学地图 · v1.41</title>
+<title>数学地图 · v1.42</title>
 <meta name="description" content="数学地图：一部交互式数学地图集。找任何一个数学概念、定理或猜想在整个体系中的位置——依赖什么、解开什么、知识在哪里到头。216 条定义 · 16 张表 · 38 条成果定位，离线、双语、开放数据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Math Map — an interactive atlas of mathematics">
@@ -597,6 +597,21 @@
   .ky-ch .ky-kp button:hover{border-color:#2b4f81}
   .ky-ch .ky-drill{font-size:11.5px;color:#3a3529;margin:4px 0 0}
   .ky-ch .ky-drill b{color:#b3541e;font-weight:600}
+  /* v1.42 考纲层扩展：试卷结构 / 权重条 / 不考清单 / 常见题型 / 补课链 */
+  .ky-paper{font-size:11.5px;color:#6a6155;line-height:1.7;margin:0 0 6px;background:#faf8f2;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+  .ky-paper b{color:#2b2a26}
+  .ky-w{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .ky-w span{font-size:11px;color:#2b4f81;background:#f4f7fb;border:1px solid #dbe4f0;border-radius:7px;padding:1px 7px}
+  .ky-w span b{color:#2b4f81;font-weight:600}
+  .ky-ex{font-size:11.5px;color:#8a5a3a;line-height:1.7;margin:0 0 6px}
+  .ky-ex b{color:#b3541e}
+  .ky-qt{font-size:11.5px;color:#3a3529;line-height:1.75;margin:2px 0 0}
+  .ky-qt b{color:#6a6155;font-weight:600}
+  .ky-chain{font-size:11.5px;color:#3a3529;line-height:1.8;margin:6px 0 0;background:#faf8f2;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+  .ky-chain b{color:#2b2a26}
+  .ky-chain button{font:inherit;font-size:11px;color:#2b4f81;background:#fff;border:1px solid #cdd8e8;border-radius:7px;padding:0 6px;cursor:pointer;margin:0 2px}
+  .ky-chain button:hover{border-color:#2b4f81}
+  .ky-chain .ky-st{color:#8a7f68;font-size:11px}
 </style>
 <style>
 #sbox{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px;padding-bottom:6px}
@@ -801,9 +816,9 @@
 <div class="page">
   <h1><span class="zh">数学地图</span><span class="en">Math Map</span></h1>
   <p class="sub"><span class="zh">
-    <b>v1.41 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
+    <b>v1.42 · 十六张表 · 216 条定义（每条分三层解释）· 六张内容表 171 格（已画 166 格）· 表 16 成果定位 38 条 · 已确认关系 525 条</b>　·　右上角可搜索：格子、定义、成果与猜想都能搜到　·　带「本图分类」字样的是本项目的分类口径，不是数学界的标准术语
   </span><span class="en">
-    <b>v1.41 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
+    <b>v1.42 · sixteen tables · 216 definitions (each in three layers) · 171 cells in six content tables (166 drawn) · table 16: 38 results · 525 confirmed relations</b>　·　search in the top right: cells, definitions, results and conjectures
   </span></p>
 
 <!-- ==DIAG:START== -->
@@ -898,7 +913,7 @@
 
   <footer>
     <span><span class="zh">© 2026 神魂魇（shenhunyan）· 代码</span><span class="en">© 2026 shenhunyan · code</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" style="color:#8a7f68">AGPL-3.0</a> · <span class="zh">内容</span><span class="en">content</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#8a7f68">CC BY-SA 4.0</a> · <span class="zh">数据</span><span class="en">data</span> <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#8a7f68">CC BY 4.0</a></span><br>
-    <span><span class="zh">版本 v1.41 · 2026-12-30</span><span class="en">Version v1.41 · 2026-12-30</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
+    <span><span class="zh">版本 v1.42 · 2026-12-30</span><span class="en">Version v1.42 · 2026-12-30</span> · <span class="zh">项目主页</span><span class="en">Project home</span> github.com/shenhunyan/math-map · <span class="zh">更新日志</span><span class="en">Changelog</span> <a href="https://github.com/shenhunyan/math-map/blob/main/CHANGELOG.md" style="color:#8a7f68">CHANGELOG.md</a> · DOI 10.5281/zenodo.24246636</span><br>
     <span><span class="zh">引用</span><span class="en">Cite</span>　shenhunyan. <i>Math Map: a knowledge map from counting to the octonions</i>. Zenodo. https://doi.org/10.5281/zenodo.24246636</span><br>
     <span class="zh">可以自由用于学习、教学与商业项目。若把修改后的版本作为网络服务提供，须同样开源；需要闭源商用，请来信取得单独授权。</span><span class="en">Free to use for study, teaching and commercial projects. If you serve a modified version over a network, publish your changes too; for closed-source commercial use, write for a separate licence.</span>
   </footer>
@@ -4047,7 +4062,7 @@ function openModal(cell, coord) {
     var nm = (typeof MM_NAME === 'function') ? MM_NAME(cell.id, cell.t || cell.name) : (cell.t || cell.name);
     if (!nm) { fl.parentNode.style.display = 'none'; return; }
     fl.parentNode.style.display = '';
-    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.41\n' : '\n\n所在格：' + nm + '\n版本：v1.41\n');
+    var body = (en ? '\n\nCell: ' + nm + '\nVersion: v1.42\n' : '\n\n所在格：' + nm + '\n版本：v1.42\n');
     fl.href = 'https://github.com/shenhunyan/math-map/issues/new?template=content.yml&title=' + encodeURIComponent('[' + nm + '] ');
     fl.textContent = en ? 'Found an error in this cell? Open an issue →' : '这一格有错？去开 Issue →';
     var cp = document.getElementById('mCopy');
@@ -4269,9 +4284,28 @@ function buildCur() {
   if (typeof renderKy === 'function') renderKy();
 }
 
-/* v1.40 考研考纲对照层：数一 / 数二 / 数三 → 章 → 考点 → 本科知识点卡片（点按钮打开对应格）。
+/* v1.40 考研考纲对照层；v1.42 加：试卷结构 / 科目权重 / 不考清单 / 每章常见题型 / 按先修边推出的补课链。
    数据来自 window.MM_KP.kaoyan；每章附 1 道送分题，点击显示答案。 */
 var KY_EXAM = 'math1';
+function kyEsc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function kyLevels(byId, closure) {
+  /* 补课链分层：按先修边做拓扑层级（0 = 没有前置在补课集里，最靠前） */
+  var level = {}, visiting = {};
+  function lv(id) {
+    if (level[id] != null) return level[id];
+    if (visiting[id]) return 0;
+    visiting[id] = 1;
+    var best = 0;
+    (byId[id].pre || []).forEach(function (pre) {
+      if (closure[pre]) best = Math.max(best, lv(pre) + 1);
+    });
+    visiting[id] = 0;
+    level[id] = best;
+    return best;
+  }
+  Object.keys(closure).forEach(function (id) { lv(id); });
+  return level;
+}
 function renderKy() {
   var box = document.getElementById('kyBox');
   if (!box) return;
@@ -4279,7 +4313,7 @@ function renderKy() {
   var ky = D && D.kaoyan;
   if (!ky || !ky.chapters || !ky.chapters.length) { box.style.display = 'none'; return; }
   var en = (typeof MM_LANG === 'function' && MM_LANG() === 'en');
-  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var esc = kyEsc;
   var byId = {};
   D.points.forEach(function (p) { byId[p.id] = p; });
   var exams = ky._meta.exams || [];
@@ -4288,15 +4322,36 @@ function renderKy() {
   var html = [];
   html.push('<div class="ky-h">' + (en ? 'Postgraduate entrance exam (考研) syllabus map · 数一 / 数二 / 数三 (Chinese only)' : '考研数学考纲对照 · 数一 / 数二 / 数三') + '</div>');
   html.push('<div class="ky-sub">' + (en ? 'Chapters of the national syllabus, each linked to the undergraduate knowledge cards. ' : '全国统考数学考纲的章节，每章挂到本科段的知识点卡片（要点 / 公式 / 经典例题 / 送分题）。') + esc(ky._meta.note || '') + '</div>');
+  var paper = ky._meta.paper;
+  if (paper && paper.sections) {
+    var ps = paper.sections.map(function (sc) {
+      return sc.name + ' ' + sc.count + ' 题' + (sc.per != null ? ' × ' + sc.per + ' 分' : '') + ' = ' + sc.score + ' 分';
+    }).join(' · ');
+    html.push('<div class="ky-paper"><b>' + (en ? 'Paper' : '试卷结构') + '</b>　' + esc(ps) +
+      '　·　' + (paper.full_score || 150) + ' 分 / ' + (paper.duration_min || 180) + ' 分钟' +
+      (paper.note ? '<br>' + esc(paper.note) : '') + '</div>');
+  }
   html.push('<div class="ky-exams">' + exams.map(function (e) {
-    return '<button type="button" class="ky-tab' + (e.id === KY_EXAM ? ' on' : '') + '" data-ky-exam="' + esc(e.id) + '">' + esc(e.name) + (en ? '' : '') + '</button>';
+    return '<button type="button" class="ky-tab' + (e.id === KY_EXAM ? ' on' : '') + '" data-ky-exam="' + esc(e.id) + '">' + esc(e.name) + '</button>';
   }).join('') + '</div>');
-  if (curExam) html.push('<div class="ky-sub"><b>' + esc(curExam.name) + '</b>　' + esc(curExam.note || '') + '</div>');
+  if (curExam) {
+    html.push('<div class="ky-sub"><b>' + esc(curExam.name) + '</b>　' + esc(curExam.note || '') + '</div>');
+    if (curExam.weights) {
+      html.push('<div class="ky-w">' + Object.keys(curExam.weights).map(function (k) {
+        return '<span>' + esc(k) + ' <b>' + curExam.weights[k] + '%</b></span>';
+      }).join('') + '</div>');
+    }
+    if (curExam.excluded && curExam.excluded.length) {
+      html.push('<div class="ky-ex"><b>' + (en ? 'Not on this paper' : '本卷不考') + '</b>　' + esc(curExam.excluded.join(' / ')) +
+        (curExam.excluded_note ? '　<span style="color:#8a7f68">' + esc(curExam.excluded_note) + '</span>' : '') + '</div>');
+    }
+  }
   var chs = ky.chapters.filter(function (c) { return (c.exams || []).indexOf(KY_EXAM) >= 0; });
   chs.forEach(function (c) {
     html.push('<div class="ky-ch" data-ky-ch="' + esc(c.id) + '">');
     html.push('<b>' + esc(c.subject) + ' · ' + esc(c.chapter) + '</b>');
     html.push('<div class="ky-topics">' + esc((c.topics || []).join(' / ')) + '</div>');
+    if (c.qtypes && c.qtypes.length) html.push('<div class="ky-qt"><b>' + (en ? 'Typical questions ' : '常见题型 ') + '</b>' + esc(c.qtypes.join('；')) + '</div>');
     if (c.note) html.push('<div class="ky-note">' + esc(c.note) + '</div>');
     var kps = (c.kp || []).map(function (k) {
       var p = byId[k];
@@ -4312,6 +4367,35 @@ function renderKy() {
     }
     html.push('</div>');
   });
+  /* 补课链：这张卷子所有章节 kp 沿先修边闭包，减掉章节已挂的，剩下就是"要补的先修" */
+  var direct = {};
+  chs.forEach(function (c) { (c.kp || []).forEach(function (k) { if (byId[k]) direct[k] = 1; }); });
+  var closure = {}, stack = Object.keys(direct);
+  while (stack.length) {
+    var x = stack.pop();
+    (byId[x].pre || []).forEach(function (pre) {
+      if (byId[pre] && !closure[pre] && !direct[pre]) { closure[pre] = 1; stack.push(pre); }
+    });
+  }
+  var preOnly = Object.keys(closure);
+  if (preOnly.length) {
+    var stageName = { s: '小学', j: '初中', g: '高中', b: '本科' };
+    var level = kyLevels(byId, closure);
+    var byStage = { s: [], j: [], g: [], b: [] };
+    preOnly.forEach(function (id) { var st = (byId[id].cell || 's')[0]; (byStage[st] || (byStage[st] = [])).push(id); });
+    html.push('<div class="ky-chain"><b>' + (en ? 'Prerequisites to catch up (' + preOnly.length + ')' : '补课链：这张卷子还牵出 ' + preOnly.length + ' 个先修知识点') + '</b>' +
+      '<span class="ky-st">　按先修边自动推出；点按钮打开所在课程格。</span>');
+    ['s', 'j', 'g', 'b'].forEach(function (st) {
+      var list = byStage[st] || [];
+      if (!list.length) return;
+      list.sort(function (a, b) { return (level[a] - level[b]) || a.localeCompare(b); });
+      html.push('<div style="margin-top:3px"><span class="ky-st">' + stageName[st] + ' ' + list.length + ' 个：</span>' +
+        list.map(function (id) {
+          return '<button type="button" data-ky-jump="' + esc(byId[id].cell) + '" title="' + (level[id] ? '第 ' + (level[id] + 1) + ' 层' : '第 1 层') + '">' + esc(byId[id].item) + '</button>';
+        }).join('') + '</div>');
+    });
+    html.push('</div>');
+  }
   box.innerHTML = html.join('');
   box.style.display = 'block';
   box.querySelectorAll('[data-ky-exam]').forEach(function (b) {
@@ -4331,6 +4415,7 @@ function renderKy() {
     });
   });
 }
+
 
 function buildStc() {
   stcEl.innerHTML = '';
@@ -9360,7 +9445,7 @@ const KM = (function () {
     });
     if (rest.length) {
       var rowsC = rest.map(function (e) { return candidateRow(e, n.id); }).join('');
-      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.41 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.41 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
+      html += '<details class="km-cands"><summary>' + t('候选关系 · 机器提取，尚未确认', 'Candidate relations · machine-extracted, unconfirmed') + ' <b>' + rest.length + '</b></summary><div class="km-candnote">' + t('v1.42 已审核全部 114 条候选：104 条已转正为正式关系（可追溯至 candidate_reviews.json），下面是 7 条暂缓项与 3 条退回项，仍只作为核查线索，不进入先修闭包。', 'v1.42 reviewed all 114 candidates: 104 were promoted to confirmed relations; the 7 deferred and 3 rejected below are leads only and never enter the prerequisite closure.') + '</div>' + rowsC + '</details>';
     }
     html += '<div class="km-foot"><button type="button" class="km-copy" data-km="copy">' + t('复制节点链接', 'Copy node link') + '</button><span class="km-idnote">' + t('永久链接：', 'Permanent link: ') + absNodeUrl(cellKind(n), n.id) + '</span></div>';
     box.innerHTML = html;

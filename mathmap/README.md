@@ -120,6 +120,10 @@ call_tool("get_knowledge_point", {"ref": "统计三中心"})                # �
 - `fitting-lab.html` / `fit-engine.js` 隐式误差修复（梯度取模）；
 - 诊断题库补到 125 题（`g_mat#4`）。
 
+## v1.42 考研考纲层扩展
+
+`get_knowledge_point{kaoyan}` 返回增加 `paper`（150 分 / 180 分钟 / 题型结构）与每章 `qtypes`（常见题型）；`kaoyan._meta.exams` 每卷带 `weights`（科目占比，和 100）与 `excluded`（本卷不考）与 `excluded_note`。页面 `#kyBox` 增加试卷结构、权重徽章、不考清单、常见题型、以及按先修边自动推出的「补课链」（数一 31 / 数二 27 / 数三 33 个先修知识点，按小学 / 初中 / 高中 / 本科分组）。
+
 ## v1.40 全学段知识点 + 考研考纲层
 
 ```python

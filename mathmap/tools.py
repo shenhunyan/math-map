@@ -1002,11 +1002,13 @@ def _kaoyan_answer(tool: str, raw, lang: str) -> dict:
         rows.append({
             "id": c["id"], "subject": c["subject"], "chapter": c["chapter"],
             "exams": c["exams"], "topics": c["topics"], "kp": c["kp"],
+            "qtypes": c.get("qtypes") or [],
             "note": c["note"], "drill": c["drill"],
         })
     data = {
         "scope": scope,
         "exams": ky["_meta"]["exams"],
+        "paper": ky["_meta"].get("paper"),
         "count": len(rows),
         "chapters": rows,
         "not_exam": ky.get("not_exam"),

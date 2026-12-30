@@ -36,6 +36,15 @@ It is one static HTML file you can open offline, in Chinese or English, with no 
 - **Knowledge panel** now shows typed sections for a definition (prerequisites, generalises, special cases, instances, equivalence, representations, applied-to, taught-in, related, and their reverse directions), and the local graph gained a fourth confirmed-relation category.
 - **29 candidate `part_of` mappings are now confirmed**, so learning paths resolve definition targets through `confirmed:part_of` without a pending-review warning.
 
+## What v1.42 adds: the 考研 overlay deepens — paper structure, weights, exclusions, typical questions, catch-up chain
+
+- **`kaoyan._meta.paper`**: 150 points / 180 min; 10 single-choice × 5 = 50, 6 fill-ins × 5 = 30, 6 free-response = 70.
+- **Per-paper `weights` / `excluded` / `excluded_note`**: 数一 高数 56 / 线代 22 / 概率 22; 数二 78 / 22 (no probability); 数三 56 / 22 / 22. 数二 excludes vector algebra & analytic geometry, directional derivatives, triple integrals, line/surface integrals, infinite series (with Fourier), probability and difference equations; 数三 excludes vector algebra & analytic geometry, triple integrals, line/surface integrals and Fourier series; 数一 only excludes difference equations.
+- **Per-chapter `qtypes`** (typical exam questions): 3 per chapter, 15 chapters.
+- **Page `renderKy`**: paper-structure bar, per-paper weight badges, "not on this paper" list, a `常见题型` line per chapter, and a **catch-up chain** — the prerequisite closure of the paper's chapters, minus the points already attached, grouped 小学/初中/高中/本科 with jump buttons and topological level order (数一 31, 数二 27, 数三 33).
+- **Tools**: `get_knowledge_point{kaoyan}` now returns `paper` and per-chapter `qtypes`.
+- **Tests**: 127 unittest cases pass (new `test_kaoyan_v142_structure` covers paper totals, weight sums, per-paper exclusions, qtypes and the 31/27/33 chain counts).
+
 ## What v1.41 adds: card prose typeset as MathML + implicit-error fix + 125-question diagnosis bank
 
 - **Knowledge-card prose now goes through MathML** (`renderKp` in `math-map.html`): `point`, worked-example `q`/`steps`/`answer`, drill `q`/`opts`/`a`/`explain`, and `source` are rendered with `MM_MATH.rich()` (falling back to `esc()`), so inline fractions and relations in sentences are set as MathML too — 925 of 1,914 text fields contain math. A new `kpf()` helper keeps escaping intact; no Chinese character is swallowed into a formula (checked across all 125 points).
@@ -415,6 +424,12 @@ Version history is in [CHANGELOG.md](CHANGELOG.md).
 **内容规模** 24 个课程格 · 125 个知识点 · 171 个目录格（166 格点开是可拖动的图）· 216 条定义（分三层：一句话 / 为什么需要 / 严格定义·关键结论·能力与限制·出处）· 16 张表 · 表 16 收录 38 条成果。
 
 **三类信息分开写** 页面同时含 ① 数学公认事实 ② 本图提出的分类（「结构阶数 k」「封装层数」「地位五档」——标有「本图分类」徽章）③ 帮助理解的直观解释。前两类不混读。
+
+**v1.42 新增：考研考纲层做深（试卷结构 · 分值权重 · 不考清单 · 常见题型 · 补课链）**
+
+- 试卷结构：150 分 / 180 分钟，选择 10×5 + 填空 6×5 + 解答 6 题 = 70 分；三卷权重（数一 56/22/22、数二 78/22、数三 56/22/22）与各卷不考清单；15 章各 3 条常见题型。
+- 页面 `#kyBox`：结构条、权重、不考清单、常见题型；新增 **补课链**（章节 `kp` 的先修闭包 − 已挂载，按四学段分组 + 层级排序 + 可点跳转）——数一 31、数二 27、数三 33。
+- 工具 `get_knowledge_point{kaoyan}` 返回 `paper` 与每章 `qtypes`；schema 同步；unittest 127 项通过。
 
 **v1.41 新增：知识点卡片正文 MathML · 隐式曲线误差修复 · 诊断 125 题**
 

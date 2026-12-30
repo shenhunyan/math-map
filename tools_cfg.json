@@ -9,7 +9,7 @@
         "mm_strings.js",
         "mathml.js"
       ],
-      "out": "变式图谱_v1.41.html",
+      "out": "变式图谱_v1.42.html",
       "verify": "verify_closure.js",
       "tag_prefix": "variations"
     },
@@ -21,7 +21,7 @@
         "mm_strings.js",
         "mathml.js"
       ],
-      "out": "拟合实验室_v1.41.html",
+      "out": "拟合实验室_v1.42.html",
       "tag_prefix": "fitting-lab"
     }
   }

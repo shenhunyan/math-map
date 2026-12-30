@@ -144,6 +144,60 @@ class KnowledgeDataTests(unittest.TestCase):
         for k in ky["not_exam"]["kp"]:
             self.assertIn(k, self.by_id)
 
+    def test_kaoyan_v142_structure(self):
+        """v1.42: paper structure, per-exam weights/exclusions, qtypes per chapter."""
+        ky = self.doc["kaoyan"]
+        paper = ky["_meta"]["paper"]
+        self.assertEqual(paper["full_score"], 150)
+        self.assertEqual(paper["duration_min"], 180)
+        secs = {x["name"]: x for x in paper["sections"]}
+        self.assertEqual(secs["单项选择题"]["count"], 10)
+        self.assertEqual(secs["单项选择题"]["score"], 50)
+        self.assertEqual(secs["填空题"]["count"], 6)
+        self.assertEqual(secs["填空题"]["score"], 30)
+        self.assertEqual(secs["解答题"]["count"], 6)
+        self.assertEqual(secs["解答题"]["score"], 70)
+        self.assertEqual(sum(x["score"] for x in paper["sections"]), 150)
+        weights = {}
+        for e in ky["_meta"]["exams"]:
+            self.assertTrue(e.get("weights"), e["id"])
+            self.assertEqual(sum(e["weights"].values()), 100, e["id"])
+            weights[e["id"]] = e["weights"]
+            self.assertTrue(e.get("excluded"), e["id"])
+            self.assertTrue(e.get("excluded_note"), e["id"])
+        self.assertNotIn("概率论与数理统计", weights["math2"])
+        self.assertEqual(weights["math2"]["高等数学"], 78)
+        self.assertEqual(weights["math1"]["高等数学"], 56)
+        # math2 excludes series & probability; math3 excludes 傅里叶级数
+        self.assertTrue(any("无穷级数" in x for x in ky["_meta"]["exams"][1]["excluded"]))
+        self.assertIn("概率论与数理统计", ky["_meta"]["exams"][1]["excluded"])
+        self.assertTrue(any("傅里叶级数" in x for x in ky["_meta"]["exams"][2]["excluded"]))
+        # every chapter has typical question types
+        for ch in ky["chapters"]:
+            self.assertTrue(ch.get("qtypes"), ch["id"])
+            self.assertTrue(all(isinstance(x, str) and x.strip() for x in ch["qtypes"]))
+        # prerequisite-only counts per exam (computed from pre edges, direct kp excluded)
+        expect = {"math1": 31, "math2": 27, "math3": 33}
+        for eid, want in expect.items():
+            direct = {}
+            for ch in ky["chapters"]:
+                if eid in ch["exams"]:
+                    for k in ch["kp"]:
+                        direct[k] = 1
+            closure: dict[str, int] = {}
+            stack = list(direct)
+            while stack:
+                x = stack.pop()
+                for pre in self.by_id[x]["pre"]:
+                    if pre in self.by_id and pre not in closure and pre not in direct:
+                        closure[pre] = 1
+                        stack.append(pre)
+            self.assertEqual(len(closure), want, eid)
+            # every prerequisite-only id is a real point and not directly attached
+            for k in closure:
+                self.assertIn(k, self.by_id)
+                self.assertNotIn(k, direct)
+
     def test_kp_data_js_is_in_sync(self):
         text = (ROOT / "kp_data.js").read_text(encoding="utf-8")
         marker = "window.MM_KP = "
