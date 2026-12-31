@@ -18,7 +18,39 @@ jobs:
       - name: Regenerate derived data and fail on drift
         run: |
           python build_dataset.py > /dev/null
-          git diff --exit-code -- data mathmap/data
+          # data/export/*.zip are compressed archives: their deflate bytes differ
+          # between platforms/zlib builds even when every member is identical.
+          # Compare the text-derived data only; archive contents are checked below.
+          git diff --exit-code -- data mathmap/data ':(exclude)data/export/*.zip'
+      - name: Data bundle members match the working tree
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, sys
+          root = pathlib.Path('data/export')
+          zip_path = root / 'math-map-data.zip'
+          z = zipfile.ZipFile(zip_path)
+          on_disk = {
+              'README.md': root / 'README.md',
+              'nodes.csv': root / 'nodes.csv',
+              'relations.csv': root / 'relations.csv',
+              'candidates.csv': root / 'candidates.csv',
+              'relations.graphml': root / 'relations.graphml',
+          }
+          for name in z.namelist():
+              if name == 'manifest.json' or name.startswith('schema/'):
+                  continue
+              src = on_disk.get(name)
+              if src is not None:
+                  data = src.read_bytes()
+              elif name.endswith('.json'):
+                  data = (pathlib.Path('data') / name).read_bytes()
+              else:
+                  continue
+              if z.read(name) != data:
+                  print('zip member out of date:', name)
+                  sys.exit(1)
+          print('zip members match working tree:', len(z.namelist()))
+          PY
       - name: Data and integrity checks
         run: python -m unittest discover -s tests -v
       - name: Variable-algebra closure check
