@@ -1269,6 +1269,7 @@ def main() -> None:
         for name, data in sorted(files.items()):
             info = zipfile.ZipInfo(name, date_time=(2026, 12, 22, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 0  # pin: ZipInfo defaults to 3 on POSIX, 0 on Windows → CI zip bytes differed
             info.external_attr = 0o644 << 16
             zf.writestr(info, data)
     (EXPORT / f"math-map-data-v{VERSION}.zip").write_bytes(bundle.read_bytes())
