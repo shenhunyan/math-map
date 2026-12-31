@@ -39,6 +39,8 @@
 
 概念 DOI（永远指向最新版）：**10.5281/zenodo.24246636**
 
+> 注：v1.22 另有一条记录 `25508388` 挂在独立概念 `24238704` 下（GitHub Release webhook 自动归档产生，与官方概念链并行）；官方链上的 v1.22 条目未单独保留，v1.43 起恢复手动归档（`release.py` / API）并暂停了 webhook 防重复。
+
 GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5 记录当时被删除，
 后以 v1.5.1 重建，编号差一个 `.1` 是这个原因。
 
@@ -57,7 +59,7 @@ GitHub 上的 Release `v1.5` 对应的是 Zenodo 的 **v1.5.1**——原始 v1.5
 - **工具**：`get_concept` 增加可选字段 `scope`（`table2`…`research`）；`mcp_server.py` 说明数字改 539。
 - **测试**：unittest **128 项通过**（新增 `test_v143_course_cell_homes_and_scope_labels`：14 条边带 evidence、逐条 `_home_cells` 命中预期格、剩余 114 条只带允许的 7 种 sc、sc 只出现在无归属定义上、`get_concept` 暴露 scope）；`sync_defs --check` 216/216；`verify_closure` PASS。
 - **无头**：单文件 `数学地图_v1.43.html`（2603 KB）0 异常；`KM.path('def_105')` complete（`via: confirmed:part_of`，home `j_func`，steps `s_frac → s_letter → s_coord → j_func`）；`KM.path('def_201')` 仍 `no_home` 且提示含归属域；`def_201` 节点面板出现「归属域（不在 24 个课程格）／表 15 · 封装代数」；`def_105` 面板「所在课程格：一次与二次函数」。
-- 未 push / Release / Zenodo。
+- **已发布（2026-12-31）**：push `main` → CI 通过（`data` + `pages`）；GitHub Release `v1.43`（附件 `math-map_v1.43.zip` + `math-map_v1.43_single.html`）；Zenodo DOI **10.5281/zenodo.25508347**（挂在官方概念 10.5281/zenodo.24246636 下）；线上 Pages 已是 v1.43。
 
 ## 版本
 
